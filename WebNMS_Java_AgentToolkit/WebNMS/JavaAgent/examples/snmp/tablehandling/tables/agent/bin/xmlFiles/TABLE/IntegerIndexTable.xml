@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: IntegerIndexTable.xml,v 1.2 2009/08/26 04:29:15 babji Exp $ -->
+<table>
+    <row>
+        <column name="intindex"  value="1" ></column>
+        <column name="intcolumn"  value="1" ></column>
+        <column name="intstatus"  value="1" ></column>
+    </row>
+</table>

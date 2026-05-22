@@ -1,0 +1,510 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>snmpagentarch</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2478>
+<meta name=layout-width content=684>
+<meta name=date content="07 9, 2003 7:28:25 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+table.whs2 {border-spacing: 0px;}
+col.whs3 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Tutorials\nSteps Involved in Developing the RI\nGenerated Code for the MIB");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Generated and Compiled Code for the MIB</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#overview">Overview</a> 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#genstubfiles">Generating 
+ Stub Files</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#compile">Compiling 
+ Stub Files</a> </p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>Overview</p>
+
+<p>&nbsp;</p>
+
+<p>In the chapter given earlier you saw how the MIB was defined for the 
+ Shopping Cart application. In this chapter you will see how stub files 
+ and instrumentation files are generated for the defined ShoppingCartMIB. 
+ For the given MIB, the Java stub files are generated using the tool provided 
+ by Agent Toolkit called &quot;MIB Compiler&quot;.</p>
+
+<p>For more information on the tool, have a look at the Agent Toolkit Product 
+ documentation. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=genstubfiles></a>Generating Stub Files</p>
+
+<p>&nbsp;</p>
+
+<p>Steps given below were followed for generating the stub/instrumentation 
+ files. These stub files are available in &lt;<b><i>Agent Toolkit Home&gt;</i></b><b><i>/reference/snmp/agent/src/refimpl/shoppingCart/snmp</i></b> 
+ directory. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=createproj></a><b>Created a New Project</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The first step is to create a project. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The Mib Compiler 
+ application is invoked from Agent Toolkit launcher. It can also be invoked 
+ from &lt;<b><i>Agent Toolkit Home&gt;</i></b><b><i>/bin </i></b>directory 
+ using <b>MibCompiler.sh or MibCompiler.bat</b> file.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The application 
+ opens up with the <i>New Project tab</i>.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>A workspace has 
+ to be specified for the Project. By default it starts with workspace1. 
+ Taking it to be the same,&nbsp; the following details are to be filled 
+ in:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Name 
+ of the Project : <b>ShoppingCartAgent.</b></p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Location 
+ for the Project : As per the default location it is&nbsp; &lt;<b><i>Agent 
+ Toolkit Home&gt;</i></b><b>\snmpprojects\ShoppingCartAgent.</b></p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click OK.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>This creates a 
+ New Project. You can see <b>ShoppingCartAgent.prj</b> listed in the File 
+ View Tab.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Since the Agent 
+ is already developed, the <b>agent </b>directory in &lt;<b><i>Agent Toolkit 
+ Home&gt;</i></b><b><i>/reference/snmp</i></b> folder contains the source 
+ files and output files related to the ShoppingCartAgent project.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><b style="font-weight: bold;"><a NAME=loadmib></a>Loaded 
+ the ShoppingCart MIB</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The next step is to load the ShoppingCart MIB 
+ that was developed using MIB Editor application. </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load the ShoppingCartMib.mib 
+ that we defined, from &lt;<b><i>Agent Toolkit Home&gt;</i></b><b><i>/mibs 
+ </i></b>directory by selecting the <b>File&nbsp; --&gt; Load Mib </b>from 
+ the menu bar or clicking the <b>Load MIB module from file</b> toolbar 
+ icon.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The <b>ShoppingCartMib</b> 
+ gets automatically loaded in the MIB View tab and gets listed under Loaded 
+ MibModules.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2><b style="font-weight: bold;"><a NAME=settings></a>Configured 
+ Agent Settings</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Now you have to configure all the necessary 
+ settings for the Agent using the menus available. </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to <b>Project 
+ -&gt; Settings</b> menu from the menu bar of MIB Compiler application.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>You get the general 
+ settings listed.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Do the following 
+ changes leaving others to be as default :</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;">Version</i> : to <b>v2c </b><i>in General 
+ Panel.</i></p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;">Package Name : </i><b>com.adventnet.refimpl.shoppingcart.snmp 
+ </b><i>in Source Generation -&gt; General Panel.</i></p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;">Agent Name : ShoppingCartAgent</i></p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;">Table : </i>Choose Runtime Memory in <i>Source 
+ Generation -&gt; Storage Model Panel .</i></p></li>
+		</ul>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2><b style="font-weight: bold;"><a NAME=genstubfiles></a>Generated 
+ Stub Files</b> </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Now&nbsp; that 
+ the settings are configured source files can be generated.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Selecting <b>Build--&gt;Generate</b> 
+ <b>source</b> menu from the menu bar generates the source code.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>On successful code 
+ generation a confirmation message saying that <i>&quot;Code generation 
+ succeeded for Project : ShoppingCartAgent.prj&quot; </i>can be seen.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The files get listed 
+ under the Shopping Cart Agent Project in the File View menu.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The output and 
+ source directory are</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b><i>&lt;</i></b><b><i>Agent 
+ Toolkit Home&gt;</i></b><b><i>/reference/snmp/agent/bin</i></b> and</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b><i>&lt;</i></b><b><i>Agent 
+ Toolkit Home&gt;</i></b><b><i>/reference/snmp/agent/src</i></b> respectively. 
+ (This is where the files related to Shopping Cart Agent project are present)</p></li>
+		</ul>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Thus code is generated for the Shopping Cart 
+ MIB. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=filesgen></a><b>Files Generated</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following files get generated for the shoppingCartMib.mib 
+ :</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>BaseTableEntry.java 
+ - Required for ShoppingCartEntry.java</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>BaseTableRequestHandler.java 
+ - Required for ShoppingCartTableRequestHandler.java</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ShoppingCartAgent.java 
+ - Main File</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ShoppingCartTrap.java 
+ - Trap File.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ShoppingCartEntry.java 
+ - Table Entry file.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ShoppingCartTableRequestHandler.java 
+ - Table Request Handler file.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ShoppingCartSummaryInstrument.java 
+ - Scalar Instrument file.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ShoppingCartSummaryRequestHandler.java 
+ - Scalar Request Handler file.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Explanation for the Table, Scalar and Trap 
+ files are provided in Implementing Tables, Scalars and Traps sections 
+ respectively. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=mainfile></a><b>Main File</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Main file takes care of all the registrations. 
+ The following code has been added in the main file. This file has been 
+ instrumented for the instantiating the Application Starter. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<col class="whs3">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>/* User code starts here */ </p>
+	<p class=Code-Level-1>// Starting shopping cart application </p>
+	<p class=Code-Level-1>ApplicationStarter appl = new ApplicationStarter(); 
+ </p>
+	<p class=Code-Level-1>Thread appThread = new Thread(appl); </p>
+	<p class=Code-Level-1>appThread.start(); </p>
+	<p class=Code
+		style="font-weight: bold;">/* User code ends here */</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>This method is required for providing the Reference 
+ for the Application. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<col class="whs3">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>/* User code starts here */ </p>
+	<p class=Code>class ApplicationStarter implements Runnable{ </p>
+	<p class=Code-Level-1>public void run() </p>
+	<p class=Code-Level-2>{ </p>
+	<p class=Code>ShoppingCartApplication frame = new ShoppingCartApplication(); 
+ </p>
+	<p class=Code>ReferenceProvider.setShoppingCart(frame); </p>
+	<p class=Code>frame.setVisible(true); </p>
+	<p class=Code-Level-2>} </p>
+	<p class=Code-Level-1>} </p>
+	<p class=Code-Level-1>/* User code ends here */</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-2><a NAME=refprovider></a><b>Reference Provider</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This is an additional file created for the 
+ Shopping Cart application. The above code in the Main file provides&nbsp; 
+ reference for the Application. The instrumentation part in the scalar 
+ file and table file takes reference from this file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=compile></a>Compiled Stub Files</p>
+
+<p>&nbsp;</p>
+
+<p>The next step is to compile the stub files to form a complete Agent. 
+ Selecting <b>Build -&gt; Compile Source</b> menu from the menu bar will 
+ compile all the source files and form the Agent. On successful compilation 
+ a confirmation message saying that the code has been compiled successfully 
+ can be seen.</p>
+
+<p>&nbsp;</p>
+
+<p>The majority of work gets over here and now you can run the tutorial 
+ to test the Agent with default values. To run and test the Agent please 
+ refer to <b>Running and Testing the Application</b>. To know how the Shopping 
+ Cart application has been instrumented to return specific values on querying, 
+ please refer to the following sections : Implementing Scalars, Implementing 
+ Tables and Implementing Traps. </p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

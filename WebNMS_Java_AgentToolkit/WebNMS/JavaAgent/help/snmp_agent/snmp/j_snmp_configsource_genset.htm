@@ -1,0 +1,365 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Configuring Source General Settings</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="05 15, 2003 5:51:18 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2004>
+<meta name=layout-width content=740>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+table.whs1 {border-spacing: 0px; border-spacing: 0px;}
+col.whs2 {width: 851px;}
+td.whs3 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<p class=Sub-topic-1><a NAME=sourcegensettings></a>6.3 Configuring Source 
+ Generation Settings</p>
+
+<p>&nbsp;</p>
+
+<p>Source generation settings allow you to customize the Agent and make 
+ it respond as required. These settings relate to parameters required for 
+ generating java source files for the Agent. If these settings are not 
+ configured, MIB Compiler generates an Agent which responds with default 
+ values. These parameters can be configured using the <b>General</b> option 
+ of <b>Source Generation panel </b>invoked using <b>Project -&gt;Settings 
+ </b>menu. The <b>Storage Model option </b>under the <i>Source Generation 
+ Panel</i> helps you to store the details of the Agent in a Text file, 
+ XML file or RAM. For more information refer to &quot;Supported Storage 
+ Types Option&quot;. </p>
+
+<p>&nbsp;</p>
+
+<p>This chapter describes how to configure the various parameters such 
+ as:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Package Name / Agent 
+ Name</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrument with Interface</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Merging with Previous 
+ Stub Files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Synchronized Set Methods</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Initialize with Default 
+ Values</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generate Trap on Set</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generate code for API 
+ Tables Info</p></li>
+</ul>
+
+<p>The panel for setting the above said parameters is shown in the screen 
+ shot below.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=agentname></a><b>6.3.1 Package Name/Agent 
+ Name</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Package Name</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Package Name provided in the Source Generation 
+ panel, will be taken as the package name for the generated Java files. 
+ The default package name provided is <b>com.myCompany.myPackage</b>. You 
+ can also specify any other name other than the default name provided. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Agent Name</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Agent Name provided in the Source Generation 
+ panel, refers to the Main File Name. By default, the Main file name gets 
+ generated as AdventNetSnmpAgent.java. You can specify any other name other 
+ than the default name.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=instruwithinterface></a><b>6.3.2 Instrument 
+ with Interface</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The AdventNet Agent Toolkit supports interface 
+ mode of code generation, if this option is enabled. For a scalar node/non-table 
+ group node, the Interface file will be generated as xxxInterface.java. 
+ For a columnar node/table node, the Interface file will be generated as 
+ xxxEntryInterface.java file. You have to implement this interface. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, the default code generated for 
+ AgentSystem group of AGENT-SAMPLE-MIB in the main file is given below: 
+ </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+		<col class="whs2">
+		
+		<tr>
+		<td width="851px" class="whs3">
+		<p class=Code>public AgentSystemInterface </p>
+		<p class=Code-Level-1>getAgentSystemInstance(){ </p>
+		<p class=Code-Level-2>AgentSystemInterface instrument = null; </p>
+		<p class=Code-Level-1>if(listener != null){ instrument </p>
+		<p class=Code-Level-2>=listener.getAgentSystemInstance(); </p>
+		<p class=Code-Level-1>} if(instrument == null){ instrument = new 
+ </p>
+		<p class=Code-Level-2>AgentSystemInstrument(); </p>
+		<p class=Code-Level-2>} return instrument; </p>
+		<p class=Code-Level-1>}</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>In the above code, AgentSystemInterface instruments 
+ the new AgentSystemInstrument() which is the default file generated by 
+ the MIB Compiler. You can replace this with your own instrument file, 
+ say, MyAgentSystemInstrument(). Now, the code will look like this, </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+		<col class="whs2">
+		
+		<tr>
+		<td width="851px" class="whs3">
+		<p class=Code>public AgentSystemInterface </p>
+		<p class=Code-Level-1>getAgentSystemInstance(){ </p>
+		<p class=Code-Level-2>AgentSystemInterface instrument = null; </p>
+		<p class=Code-Level-2>if(listener != null){ instrument = </p>
+		<p class=Code-Level-2>listener.getAgentSystemInstance(); </p>
+		<p class=Code-Level-2>} if(instrument == null){ instrument = new 
+ </p>
+		<p class=Code-Level-2>MyAgentSystemInstrument(); </p>
+		<p class=Code-Level-1>} return instrument; </p>
+		<p class=Code>}</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Thus, you need not edit any generated Java 
+ files from MIB Compiler. You also need not worry on migrating to releases 
+ (or) upgrading the MIB knowledge of SNMP Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=merge></a><b>6.3.3 Merge With Previous Stub 
+ Files</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>On regenerating the source files, the&nbsp; 
+ newly generated files will be over written or will not be modified. The 
+ information that you added will be lost if it is overwritten. To avoid 
+ this and merge your code with the newly generated code, you should select 
+ this option. By default, merge with stub files option is checked. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option is used when you are moving from 
+ one version of the product to another version. If there is any change 
+ in the generated code, then using the Merge option you can merge your 
+ changes with the newly generated code of the MIB Compiler. If the merging 
+ is not proper, a new file is created and thus intimates you that the merging 
+ for that particular file could not be done due to certain errors. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For more information on Merging, please refer 
+ to<b> </b>the topic Code Merging in &quot;Instrumenting the Generated 
+ Code&quot; (8.0) section. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=syncset></a><b>6.3.4 Synchronized Set Methods</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Synchronized set methods option in the 
+ Source Generation panel generates code with the set methods in the entry/instrument 
+ files as synchronized.&nbsp; This&nbsp; is extremely useful when running 
+ the Multiple Agents in a single JVM with the same stubs answering for 
+ requests on all the Agents. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=initializedefaultvar></a><b>6.3.5 Initialize 
+ All Variables to DEFVAL</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option, when enabled initializes all variables 
+ to the default values given in the MIB. If DEFVAL field is not present 
+ in the MIB then MIB Compiler will generate source code with default values 
+ based on data types. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, If Data Type is integer and DEFVAL 
+ is not present in the MIB, then MIB Compiler will initialize the variable 
+ to 1. For string type MIB Compiler will initialize the variable to &quot;&lt; 
+ node name &gt; not initialized&quot;. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=gentraponset></a><b>6.3.6 Generate Trap on 
+ Set</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the MIB has trap definition then the MIB 
+ Compiler will generate corresponding trap functions in the &quot;<i style="font-weight: bold;">AdventNetSnmpAgentTrap.java</i>&quot; 
+ file. On calling this function the corresponding trap will be sent to 
+ the registered Managers. This function can be called from anywhere in 
+ the Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the Generate Trap on Set option in the Source 
+ Generation panel of <span style="font-weight: bold;"><B>Project -&gt; Settings</B></span> 
+ menu is selected, then the MIB Compiler will generate code fragment in 
+ the set method of the handler file of the each trap variable. Thus, a 
+ trap is sent on every SET operation performed on the trap variable. If 
+ this option is not selected, then the code fragment will not be generated 
+ in the handler file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Trap variable is one of the objects defined 
+ in the trap or notification construct of the MIB. Hence, it is required 
+ to define the trap type or notification type before generating traps on 
+ SET. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=codeforapitable></a>6.3.7 Generate Code for 
+ API Tables Info</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option enables the provision to get the 
+ api table info from the Main Agent. To know the necessity of this option 
+ please refer to the section &quot;Provision for Getting the API Table 
+ Info&quot; (Section 17.0). </p>
+
+<p class=sub-topic2-content>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

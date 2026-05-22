@@ -1,0 +1,497 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_jmx_snmpadaptor_traps</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2755>
+<meta name=layout-width content=786>
+<meta name=date content="05 30, 2003 2:29:32 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs2 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.1.3.3 Traps and Notifications</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Overview">Overview</a> 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Steps">Steps 
+ Involved in Implementing this feature</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Other">Other 
+ Notifications Support</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Attribute">Attribute 
+ Change Notification</a></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a 
+ href="#Monitor">Monitor Notification</a></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a 
+ href="#Table">Table Monitor Notification</a></p></li>
+	</ul>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=Overview></a>Overview</p>
+
+<p class="whs2">&nbsp;</p>
+
+<p>By default the SNMP Adaptor in Multi-Protocol agent supports Attribute Change Notifications. 
+ Notification will be sent to the designated recipients on any event happening 
+ on the Agent side. Change of a value in a particular attribute would generate 
+ a Trap and sent it across to the Managers. To know more about Notifications 
+ in JMX refer Sending Notifications from MBeans. </p>
+
+<p>&nbsp;</p>
+
+<p>From now, SNMP Adaptor also supports Multi varbinds in Notifications. 
+ Notifications, according to this feature, will be generated and sent to 
+ the Managers for a particular varbind. This Notification will contain 
+ few other varbinds for which also the Manager would like to know the status. 
+ This has to be defined in the Agent in prior and thus the feature facilitates 
+ the generation of Notifications for multi-varbinds. &nbsp;To 
+ know benefits offered by Traps and Notifications in Standalone SNMP Agents 
+ refer Sending Traps and Notifications in Standalone SNMP Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=Steps></a>Steps Involved for implementing 
+ this feature</p>
+
+<p class="whs2">&nbsp;</p>
+
+<p>Please follow the steps given below to know about the feature implementation. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Note : Traps will be generated only if the TRAP TYPE CONSTRUCT is defined 
+ for that particular variable. </p>
+
+<p>&nbsp;</p>
+
+<p>Let us assume that we are trying to send a Notification for the AdiskTable 
+ of the Agent-Sample-MIB. </p>
+
+<p>&nbsp;</p>
+
+<p>By default the code gets generated as follows in the AdiskEntryExt.java 
+ file which stores the details of&nbsp;&nbsp;Notifications. </p>
+
+<p>&nbsp; </p>
+
+<p>/**&nbsp;</p>
+
+<p>* Handles the JMX Set Request for adiskName</p>
+
+<p>* @param String&nbsp;</p>
+
+<p>* @throws AgentException on error&nbsp;</p>
+
+<p>*/&nbsp;</p>
+
+<p>&nbsp;public 
+ synchronized void setAdiskName (String value )&nbsp;</p>
+
+<p>throws AgentException {</p>
+
+<p>// fill up with necessary processing</p>
+
+<p>Object oldValue = adiskName;</p>
+
+<p>super.setAdiskName(value);</p>
+
+<p>Notification acn = new AttributeChangeNotification( hdlr.getClass().getName(),</p>
+
+<p>++sequenceNumber,</p>
+
+<p>new Date().getTime(),</p>
+
+<p>&quot;AttributeChanged for AdiskName&quot;,</p>
+
+<p>&quot;AdiskName&quot;,</p>
+
+<p>value.getClass().getName(),</p>
+
+<p>oldValue,</p>
+
+<p>value);</p>
+
+<p>try{</p>
+
+<p>AdventNetJMXAgent.getNotifHandler(hdlr).sendNotification(acn);</p>
+
+<p>}</p>
+
+<p>catch(Exception e)</p>
+
+<p>{</p>
+
+<p>utils.debugPrintLow(&quot;Exception occured while sending trap&quot;);&nbsp;</p>
+
+<p>}</p>
+
+<p>}</p>
+
+<p>&nbsp;</p>
+
+<p>This code is actually for Attribute Change Notifications. Since we require 
+ multi-varbind support in Notifications this code has to be commented. 
+ Comment the lines highlighted above and add the following piece of code 
+ in place of that. </p>
+
+<p>&nbsp; </p>
+
+<p>hdlr.agent.sendTableNotification();</p>
+
+<p>&nbsp;</p>
+
+<p>By adding this code the particular method sendTableNotification in the 
+ Main file will be called. The sendTableNotification method that gets generated 
+ in the Main file by default appears as follows. A similar code gets generated 
+ for a scalar group.</p>
+
+<p>&nbsp; </p>
+
+<p>public void sendTableNotification ()&nbsp; </p>
+
+<p>&nbsp;{&nbsp; </p>
+
+<p>&nbsp; Vector varbindVector = new Vector();&nbsp; </p>
+
+<p>&nbsp; Integer [] indexes={new Integer(&quot;1&quot;)};&nbsp; </p>
+
+<p>&nbsp; varbindVector.addElement(trapHelper.getVarBind&nbsp; </p>
+
+<p>&nbsp;&nbsp;&nbsp; (&quot;AGENT_SAMPLE_MIB_JMX:type=AgentSystemInstrumentExt&quot;,&quot;AgentSystem&quot;,&nbsp; 
+ </p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp; &quot;AgentLocation&quot;));&nbsp; </p>
+
+<p>&nbsp; varbindVector.addElement(trapHelper.getVarBind&nbsp; </p>
+
+<p>&nbsp;&nbsp;&nbsp; (&quot;AGENT_SAMPLE_MIB_JMX:type=UtilitiesInstrumentExt&quot;,&quot;UtilitiesXXX&quot;,&nbsp; 
+ </p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp; &quot;AgentNetstat&quot;));&nbsp; </p>
+
+<p>&nbsp; varbindVector.addElement(trapHelper.getVarBind&nbsp; </p>
+
+<p>&nbsp;&nbsp;&nbsp; (&quot;AGENT_SAMPLE_MIB_JMX:type=AclTable&quot;,&quot;AclTable&quot;,&quot;AclManagers&quot;,indexes));&nbsp; 
+ </p>
+
+<p>&nbsp; tableNotifications(varbindVector);&nbsp; </p>
+
+<p>&nbsp;}&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>Codes for sending Notifications with MultiVarbind Support should be 
+ added in the place specified above. Sample details have been given here. 
+ </p>
+
+<p>&nbsp; </p>
+
+<p>&quot;AGENT_SAMPLE_MIB_JMX:type=&nbsp; </p>
+
+<p>&nbsp; AgentSystemInstrumentExt&quot;;&nbsp; </p>
+
+<p>&nbsp; &quot;AGENT_SAMPLE_MIB_JMX:type= </p>
+
+<p>&nbsp; UtilitiesInstrumentExt&quot;;&nbsp; </p>
+
+<p>&nbsp; &quot;AGENT_SAMPLE_MIB_JMX:type=AdiskTable&quot;;&nbsp; </p>
+
+<p>&nbsp; &quot;AGENT_SAMPLE_MIB_JMX:type=AclTable&quot;;&nbsp; </p>
+
+<p>&nbsp; Integer [] indexes={new Integer(&quot;1&quot;)};&nbsp; </p>
+
+<p>&nbsp; varbindVector.addElement(trapHelper.getVarBind </p>
+
+<p>&nbsp; (&quot;AGENT_SAMPLE_MIB_JMX:type=&nbsp; </p>
+
+<p>&nbsp; AgentSystemInstrumentExt&quot;,&quot;AgentSystem&quot;, </p>
+
+<p>&nbsp; &quot;AgentLocation&quot;));&nbsp; </p>
+
+<p>&nbsp; varbindVector.addElement(trapHelper.getVarBind </p>
+
+<p>&nbsp; (&quot;AGENT_SAMPLE_MIB_JMX:type= </p>
+
+<p>&nbsp; UtilitiesInstrumentExt&quot;,&quot;UtilitiesXXX&quot;, </p>
+
+<p>&nbsp; &quot;AgentNetstat&quot;));&nbsp; </p>
+
+<p>&nbsp; varbindVector.addElement(trapHelper.getVarBind </p>
+
+<p>&nbsp; (&quot;AGENT_SAMPLE_MIB_JMX:type=AclTable&quot;, </p>
+
+<p>&nbsp; &quot;AclTable&quot;,&quot;AclManagers&quot;,indexes));&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>The trapHelper class in this code helps in forming SnmpVarbinds using 
+ the parameters Object Name, Object Group and the Node Name. These snmpVarbinds 
+ are formed as a vector and parsed in the sendTableNotification method 
+ present in the main file. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=Other></a>Other Notifications Support</p>
+
+<p>&nbsp;</p>
+
+<p>A generic event type, Notification can signal any type of management 
+ event. The notification event may be used directly or sub-classed, depending 
+ on the information which needs to be conveyed with the event. Following 
+ are the subclasses of Notification which are supported by the Snmp Adaptor 
+ </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AttributeChangeNotification</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MonitorNotification</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TableMonitorNotification</p></li>
+</ul>
+
+<p class="whs2"><a name=Attribute></a>Attribute Change Notification 
+ </p>
+
+<p class="whs2">&nbsp;</p>
+
+<p>AttributeChangeNotification is sent whenever there is a change in the 
+ Attribute value. AttributeChangeNotification exposes some methods to find 
+ the following parameters.&nbsp; </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Attribute name&nbsp; 
+ - Name of the attribute</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Attribute type&nbsp;&nbsp; 
+ - Data type of the attribute</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>New value&nbsp; - The 
+ changed value of the attribute</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Old value&nbsp;&nbsp;&nbsp; 
+ - The actual value of the attribute</p></li>
+</ul>
+
+<p class="whs2"><a name=Monitor></a>Monitor Notification 
+ </p>
+
+<p class="whs2">&nbsp;</p>
+
+<p>Monitor Notification provides definitions of the Notifications sent 
+ by monitor MBeans. The following are the conditions in which Monitor Notification 
+ is sent.: </p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>Common to all kind of monitors:</B></span> 
+ The observed object is not registered in the MBean server. The observed 
+ attribute is not contained in the observed object. The type of the observed 
+ attribute is not correct. Any &nbsp;exception 
+ (except the cases described above) occurs when trying to get the value 
+ of the observed attribute. </p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>Common to the counter and the gauge 
+ monitors:</B></span> The threshold high or threshold low are not of the same 
+ type as the gauge (gauge monitors). The threshold or the offset or the 
+ modulus are not of the same type as the &nbsp;counter 
+ (counter monitors). </p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>Counter monitors only:</B></span> The observed 
+ attribute has reached the threshold value. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2">Gauge monitors only: </p>
+
+<p class="whs2">&nbsp;</p>
+
+<p>The observed attribute has exceeded the threshold high value. </p>
+
+<p>The observed attribute has exceeded the threshold low value. </p>
+
+<p>&nbsp;</p>
+
+<p>String monitors only: </p>
+
+<p>&nbsp;</p>
+
+<p>The observed attribute has matched the &quot;string to compare&quot; 
+ value. </p>
+
+<p>The observed attribute has differed from the &quot;string to compare&quot; 
+ value. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=Table></a>Table Monitor Notification 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>TableMonitorNotification is sent whenever there is a change in the instance 
+ value of a column. TableMonitorNotification exposes some methods to find 
+ the following parameters </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Observed Attribute 
+ - The observed attribute of this Monitor Notification </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Observed Column -&nbsp; 
+ The observed column of this Monitor Notification </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Observed Object - The 
+ observed object of this Monitor Notification</p></li>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

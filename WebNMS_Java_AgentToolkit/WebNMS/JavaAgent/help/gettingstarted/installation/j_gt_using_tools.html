@@ -1,0 +1,555 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_qt_using_tools</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content="Karen Emma Mercy">
+<meta name=date content="10 25, 2004 6:59:12 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=3473>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.whs1 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../installation/j_qt_update.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../installation/j_general_troubleshoot.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Installation Guide\nGetting Started with Tools ");
+addAvenueInfo("Untitled","installation/j_qt_update.html","installation/j_general_troubleshoot.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Getting Started with Tools </h1>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="MIB Edi"></a>MIB Editor</p>
+
+<p>&nbsp;</p>
+
+<p>MIBs are specifications containing definitions of management information 
+ so that networked systems can be remotely monitored, configured and controlled. 
+ The rules&nbsp;for writing MIBs are defined in a collection of documents 
+ called the Structure of Management Information (SMI).</p>
+
+<p>&nbsp;</p>
+
+<p>The MIB Editor is used to create and modify SNMP MIB definitions. The 
+ MIB definition and modification is most useful for enterprise MIB creation 
+ and prototyping. The MIB Editor has an easy-to-use wizard interface through 
+ which the various constructs conforming to SMIV1 and V2 specifications 
+ and ASN.1 rules can be created. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">Starting MIB Editor </p>
+
+<p>&nbsp;</p>
+
+<p>The MIB Editor can be started in any of the following ways: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the Agent Toolkit 
+ launcher,&nbsp;by running the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.bat</B></span> for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the bin directory, 
+ by&nbsp;running <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/bin/MibEditor.bat</B></span> 
+ for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/bin/MibEditor.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Yet another way to 
+ invoke the MIB Editor in windows environment is by clicking <span style="font-weight: bold;"><B>Start 
+ menu -&gt; Programs -&gt; Agent Toolkit Java Edition 6&nbsp; -&gt; SNMP 
+ Agent -&gt; MIB Editor</B></span>.</p></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=MIBCom></a>MIB Compiler</p>
+
+<p>&nbsp;</p>
+
+<p>The MIB Compiler is a tool, which provides an integrated environment 
+ to generate java source code for developing a standalone SNMP Agent. It 
+ takes the MIB file as input and based on the MIB generates the necessary 
+ java files. It also allows you to instrument the code and compile the 
+ Agent.</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Starting MIB Compiler</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The MIB Compiler can be started in any of the following ways: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the Agent Toolkit 
+ launcher,&nbsp;by running the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.bat</B></span> for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the bin directory, 
+ by&nbsp;running <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/bin/MibCompiler.bat</B></span> 
+ for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/bin/MibCompiler.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Yet another way to 
+ invoke the MIB Compiler in windows environment is by clicking <span style="font-weight: bold;"><B>Start 
+ menu -&gt; Programs -&gt; Agent Toolkit Java Edition 6&nbsp; -&gt; SNMP 
+ Agent -&gt; MIB Compiler</B></span>.</p></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=MIBBrow></a>MIB Browser</p>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS MIB Browser is a complete SNMP MIB Browser that enables loading 
+ of MIB's, MIB Browsing, walking MIB tree, searching MIB's and performing 
+ all other SNMP related functions to users. Viewing and operating the data 
+ available through an SNMP agent on a managed device, e.g. a router, switch, 
+ hub etc., is made possible by using the MIB Browser.</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Starting MIB Browser </b></p>
+
+<p>&nbsp;</p>
+
+<p>The MIB Browser can be started in any of the following ways: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the Agent Toolkit 
+ launcher,&nbsp;by running the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.bat</B></span> for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the bin directory, 
+ by&nbsp;running <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/bin/MibBrowser.bat</B></span> 
+ for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/MibBrowser.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Yet another way to 
+ invoke the MIB Browser in windows environment is by clicking <span style="font-weight: bold;"><B>Start 
+ menu -&gt; Programs -&gt; Agent Toolkit Java Edition 6 &nbsp;-&gt; 
+ SNMP Agent -&gt;&nbsp; MIB Browser</B></span>.</p></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1>SNMP V3Admin</p>
+
+<p>&nbsp;</p>
+
+<p>The SNMP V3Admin is a tool which is used for configuring USM user tables 
+ and VACM tables for SNMPv3 agent at runtime.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">Starting SNMP V3Admin</p>
+
+<p>&nbsp;</p>
+
+<p>The SNMP V3Admin can be started in any of the following ways:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span>From the Agent 
+ Toolkit Launcher, by</span> double clicking on SNMP V3Admin icon under 
+ SNMP agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="font-weight: bold;"><span style="font-weight: normal;">From 
+ the bin directory,</span> <span style="font-weight: normal;">by&nbsp;running</span> 
+ &lt;Agent Toolkit Home&gt;/bin/SnmpV3AdminTool.bat&gt; <span style="font-weight: normal;">for 
+ windows OS (or) </span>&lt;Agent Toolkit Home&gt;/bin/SnmpV3AdminTool.sh&gt; 
+ <span style="font-weight: normal;">for other OS.</span></p></li>
+	
+	<li class=kadov-p
+		class=kadov-p>Yet another way to invoke the MIB Browser in windows 
+ environment is by clicking <span style="font-weight: bold;"><B>Start menu 
+ -&gt; Programs -&gt; Agent Toolkit Java Edition 6 &nbsp;-&gt; 
+ SNMP Agent -&gt;&nbsp; SNMP V3Admin</B></span><span>.</span></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=JMXComp></a>JMX Compiler</p>
+
+<p>&nbsp;</p>
+
+<p>The JMX Compiler is a tool, which provides an integrated environment 
+ to generate java source code for developing a Multi-Protocol agent. It 
+ takes the MIB file as input and based on the MIB generates the necessary 
+ java files. The generated code will be based on the Model MBeans specified 
+ by JMX specification.</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Starting JMX Compiler</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The JMX Compiler can be started in any of the following ways: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the Agent Toolkit 
+ launcher,&nbsp;by running the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.bat</B></span>&nbsp; for windows OS (or) <span 
+ style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/AgentToolkit.sh</B></span> 
+ for other OS. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the bin directory, 
+ by&nbsp;running <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/bin/JmxCompiler.bat</B></span> 
+ for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/bin/JmxCompiler.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Yet another way to 
+ invoke the JMX Compiler in windows environment is by clicking <span style="font-weight: bold;"><B>Start 
+ menu -&gt; Programs -&gt; Agent Toolkit Java Edition 6&nbsp; -&gt;&nbsp;</B></span><b>Multi-Protocol</b><span 
+ style="font-weight: bold;"><B> Agent -&gt; JMX Compiler</B></span>.</p></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=MBeanBrow></a>MBean Browser</p>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS MBean Browser is a Manager application which enables the 
+ user to access a&nbsp;Multi-Protocol agent's MBeans and use the provided 
+ services&nbsp;through the RMI / CORBA/ HTTP protocol adaptor or connector 
+ .&nbsp; To accomplish this, the Multi-protocol agent must be started which 
+ instantiates the different adaptors/connectors&nbsp; at their specified 
+ port numbers.</p>
+
+<p>&nbsp;</p>
+
+<p>The MBean Browser uses the client side API provided for accessing the 
+ MBeans through the connectors (RMI Adaptor, &nbsp;CORBA 
+ Adaptor, or HTTP Connector) at the server side. </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Starting MBean Browser</b></p>
+
+<p>&nbsp;</p>
+
+<p>The MIB Browser can be started in any of the following ways: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the Agent Toolkit 
+ launcher, by running the <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/AgentToolkit.bat</B></span> for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the bin directory, 
+ by&nbsp;running <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/bin/MBeanBrowser.bat</B></span> 
+ for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/MBeanBrowser.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Yet another way to 
+ invoke the MIB Browser in windows environment is by clicking <span style="font-weight: bold;"><B>Start 
+ menu -&gt; Programs -&gt; Agent Toolkit Java Edition 6 -&gt; Multi-Protocol 
+ Agent -&gt; MBean Browser</B></span>.</p></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=TL1Mess></a>TL1 Message Builder</p>
+
+<p>&nbsp;</p>
+
+<p>TCS is a file containing definitions of management information so that 
+ a network element (NE) can be remotely monitored, configured and controlled. 
+ The rules for defining&nbsp;a TL1 message are defined in GR-831 standard. 
+ The TL1 Message Builder is an intuitive GUI tool that helps you create 
+ and modify TL1 Command Set and Data Set definitions in the XML format. 
+ The TL1 Data Set definition file will have possible values for each command 
+ defined in TCS.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><b><span style="font-weight: bold;"><B>Starting 
+ TL1 Message Builder</B></span></b></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><span style="font-weight: normal;">The 
+ TL1 Message Builder can be started in any of the following ways:</span> 
+ </b></p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the Agent Toolkit 
+ launcher, by running the <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/AgentToolkit.bat</B></span> for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the bin directory, 
+ by&nbsp;running <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/bin/TL1MessageBuilder.bat</B></span> 
+ for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/bin/TL1MessageBuilder.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Yet another way to 
+ invoke the TL1 Message Builder in windows environment is by clicking <span 
+ style="font-weight: bold;"><B>Start menu -&gt; Programs -&gt; Agent Toolkit 
+ Java Edition 6 -&gt; TL1 Agent -&gt; TL1 Message Builder</B></span>.</p></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=TL1Comp></a>TL1 Compiler</p>
+
+<p>&nbsp;</p>
+
+<p>The TL1 Compiler is a tool, which provides an integrated environment 
+ to generate java source code for a standalone TL1 Agent. It takes the 
+ TL1 command set (TCS) file as input and generates code based on the commands 
+ defined in the TCS file.</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Staring TL1 Compiler</b></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><span style="font-weight: normal;">The 
+ TL1 Compiler can be started in any of the following ways:</span> </b></p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the Agent Toolkit 
+ launcher, by running the <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/AgentToolkit.bat</B></span> for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the bin directory, 
+ by&nbsp;running <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/bin/TL1Compiler.bat</B></span> 
+ for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/bin/TL1Compiler.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Yet another way to 
+ invoke the TL1Compiler in windows environment is by clicking <span style="font-weight: bold;"><B>Start 
+ menu -&gt; Programs -&gt; Agent Toolkit Java Edition 6 &nbsp;-&gt; 
+ TL1 Agent -&gt; TL1Compiler</B></span>.</p></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=TL1Brow></a>TL1 Browser</p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS TL1 Browser is a full-fledged GUI application that can be used 
+ to query a TL1 device and get responses. It allows the user to view and 
+ operate on data available through a TL1 agent on a managed device thereby 
+ managing the device. Example: Telecom switch.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><b><span style="font-weight: bold;"><B>Starting 
+ TL1 Browser</B></span></b></p>
+
+<p>&nbsp;</p>
+
+<p>The TL1 Browser can be started in any of the following ways: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the Agent Toolkit 
+ launcher,&nbsp;by running the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.bat</B></span> for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/AgentToolkit.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the bin directory, 
+ by&nbsp;running <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/bin/TL1Browser.bat</B></span> 
+ for windows OS (or) <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/bin/TL1Browser.sh</B></span> for other OS.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Yet another way to 
+ invoke the MIB Editor in windows environment is by clicking <span style="font-weight: bold;"><B>Start 
+ menu -&gt; Programs -&gt; Agent Toolkit Java Edition 6-&gt; TL1 Agent 
+ -&gt; TL1 Browser</B></span>.</p></li>
+</ul>
+
+<p>Running the file, by default will take the JAVA_HOME path as set in 
+ the PATH variable. If the JAVA_HOME path is not set properly, it is essential 
+ that you set the path before proceeding further. You can do this by editing 
+ the setenv.bat/setenv.sh file in the bin directory.</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../installation/j_qt_update.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../installation/j_general_troubleshoot.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

@@ -1,0 +1,265 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>TL1 Agent Architecture</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=date content="07 9, 2003 12:52:43 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1405>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheets)==================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.whs1 {text-align: center;}
+p.whs2 {font-weight: bold; text-align: center;}
+img_whs3 {border-style: none; border: none; width: 350px; height: 474px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../j_tl1_introduction.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_standards.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("TL1 Agent Architecture");
+addAvenueInfo("Untitled","j_tl1_introduction.html","tl1/j_tl1_standards.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>TL1 Agent Architecture </h1>
+
+<p>&nbsp;</p>
+
+<p>This chapter explains the Standalone TL1 Agent architecture in the Agent 
+ Toolkit Java Edition. </p>
+
+<p>&nbsp;</p>
+
+<p>The following architecture image explains the various modules in the 
+ Standalone TL1 agent.</p>
+
+<p align="center" class="whs1">&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/tl1_architecture.jpg" x-maintain-ratio="TRUE" width="350px" height="474px" border="0" class="img_whs3"></p>
+
+<p>&nbsp;</p>
+
+<p class=Bulletted><b style="font-weight: bold; font-size: 12pt;">Transport 
+ Provider Interface</b>: Transport Provider is responsible for all communications 
+ between the Agent and the Manager. It uses the configured protocol for 
+ this purpose. It acts as a bridge between the Session layer and the underlying 
+ transport protocol. The advantage of using this approach is that the Session 
+ layer need not be aware of the underlying protocol used. For using a particular 
+ protocol, the user has to implement that protocol and plug in (or register) 
+ the protocol with the Transport Provider. </p>
+
+<p class=Bulletted><b style="font-weight: bold;">TCP/IP</b> : TCP/IP is 
+ the default transport protocol for the TL1 Agent&nbsp; for managing remotely.</p>
+
+<p class=Bulletted>&nbsp;</p>
+
+<p class=Bulletted><b style="font-weight: bold; font-size: 12pt;">Message 
+ Processing</b>: This module is responsible for processing the input message 
+ received from the client. This module is responsible for parsing and processing 
+ the input message received by the TL1 Engine. This module is also responsible 
+ for sending the output response messages and autonomous messages back 
+ to the NEs.</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b>TL1 
+ Parser:</b> TL1 Parser package is the default parser provided by this 
+ WebNMS TL1 Agent Toolkit. The parser is built as per the Bellcore standards. 
+ It can parse all TL1 messages like Input, Response, Autonomous, and Acknowledgement. 
+ Some options are also provided to set the parsing levels for each session. 
+ These methods can be called from the TL1Session. Apart from this, you 
+ can write your own parser and plug it into the TL1Session. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Acknowledgement Message Originator:</b> TL1 
+ acknowledgement messages will be sent to the managers , for instance, 
+ when the request processing takes time (In Progress acknowledgment. message). 
+ This component in the TL1 adaptor facilitates to send all type of acknowledgement 
+ messages. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Output Formatter: </b>It takes care of formatting 
+ and sending the response message to the TL1 Manager. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Autonomous Message Originator: </b>TL1 agents 
+ are most preferred for fault management. And it becomes utmost important 
+ for efficiently sending autonomous messages. This component in TL1 adaptor 
+ is used to create and send the autonomous message to the TL1 Manager. 
+ The stub files can invoke methods in this component to send&nbsp; autonomous 
+ messages.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-level-Bullet
+	style="margin-left: 0px;"><b style="font-size: 12pt;">Built-in Commands</b>: 
+ This module contains all the Built-in Commands that are implemented in 
+ the TL1 Agent. Built-in Commands are provisioning input commands common 
+ to all OS/NE interfaces. They are commonly used input commands that have 
+ already been implemented in the WebNMS TL1 Agent. Some general Built-in 
+ Commands as well as Built-in Commands for Delayed Activation have already 
+ been implemented in the TL1 Agent. </p>
+
+<p class=Bulletted><b style="font-weight: bold; font-size: 12pt;">Security</b>: 
+ This module contains the various Security Views associated with the Security 
+ implemented in the TL1 Agent. Security Validation such as User Authentication, 
+ Channel Authentication, Command Authentication, etc., takes place in the 
+ Security Module.<br>&nbsp;</p>
+
+<p class=Sub-topic-1>Instrumentation (TL1 Stubs Instrumentation )</p>
+
+<p>&nbsp;</p>
+
+<p>The instrumentation files are the generated stub files for a given TL1 
+ Command Set (.tcs) file. User or application/device-specific instrumentation 
+ can be done on these files. </p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../j_tl1_introduction.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_standards.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

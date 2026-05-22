@@ -1,0 +1,1171 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>jmx_agent_architecture</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 14, 2003 12:11:39 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=9797>
+<meta name=layout-width content=708>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+img_whs2 {border-style: none; border: medium none; width: 597px; height: 401px; float: none;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+col.whs9 {width: 851px;}
+td.whs10 {width: 851px;}
+img_whs11 {border-style: none; width: 499px; height: 250px;}
+img_whs12 {border-style: none; width: 497px; height: 326px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_introduction.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_standards.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Multi-Protocol Agent Architecture");
+addTocInfo("Multi-Protocol Agent Architecture\nInstrumentation Level (MBeans)");
+addTocInfo("Multi-Protocol Agent Architecture\nInstrumentation Level (MBeans)\nStandard MBean ");
+addTocInfo("Multi-Protocol Agent Architecture\nInstrumentation Level (MBeans)\nDynamic MBean");
+addTocInfo("Multi-Protocol Agent Architecture\nInstrumentation Level (MBeans)\nModel MBean");
+addTocInfo("Multi-Protocol Agent Architecture\nMBean Server");
+addTocInfo("Multi-Protocol Agent Architecture\nAdaptors");
+addAvenueInfo("Untitled","jmx/j_introduction.html","jmx/j_jmx_standards.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Multi-Protocol Agent Architecture</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p class=Removing-Bullet-Number><a href="#overview">Overview</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#instrumentation%20level%20%28mbeans%29">Instrumentation 
+ Level (MBeans)</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#mbean%20server">MBean Server</a> 
+ </p>
+
+<p class=Removing-Bullet-Number><a href="#adaptors">Adaptors</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p class=Sub-topic-1><a name=overview></a>Overview</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p>WebNMS supports six adaptors/connectors for various protocols viz. SNMP, 
+ RMI, CORBA, TL1, HTTP.&nbsp; Users can write their own adaptors for other 
+ protocols and plug them into the multi-protocol agent architecture. Since 
+ the JMX specification does not spell out any standards for adaptors, WebNMS's 
+ adaptors have proprietory implementation. However, if JMX evolves with 
+ specs for protocol adaptors, WebNMS's adaptors can be easily migrated 
+ to the same.&nbsp; </p>
+
+<p>&nbsp;</p>
+
+<p>This chapter explains the WebNMS Multi-Protocol agent architecture, 
+ which comprises of the following components : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrumentation level</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Agent Level (MBean 
+ Server)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Connector level (Adaptors)</p></li>
+</ul>
+
+<p class=Bulletted
+	style="text-align: center;"
+	align=center><img src="images/jmx_architecture.jpg" x-maintain-ratio="TRUE" width="597px" height="401px" border="0" class="img_whs2"></p>
+
+<p class=Sub-topic-1><a name="instrumentation level (mbeans)"></a>Instrumentation 
+ Level (MBeans)</p>
+
+<p>&nbsp;</p>
+
+<p>The instrumentation level is the level in which the management data 
+ is collected by the agent or applied on the agent. This level is common 
+ for all the management protocols supported on the agent. The agent developer 
+ is required to implement the instrumentation at this level, and make it 
+ available as Java components called MBeans. </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">What&nbsp; are MBeans?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>A Managed Bean or MBean in short&nbsp; is a Java object that implements 
+ specific interfaces and conforms to certain design patterns. MBeans encapsulate 
+ manageable objects as attributes and operations through their public methods 
+ and follow the design patterns for exposing them to management applications. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>For example, a read-only attribute will have just a getter method, whereas 
+ a read-write attribute will have getter and setter methods. </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Why MBeans?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Any object that is implemented as an MBean and registered with the agent 
+ can be managed from outside the agents Java virtual machine. Such objects 
+ include the following :</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The resources your 
+ application wishes to manage. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Value-added services 
+ provided to help manage resources.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Components of the JMX 
+ infrastructure that can be managed.</p></li>
+</ul>
+
+<b style="font-weight: bold;">Different Types of MBeans</b> 
+
+<p>&nbsp;</p>
+
+<p>WebNMS supports three types of MBeans namely : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Standard MBean</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Dynamic MBean</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Model MBean</p></li>
+</ul>
+
+<p>Each of these correspond to different instrumentation requirements.&nbsp; 
+ The following section covers the three ways to instrument a resource by 
+ writing a standard MBean, by implementing a dynamic MBean, or by dynamically 
+ instantiating a configurable model MBean.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="standard mbean"></a>Standard MBean </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Overview</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>A Standard MBean is the easiest way to define 
+ an MBean. It provides a static management interface, which is fixed at 
+ compile time and is invoked by reflection. The management information 
+ is exposed using the interface which drives the standard mbeans.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The interface of a standard MBean is referred 
+ to as its MBean interface. Its name is formed by adding the suffix &quot;MBean&quot; 
+ to its class name. For example, the MBean interface name for the MBean 
+ called &quot;MyClass&quot;&nbsp; would be &quot;MyClassMBean. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Standard MBean's 
+ Interface </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Standard Mbean's interface is made up of 
+ the methods it makes available for reading and writing its attributes 
+ and for invoking its operations. When defining this management interface 
+ for the Java object, it should follow the&nbsp; design patterns listed 
+ in the instrumentation part of the JMX specification. The management interface 
+ of a standard MBean is composed of its attributes and operations. </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Attributes</b><br>
+		<br>
+		Attributes are properties, which are exposed through the getter 
+ and setter methods in the MBean interface. Attributes may be read-only, 
+ write-only, or read-write.&nbsp; For any given attribute name, there can 
+ be at most one setter and one getter method, and if both are defined, 
+ they must conform to the data-type of the attribute. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Operations</b><br>
+		<br>
+		Operations are methods that can be remotely invoked on a resource 
+ by a management application. These are the methods other than the getter 
+ and setter methods present in the interface.&nbsp; They can be defined 
+ with any number of arguments of any type and can return value of any type.<br>
+		<br>
+		The design patterns for operations are simple: any public method 
+ defined in the MBean interface that is not an attribute getter or setter 
+ is an operation. For this reason, getters and setters are usually declared 
+ first, so that all operations are grouped together. The name of an operation 
+ is the name of the corresponding method.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Running the Standard 
+ MBean Example</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Standard MBean example is available in 
+ the <b><i>&lt;Agent Toolkit Home&gt;/examples/jmx/standardMBean</i></b> 
+ directory.&nbsp;&nbsp; It illustrates&nbsp; the usage of&nbsp; the StandardMBean 
+ registered with the Multi-Protocol agent. To run the example, please refer 
+ to the <b><a href="../../../examples/jmx/standardMBean/readme.html"
+				style="font-weight: normal;">Readme.html</a></b> file. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="dynamic mbean"></a>Dynamic MBean</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Overview </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Unlike the Standard MBean, the Dynamic MBeans 
+ do not have getter and setter methods for each attribute and operation. 
+ Instead, they have generic methods for getting or setting an attribute 
+ by name, and for invoking operations by name. These methods are common 
+ to all dynamic MBeans and are defined by the DynamicMBean interface. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The management interface is determined by the 
+ set of attribute and operation names to which these methods will respond. 
+ The getMBeanInfo method of the DynamicMBean interface returns a data structure,&nbsp; 
+ which describes the management interface. This metadata contains the attribute 
+ and operation names, their types, and the notifications that may be sent 
+ if the MBean is a broadcaster. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The management interface of a dynamic MBean 
+ is static, but this interface is exposed dynamically when the MBean server 
+ calls its <b>getMBeanInfo </b>method.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">When Dynamic 
+ MBean is used? </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Let's consider a scenario where the attributes 
+ and operations exposed are likely to change often. In this case, the instrumentation 
+ must provide more flexibility, such as being determined dynamically at 
+ run time.&nbsp; In such case, the standard MBean model doesn't work well, 
+ Dynamic MBeans bring this adaptability and provide an alternative instrumentation 
+ with more elaborate management capabilities. </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs3">
+		<col class="whs4">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs5">
+		<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs8">
+		<p><b style="font-weight: bold;">Note</b>: Ultimately, the implementation 
+ remains the same whether the instrumentation followed is a Standard MBean 
+ model or Dynamic MBean model. The difference is by the way the attributes 
+ and operations are exposed. i.e whether by a static interface (Standard 
+ MBean model) or by runtime description (Dynamic MBean model). </td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">The DynamicMBean 
+ Interface </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The javax.management.DynamicMBean interface,&nbsp; 
+ exposes the attributes and operations only at run time. Instead of exposing 
+ the attribute and operation names directly, it exposes them through relevant 
+ descriptors.&nbsp; The resource object's class, to be recognized as a 
+ dynamic MBean by the Multi-Protocol agent or one of its super classes, 
+ must implement the DynamicMBean interface. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The DynamicMBean interface in the javax.management 
+ package is defined by the following methods :</p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs9">
+		
+		<tr>
+		<td width="851px" class="whs10">
+		<p class=Code>public interface DynamicMBean {<br>
+		public MBeanInfo getMBeanInfo();<br>
+		public Object getAttribute(String attribute) throws<br>
+		AttributeNotFoundException, MBeanException,<br>
+		ReflectionException;<br>
+		public void setAttribute(Attribute attribute) throws<br>
+		AttributeNotFoundException,&nbsp;&nbsp; InvalidAttributeValueException,<br>
+		MBeanException, ReflectionException ;<br>
+		public AttributeList getAttributes(String[ ] attributes);<br>
+		public AttributeList setAttributes(AttributeList attributes);<br>
+		public Object invoke(String actionName, Object params[], String<br>
+		signature[])<br>
+		throws MBeanException, ReflectionException ;}</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>The <b>getMBeanInfo</b> method returns an MBeanInfo 
+ object,&nbsp; which contains the definition of the MBean's management 
+ interface. It contains a list of attribute names and types, a list of 
+ operations and their parameters, and other management information. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>From the MBeanInfo object,&nbsp; the Multi-Protocol 
+ agent can get the&nbsp; characteristics of all the Attributes/Operations. 
+ With this information of the Attribute, the Multi-Protocol agent can access 
+ the attribute(s) value(s) through the getAttribute(s) methods. Similarly, 
+ attribute(s) can be set by calling the setAttribute(s) methods using the 
+ Dynamic MBean interface of the resource object. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For invoking any method (the Operation that 
+ is exposed by the MBeanInfo) on the resource through a DynamicMBean object, 
+ the invoke method of the Dynamic MBean interface will be used by the JMX 
+ agent. If the operation is expected to return an object, then that object 
+ will be returned by this invoke method. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Running the Dynamic 
+ MBean Example </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Dynamic MBean example is available in the&nbsp;<b><i>&lt;Agent 
+ Toolkit Home&gt;</i></b><b><i>/examples/jmx/dynamicMBean</i></b> directory.&nbsp;&nbsp; 
+ It illustrates&nbsp; the usage of&nbsp; the Dynamic MBean registered with 
+ the Multi-Protocol agent. It would also serve to know how to develop a 
+ Dynamic MBean.&nbsp; To run the example, please refer to the <b><a href="../../../examples/jmx/dynamicMBean/readme.html"
+	style="font-weight: normal;">Readme.html</a> </b>file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="model mbean"></a>Model MBean</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Overview </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Model MBean specification is an interface 
+ that provides a management template for managed resources. It is a generic 
+ and configurable form of Dynamic MBean. The javax.management.RequiredModelMBean 
+ class is an implementation of Model MBean interface along with the Dynamic 
+ MBean interface. Model MBeans are used for instrumenting resources programmatically 
+ at run time.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To instrument a resource and expose it dynamically, 
+ follow the steps given below: </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Instantiate the javax.management.modelmbean.RequiredModelMBean 
+ class in a Multi-Protocol agent</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Set the model MBeans 
+ management interface</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Designate the target 
+ object, which implements the management interface</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Register the model 
+ MBean in the MBean server</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;"><b style="font-weight: bold;">How 
+ Model MBean is different from other MBeans?</b> </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In the case of Dynamic MBean model, the properties 
+ of the instrumentation class, which the user is interested to manage, 
+ are exposed through the Dynamic MBean interface implemented by this instrumentation 
+ class. In Model MBean model, these properties are described, i.e., initialized, 
+ by XML files. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Model MBean information includes a descriptor 
+ for each attribute, constructor and notification in its management interface. 
+ A descriptor is an essential component of the Model MBean. It contains 
+ dynamic, extensible, and configurable behavior information for each MBean 
+ component. They provide the mapping between the attributes and the operations 
+ in the management interface and the actual methods that need to be called 
+ to satisfy the get, set, or invoke request.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Merits of Model 
+ MBean</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The javax.management.RequiredModelMBean class 
+ acts as a generic template for creating manageable objects dynamically. 
+ Thus, resources, services, and applications can use this class by passing 
+ their instrumentation object and configure the exposure of default behavior 
+ through XML file or through DescriptorList and register it with the server 
+ (Multi-Protocol agent). </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">For example, 
+ </b></p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs9">
+		
+		<tr>
+		<td width="851px" class="whs10">
+		<p class=Code>// User Instrumentation class <br>
+		agentSystemInstrument= new AgentSystemInstrument();// Initialize 
+ the RequiredModelMBean with the xml file.<br>
+		rmm = new RequiredModelMBean<br>
+		(com.adventnet.utils.jmx.Utilities.convertXmlToModelMBeanInfo<br>
+		(&quot;./agentProjects/jmxProject/mySources/AgentSystemInstrument.xml&quot;)); 
+ </p>
+		<p class=Code>rmm.setManagedResource(agentSystemInstrumentExt, 
+ &quot;objectReference&quot;); </p>
+		<p class=Code>// the ObjectName for the instrumentation.<br>
+		name = &quot;AGENT_SAMPLE_MIB_JMX:type=AgentSystemInstrumentExt&quot;;</p>
+		<p class=Code>// finally register with the Multi-Protocol agent, 
+ i.e, MBeanServer.<br>
+		server.registerMBean(rmm, new ObjectName(name));</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name="keyfeatures of Model MBean"></a>Key 
+ Features of RequiredModelMBean supported in this release : </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><a href="#XML%20Initialization">XML 
+ file initialization support</a> </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Model%20MBean%20-%20Persistance">Flat 
+ file persistence support</a></p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><a href="#model%20mbean%20-%20catched%20value%20support">Cached 
+ values support</a></p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;"><a name="XML Initialization"></a>XML 
+ Initialization</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Why is it required?</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This allows the XML encoded data, representing 
+ the metadata of a Model MBean, to be used for initializing the MBean. 
+ The ModelMBean(Attribute)Info[], ModelMBean(Operation)Info[], andModelMBean(Notification)Info[] 
+ get initialized by this XML. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>During initialization, the MBeanInfo of the 
+ Dynamic MBean interface gets created from the formed ModelMBean(Attribute)Info[], 
+ ModelMBean(Operation)Info[], ModelMBean(Notification)Info[]. </p>
+
+<p class=Sub-topic2-Content>Retrieval of various fields present in the 
+ XML (the descriptor for each attribute/operation /notification) class 
+ can be done as follows :</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For AgentSystemInstrument.xml (the XML file 
+ for agentSystem group in agent-sample-mib.txt located in&nbsp; &lt;<b><i>Agent 
+ Toolkit Home&gt;/mibs </i></b>directory) file,&nbsp; the code for retrieving 
+ the OID for AgentDescr attribute from the Model MBean that is registered 
+ with the MBean Server with ObjectName &quot;AGENT_SAMPLE_MIB_JMX:type=AgentSystemInstrument&quot; 
+ is as follows:</p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs9">
+		
+		<tr>
+		<td width="851px" class="whs10">
+		<p class=Code>String name = &quot;AGENT_SAMPLE_MIB_JMX:type=AgentSystemInstrument&quot;;</p>
+		<p class=Code>ModelMBeanAttributeInfo[] attrInfo =<br>
+		(ModelMBeanAttributeInfo[])(server.getMBeanInfo(new<br>
+		ObjectName(name)).getAttributes()); </p>
+		<p class=Code>Descriptor adss = attrInfo[0].getDescriptor();</p>
+		<p class=Code>// The Descriptor for AgentDescr attribute<br>
+		ObjectName snmpValue = null; </p>
+		<p class=Code>try {<br>
+		snmpValue = new ObjectName(&quot;:&quot; + (String)<br>
+		((Descriptor)ads.getFieldValue(&quot;protocolMap&quot;)).getFieldValue(&quot;snmp&quot;));</p>
+		<p class=Code>} catch(MalformedObjectNameException mfe) {<br>
+		mfe.printStackTrace();<br>
+		}<br>
+		String oid = snmpValue.getKeyProperty(&quot;value&quot;);<br>
+		// returns &quot;.1.3.6.1.4.1.2162.4.1.1.&quot;<br>
+		// i.e the &quot;value&quot; key is inner tag for &quot;protocolMap&quot; 
+ for &quot;snmp&quot; protocol</td></tr>
+		</table>
+	</ol>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The following is 
+ the code to retrieve the description of the agent information.</p></li>
+	</ul>
+</ul>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs9">
+		
+		<tr>
+		<td width="851px" class="whs10">
+		<p class=Code>String descr = ads.getFieldValue(&quot;description&quot;);<br>
+		//returns &quot;Location information for the Agent&quot;</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For AdiskTable.xml 
+ (the XML file for <b>AdiskTable</b> in the XML <b>agent-sample-mib.txt</b> 
+ located in the <b>&lt;Agent Toolkit Home&gt;/mibs</b> directory) file, 
+ the code for retrieving the name of the first column of the table is as 
+ follows :</p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs9">
+		
+		<tr>
+		<td width="851px" class="whs10">
+		<p class=Code>Descriptor adss = attrInfo[0].getDescriptor();<br>
+		Descriptor columnDescriptor = <i><br>
+		(Descriptor)adss.getFieldValue(&quot;columnAttribute1&quot;);<br>
+		String name = (String)columnDescriptor.getFieldValue(&quot;name&quot;);<br>
+		// return AdiskID</i></td></tr>
+		</table>
+	</ol>
+</ol>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The code for retrieving 
+ the SNMP syntax type of the column &quot;AdiskName&quot; is as follows 
+ :,</p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs9">
+		
+		<tr>
+		<td width="851px" class="whs10">
+		<p class=Code>Descriptor descr = attrInfo[0].getDescriptor();<br>
+		int count=0;<br>
+		while(true) {</p>
+		<p class=Code>if(descr.getFieldValue(&quot;columnAttribute&quot;+ 
+ (++count)) == null) {<br>
+		count--;<br>
+		break;<br>
+		}<br>
+		}<br>
+		String type = null;<br>
+		for(int j=0; j&lt;count; j++)<br>
+		{ </p>
+		<p class=Code>Descriptor columnDescr = (Descriptor)descr.getFieldValue(&quot;columnAttribute&quot; 
+ + (j+1));<br>
+		if(columnDescr.getFieldValue(&quot;name&quot;).toString().equals(&quot;AdiskName&quot;)) 
+ {<br>
+		type = columnDescr.getFieldValue(&quot;type&quot;).toString();<br>
+		// This will give the type of AdiskName<br>
+		break;<br>
+		}<br>
+		}</p>
+		<p>&nbsp;</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Similarly, you can get the operations/notifications 
+ field information from its relevant XMLString. The descriptor.xml file 
+ defined by Agent Toolkit follows the schema defined in this DTD file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="Model MBean - Persistance"></a>Flat File 
+ Persistence Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Model MBean attribute information is saved 
+ into a flat file depending on the persistence policy specified for each 
+ attribute in the XML file/descriptor.&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This default name can be changed by calling 
+ its setter method. Thus, during the Multi-Protocol agent's next startup,&nbsp; 
+ the Model MBean gets loaded with the stored attribute values in the constructor 
+ of RequiredModelMBean (Since, the RequiredModelMBean implements the PersistentMBean 
+ interface, which has load and store methods). The various Persist Policy 
+ supported are as follows : </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Never - the attribute 
+ is never persisted. This is useful for highly volatile data or data that 
+ has meaning onlywithin the context of a session or execution period.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>OnTimer - the attribute 
+ is persisted whenever the persist period service of the Model MBean expires.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>OnUpdate - the 
+ attribute is persisted every time the attribute is updated.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>NoMoreOftenThan 
+ - the attribute is persisted every time it is updated, unless the updates 
+ are closer together than the persistPeriod. This acts as an update throttling 
+ mechanism that helps to prevent, temporarily, highly volatile data from 
+ affecting the performance.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name="model mbean - catched value support"></a>Catched 
+ Values Support </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">What is Caching?</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Caching mechanism is provided to store attribute 
+ values that are offered by the management resource, in the Model MBean. 
+ Maintaining the values of fairly static variables in the Model MBean itself, 
+ allows it to return that value without contacting the managed resource.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The resource may also set its Model MBean to 
+ disable caching, implying that the resource would be called whenever an 
+ attribute is accessed. In this case, the managed resource is invoked and 
+ it returns the attribute values to the Model MBean. In turn, the Model 
+ MBean returns these values to the MBean Server, which returns them to 
+ the request originator, usually a management application. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">What benefit does Caching provide? </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In general, the adaptors access the application's 
+ RequiredModelMBean as it is returned by the Multi-Protocol agent. If the 
+ data requested by the adaptor is current, then the managed resource is 
+ not interrupted with a data retrieval request. Therefore, direct interaction 
+ with the managed resource is not required for each interaction with the 
+ management system. This helps to minimize the impact of management activity 
+ on run-time application resources and performance. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The attribute descriptor contains and lastUpdatedTimeStamp 
+ fields. If the current time is past lastUpdatedTimeStamp + curencyTimeLimit, 
+ then the attribute value is stale (or no value). If a getAttribute is 
+ received for an attribute with a stale value (or no value), then the getMethod 
+ for the attribute will be invoked and the returned value will be recorded 
+ for the attribute, lastUpdatedTimeStamp will be reset, and the requester 
+ will be handed the new value. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If there is no getMethod defined, then the 
+ default value from MBeanInfo for the attribute will be returned. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><a name="when to use model mbean"></a><b>When 
+ to use Model MBean </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Model MBean usage is recommended over standard 
+ or dynamic MBeans on below scenario :</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>When you wish to 
+ use any protocol adaptors that has model :<br>
+		<br>
+		If you wish to use SNMP adaptor, SOAP adaptor, CIM / WBEM adaptor 
+ (which has metadata model ), the flexibility of defining the protocol 
+ properties (like OID, CIM schema) for an MBean attribute can be achieved 
+ only by ModelMBeans.&nbsp; On the other hand, if you wish to use protocol 
+ adaptors like RMI, HTTP (which doesn't have any meta model), then you 
+ can choose to use either standard or dynamic mbeans.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Out of the box persistence 
+ support for MBean and its attributes </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Out of the box caching 
+ support for MBean and its attributes </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><a name="running the model mbean example"></a><b>Running 
+ the Model MBean Example </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Model MBean example is available in the 
+ <b>&lt;<i>Agent Toolkit Home&gt;/examples/jmx/modelMBean</i></b> directory.&nbsp;&nbsp; 
+ It illustrates&nbsp; the usage of&nbsp; the Model MBean registered with 
+ the Multi-Protocol agent. To run the example, please refer to the <b><a 
+ href="../../../examples/jmx/modelMBean/readme.html"
+	style="font-weight: normal;">Readme.html</a></b> file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><a name="mbean server"></a>Agent 
+ Level (MBean Server)</b></p>
+
+<p>&nbsp;</p>
+
+<p>The manager requests are received and processed at the agent level. 
+ This level handles the different&nbsp; protocols and converts manager 
+ requests into the common protocol independent instrumentation provided 
+ by MBeans.&nbsp; The task of converting from specific protocols is done 
+ by protocol-specific adaptors/connectors. These interface with a common 
+ MBean server, which controls and interacts with the MBeans. </p>
+
+<p>&nbsp;</p>
+
+<p>The MBeanServer is the core component of the JMX infrastructure. It 
+ provides a protocol-independent and information model-independent framework 
+ with services for manipulating JMX manageable resources. </p>
+
+<p>&nbsp;</p>
+
+<p>Registering a resources MBean makes it visible to management applications 
+ and exposes requests. The server no distinction between types of MBeans: 
+ standard, dynamic model MBeans are all managed in exactly same manner. 
+ &lt;</p>
+
+<p>&nbsp;</p>
+
+<p>You can register objects in the MBean server through: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The other objects in 
+ the agent application itself</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A remote management 
+ application (through a connector or a protocol adaptor)</p></li>
+</ul>
+
+<p>The MBean server responds to the following management requests on registered 
+ MBeans: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Listing and filtering 
+ MBeans</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Discovering and publicizing 
+ the management interface of MBeans</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Accessing MBean attributes 
+ for reading and writing.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Invoking operations 
+ defined in the management interface of MBeans</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Registering and deregistering 
+ Notification listeners for MBean notifications</p></li>
+</ul>
+
+<p><b style="font-weight: bold;">Methods in MBean Server </b></p>
+
+<p>&nbsp;</p>
+
+<p>The following are the methods for creating/registering/deleting MBeans</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>createMBean (creation)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>registerMBean (registration)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="font-weight: normal;"><b style="font-weight: normal;">unregisterMBean 
+ (deletion)</b></p></li>
+</ul>
+
+<p>For accessing the attributes and operations on the MBean, the method 
+ names are same as specified in the DynamicMBean interface. The methods 
+ contain an extra parameter for passing the ObjectName information on the 
+ MBean, which you would like to access through the BeanServer.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>getMBeanInfo</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>getAttribute</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>getAttributes</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>setAttribute</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>setAttributes</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>invoke</p></li>
+</ul>
+
+<p>For adding and removing NotificationListener for a NotificationBroadcaster 
+ MBean :</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>addNotificationListenter</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>removeNotificationListener</p></li>
+</ul>
+
+<p>For querying the MBeans based on a Query constraint along with a filter 
+ mechanism :</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>queryMBeans</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>queryNames</p></li>
+</ul>
+
+<p>All management requests are handled by the MBean server, which dispatches 
+ them to the appropriate MBean. An MBean is identified by a unique symbolic 
+ name, called object name. The object name can be assigned either by the 
+ entity registering the MBean, or by the MBean itself, if its implementation 
+ has been designed to provide one. Managers give this object name to designate 
+ the target of their management requests. </p>
+
+<p>&nbsp;</p>
+
+<p>Generally, whatever the access the API user would like to have on the 
+ MBean, it is achieved via the MBean Server, with ObjectName of the MBean 
+ being passed as an extra parameter to all the methods. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Creating the MBean Server </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The MBean Server object can be created using 
+ the <b>createMBeanServer</b> static method in the MBeanServer factory 
+ class. This method creates an instance of MBeanServer implementation class, 
+ which is exposed as MBeanServer interface. This implementation class is 
+ present in the Agent Toolkit as MBeanServerImpl class. Thus,; the following 
+ single line code will create an MBean Server instance : </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs9">
+		
+		<tr>
+		<td width="851px" class="whs10">
+		<p class=Code>MBeanServer server = MBeanServerFactory.createMBeanServer();</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-1><a name=adaptors></a>Connector Level (Adaptors)</p>
+
+<p>&nbsp;</p>
+
+<p>Adaptors and connectors are protocol handlers,&nbsp; which expose MBeans 
+ information to their respective protocol&nbsp; clients/managers. The MBean 
+ (instrumentation) is common and needs to be instrumented only once. This 
+ instrumentation is&nbsp; made available through all the adaptors/connectors. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>An agent may contain any number of connectors or protocol adaptors, 
+ enabling it to be managed simultaneously by several managers, through 
+ different protocols. It is up to the agent application to coordinate all 
+ the port numbers on which it intends to receive requests.</p>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS Multi-Protocol agent supports to provide management of the 
+ Multi-Protocol agent through the following adaptors. You can also create 
+ custom protocol adaptors and integrate them to the WebNMS adaptor framework. 
+ To do this, please refer to the topic &quot;<a href="../../mp_agent/jmx/j_jmx_custom_adaptors.html">Writing 
+ custom protocol Adapters for the Multi-Protocol Agent</a>&quot;. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>SNMP adaptor</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>HTTP connector</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TL1 adaptor</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>RMI connector</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CORBA connector</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>HTML adaptor</p></li>
+</ul>
+
+<p class=Sub-topic-2><a name="SNMP Adaptor Architecture"></a>SNMP Adaptor 
+ Architecture</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SNMP Adaptor just acts as a wrapper class for 
+ WebNMS Standalone SNMP Agent, ensuring to provide the same SNMP agent 
+ stability that has come from the standalone SNMP agent. </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs6"><b style="font-weight: bold;"><img src="images/jmxagent_arch3.jpg" width="499px" height="250px" border="0" class="img_whs11"> </b></p>
+
+<p align="center" class="whs6"><b style="font-weight: bold;">Fig.2 SNMP Adaptor Architecture 
+ </b></p>
+
+<p align="center" class="whs6">&nbsp;</p>
+
+<p class=Sub-topic-2><a name="CORBA Connector"></a>CORBA Connector </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The CORBA Connector enables CORBA clients to 
+ manage MBeans residing in WebNMS Multi-Protocol agent. The CORBA connector 
+ uses CORBA naming service provided by the ORB implementation for CORBA 
+ object lookup. The IDL implemented by this CORBA connector is published 
+ with the toolkit, thus exposing the MBean Server remotely accessed by 
+ a non-Java connector client. </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs6"><b style="font-weight: bold;"><img src="images/corba.jpg" width="497px" height="326px" border="0" class="img_whs12"> </b></p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs6"><b style="font-weight: bold;">Fig 3. CORBA Connector Architecture</b></p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_introduction.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_standards.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

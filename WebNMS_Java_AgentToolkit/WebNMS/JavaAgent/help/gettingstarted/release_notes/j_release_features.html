@@ -1,0 +1,1900 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+  <head>
+    <!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+    <title>j_release_features</title>
+    <!--(Meta)==========================================================-->
+    <meta http-equiv="Content-Type" content="text/html;
+      charset=windows-1252">
+    <meta name="Author" content="agent-support">
+    <meta name="date" content="10 28, 2004 12:24:01 PM">
+    <meta name="generator" content="RoboHELP by eHelp Corporation -
+      www.ehelp.com">
+    <meta name="generator-major-version" content="0.1">
+    <meta name="generator-minor-version" content="1">
+    <meta name="filetype" content="kadov">
+    <meta name="filetype-version" content="1">
+    <meta name="page-count" content="1">
+    <meta name="layout-height" content="10423">
+    <meta name="layout-width" content="567">
+    <!--(Links)=========================================================-->
+    <link rel="stylesheet" href="../adventnet1_ns.css">
+    <script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+  </script><!--(Style Sheet)===================================================-->
+    <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style>
+    <style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+ul.whs2 {list-style: disc; list-style-type: disc; list-style-position: outside; list-style-image: none;}
+p.whs3 {margin-left: 48px;}
+-->
+  </style>
+    <script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+  </script>
+    <style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+  </style>
+    <script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+    <script type="text/javascript" language="javascript" src="../whver.js"></script>
+    <script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+    <script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+    <script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script><!--(Body)==========================================================-->
+  </head>
+  <body>
+    <table class="navigator" border="0" width="100%">
+      <tbody>
+        <tr>
+          <td class="navigator" align="right"> <a
+              href="http://www.webnms.com" target="_blank"><img
+                src="../nav_home.jpg" border="0"></a><a
+              href="../release_notes/j_release_notes.html"><img
+                src="../nav_prev.jpg" border="0"></a> <a
+              href="../release_notes/j_ki_limitations.html"><img
+                src="../nav_next.jpg" border="0"></a></td>
+        </tr>
+      </tbody>
+    </table>
+    <script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Release Notes\nRelease Features");
+addAvenueInfo("Untitled","release_notes/j_release_notes.html","release_notes/j_ki_limitations.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+    <h1>Release Features</h1>
+    <!--(HR)============================================================-->
+    <hr class="whs1" align="center" color="#000000">
+    <ul>
+      <li class="kadov-p-CBulletted"><a href="#6.0.4Features">Changes
+          from Release 6.0.3 to 6.0.4<span style="color: rgb(0, 0, 0);"></span></a>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#6.0.3Features">Changes from
+            Release 6.0.0 to 6.0.3</a></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#6.0.0%20Release%20Features">Changes
+from
+
+
+
+            Release 5.1.0 to 6.0.0</a></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#5.1Features">Changes from Release
+            5.0 to 5.1.0</a></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#5.0%20release%20features">Changes
+            from Release 4.2 to 5.0</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#4.2">Changes from Release 4.1 to
+            4.2</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#4.1">Changes from the release 4.0
+            to 4.1</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#4.0">Changes from the release
+            3.2.1 to 4.0</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#3.2.1">Changes from the release
+            3.2 to 3.2.1</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#3.2">Changes from the release
+            3.1.1 to 3.2</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#3.1.1">Changes from the release
+            3.1 to 3.1.1</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#3.1">Changes from the release 3.0
+            to 3.1</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#3.0">Changes from the release 2.1
+            to 3.0</a> </p>
+      </li>
+    </ul>
+    <!--(HR)============================================================-->
+    <hr class="whs1" align="center" color="#000000">
+    <p class="Sub-topic-1">&nbsp;<br>
+      <a name="6.0.4Features"></a>6.0.4 Release Features<br>
+    </p>
+    <p class="Sub-topic-1"><br>
+      Enhancements :</p>
+    <ul>
+      <li>Triple DES, AES-192, AES-256 supported.</li>
+    </ul>
+    <p class="Sub-topic-1">Bug Fixes :<br>
+    </p>
+    <ul>
+      <li>Trap Index fix : When a master agent forwards a trap from
+        subagents, the trapOid is appended with an additional "0".</li>
+    </ul>
+    <ul>
+      <li>New Api for "Engine ID" generation getEngineID("",
+        ipAddress,super.getPort())</li>
+    </ul>
+    <ul>
+      <li>Removed the password persistence for the Usm User's in
+        UsmTable(only the key values will be persisted not the
+        password). Thus generating the EngineID such that itis
+        independent of "IPAddress" and "Port Values" of the agent. <br>
+      </li>
+    </ul>
+    <ul>
+      <li>Fix for binding the agent, to send the traps from a specific
+        "IP Address".<br>
+      </li>
+    </ul>
+    <ul>
+      <li>Fixed "ArrayIndexOutOfBounds" Exception while registering
+        "MBeans".<br>
+      </li>
+    </ul>
+    <ul>
+      <li>Supporting "InetAddress" data type.<br>
+      </li>
+    </ul>
+    <ul>
+      <li>Fix provided to close the "Trap session", when
+        "stopSnmpAgent()" is called.<span style="color: rgb(0, 0, 0);
+          font-family: &quot;Times New Roman&quot;; font-size: medium;
+          font-style: italic; font-variant: normal; font-weight: normal;
+          letter-spacing: normal; line-height: normal; orphans: auto;
+          text-align: start; text-indent: 0px; text-transform: none;
+          white-space: normal; widows: 1; word-spacing: 0px;
+          -webkit-text-stroke-width: 0px; display: inline !important;
+          float: none;"></span></li>
+    </ul>
+    <ul>
+      <li>Fixed "Stack over flow" exception while generating the agent.<span
+          style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;; font-size: medium; font-style: italic;
+          font-variant: normal; font-weight: normal; letter-spacing:
+          normal; line-height: normal; orphans: auto; text-align: start;
+          text-indent: 0px; text-transform: none; white-space: normal;
+          widows: 1; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          display: inline !important; float: none;"></span></li>
+    </ul>
+    <ul>
+      <li>Performance issue fixed for agent, when the agent storage type
+        is selected as database<span style="color: rgb(0, 0, 0);
+          font-family: &quot;Times New Roman&quot;; font-size: medium;
+          font-style: italic; font-variant: normal; font-weight: normal;
+          letter-spacing: normal; line-height: normal; orphans: auto;
+          text-align: start; text-indent: 0px; text-transform: none;
+          white-space: normal; widows: 1; word-spacing: 0px;
+          -webkit-text-stroke-width: 0px; display: inline !important;
+          float: none;">.</span></li>
+    </ul>
+    <ul>
+      <li>When a trap is sent out, the "SnmpSession" is terminated which
+        causes the port 8001 to disappear. A new SnmpSession is created
+        with new different port.This issue has been fixed.<br>
+      </li>
+    </ul>
+    <br>
+    <p class="Sub-topic-1"><a name="6.0.3Features"></a>6.0.3 Release
+      Features<small style="font-weight: normal;"><big><small
+            style="font-weight: bold;"><br>
+          </small></big></small></p>
+    <p class="Sub-topic-1"><small style="font-weight: normal;"><big><small
+            style="font-weight: bold;">&nbsp;</small></big></small></p>
+    <p class="Sub-topic-1">&nbsp; &nbsp;&nbsp;<small> Name changed in
+        appropriate places from "AdventNet" to "ZOHO Corp" / "WebNMS" to
+        reflect our company's name change and to highlight the "WebNMS"
+        brand.&nbsp; <br style="font-weight: normal;">
+      </small><br>
+    </p>
+    <span style="font-weight: bold;"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<big><span
+        style="font-weight: bold;"></span></big><span
+      style="font-weight: bold;"><big> SNMP Agent</big><br>
+    </span>
+    <ul>
+      <li>Issue while sending v3 informs is fixed.</li>
+    </ul>
+    <ul>
+      <li>Issue with multivarbind request processing is fixed</li>
+    </ul>
+    <ul>
+      <li>Issue in binding the agent to virtual IP and setting user's
+        own engineID are fixed</li>
+    </ul>
+    <ul>
+      <li>Performance affected by calling
+        SnmpTrapService.printDecodedPDU() unnecessarily though the
+        logging level is set low. This is fixed.</li>
+    </ul>
+    <ul>
+      <li>Issue in dynamic registration of sub agents on context-based
+        proxy is fixed.</li>
+    </ul>
+    <ul>
+      <li>Modified the generated *RequestHandler files of&nbsp; the
+        standalone Snmp agent so that while processing Snmp requests,
+        the method getAttributes(Enumeration) is used instead of
+        getAttributes() of corresponding *Instrument files. This is done
+        for improving the performance.</li>
+    </ul>
+    <ul>
+      <li>Issue in source code generation for the nodes having syntax
+        DateAndTime and Gauge are fixed.</li>
+    </ul>
+    <ul>
+      <li>In Snmp agent, internal architecture is updated to be
+        compatible with Snmp Agent sources generated with 4.x versions
+        of WebNMS Java agent toolkit</li>
+    </ul>
+    <ul>
+      <li>Support to have '0' as trap index while sending Snmp traps.</li>
+    </ul>
+    <ul>
+      <li>Issue in sending coldstart trap is fixed.</li>
+    </ul>
+    <ul>
+      <li>Issue of getting null response in pdu when enabled target,
+        community and notification MIB support is fixed.</li>
+    </ul>
+    <ul>
+      <li>The order of byte values of port value is made to be compliant
+        to the standard for&nbsp;'snmpTargetAddrTAddress' column of
+        SnmpTargetAddrTable.</li>
+    </ul>
+    <ul>
+      <li>Issue while sending v1/v2 traps when 'Target' mib support is
+        enabled is fixed</li>
+    </ul>
+    <ul>
+      <li>Time out issue in agent when transport protocol is chosen as
+        TCP is fixed.</li>
+    </ul>
+    <ul>
+      <li>Issue while modifying the acltable is fixed.</li>
+    </ul>
+    <ul>
+      <li>Example projects&nbsp;are updated for the 'User Storage Model'
+        of Standalone Snmp agent.</li>
+    </ul>
+    <ul>
+      <li>Fix to print proper info/error messages when incorrect options
+        were specified.</li>
+    </ul>
+    <ul>
+      <li>If conf directory is not available, then&nbsp; error is thrown
+        to make the user aware of the error.</li>
+    </ul>
+    <ul>
+      <li>Disabling authentication failure trap. Enabling/Disabling it
+        by SNMP set request on <span lang="EN-US"><span class="SpellE">snmpEnableAuthenTraps
+
+
+
+
+          </span>(.1.3.6.1.2.1.11.30)node also fixed.</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">Issue in Vacm NotifyView not working while
+          sending v3 traps from agent generated with
+          Target,Community,Notification support is fixed</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">While selecting a row from
+          SnmpNotifyFilterProfileTable with paramsName of
+          SnmpTargetParamsTable as index, the last row of the table is
+          getting selected, if no matching row/entry is found. This
+          issue has been fixed.</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">In notification filtering instead of using
+          the OID in the value pair of the trapOID varbind, v2trapOID is
+          used. This issue has been fixed</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US"></span><span lang="EN-US">Issue in
+          VacmSecurity level has been fixed.</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">Get request on TAddress node of
+          SnmpTargetAddrTable returns wrong value. This issue has been
+          fixed.</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">Added support for TAddress value in
+          following format, value as six octets( '7f:00:00:01:1f:43' )
+          representing the TAddress.</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">Added one more parameter to
+          XXXEntryModified method to indicate the exact node that is
+          modified on the current request processed. This&nbsp; will
+          avoid XXXEntry instances returning null value.</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">Issue in set request on
+          SnmpTargetAddrExtTable (the newly added rows are not getting
+          updated to this table). This issue has been fixed</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">Issue in set request on
+          SnmpTargetAddrExtTable (the newly added rows are not getting
+          updated to this table). This issue has been fixed</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US"></span><span lang="EN-US">SnmpTargetAddrExtEntryAdded
+method
+
+
+
+          of RemoteV3Client is getting called even for modify operation.
+          This issue has been fixed.</span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">While setting the value for TAddress node
+          of SnmpTargetAddrtable,the port value is not updated
+          properly,also the order of port value returned on get requests
+          is not correct.This issue has been fixed.</span><span
+          style="font-family: helvetica,arial,sans-serif;"><br>
+        </span></li>
+    </ul>
+    <ul>
+      <li><span lang="EN-US">Issue with
+          VacmAccessEntryAdded/Modified/Deleted methods of
+          RemoteV3Client (unable to get groupName) has been fixed.</span></li>
+    </ul>
+    <ul>
+      <li>Fix to make lower version agent's will not respond for SNMPv3
+        request(even v3 handshake).</li>
+    </ul>
+    <ul>
+      <li>setLocalAddress(binding on virtual ip) processing&nbsp; made
+        generic in both SnmpAgent &amp; SnmpTrapService.<br>
+      </li>
+    </ul>
+    <span style="font-weight: bold;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<big>&nbsp;
+Multi-Protocol
+
+
+
+        Agent</big><br>
+    </span>
+    <ul>
+      <li>In the 'CompositeData' object, the 'modified' flags were made
+        true, while adding new rows through 'Html Adaptor'.</li>
+    </ul>
+    <ul>
+      <li>In Snmp adaptor, the issue of traps being sent even after the
+        unregisteration of snmp adaptor is fixed.</li>
+    </ul>
+    <ul>
+      <li>In Snmp adaptor, the issue of snmp adaptor being not able to
+        receive 'notifications' from the MBeans registered before itself
+        is fixed.</li>
+    </ul>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<small>&nbsp;<span
+        style="font-weight: bold;"> <big><big>Tools<br>
+            <br>
+          </big></big></span></small>&nbsp; &nbsp; &nbsp; <span
+      style="font-weight: bold;">&nbsp;&nbsp; 1)MibCompiler
+      &nbsp;&nbsp;&nbsp; <br>
+    </span>
+    <ul>
+      <li>Issue in generating the methods getFailedSubId(),
+        setFailedSubId(Integer subId), getAttributes() and
+        getAttributes(Enumeration enumer) when&nbsp; the Storage model
+        is User Storage is fixed.</li>
+    </ul>
+    <ul>
+      <li>Issue in code generation when the storage model for the
+        tabular group is user storage model is fixed.</li>
+    </ul>
+    <ul>
+      <li>Issue in displaying the external files in the left panel in
+        mibCompiler GUI is fixed.</li>
+    </ul>
+    <ul>
+      <li>Issue while doing command-line code generation for 'selected
+        Nodes' in the mib(s) is fixed. </li>
+    </ul>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-weight:
+      bold;"> 2)MibEditor<br>
+    </span>
+    <ul>
+      <li>Issue while giving 'OBJECT-IDENTITY' macro as the root-oid of
+        a mib module is fixed.</li>
+    </ul>
+    <ul>
+      <li>Issue in browsing and showing the MIBs in the root directory
+        is fixed.</li>
+    </ul>
+    <ul>
+      <li>While loading MIBs having nodes with OID structure other than
+        .1.3.6 (For Example .1.0.10) NullPointerException is being
+        thrown in MibEditor. This issue has been fixed.<br>
+      </li>
+    </ul>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<big><span
+        style="font-weight: bold;"> General<br>
+      </span></big>
+    <ul>
+      <li>Fix for the tools startup issue in windows with JDK1.5 or
+        later versions when the product has been installed in a
+        directory having space in it's path.</li>
+    </ul>
+    <ul>
+      <li>Fix for Launcher (i.e) AgentToolkit.bat/sh startup issue while
+        using JDK1.6.x.</li>
+    </ul>
+    <ul>
+      <li>Issue with code generation when using JDK1.5 or later version
+        of JDK.&nbsp; The keyword "enum" as variable in the code
+        generation is fixed.</li>
+    </ul>
+    <ul>
+      <li>Disabling the log file creation and redirecting the log file
+        creation directory is included.</li>
+    </ul>
+    <ul>
+      <li>CFB_AES_128 privacy protocol support is added in MibBrowser
+        tool.</li>
+    </ul>
+    <ul>
+      <li>For invoking help from the tools, default browser name is
+        given as netscape . This issue is fixed such that default
+        browser is set according to user.</li>
+    </ul>
+    <ul>
+      <li>A new Method has been provided for Engine ID generation.Here
+        engine Id is made independent of IP Address and port.<br>
+      </li>
+    </ul>
+    <br>
+    <span style="font-weight: bold;"></span> <br>
+    <p class="Sub-topic-1"><a name="6.0.0 Release Features"></a>6.0.0
+      Release Features</p>
+    <p class="Sub-topic-1">&nbsp;</p>
+    <p class="Sub-topic-2">SNMP Agent</p>
+    <ol>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Developing and porting the agent in J2ME
+            CDC Environment to address devices that requires less-memory
+            and limited-resource requirement</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Introducing Rule Engine that defines
+            users' logic as rules to monitor the attributes of users'
+            application/device and then execute some actions.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for IPV6 that is a new type of
+            addressing model for communicating between agent and
+            manager. The implementation are followed in
+            TrapForwardingTable to address the host type with IPv6
+            model.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Introducing an Admin GUI management
+            application for managing SNMPv3 tables such as USM and VACM
+            tables.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Enhanced Multi-varbind functionality such
+            that the agent will not process each request one after
+            another, but groups all the varbinds under a parent OID as a
+            single request before calling the instrumentation layer.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Supports CFB-AES-128 privacy protocol for
+            encryption in SNMPv3.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Compliant to the latest RFC (341X Series)
+            Standards.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Providing more flexibility in sending
+            traps where it is possible to add the variable bindings to
+            Trap PDU by just specifying the name of the object.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Binding SNMP Trap Service to a particular
+            IP Address.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Trap Receiver Port configurable even
+            without enabling Trap Filtering Table.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Starting Agent as Service in Windows</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support of SNMPv3 Inform</p>
+        </li>
+      </ul>
+    </ol>
+    <p class="Sub-topic-2">Multi-Protocol Agent</p>
+    <p class="Sub-topic2-Content">&nbsp;</p>
+    <p class="Sub-topic2-Content">SSL (Secure Sockets Layer) support for
+      RMI Adaptor.</p>
+    <p class="Bulletted">&nbsp;</p>
+    <p class="Sub-topic-1"><a name="5.1Features"></a>5.1.0 Release
+      Features</p>
+    <p class="Sub-topic-1">&nbsp;</p>
+    <p class="Sub-topic-2" style="font-size: 10pt;">Multi-Protocol Agent</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted" style="margin-left: 48px;"><span
+            style="font-weight: normal;">Authentication mechanism
+            implementation has been changed for RMI and CORBA. Now it is
+            exposed as one of the Service MBean.</span></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted" style="margin-left: 48px;">JMX-SNMP Proxy
+          handling has been made XML-driven which provides more
+          flexibility.</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-2" style="font-size: 10pt; font-weight: bold;">SNMP
+
+
+
+      Agent</p>
+    <ul class="whs2" type="disc">
+      <li class="kadov-p">
+        <p class="whs3">Disabling of StartUp Traps functionality added</p>
+      </li>
+      <li class="kadov-p">
+        <p class="whs3">Support for SNMP V3 Request in Context Based
+          Proxy is provided.</p>
+      </li>
+      <li class="kadov-p">
+        <p class="whs3">WebNMS Agent can be configured as a subagent to
+          LINUX Agent.</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-2" style="font-size: 10pt; font-weight: bold;">General</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted" style="margin-left: 48px;">Standard License
+          is changed to E-mail based License for trial users.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted" style="margin-left: 48px;">Different types
+          of license policy for developing SNMP, TL1, and Multi-Protocol
+          Agent to the registered users. For more information, refer <a
+            href="../installation/j_qt_licence.html">Using License
+            Manager</a> .</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="5.0 release features"></a>5.0
+      Release Features</p>
+    <p>&nbsp;</p>
+    <p class="Sub-topic-2"><a name="snmpagent"></a><b>SNMP Agent</b> </p>
+    <p>&nbsp;</p>
+    <p class="Sub-topic2-Content" style="font-weight: bold;">Traps </p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for <b>Reliable Traps</b>.
+            Manager can be made aware of the number of Traps generated
+            by the Agent and its details, using this support.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Traps </b>generated
+by
+
+
+
+            an Agent are <b>Validated</b> and sent across to the
+            Managers. This restricts the generation of unwanted Traps to
+            the Manager.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for <b>Informs </b>available.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for specifying the Version of
+            Traps , the TimeOut value, the Retries count and the
+            Community in the Forwarding Tables.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Mulitple varbind support while sending
+            SNMP Traps in JMX.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">SnmpAdaptor supports notif other than
+            AttributeChangeNotifications.</p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic2-Content" style="font-weight: bold;">Proxy </p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Heart Beat
+              Mechanism</b> support to poll the status of the subagent.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">LinkUp and
+              Link Down Traps</b> to intimate the status of the subagent
+            to the Master Agent.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Getter and Setter methods provided for
+            linkup and linkdown OIDs for SubAgentPoller.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">To add the extra varbinds in the
+            SubagentLinkUp and SubagentLinkDown Traps when HeartBeat
+            mechanism is supported.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Trap
+              Filtering Table</b> to filter the traps and send it to the
+            Managers through the Master Agent.&gt;</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Facility for sending <b>Traps through
+              Windows NT Master Agent</b> to the Manager.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setVersion() is added in SnmpProxy to let
+            users specify the SNMP version to be used while proxying
+            requests from the Master Agent.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for specifying the Version,
+            TimeOut, Retries, Community details for proxying the
+            Requests to the Subagent.</p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic2-Content" style="font-weight: bold;">General</p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Two new methods have been introduced,
+            namely <b>createAndAddEntry</b> and <b>createAndAddNewEntry&nbsp;
+
+
+
+            </b>methods for creating a row in a Table using api calls.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">SNMP
+              Configuration Tables /API Tables</b> exposed through all
+            the Adaptors.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Agent Tree
+              Performance</b> is improved.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Facility is provided for <b>disabling
+              Atomicity</b> Support.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Root OID
+              Configuration</b> facilitates to configure the root oid
+            before generation.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">AGENT-SNMP-CONFIG-MIB</b>
+            A new MIB which contains all the SNMP Configuration Tables
+            like Proxy Table, Trap Table etc.,</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Agent-Sample-MIB</b>
+            can be used as a testing mib.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Various <b>Logging </b>levels helps in
+            tracing the problems arising during development. Debugging
+            messages get generated based on the level chosen.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Commandline
+              options</b> are available for directly specifying the path
+            of the conf file and the dll while running the proxyreg.exe</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">SNMPv3
+              related table</b> data can be stored in XML file format ,
+            Ser file format and also in Runtime Memory.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Lo4j
+              utility </b>implemented to send Traps for Log messages.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;"><span
+                style="font-weight: bold;"><b>Failover support</b></span>
+              for API Table </b>on Agent crash is available.</p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic2-Content" style="font-weight: bold;">MIB
+      Compiler </p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">SNMP Agent Table or API Table
+            configurations (like aclTable, Trap Forwarding Table, Proxy
+            Table) made available in the UI.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Default entries are also available in the
+            API Tables.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">New Workspace and Project Handling
+            options.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Storage Models are also newly introduced
+            in the UI for all API Tables and Ordinary Scalars and
+            Tables.</p>
+        </li>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Settings related to V3 have been
+            introduced.</p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic-2"><b style="font-weight: bold;"><a
+          name="jmxagent"></a></b><span style="font-weight: bold;"><b>Multi-Protocol
+
+
+
+          Agent </b></span></p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Authorization</b>:
+            View Based Authorization has been supported to restrict the
+            access of users. </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">SSL</b>:
+            HTTP Connector and HTML Adaptor now support communication
+            using SSL (Secure Sockets Layer). </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Enhanced
+              Adaptor and Client framework</b>.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Authentication</b>:
+            Authentication support has now been provided for RMI
+            Adaptor, CORBA Adaptor, and HTTP Connector. </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Table
+              Monitor</b>: Support has been provided for monitoring
+            Table attributes in addition to the existing support to
+            monitor String, Counter, and Gauge attributes.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Logging</b>:
+            Support has been provided to generate log messages at agent
+            runtime. Specific logging levels can also be specified. </p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic2-Content" style="font-weight: bold;">JMX
+      Compiler </p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for adding JMX Subagent entries
+            for Cascader from compiler user interface. </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for adding Multiple SNMP Subagent
+            entries for SNMP Proxy from the UI </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Management Applet support</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support to configure Discovery service
+            parameters </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for configuring Timer service
+            parameters </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support for monitoring String, Counter,
+            Gauge and Table attributes through Monitor service </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support to configure settings pertaining
+            to SSL support for HTTP Connector and HTML Adaptor.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support to define Usernames for
+            Authentication in HTTP Connector, RMI Adaptor, and CORBA
+            Adaptor </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support to configure parameters regarding
+            User security, Channel security, Operation security, Command
+            security and Resource security for the TL1 Adaptor. </p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic2-Content" style="font-weight: bold;">MBean
+      Browser </p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support to discover multiple agents. </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support to directly connect to any agent
+            that has been discovered using HTTP, RMI, or CORBA protocol.
+          </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Heartbeat support. </p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Option to register/unregister an MBean in
+            the MBean server </p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic-2"><a name="tl1agent"></a>TL1 Agent</p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">TL1 Agent Conforms to <b>GR</b> <b>815,
+              833 </b>and <b>TR 835 </b>standards. Also Provisioning
+            Messages from <b>GR199 </b>has been implemented</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Security: </b>security
+feature
+
+
+
+            in TL1 Agent with rich set of security options has
+            been&nbsp; implemented as per the <b>GR 815 &amp; TR 835 </b>standards.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Asynchronous
+Message
+
+
+
+              Processing: </b>This enables the client to send many
+            requests simultaneously without having to wait for the
+            previous message to be processed.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Delayed
+              Activation Support </b>which enables an input message to
+            be stored in a message pending buffer at the NE for final
+            execution at some later time</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Built in
+              Commands </b>support which can help you control the TL1
+            Agent with much ease.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Built in
+              Commands for Delayed Activation </b>support which can
+            help you activate, deactivate or retrieve Delay Activation
+            input messages.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Transport
+              Provider Interface</b> support which helps you plug in any
+            transport protocol.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Self
+              Monitoring</b> support which helps you to monitor the
+            Agent details like the number of requests received, number
+            of responses and autonomous messages sent etc.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted"><b style="font-weight: bold;">Craft
+              Interface Support: </b>The input commands can be typed on
+            the console from where they are sent to the TL1 Agent for
+            processing.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">A TCS file has been defined for all the
+            commands in GR 833.</p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic2-Content"><b style="font-weight: bold;">TL1
+        Compiler</b> </p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Support to Create, Modify and Configure
+            the five security views namely, User security, Channel
+            security, Operation security, Command security and Resource
+            security for the TL1 Agent.</p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic2-Content" style="font-weight: bold;">TL1 Message
+      Builder </p>
+    <ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">Complete <b>Modifier 2 </b>Support in
+            the TL1 Message Builder</p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic-1"><a name="4.2"></a>Changes from Release 4.1 to
+      4.2</p>
+    <p>&nbsp; </p>
+    <p>The WebNMS Agent Toolkit (Java Edition), release 4.2 has new
+      tools included like TL1 Message Builder (for defining TL1 command
+      set file) and TL1 Compiler (generates standalone TL1 agent for the
+      given .tcs file). Apart from these new tools, the features
+      included in 4.2 release, are listed below, under the following
+      modules :</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Multi-Protocol Agent</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">SNMP Agent</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">TL1 Agent</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">MibCompiler UI and Code Generation</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">MibEditor</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">TL1MessageBuilder</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">TL1Browser</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">Multi-Protocol Agent</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">JMX Compiler : An intuitive UI introduced
+          for generating a Multi-Protocol Agent.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">It provides comprehensive solution using
+          Model MBeans for efficiently handling tables.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">User Storage Model In Table Handling:&nbsp;
+          Allows the user to have the storage of his own and he just
+          needs to provide access to get it&nbsp;managed.
+          JmxTableModelListener interface is added to serve this
+          purpose.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">TL1 protocol is added&nbsp; in common
+          instrumentation along with the existing SNMP, HTTP, RMI and
+          CORBA adaptors.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">In Multi-Protocol Agent, HTML Adaptor has
+          provision for plugging in a web-server of user's choice,
+          instead of using the Jetty web-server by default.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Discovery service support: The discovery
+          service is an MBean, which enables to discover the WebNMS
+          Multi-Protocol Agents in a network.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Multi-protocol access to existing SNMP
+          Agent.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Heart Beat Support in JMX - Connector
+          clients can use this feature to check whether their connectors
+          are alive or not in the Multi-Protocol Agent.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">SNMP Agent</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for Disabling Rollback Method.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Heart Beat Mechanism support to poll the
+          status of the subagent.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">LinkUp and Link Down Traps to intimate the
+          status of the subagent to the Master Agent.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Trap Filtering Table to filter the traps
+          and send it to the Managers through the Master Agent.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Subid list and value Mapping Feature to
+          expose the subids at PDU Request Handler level.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Logging Option for the benefit of tracing
+          any problem arising during development.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Root OID Configuration facilitating the
+          configuration of root oid before generation.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Traps sent to Managers can be Validated and
+          sent across. This would avoid unwanted traps reaching the
+          manager.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for Reliable Traps.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">CVM Support.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Facility for sending Traps through Windows
+          NT Master Agent to the Manager.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Commandline options for directly specifying
+          the path of the conf file and the dll while running the
+          proxyreg.exe</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The newly created methods in Table Handling
+          namely createAndAddEntry, createAndAddNewEntry and
+          createInstance&nbsp; methods helps in creating a row to the
+          table using api calls.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Agent Tree Performance&nbsp; has been
+          improved.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Agent-SNMP-Config-MIB has been introduced
+          with all the configuraton tables under it. Agent-Sample-MIB
+          can be used as a tetsting mib.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">TL1 Agent</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">TL1 agent conforms to Bellcore GR 831
+          standard.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support to generate autonomous messages.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for authentication with Log in and
+          Log out services.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Multiple port support.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">MibCompiler UI and Code generation</b>
+    </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The MibCompiler tool provides a "Project
+          Workspace" for the users to create multiple agents for
+          different projects.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Code generation settings enhancement
+          including configuring SNMP proxy information.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support in code generation for XML
+          persistency for tables is provided as XMLToVector option in
+          UI.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Enhanced code merging to facilitate easy
+          migration between the releases.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for generating .tcs (TL1 command
+          set to be loaded in TL1 Browser) and .dat (data file, which
+          has default values for the generated tcs file, to be loaded in
+          the TL1 Browser) file during JMX code generation when TL1
+          adaptor is selected.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Start and stop agent option in Mibcompiler
+          to run the agent from the Compiler UI</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">MibEditor</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for defining MacAddress syntax.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">"Find" based on OID, possible in both
+          MibEditor &amp; MibCompiler.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for defining "networkAddress"
+          SYNTAX as index for tables.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">TL1MessageBuilder</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Provides easy-to-use wizard interface to
+          create and modify TCS files (TL1 command set files).</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support to define the TL1 command code,
+          consisting of a verb followed by upto two other optional
+          modifiers.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support to define the Access Identification
+          parameters for the TL1 command code.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support to define the Message Payload block
+          parameters for the TL1 command code.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support to define the Response parameters
+          for the TL1 command code.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">TL1 Browser</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support to load either the TCS file or Text
+          file in the TL1 tree.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support to load more than one file at a
+          time.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Provides text fields to display all the
+          details of the input messages like command code, TID, AID,
+          Correlation Tag, General Block and&nbsp;Message Pay load
+          block.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Provides text area to display response
+          messages, autonomous messages and log messages.</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1">General </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Interpretted approach of agent development
+          has been deprecated from 4.2 release. It is advisable to use
+          the compiled approach for developing an agent.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">AgentSimulator tool is no longer bundled
+          with Agent Toolkit (Java Edition). This tool is bundled with
+          another product, WebNMS</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Simulation Toolkit. You can download the
+          latest version of this product from<a
+            href="http://www.webnms.com/simulator/download.html"
+            target="_blank">http://www.webnms.com/simulator/download.html</a>
+        </p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="4.1"></a>Changes from the release
+      4.0 to 4.1</p>
+    <p>&nbsp; </p>
+    <p><b style="font-weight: bold;">Agent Simulator</b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">User-Interface completely modified</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The user-interface has been completely
+          modified providing the user with a more intuitive, easy-to-use
+          and user-friendly interface. </p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">Saving a Configuration&nbsp; made
+        Optional</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">In the previous release of the Agent
+          Simulator, saving a configuration was a necessary step before
+          starting the agent, as the&nbsp; agent read the simulated
+          values from the configuration files. Thus one had to wait for
+          the process of saving to be get completed before starting the
+          agent. In this release of&nbsp; the Agent Simulator, saving a
+          configuration has been made optional. The agent can be started
+          as soon as the MIB gets loaded or after the user has finished
+          specifying values for the nodes. The configuration can be
+          saved for future references. </p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">Dynamic Updation of data</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">In the previous release of the Agent
+          Simulator, everytime a value for a node was modified or an
+          instance added or deleted to a table, the configuration had to
+          be re-saved and the agent restarted for the changes to get
+          reflected. In this release the changes get reflected
+          dynamically. There is no need for either the configuration to
+          be resaved or the agent to be restarted. </p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">Enhanced Trap Generation Capability</b>
+    </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">Traps based
+            on Threshold and Timer: </b>In the previous release, traps
+          could be generated only for every GET / SET done on an OID. In
+          this release more powerful trap generation capability has
+          been&nbsp; added. Traps can be generated based on a user
+          specified threshold value. Sending of traps can also be
+          delayed by configuring a timer. Purely timer based traps can
+          also be generated. </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">Trap
+            Generation from the user-interface: </b>In the previous
+          release there was no mechanism by which the user could
+          generate traps directly from the UI. In this release such a
+          mechanism has been provided giving the user a finer control
+          for generating traps. There is no need for the agent to be
+          started for sending traps by this method. </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">V3 Trap is
+            supported: </b>Generic and Specific Type for v1 trap
+          supported. </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">RowStatus
+            Support: </b>The SNMPv2-TC RowStatus, " which&nbsp; is used
+          to manage the&nbsp; creation and deletion of conceptual rows
+          ", is fully supported.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">Command Line
+            Simulator: </b>The simulated agents can be started from
+          command line. This helps in running multiple agents listening
+          in different ports.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">Runtime agent</b> </p>
+    <p>&nbsp;</p>
+    <p>Recorder and PlayBack bean in com.adventnet.snmp.snmp2.agent
+      package is removed in this 4.1 release. Since these beans function
+      is used and enhanced in Agent Simulator tool, we would recommend
+      the existing users of these beans to use the Agent Simulator. </p>
+    <p>&nbsp;</p>
+    <p>ClassCommand in AgentClause is removed from the AgentClause
+      definiton in Integrated Approach. Existing users who uses
+      CLASS-COMMAND in Interpreted agent can generate code for their MIB
+      using MibCompiler and copy the stubs written for the CLASS-COMMAND
+      to the generated instrument/entry files. </p>
+    <p>&nbsp;</p>
+    <p><b style="font-weight: bold;">Tools</b> </p>
+    <p>&nbsp;</p>
+    <p>AgentIDE tool now does not have the MibEditor and MibCompiler
+      tab. Thus it plays the role of pure Java Bean Builder. Hence it is
+      renamed as Java Bean Builder. </p>
+    <p>&nbsp;</p>
+    <p><b style="font-weight: bold;">Other Features Supported in 4.1</b>
+    </p>
+    <p>&nbsp;</p>
+    <p>TL1 agent developer who uses the TL1 adaptor on top of the JMX
+      server, for testing the developed agent, is provided with a
+      manager side tool called TL1Browser, by the Agent Toolkit. For
+      more details refer to the TL1 Agents section under Developer
+      Guide. </p>
+    <p>&nbsp;</p>
+    <p>WebNMS Agent Toolkit supports interface mode of code generation.
+      By this, user need not edit any generated Java files from
+      MibCompiler. Thus user need not worry on migrating to releases
+      (or) upgrading the MIB knowledge of SNMP agent. This feature is
+      supported in JMX code generation too. It now supports Monitor and
+      Timer service in JMX. HTTP Connector and client are added in this
+      new release for JMX support. The Snmp Agent now supports
+      instrumentation of SNMPv3 notification table, acl table for SNMPv2
+      and implements groups for SNMPv2 compliance. The Snmp Agent now
+      supports SNMP Transport Provider Framework whereby the user can
+      plug-in their own transport protocol. </p>
+    <p>&nbsp;</p>
+    <p><b style="font-weight: bold;">SNMP Transport Provider Framework</b>
+    </p>
+    <p>&nbsp;</p>
+    <p>A new protocol-independent transport provider framework has been
+      provided for SNMP communication, whereby the user can plug-in
+      their own transport protocol. This essentially means that the user
+      can use WebNMS SNMP over any transport protocol (like UDP/IP,
+      TCP/IP, Serial link and so on). This mechanism can also be used by
+      users requiring more security to run SNMP over SSL. UDP/IP, is the
+      default protocol implementation with a reference implementation
+      for TCP/IP, is also provided. The following interfaces are newly
+      added for the SnmpTransport provider framework: </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">ProtocolOptions</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">SnmpTransportProvider</p>
+      </li>
+    </ul>
+    <p>Users wishing to use their own protocols below SNMP for transport
+      communication should implement this interface.</p>
+    <p>&nbsp;</p>
+    <p>A new class SnmpTransportPacket&nbsp; has been included which
+      consists of the details of the parameters that are needed for the
+      transport communication and the details of the message data that
+      is to be sent or received. The following are the new classes which
+      are TCP reference implementations that have been added in the
+      com.adventnet.snmp.snmp2.agent package :</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">AgentTcpProtocolOptionsImpl - This is a TCP
+          reference implementation of the ProtocolOptions interface</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">AgentTcpTransportImpl - This is a TCP
+          reference implementation of the SnmpTransportProvider
+          interface</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="4.0"></a>Changes from the release
+      3.2.1 to 4.0</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">API Changes:
+          </b>The mibs package uses new MibParser which gives better
+          performance. The following are the changes in MIB related
+          operations due to new MibParser.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">All the modules defined in the import field
+          should be present. Earlier even if imports like, mib-2 from
+          RFC1213-MIB failed it will load the MIB after printing a
+          warning message. Now it is mandatory that all the modules
+          defined in the imports are present.</p>
+      </li>
+      <ul>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">Oid definition like the following
+            will not work.</p>
+        </li>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">newNode OBJECT IDENTIFIER ::= {
+            ModuleName.nodeName 1} </p>
+        </li>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">newNode OBJECT IDENTIFIER ::= { 1
+            } </p>
+        </li>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">newNode OBJECT IDENTIFIER ::= { 1
+            3 6 .......} </p>
+        </li>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">Module name should not start with
+            a lower case letter or number</p>
+        </li>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">Enumeration label should not start
+            with a number.</p>
+        </li>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">Since multiple roots are shown in
+            the MibTree now, get and getnext operation from the MIB
+            browser after selecting the module name will fail now. You
+            have to select the mib node.</p>
+        </li>
+      </ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Three new methods will be generated for
+          handler file in the code generation for embedded agent. They
+          are,</p>
+      </li>
+      <ul>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">&lt;ModuleName&gt;ProcessRequests()
+
+
+
+            - It will have a vector that contains requested OIDs in the
+            received request and PDU type. So the user can do validation
+            on the received OID before doing processing on them in the
+            &lt;ModuleName&gt;ProcessReadReq() and
+            &lt;ModuleName&gt;ProcessWriteReq() methods.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">Update&lt;ModuleName&gt;() - It
+            will be called after SET success for all received OIDs to
+            update exact data structure. It is used in the case of no
+            storage for snmp table.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">ree&lt;TableName&gt;Vector() - It
+            is not a API method. It is used to free the table. It is
+            only for snmp table.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet">Support for SNMPv3 USM and VACM
+            remote configuration. ie. RFC2574(USM-MIB) and
+            RFC2575(VACM-MIB) are implemented.</p>
+        </li>
+      </ul>
+    </ul>
+    <p class="Sub-topic-1"><a name="3.2.1"></a>Changes from the release
+      3.2 to 3.2.1</p>
+    &nbsp;
+    <p><b style="font-weight: bold;">MibEditor</b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for definition of AUGMENTS entry
+          and EXTERNAL INDEX in the add node wizard.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for definition of complex MIB
+          macros like MODULE-COMPLIANCE and AGENT-CAPABILITIES.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Removed the Global MibView Vs Module Level
+          View of the loaded modules.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">MibCompiler</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for Java Management Extension (JMX)
+          - Agent and Instrumentation level.</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="3.2"></a>Changes from the release
+      3.1.1 to 3.2</p>
+    <p>&nbsp; </p>
+    <p><b style="font-weight: bold;">MibCompiler</b> </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">IMPLIED index handling in code generation.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">DateAndTime (SNMPv2-TC) TC is handled in
+          code generation.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Code merging for RequestHandlers and Main
+          file.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Common Base class for xxxEntry.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Debug messages in xxxTableRequestHandlers.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">CheckBox for FileToVector generation, Trap
+          code generation .</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Common base class for
+          xxxTableRequestHandlers.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Option to initialize variables generated to
+          null.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Writing to fileToVector is done more
+          efficiently.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">Others</b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">ccitt path registration handling .</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Multiple indices in Database table is
+          handled.( SnmpDBAdaptor).</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Supports Minimal featured Database like
+          Timesten, CloudScape etc.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Provided a dll apadll.dll ( only for
+          Windows NT systems) which registers as a sub-agent to Windows
+          NT master agent and acts as a proxy-forwarder ie., forwards
+          the request to the specified SNMP agent running in a different
+          port.</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="3.1.1"></a>Changes from the release
+      3.1 to 3.1.1</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Running the agent in asynchronous mode.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Two aeadll.dll are provided ( this is the
+          dll which starts the WebNMS's SnmpAgent as a sub-agent in
+          Windows). One dll in the &lt;Agent Toolkit&gt;/JavaEdition/dll
+          directory is jdk1.1.x compliant and the other in &lt;Agent
+          Toolkit&gt;/JavaEdition/dll/jdk1.2_dll is jdk1.2.x compliant.</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="3.1"></a>Changes from the release
+      3.0 to 3.1</p>
+    <p>&nbsp; </p>
+    <p><b style="font-weight: bold;">MibEditor</b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The AGENT-CLAUSE statements can now be
+          saved in a separate file, keeping the MIB file unchanged.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The MIB tree supports Global MibView Vs
+          Module Level View of the loaded modules.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Finds a node in the tree through Find
+          Dialog.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for Copy/Paste/Rename of leaf
+          nodes.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Reloading of loaded modules.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">MibCompiler</b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for Atomic SET (RollBack).</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for Snmp group counters.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for External index in code
+          generation.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Generating code for converting Files to
+          Vector (Helpful in replacing FILE-COMMAND).</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Multiple index support in code generation.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Multiple MIB support while code generation.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Generating code for traps.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Generating validation code inside SET.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">Others</b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">SnmpV3 support.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Record and PlayBack support (For Network
+          Simulation).</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Multiple agent on single JVM aeadll.dll
+          supports traps in the usual NT method for an extension dll.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Database access primitives for making
+          Databases accessible via SNMP.</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="3.0"></a>Changes from the release
+      2.1 to 3.0</p>
+    <p>&nbsp; </p>
+    <p><b style="font-weight: bold;">MibEditor</b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">MIB definitions wizard provides a single
+          user interface for defining constructs.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for NOTIFICATION-GROUP and
+          OBJECT-GROUP has been added.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">MODULE-COMPLIANCE and AGENT-CAPABILITIES
+          are not yet supported for editing. ( A MIB file with these two
+          constructs can still be loaded in the Agent Toolkit, the
+          support is lacking only in the wizard interface.)</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">"Save as" SMIv1 and SMIv2 have been
+          provided for conversion between V1 to V2 and vice versa.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for publishing MIBs without
+          AGENT-CLAUSE hooks have been provided.</p>
+      </li>
+    </ul>
+    <p><b style="font-weight: bold;">API Changes</b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The package Snmp2.* is no longer supported.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Changed interfaces for CLASS-COMMAND. OID
+          values now take in int arrays (instead of long arrays).</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Removed MIB dependencies for SnmpAgent and
+          com.adventnet.snmp.snmp2.agent.*. Packaging of smaller minimal
+          agents are possible with the help of compiled approach.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The interface
+          com.adventnet.snmp.mibs.agent.InitSnmpAgentData doesn't pass
+          in SnmpAgent reference. SnmpAgent reference was required in
+          earlier versions for TRAP support which can be obtained
+          through use of SnmpTrapService and SnmpMibTrapService now.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Made TrapForwardingTable an interface. API
+          users can now provide their own implementations of
+          TrapForwardingTable.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for dynamically registering SNMP
+          sub agents.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Support for Access Control Lists to
+          authenticate read and read-write access to managers</p>
+      </li>
+    </ul>
+    &nbsp; <br>
+    &nbsp;
+    <script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+    <table class="navigator" border="0" width="100%">
+      <tbody>
+        <tr>
+          <td class="navigator" align="right"> <a
+              href="http://www.webnms.com" target="_blank"><img
+                src="../nav_home.jpg" border="0"></a><a
+              href="../release_notes/j_release_notes.html"><img
+                src="../nav_prev.jpg" border="0"></a> <a
+              href="../release_notes/j_ki_limitations.html"><img
+                src="../nav_next.jpg" border="0"></a></td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <hr size="1" width="100%"> <font color="#666666"
+      face="arial,helvetica" size="-1"> Copyright © 2013, <a
+        href="http://www.zohocorp.com" target="_blank">ZOHO Corp.</a>
+      All Rights Reserved.</font>
+  </body>
+</html>

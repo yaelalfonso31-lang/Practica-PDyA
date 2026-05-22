@@ -1,0 +1,2630 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_testagent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 4, 2004 11:31:00 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=18690>
+<meta name=layout-width content=804>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+p.whs2 {text-align: center;}
+img_whs3 {border-style: none; border: medium none; width: 500px; height: 497px; float: none;}
+table.whs4 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs5 {width: 185px;}
+col.whs6 {width: 191px;}
+col.whs7 {width: 352px;}
+th.whs8 {width: 185px;}
+th.whs9 {width: 191px;}
+th.whs10 {width: 352px;}
+td.whs11 {width: 185px;}
+td.whs12 {width: 191px;}
+td.whs13 {width: 352px;}
+col.whs14 {width: 44px;}
+col.whs15 {width: 792px;}
+td.whs16 {width: 44px;}
+img_whs17 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs18 {width: 792px;}
+p.whs19 {text-align: center; margin-top: 0pt; margin-bottom: 0pt;}
+img_whs20 {border-style: none; border: medium none; width: 540px; height: 222px; float: none;}
+col.whs21 {width: 274px;}
+th.whs22 {width: 274px;}
+td.whs23 {width: 274px;}
+img_whs24 {border-style: none; border: medium none; width: 500px; height: 539px; float: none;}
+col.whs25 {width: 53px;}
+col.whs26 {width: 110px;}
+col.whs27 {width: 157px;}
+col.whs28 {width: 345px;}
+th.whs29 {width: 53px;}
+th.whs30 {width: 110px;}
+th.whs31 {width: 157px;}
+th.whs32 {width: 345px;}
+td.whs33 {width: 53px;}
+td.whs34 {width: 110px;}
+td.whs35 {width: 157px;}
+td.whs36 {width: 345px;}
+col.whs37 {width: 503px;}
+th.whs38 {width: 503px;}
+td.whs39 {width: 503px;}
+img_whs40 {border-style: none; width: 507px; height: 475px;}
+ol.whs41 {list-style: decimal; list-style-type: decimal; list-style-position: outside; list-style-image: none;}
+ul.whs42 {list-style: decimal; list-style-type: decimal; list-style-position: outside; list-style-image: none;}
+img_whs43 {border-style: none; width: 508px; height: 528px; float: none;}
+col.whs44 {width: 851px;}
+td.whs45 {width: 851px;}
+p.whs46 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs19 {margin-top:1;margin-bottom:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_configsettings.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_instrumentation.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Testing the Agent");
+addTocInfo("Testing the Agent\nStarting MIB Browser");
+addTocInfo("Testing the Agent\nUsing MIB Browser");
+addTocInfo("Testing the Agent\nUsing MIB Browser\nSetting Common Parameters");
+addTocInfo("Testing the Agent\nUsing MIB Browser\nSetting MIB Parameters");
+addTocInfo("Testing the Agent\nUsing MIB Browser\nGraphs");
+addTocInfo("Testing the Agent\nUsing MIB Browser\nDebugging and Decoding");
+addTocInfo("Testing the Agent\nTesting the Agent with SNMP Operations");
+addTocInfo("Testing the Agent\nTesting the Agent with SNMP Operations\nSNMP GET");
+addTocInfo("Testing the Agent\nTesting the Agent with SNMP Operations\nSNMP GET-NEXT");
+addTocInfo("Testing the Agent\nTesting the Agent with SNMP Operations\nSNMP SET");
+addTocInfo("Testing the Agent\nTesting the Agent with SNMP Operations\nSNMP WALK");
+addTocInfo("Testing the Agent\nTesting the Agent with SNMP Operations\nSNMP GET-BULK");
+addTocInfo("Testing the Agent\nTesting the Agent with SNMP Operations\nMultiVarbind Requests");
+addTocInfo("Testing the Agent\nUsing Row Status");
+addAvenueInfo("Untitled","snmp/j_snmp_configsettings.html","snmp/j_snmp_instrumentation.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>&nbsp;</h1>
+
+<h1>7.0 Testing the Agent </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>7.1 <a href="#overview">Overview</a><br>
+7.2 <a href="#startingbrowser">Starting MIB Browser</a><br>
+7.3 <a href="#usingmb">Using MIB Browser</a> </p>
+
+<p>7.4 <a href="#testagent_snmpop">Testing the Agent with SNMP Operations</a></p>
+
+<p>7.5 <a href="#use_rowstatus">Using Row Status</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>7.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>This section explains the various kinds of SNMP operations that can 
+ be performed on the Agent for Testing purposes. SNMP Operations include 
+ SNMP GET, GET-NEXT, SET, WALK, GET-BULK, and so on. Let us see in detail 
+ how these have to be used on the Agent. It is assumed that<b> </b>a v2c 
+ Agent is created using AGENT-SAMPLE-MIB following the steps given in <b><a href="j_snmp_createagent.html" style="font-weight: normal;">Creating a Simple Agent using MIB Compiler</a> 
+ </b>section.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=startingbrowser></a>7.2 Starting MIB Browser</p>
+
+<p>&nbsp;</p>
+
+<p>An SNMP Manager environment is created using the MIB Browser tool.&nbsp; 
+ Please follow the steps given below to start the MIB Browser application 
+ and configure the Manager settings. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>To start this tool, use 
+ <span style="font-weight: bold;"><B>MIBBrowser.bat</B></span> or <span style="font-weight: bold;"><B>.sh</B></span> 
+ file in <span style="font-style: italic; font-weight: bold;"><I><B>&lt;Agent 
+ Toolkit Home&gt;/bin</B></I></span> directory. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Load the MIB e.g, AGENT-SAMPLE-MIB 
+ for which an SNMP Agent is created.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Click the <span style="font-weight: bold;"><B>Settings</B></span> 
+ sub menu in the Edit menu bar. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>A wizard opens up with 
+ a <span style="font-weight: bold;"><B>General</B></span> Tab open. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Check the version, v2c 
+ (for our case). </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>And click OK. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The Manager's Port can 
+ be specified in the field given for Port in the MIB Browser main UI. </p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=usingmb></a>7.3 Using MIB Browser</p>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS MIB Browser can be used for MIB browsing and to view and 
+ operate on data available through a SNMP agent. The MIB Browser can be 
+ configured in tune with performing the SNMP operations.</p>
+
+<p>In order to configure the MIB Browser, </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click on the MIB Browser 
+ Settings button or</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select Edit--&gt;Settings 
+ menu item or</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Use a short cut of 
+ Alt + S</p></li>
+</ul>
+
+<p>On performing any of the above action, a dialog box opens which is the 
+ MIB Browser settings frame that has three-tabbed panel. The three tabs 
+ are</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>General</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Mib Settings</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>v3Settings</p></li>
+</ul>
+
+<p>Now, let us have an overview on the configuration of the MIB Browser 
+ under various tabs.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#commonpara">Setting 
+ Common Parameters</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#mibpara">Setting 
+ MIB Parameters</a></p></li>
+</ul>
+
+<p>This topic also covers <a href="#graphs">Graphs</a> and <a href="#mbdebugging">Debugging 
+ and Decoding</a> of Messages.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=commonpara></a>7.3.1 Setting Common Parameters</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The common parameters are set in the General 
+ tab of the MIB Browser Settings frame. The General field. The figure depicted 
+ below shows the General Settings in the MIB Browser. </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="images/j_snmp_mbsettingsdialog.jpg" x-maintain-ratio="TRUE" width="500px" height="497px" border="0" class="img_whs3"></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+<p class=Sub-topic2-Content>The various protocol-related options to SNMP 
+ are listed in the table below. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs5">
+	<col class="whs6">
+	<col class="whs7">
+	
+	<tr>
+	<th width="185px" class="whs8">Options</th>
+	<th width="191px" class="whs9">Default Values</th>
+	<th width="352px" class="whs10">Other Options</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="185px" class="whs11">
+	<p align="center" class="whs2">Snmp Version</td>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">v1</td>
+	<td colspan="1" rowspan="1" width="352px" class="whs13">
+	<p align="center" class="whs2">v2c or v3</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="185px" class="whs11">
+	<p align="center" class="whs2">Time out</td>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">5 sec</td>
+	<td colspan="1" rowspan="1" width="352px" class="whs13">
+	<p align="center" class="whs2">any user defined value</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="185px" class="whs11">
+	<p align="center" class="whs2">Retries</td>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">0</td>
+	<td colspan="1" rowspan="1" width="352px" class="whs13">
+	<p align="center" class="whs2">any user defined value</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="185px" class="whs11">
+	<p align="center" class="whs2">Encoding</td>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">ISO8859_1</td>
+	<td colspan="1" rowspan="1" width="352px" class="whs13">
+	<p align="center" class="whs2">any encoding scheme that<br>
+	supports text format</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="185px" class="whs11">
+	<p align="center" class="whs2">Max repetitions</td>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">50</td>
+	<td colspan="1" rowspan="1" width="352px" class="whs13">
+	<p align="center" class="whs2">any user defined value</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="185px" class="whs11">
+	<p align="center" class="whs2">Non-repeaters</td>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">0</td>
+	<td colspan="1" rowspan="1" width="352px" class="whs13">
+	<p align="center" class="whs2">any user defined value</td></tr>
+	</table>
+	
+	<p>&nbsp;</p>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: </p>
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Timeout is the 
+ time interval that an application waits for a response message from an 
+ agent before timing out. Retries is the number of times a request is sent 
+ when a timeout occurs. If the retry value is 0, the request is re-transmitted 
+ on timeout.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The options Max-repetitions 
+ and Non-repeaters are enabled only when the SNMP version is set to either 
+ v2c or v3. This is because, the GETBULK operation is available only in 
+ v2c and v3. A GETBULK request is performed by giving an OID along with 
+ two other parameters, Max Repetitions value and Non Repeaters value.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Encoding, in general, 
+ means, modifying information into the required transmission format. Computers 
+ around the world store information using a variety of encoding schemes. 
+ Net MIB Browser support the ISO8859_1, which means ISO 8859_1, Latin alphabet 
+ No.1. There are various other encoding schemes that support various text 
+ formats. You can use the encoding scheme that best suits your requirement 
+ while performing SNMP operations. To view the encoding scheme that is 
+ supported by Java Development Kit, see: <a href="http://java.sun.com/products/jdk/1.1/docs/guide/intl/encoding.doc.html">http://java.sun.com/products/jdk/1.1/docs/guide/intl/encoding.doc.html</a>. 
+ </p></li>
+	</ul></td></tr>
+	</table>
+	
+	<p>&nbsp;</p>
+	
+	<p>The Validate Broadcast Address check box enables you to check the 
+ validity of the broadcast address provided. You need to provide the Netmask 
+ address to validate the broadcast address. A Netmask is a string of 0's 
+ and 1's that hides the network part of the IP address and allows only 
+ the host ID to remain.<br>
+	<br>
+	In the v3 Options section, Context Name and the ContextID are to be 
+ provided as additional parameters for an SNMPv3 request. An SNMP context 
+ name is a collection of management information accessible by an SNMP entity. 
+ An item of management information may exist in more than one context. 
+ An SNMP entity potentially has access to many contexts. In other words, 
+ if a management information has been defined under certain context by 
+ an SNMPv3 entity, any management application can access that information 
+ by giving that context name. The ContextID uniquely identifies an SNMP 
+ entity that may recognize an instance of a context with a particular context 
+ name within an administrative domain.<br>
+	<br>
+	The next section is the v3Settings section. The following are the security-related 
+ parameters for accessing the SNMPv3 agents. You can add, modify, and delete 
+ users by clicking the Add, Modify, Delete buttons. </p>
+	
+	<p>&nbsp;</p>
+	
+	<p align="center" class="whs19"><img src="images/j_snmp_parameter.jpg" x-maintain-ratio="TRUE" width="540px" height="222px" border="0" class="img_whs20"> </p>
+</ol>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs21">
+	<col class="whs21">
+	<col class="whs21">
+	
+	<tr>
+	<th width="274px" class="whs22">Options</th>
+	<th width="274px" class="whs22">Default Values</th>
+	<th width="274px" class="whs22">Other Options</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>User name</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>null</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>any user-defined value</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>Security level</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>noAuth noPriv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>Auth noPriv and Auth Priv</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>Authentication Protocol</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>MD5 (if authentication is<br>
+	chosen in security level)</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>SHA</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>Privacy Protocol</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>CBC-DES (if privacy is<br>
+	chosen in security level)&nbsp;</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>not available</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>Authentication password</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>any user defined value</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>-</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>Privacy password</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>any user defined value</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>-</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>Target host</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>localhost</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>any host with SNMPV3 agent or proxy agent</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>Target port</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>161</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs23">
+	<p>any user-defined port</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>If the security level is &quot;NoAuthNoPriv&quot;, 
+ no additional parameters are required. If the security level is &quot;AuthNoPriv&quot;, 
+ the parameters AuthProtocol and AuthPassword are be set. If the user security 
+ level is &quot;AuthPriv&quot;, the privacy password needs to be set in 
+ addition to the other parameters.<br>
+<br>
+The v3Settings section has an option for storing the v3 table entries. 
+ The v3 table entries can be stored in:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>A serialized file</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>A database</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Storing table 
+ entries in a serialized file</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To enable serialization of v3 table entries, 
+ select the Save v3 Settings to File option. If this option is selected, 
+ the user information is stored in the serialized files namely UserEntry.ser 
+ and EngineEntry.ser. When MIB Browser is invoked the next time, the serialized 
+ files are de-serialized and the v3 table is updated. The advantage of 
+ storing table entries in serialized files is that the operation is faster.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Storing table 
+ entries in a database</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To store v3 table entries in a database, select 
+ the Save v3 Settings to Database option. To use this, the database connection 
+ has to be established. Clicking the &quot;Database Settings&quot; button 
+ displays the Database Parameters dialog box. The image of the dialog box 
+ that appears is given below. </p>
+
+<p class=Sub-topic2-Content>Enter the necessary database parameters in 
+ this dialog box, and click the OK button. If the database connection is 
+ established successfully, all the user information entered is saved in 
+ the database. When the MIB Browser is invoked the next time, v3 details 
+ are restored and the v3 table is updated.<br>
+<br>
+The advantages of storing v3 table entries in a database are:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Scalability - Any 
+ number of entries can be maintained in the database.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Accessibility - 
+ All the authenticated users of the database can access the entries.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>The last section is the field entry section 
+ in which the corresponding fields in the v3 table are displayed for data 
+ entry. The various buttons available in the field entry section are the 
+ Add, Modify, and Delete buttons.<br>
+<br>
+To add an entry, enter the required parameters in the respective fields 
+ and click the Add Entry button. Based on the parameters and the security 
+ level, Discovery and Time Synchronization are done and USM Table is updated 
+ and listed in the v3 table.&nbsp;<br>
+<br>
+To modify an entry, select the entry in the v3 table, modify the required 
+ fields, and click the Modify button. Time Synchronization is done and 
+ the USM table is updated and listed in the v3 table. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: The NoAuthNoPriv entry cannot 
+ be modified. Only the password fields in the AuthNoPriv entry and AuthPriv 
+ entry can be modified.</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>To delete an entry in the v3 table, select 
+ the entry in the v3 table and click the Delete button. The entry is removed 
+ from the USM table.</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: The settings are saved only 
+ on exiting the MIB Browser application and not every time the settings 
+ are modified. The 'Save v3 Settings to File' option is enabled only in 
+ the MIB Browser application and not in the MIB Browser applet because 
+ of certain security restrictions in applets. </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-2><a name=mibpara></a>7.3.2 Setting MIB Parameters</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Mib Settings tab is focused on the loading 
+ of MIBs in MIB Browser. The image below displays the Mib Settings tab. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/j_snmp_mbloadsettings.jpg" x-maintain-ratio="TRUE" width="500px" height="539px" border="0" class="img_whs24"> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The first section gives the MIB loading options. 
+ The next section displays the various parsing levels. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">7.3.2.1 MIB Loading 
+ Options</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The various Options available for Loading the 
+ MIB are: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load MIBs directly</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load MIBs From 
+ Compiled File</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load MIBs From 
+ Database</p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: &quot;Load MIBs From Compiled 
+ File&quot; is by default selected when a MIB Browser is used as an Application. 
+ In case of MIB Browser used as an Applet, the default option selected 
+ is &quot;Load MIBs directly&quot;. </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">7.3.2.1.1 Load 
+ MIBs directly</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The MIB file is usually read and parsed into 
+ MIB modules and displayed in the MIB tree. In this case, when you load 
+ a MIB file, it is parsed and then loaded. This is time consuming because 
+ parsing is done every time a MIB file is loaded. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">7.3.2.1.2&nbsp; 
+ Load MIBs From Compiled Files</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The next option is loading of the MIB files 
+ as compiled files. The main advantage here is that the loading time is 
+ reduced. This ultimately leads to the improvement in performance. To store 
+ the MIB information in a formatted structure, the following two new file 
+ types are made available. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>cmi - This file 
+ type contains MIB information, such as MibNode, MibModule, naming hierarchy, 
+ etc.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ds - This file 
+ type contains the description and reference of the MIB nodes.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>When the option Load MIBs from Compiled File 
+ is selected, the MIB Browser loads the MIB from the cmi and cds files. 
+ If these files are not present, MIB Browser parses the MIB file, writes 
+ the output in the cmi and cds files, and loads the MIB file. For example, 
+ if we load the RFC1213-MIB, the MIB file is parsed and stored in the compiled 
+ MIB files as RFC1213-MIB.cmi and RFC1213-MIB.cds provided RFC1213-MIB 
+ is the module name of the RFC1213-MIB file.<br>
+<br>
+When this MIB file is loaded again, the MIB is loaded from the cmi and 
+ cds files and no parsing is done. The advantage of using this option is, 
+ we need not parse the MIB each time we load, thus optimizing the load 
+ time and improving the performance. While loading the compiled MIBs, we 
+ need to only load the cmi file. The cmi file has a reference to the cds 
+ files. Therefore, the cds file need not be loaded directly.</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: Any changes made to the 
+ MIB file after it has been loaded as a compiled MIB file, are not reflected 
+ when it is loaded again. You have to remove the existing cmi and cds files 
+ and load the MIB again to get the latest changes shown. To overcome this, 
+ select the option&quot; Overwrite existing Compiled MIB Files&quot; can 
+ be selected. If this option is set to true, the cmi and cds files are 
+ created each time the MIB is loaded. However, enabling this option is 
+ recommended only if you have changed the contents of the MIB file. Otherwise, 
+ this serves as a redundant option and increase the load time of the MIBs. 
+ </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">7.3.2.1.3 Loading 
+ MIB's from database</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The third option is loading of the MIB files 
+ from a database. The MIB files can be stored in any RDBMS such as MySql 
+ or Oracle. Applications can load these MIB files directly from the database. 
+ This feature is particularly useful when the number of MIB files to be 
+ loaded is high in number.<br>
+<br>
+The MIB Browser uses JDBC (Java Database Connectivity) for the database 
+ support. Applications should use a valid JDBC driver of the respective 
+ databases to enable the database support.&nbsp;<br>
+<br>
+Selecting the option Load MIBs from Database enables the text fields in 
+ the JDBCParams section. On initializing the necessary database parameters 
+ in this section, the database support can be provided for loading MIBs. 
+ The various JDBCParams required are:</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Drivername - Name 
+ of the Database driver.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>URL - URL pointing 
+ to the Database file name</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>UserName - user 
+ name</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Password - password</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>After selecting this loading option, select 
+ the required MIB file to be loaded from the Open tab of the Load a MIB 
+ File dialog box. If the selected MIB file is already present in the database, 
+ the MIB file is read, parsed, and loaded from the database. If the MIB 
+ file does not exist in the database, MIB Browser parses the MIB file, 
+ writes the output to the database and then loads the MIB file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">7.3.2.2 Parsing MIBs</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>MIB Browser enables you to parse the given 
+ MIB file and check for the macro constructs. It allows different levels 
+ of parsing and the parsing is done as per the standard definition of the 
+ macros.&nbsp;The parsing levels can be set in the MIB Browser Settings 
+ dialog box. The following tables describes the different levels of parsing 
+ that can be set and their corresponding checks.</p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs25">
+	<col class="whs26">
+	<col class="whs27">
+	<col class="whs28">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="53px" class="whs29">S.No.</th>
+	<th width="110px" class="whs30">Level of Parsing</th>
+	<th width="157px" class="whs31">Checks</th>
+	<th width="345px" class="whs32">Description</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="53px" class="whs33">
+	<p align="center" class="whs2">1</td>
+	<td colspan="1" rowspan="1" width="110px" class="whs34">
+	<p align="center" class="whs2">Lenient</td>
+	<td colspan="1" rowspan="1" width="157px" class="whs35">
+	<p align="center" class="whs2">No Checks</td>
+	<td colspan="1" rowspan="1" width="345px" class="whs36">
+	<p>This level accepts all types of MIB files. For example, it allows 
+ both SMIv1 and v2.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="53px" class="whs33">
+	<p align="center" class="whs2">2</td>
+	<td colspan="1" rowspan="1" width="110px" class="whs34">
+	<p align="center" class="whs2">Normal</td>
+	<td colspan="1" rowspan="1" width="157px" class="whs35">
+	<p align="center" class="whs2">Default checks</td>
+	<td colspan="1" rowspan="1" width="345px" class="whs36">
+	<p>This level is the default level conforming to the obsolete standards, 
+ such as RFC 1902, RFC 1903, etc. Most MIBs follow the obsolete standard.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="53px" class="whs33">
+	<p align="center" class="whs2">3</td>
+	<td colspan="1" rowspan="1" width="110px" class="whs34">
+	<p align="center" class="whs2">Serious</td>
+	<td colspan="1" rowspan="1" width="157px" class="whs35">
+	<p align="center" class="whs2">Most checks throw exceptions on first<br>
+	misbehavior.</td>
+	<td colspan="1" rowspan="1" width="345px" class="whs36">
+	<p>This level strictly follows the current standard. It accepts the 
+ constructs with interoperability and implementation problems.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="53px" class="whs33">
+	<p align="center" class="whs2">4</td>
+	<td colspan="1" rowspan="1" width="110px" class="whs34">
+	<p align="center" class="whs2">Critical</td>
+	<td colspan="1" rowspan="1" width="157px" class="whs35">
+	<p align="center" class="whs2">All possible checks throw exceptions on first<br>
+	misbehavior</td>
+	<td colspan="1" rowspan="1" width="345px" class="whs36">
+	<p>This level completely follows the SMIv1 and v2 standards. However, 
+ it does not accept the backward compatibility constructs, constructs with 
+ interoperability and implementation problems, etc.</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>Applications, while loading MIB files, perform 
+ the following operations.</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Parsing and validating 
+ the syntax of the MIB module</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Constructing the 
+ MIB module into the tree structure</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>While performing the parsing and validation 
+ of the MIB files, if the MIB modules fail to conform to the SMI standards 
+ the loading will not be not done. However, the application requirements 
+ might mandate the loading of the non-standard files. On the other hand, 
+ some applications might require a stricter check on the compliance to 
+ the standards.<br>
+<br>
+The parsing and validating the syntax of the MIB file can be made configurable 
+ to suit the application requirements. MIB Browser handles this by providing 
+ parsing levels which facilitate to select the level of parsing required 
+ by the applications.<br>
+<br>
+In addition to the above four parsing levels, MIB Browser supports another 
+ level, which is user-defined. In case of user-defined level, you can define 
+ your own parsing level with the required checks at runtime</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: It is recommended to use 
+ the higher parsing level (SERIOUS, CRITICAL) for validating the MIB file 
+ and not for loading the MIB file in the application. It affects the performance 
+ of the application while loading the MIB files, because it takes considerable 
+ amount of time and resources, such as memory, CPU usage, etc.</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">User Defined 
+ Parsing Levels</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In addition to the four parsing levels, you 
+ also have another level, which is user-defined to define your own parsing 
+ levels at runtime. To add a user-defined parsing level, select the User-Defined 
+ option and click the Add button in the User-Defined Levels section. This 
+ displays the Customized Level dialog box.<br>
+<br>
+By default, all the checks are included. Provide a name for the level in 
+ the Level Name text field. To add or remove checks from the level, select 
+ or deselect the checks and click OK. Note that if you select (deselect) 
+ a parent check, all its child checks are also selected (or deselected). 
+ Click OK to add this level to the user-defined level list.<br>
+<br>
+The level of the parser has to be set in the MibParser before loading a 
+ MIB. This level, once set, is used for subsequent MIBs loaded. If the 
+ level needs to be modified for the next set of MIBs loaded, it has to 
+ be set again in the MIB Parser. In the Mib Settings tab of the MIB Browser 
+ Settings dialog box, select the required Parsing level, and click Apply.<br>
+<br>
+The MIB file can contain one or more MIB modules. MIB Browser loads all 
+ the dependency files to resolve the MIB module. If the dependency file 
+ is not present, the IMPORTS failed error is thrown.<br>
+<br>
+The parsing level can be set for the dependency file by selecting the Import 
+ File option and choosing Parsing Levels.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=graphs></a>7.3.3 Graphs</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>One of the vital feature of the Net MIB Browser 
+ is the Graphs. The graphs depict the real-time plotting of the SNMP data. 
+ Currently two types of graphs are supported - line graph and bar graph. 
+ The SNMP data to be polled should be of integer or unsigned integer data 
+ type. Typically the values that are plotted will be of type Counter, Gauge 
+ or Timeticks.<br>
+<br>
+Although the steps followed in invoking a graph and working on it is similar 
+ to the line graph and bar graph, let us understand it better under the 
+ following two sections:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Line Graph</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Bar Graph</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Line Graph</b><br>
+<br>
+The line graph depicts the real-time plotting of the SNMP data. Follow 
+ the steps below to invoke a line graph from the MIB Browser.</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Specify the proper 
+ agent hostname or IP address in the host field of the MIB Browser.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Load the MIB in the 
+ MIB Browser.&nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Specify a valid variable. 
+ The variable must be an integer or unsigned integer (Counter, Gauge, Timeticks). 
+ This variable can be entered directly in the variable field or it can 
+ be chosen by browsing through the MIB in the Mib Tree.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click on the 'View 
+ real-time graph' button in the toolbar (or) choose View--&gt;Line Graph 
+ menu item from the Menu Bar (or) use a shortcut Alt+L. By default, the 
+ Line graph option is selected in the MIB Browser settings panel, hence 
+ the line graph would be invoked when you do any of these operations.&nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>This would invoke 
+ the updated Line graph showing the results of periodically polling the 
+ specified agent for the specified OID.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>The various options available in the line graph 
+ is tabulated below:</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs6">
+	<col class="whs37">
+	
+	<tr>
+	<th width="191px" class="whs9">Options</th>
+	<th width="503px" class="whs38">Description</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Polling Interval (sec's.)</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>This specifies the polling interval time. The default value is 5 
+ secs. You can change the interval time as desired.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Average over Interval?</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>Generally the actual values are plotted, selecting this option would 
+ take the average of the values.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">X-axis Scale (&gt;300)</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>This specifies the X-Axis scale. The default value is 300 secs and 
+ this is the minimum seconds. Changing this would alter the X-axis scale 
+ of the table. By default it is disabled, only on clicking 'Show polled 
+ values?' option the x-axis scale option is enabled.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Show Absolute Time?</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>By default the time is depicted in the graphs as only seconds. Selecting 
+ this option would give you the time in hours:Secs.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p text align="center" class="whs2">Max Poll Duration (sec's)</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>In order to see all the polled values in a particular time period, 
+ this option is used. This option by default it is disabled. Only on clicking 
+ 'Show polled values?' option this is enabled. the default value is 3600 
+ secs.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Show Polled Values?</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>By default this option is disabled. When selected, all the polled 
+ values in a particular period of time is shown. Only on selecting this 
+ option the Max Poll Duration and Log FileName options are enabled.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Log FileName</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>The file name for the log file can be set here. By default the log 
+ file name is graph.txt. If the adjacent &quot;Log Polled Values&quot; 
+ is selected all the polled values are logged in this file. This option 
+ is not enabled when the MIB Browser is run as an applet, this is because 
+ of the security restrictions in case of applets.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Log Polled Values?</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>Selecting this option would log the polled values. This would enable 
+ the option Log FileName for the log file name to be set.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Show Absolute Counters</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>By default the graph plots only the difference between the two values. 
+ On selecting this the plotting of the absolute value is performed.&nbsp;</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Restart</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>The restart button is used to restart the polling</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Stop</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>The stop button is used to stop the polling</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Close</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>The close button is used to close the graph window.</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>Yet another way of invoking a graph is through 
+ the Table options. The MIB Browser can plot multiple graphs showing values 
+ for different variables from different hosts.<span style="font-weight: bold;"><B><br>
+<br>
+Bar Graph</B></span><br>
+<br>
+The bar graph depicts the real-time plotting of the SNMP data. Follow the 
+ steps below to invoke a bar graph from the MIB Browser which is similar 
+ to invoking a line graph.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Specify the proper 
+ agent hostname or IP address in the host field of the MIB Browser.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Load the MIB in the 
+ MIB Browser.&nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Specify a valid variable. 
+ The variable must be an integer or unsigned integer (Counter, Gauge, Timeticks). 
+ This variable can be entered directly in the variable field or it can 
+ be chosen by browsing through the MIB in the Mib Tree. In case of a Scalar 
+ OID, the bar graph works fine by appending a .0 to it. When it is a Columnar 
+ OID, you need to append the index in order to enable the plotting of bar 
+ graph.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click on the 'View 
+ real-time graph' button in the toolbar (or) choose View --&gt;Bar Graph 
+ menu item from the Menu Bar (or) use a shortcut Alt+B. By default, the 
+ Line graph option is selected in the MIB Browser settings panel, hence 
+ the line graph would be invoked when you do any of these operations. If 
+ you need to invoke the Bar graph by default, then opt for the Bar Graph 
+ option in the Setting Common parameters in the MIB Browser Settings option.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>This would invoke 
+ the updated Bar graph showing the results of periodically polling the 
+ specified agent for the specified OID.</p></li>
+	</ol>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: The bar graph does not have 
+ the option of plotting multiple variables in the graph.&nbsp;Therefore, 
+ in case of a columnar OID, you need to append the instance of the index 
+ in order to enable the plotting of Bar graph. For example, to plot a bar 
+ graph for the values of the first row of the columnar OID ifOperStatus 
+ (ifTable), you need to first select the node ifOperStatus. Then, in the 
+ Object ID text field, append &quot;.1&quot; with the OID and select View 
+ --&gt; Bar Graph from the menu. This plots the value of the first row 
+ of the column ifOperStatus.</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>The various options available in the bar graph 
+ is tabulated below:</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs6">
+	<col class="whs37">
+	
+	<tr>
+	<th width="191px" class="whs9">Options</th>
+	<th width="503px" class="whs38">Description</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Polling Interval (Sec.)</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>This specifies the polling interval time. The default value is 5 
+ secs. You can change the interval time as desired.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Average over Interval?</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>By default, the actual values are plotted, selecting this option 
+ would take the average of the values.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Range</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>Altering the range would change the X-axis scale of the table. The 
+ default<br>
+	value is 300 secs in the drop-down list box. The other options available 
+ in it are 600 secs and 1000 secs.&nbsp;</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Show Absolute Time?</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>By default the time is depicted in the graphs as only seconds. Selecting 
+ this option would give you the time in hours:Secs.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Restart</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>The restart button is used to restart the polling.</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Stop</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>The Stop button is used to stop the polling</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="191px" class="whs12">
+	<p align="center" class="whs2">Close</td>
+	<td colspan="1" rowspan="1" width="503px" class="whs39">
+	<p>The close button is used to close the bar graph window.</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-2><a name=mbdebugging></a>7.3.4 Debugging and Decoding</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The MIB Browser application provides facility 
+ to view the debug output of the SNMP operations. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Invoking the 
+ Debugging window</b> </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click on the Debug 
+ icon&nbsp; in the toolbar (or) choose View--&gt;Debug from the menu bar 
+ (or) use a shortcut of Alt+D. This would invoke the debug window. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>As long as this window 
+ is opened, debugging is turned on, and debugging output is displayed in 
+ the debug window. When this window is closed the debugging is turned off. 
+ The image below depicts a Debug window. </p></li>
+	</ol>
+</ol>
+
+<p class=Numbered
+	style="text-align: center;"
+	align=center><img src="images/j_snmp_debugwindow.jpg" width="507px" height="475px" border="0" class="img_whs40"></p>
+
+<ol>
+	
+	<ol start="3" type="1" class="whs41">
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The three icons in 
+ the debug window provide the following function: </p></li>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Save MIB Browser 
+ Debug Results - Saves the debug information to a file</p></li>
+		</ul>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Print MIB Browser 
+ Debug Results - Prints the debug information to a file</p></li>
+		</ul>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Snmp Decoder 
+ - Switches to Decoder window.</p></li>
+		</ul>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Invoking the 
+ Decoder Window</b> </p>
+
+<ol>
+	
+	<ol start="1" type="1" class="whs41">
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>To switch from the 
+ Debug window to the Decoder window, click on the Decoder icon. To switch 
+ from Decoder window to the Debug window click on the Debug icon. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The three icons in 
+ the debug window provide the following function:</p></li>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Save MIB Browser 
+ Decoder Results - Saves the debug information to a file</p></li>
+		</ul>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Print MIB Browser 
+ Decoder Results - Prints the debug information to a file</p></li>
+		</ul>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Debug - Switches 
+ to Debug window</p></li>
+		</ul>
+	</ol>
+</ol>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: The Save and Print options 
+ are available only when the MIB Browser is invoked as an application and 
+ not in an applet. This is because of security restrictions in case of 
+ applets. </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Performing the 
+ Decoding operation</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Snmp Decoder is used to decode the SNMP 
+ debug messages . The decoding can be done by two ways by using the </p>
+
+<ol>
+	
+	<ol start="1" type="1" class="whs41">
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Copy-Paste 
+ option and</p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>File option</p></li>
+		</ul>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>The figure below depicts the Snmp Decoder. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/j_snmp_mbdecoder.jpg" width="508px" height="528px" border="0" class="img_whs43"> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Copy-Paste option</b> 
+ (This method is applicable for both MIB Browser application and applet). 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option can be used for frequent debugging. 
+ </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Copy the debug 
+ information whatever is displayed in the debug window </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click on the Snmp 
+ Decoder icon. This will switch to the decoder window. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Paste the debug 
+ message into the &quot;Hex PDU&quot; text area. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click on the Decode 
+ button. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The decoded message will be displayed in the 
+ bottom panel of the decoder window. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>File option (This method is applicable only 
+ for MIB Browser application because the saving and loading of debug information 
+ files is done only in applications and not in applets). This option can 
+ be used if the debug message was stored in a file and decoding has to 
+ be done. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load the file which 
+ contains the debug information by clicking on the </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Browse button in 
+ the Debug frame. (or) Enter the URL in the File </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>URL text field 
+ and click 'Enter' key. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>This will display the decoded message in the 
+ bottom panel of the decoder window. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Important:</B></span> 
+ You can select the entire PDU debug message displayed in the debugger 
+ window with all the strings and paste it in the Hex PDU text area or load 
+ it in the decoder. The decoder will decode all the PDU dumps leaving the 
+ informative strings. The limitation in this is that the two continuous 
+ PDUs should have a string delimiter as a new line in between them. A sample 
+ PDU is depicted below </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>30 26 02 01 00 04 06 70 75 62 6c 69 63 a0 19 
+ 02 01 04 02 01 </p>
+
+<p class=Sub-topic2-Content>00 02 01 00 30 0e 30 0c 06 08 2b 06 01 02 01 
+ 01 05 00 05 00 </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Packet from: 
+ 192.168.1.215 : 161 </b></p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">DATA: </b></p>
+
+<p class=Sub-topic2-Content>30 2e 02 01 00 04 06 70 75 62 6c 69 63 a2 21 
+ 02 01 04 02 01 </p>
+
+<p class=Sub-topic2-Content>00 02 01 00 30 16 30 14 06 08 2b 06 01 02 01 
+ 01 05 00 04 08 </p>
+
+<p class=Sub-topic2-Content>4b 41 4e 4e 41 4e 4b 41 </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The highlighted strings will be the delimiter 
+ between the two continuous PDU dumps. In case there is no string delimiter 
+ as above, only the first PDU will be decoded properly and the remaining 
+ PDUs will not be decoded.</p>
+
+<ul>
+	
+	<ol start="3" type="1" class="whs41">
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The three icons in 
+ the debug window provide the following function: </p></li>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Save MIB Browser 
+ Debug Results - Saves the debug information to a file </p></li>
+		</ul>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Print MIB Browser 
+ Debug Results - Prints the debug information to a file </p></li>
+		</ul>
+		
+		<ul type="1" class="whs42">
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Snmp Decoder 
+ - Switches to Decoder window. </p></li>
+		</ul>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Invoking the 
+ Decoder Window </b></p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>To switch from the 
+ Debug window to the Decoder window, click on the Decoder icon. To switch 
+ from Decoder window to the Debug window click on the Debug icon. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The three icons in 
+ the debug window provide the following function: </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Save MIB Browser 
+ Decoder Results - Saves the debug information to a file </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Print MIB Browser 
+ Decoder Results - Prints the debug information to a file </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Debug - Switches 
+ to Debug window </p></li>
+		</ul>
+	</ol>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+	<col class="whs14">
+	<col class="whs15">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs16">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs17"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs18">
+	<p><b style="font-weight: bold;">Note</b>: The Save and Print options 
+ are available only when the MIB Browser is invoked as an application and 
+ not in an applet. This is because of security restrictions in case of 
+ applets. </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-1><a name=testagent_snmpop></a>7.4 Testing the Agent 
+ With SNMP Operations</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=snmpget></a>7.4.1 SNMP GET</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>An SNMP GET Request can be sent to the Agent 
+ to get the values of the variable. Requests can be sent either from MIB 
+ Browser UI or from Command line. To perform the testing, </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From MIB Browser 
+ UI </b></p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>agentDescr</B></span> 
+ from the <span style="font-weight: bold;"><B>agentSystem</B></span> group of 
+ <span style="font-weight: bold;"><B>AGENT-SAMPLE-MIB.</B></span> </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click <span style="font-weight: bold;"><B>Operations 
+ -&gt; GET</B></span> menu. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The result with 
+ the default value will be as : <br>
+		Sent get request to localhost : 8001 <br>
+		agentDescr.0: -&gt;agentDescr not initialized. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From Commandline 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To send a GET Request from Command line, go 
+ to <span style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/examples/snmp/low_level_udpapps</I></span> 
+ directory from the command prompt and use the following options. </p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>sh run.sh snmpget -v v1 -d -c public -p 8001 localhost 
+ .1.3.6.1.4.1.2162.4.1.1.0 </td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">where, </b></p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>sh 
+ run.sh</B></span> or <span style="font-weight: bold;"><B>run</B></span> indicates 
+ <span style="font-weight: bold;"><B>run.sh</B></span> and <span style="font-weight: bold;"><B>run.bat</B></span> 
+ options respectively. These options are used for running the Agent. Based 
+ on the OS, the batch or shell file is used. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>snmpget</B></span> 
+ indicates the SNMP GET Operation to be performed. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-v</B></span> 
+ indicates the version in which the request is to be sent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-d</B></span> 
+ debugs the snmp messages. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-c</B></span> 
+ indicates the community of the Agent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-p</B></span> 
+ indicates the port in which the Agent is running and </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>.1</B></span>.3.6.1.4.1.2162.4.1.1 
+ indicates the OID of agentDescr. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>.0</B></span> 
+ indicates the instance for the scalar variable. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Similar steps have to be followed for testing 
+ a Table in the Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><b style="font-weight: bold;"><a name=getnext></a>7.4.2 
+ SNMP GET-NEXT</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>An SNMP GET-NEXT request can be sent to the 
+ Agent to acquire the next OID of the selected variable. To perform the 
+ testing on a scalar variable, </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From MIB Browser 
+ UI </b></p>
+
+<ul>
+	
+	<ol type="1" class="whs41">
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>agentDescr</B></span> 
+ from the <span style="font-weight: bold;"><B>agentSystem</B></span> group of 
+ <span style="font-weight: bold;"><B>AGENT-SAMPLE-MIB.</B></span> </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Add the instance 
+ value .0 to the OID in the Object ID field. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold;"><B>Operations 
+ -&gt; GET NEXT</B></span> menu. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The result with the 
+ default value will be as : <br>
+		Sent getnext request to localhost : 8001 <br>
+		agentSupportContact.0:--&gt;agentSupportContact not initialized 
+ </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From Commandline 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">To send a GET 
+ NEXT Request from Commandline, use the following options. </b></p>
+
+<ol>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>sh run.sh snmpgetnext -v v1 -d -c public -p 8001 
+ localhost .1.3.6.1.4.1.2162.4.1.1.0 </td></tr>
+		</table>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Please refer to SNMP GET for explanation of 
+ the Options used. Similar steps have to be followed for testing a Table 
+ in the Agent. Please specify the exact instance before sending a request 
+ to the Table. .0 instance is used only for Scalars. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><b style="font-weight: bold;"><a name=snmpset></a>7.4.3 
+ SNMP SET</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>An SNMP SET request can be sent to the Agent 
+ to SET a new value to the selected variable. To perform the testing on 
+ a Scalar variable, </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From MIB Browser 
+ UI </b></p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>agentDescr</B></span> 
+ from the agentSystem group of AGENT-SAMPLE-MIB. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Give a value, say 
+ <span style="font-weight: bold;"><B>abc in</B></span> the <span style="font-weight: bold;"><B>SET 
+ Value</B></span> text-field. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold;"><B>Operations 
+ -&gt; SET</B></span> menu. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The result with the 
+ new value will be as : <br>
+		Sent set request to localhost : 8001 <br>
+		agentDescr.0:--&gt;abc </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>To perform the testing on a Table, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>adiskName</B></span> 
+ from the <span style="font-weight: bold;"><B>agentDisk</B></span> group of AGENT-SAMPLE-MIB. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Give a value, say 
+ <span style="font-weight: bold;"><B>abc in the SET Value</B></span> text-field. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold;"><B>Operations 
+ -&gt; SET</B></span> menu. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The result with the 
+ default value will be as : <br>
+		Sent set request to localhost : 8001 <br>
+		adiskName.1:--&gt;abc </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Please note that the instance value .1 has 
+ to be given in the Object ID field toward the end of the adiskName ID. 
+ Since the Index type of adiskTable is Integer32 , .1 has been given as 
+ the instance value. It can be any integer value.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From Commandline 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To send a SET Request to the scalar variable 
+ agentDescr from Commandline, use the following options. </p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>sh run.sh snmpset -v v1 -d -c public -p 8001 localhost 
+ .1.3.6.1.4.1.2162.4.1.1.0 STRING 1 </td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">where, </b></p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>.1.3.6.1.4.1.2162.4.1.1 
+ indicates the OID of agentDescr. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>.0 indicates the 
+ instance of the scalar variable. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>STRING refers to 
+ the Syntax type of the Scalar node and </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>1 refers to the 
+ new value set for agentDescr. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>To send a SET Request to the adiskName of adiskTable 
+ from Commandline, use the following options, </p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>sh run.sh snmpset -v v1 -d -c public -p 8001 localhost 
+ .1.3.6.1.4.1.2162.4.2.1.1.2.1 STRING 25 </td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Here, .1.3.6.1.4.1.2162.4.2.1.1.2.1 refers 
+ to the OID of adiskName, .1 refers to the instance OID of the table, STRING 
+ refers to the Syntax type of the column, and 25 refers to the new value 
+ to be set for the column. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=snmpwalk></a>7.4.4 SNMP WALK</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The SNMP walk operation does a continuous get-next 
+ operation. It takes the oid of the starting node, performs a get-next 
+ and if there is no error in response, repeats the get-next operation for 
+ all the nodes right from the starting node specified until it encounters 
+ any error in response i.e., an End-of-MIB view error or a change in the 
+ starting node OID. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This operation is supported through command 
+ line and is similar to GET-NEXT operations. To perform the testing on 
+ a Scalar variable, follow the steps given below : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From Commandline 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To send a WALK Request to a scalar group from 
+ Command line, use the following options. </p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>sh run.sh snmpwalk -v v1 -d -c public -p 8001 localhost 
+ .1.3.6.1.4.1.2162.4.1 </td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>where, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>1.3.6.1.4.1.2162.4.1 
+ indicates the OID of agentSystem group. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>To send a WALK Request to a Tabular group from 
+ Commandline, use the following options, </p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>sh run.sh snmpset -v v1 -d -c public -p 8001 localhost 
+ .1.3.6.1.4.1.2162.4.2 </td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>where, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>1.3.6.1.4.1.2162.4.2 
+ indicates the OID of agentDisk. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name=getbulk></a>7.4.5 SNMP GET-BULK</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Get Bulk operation is performed on the Agent 
+ to get the values from a group of variables. This operation is supported 
+ only on v2c and v3 Agents. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To perform the testing on a Scalar variable, 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From MIB Browser 
+ UI </b></p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to Edit -&gt; 
+ Settings menu -&gt; General Tab of MIB Browser UI. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Change the Max-Repetitions 
+ value to 5, from 50. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Now, select agentSystem 
+ group of AGENT-SAMPLE-MIB. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click Operations 
+ -&gt; GETBULK menu. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The result with 
+ the default values will be as : <br>
+		Sent getbulk request to localhost : 8001 <br>
+		agentDescr.0:--&gt;agentDescr not initialized <br>
+		agentSupportContact.0:--&gt;agentSupportContact not initialized 
+ <br>
+		agentLocation.0:--&gt;agentLocation not initialized <br>
+		agentAvailMemory.0:--&gt;agentAvailMemory not initialized <br>
+		agentPlatformName.0:--&gt;agentPlatformName not initialized </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Please note that Maximum Repetitions and Non-Repeaters 
+ values need to be specified for a GET BULK operation. Based on this count, 
+ the query is done on the group. You can find these text-fields in Edit 
+ -&gt; Settings menu -&gt; General Tab of MIB Browser UI. GET BULK operation 
+ will not be successful if the Max-Repetitions and Time Out value do not 
+ synchronize with each other. To know more about these terms refer to the 
+ FAQs - &gt; General section. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To perform the testing on a Table, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select agentDisk 
+ group of AGENT-SAMPLE-MIB. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click Operations 
+ -&gt; GETBULK menu. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The result with the 
+ default value will be as : <br>
+		Sent getbulk request to localhost : 8001 <br>
+		adiskID.1:--&gt;1 <br>
+		adiskName.1:--&gt;1 <br>
+		adiskCapacity.1:--&gt;1 <br>
+		adiskUsed.1:--&gt;1 <br>
+		adiskFree.1:--&gt;1 </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">From Command line </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To send a GET BULK Request to a scalar group 
+ from Command line, use the following options. </p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>sh run.sh snmpbulk -v v2 -d -c public -p 8001 localhost 
+ .1.3.6.1.4.1.2162.4.1 0 5 </td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>where, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>.1.3.6.1.4.1.2162.4.1.1 
+ indicates the OID of agentDescr. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>0 indicates the 
+ non-repeaters value </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>5 indicates the 
+ Max-Repetitions value. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>To send a GET BULK Request to a Tabular variable 
+ (adiskTable) from Commandline, use the following options, </p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>sh run.sh snmpbulk -v v2 -d -c public -p 8001 localhost 
+ .1.3.6.1.4.1.2162.4.2 0 5 </td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2><a name=multivarbind></a>7.4.6 MultiVarbind Requests</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Multi-varbind operation sends many requests 
+ containing varbinds in the same PDU, i.e. the manager can query the agent 
+ with more than one request at a time. The functioning of the operation 
+ is such that when multiple requests are sent by the manager, the agent 
+ will not process each request one after another, but groups all the varbinds 
+ under a parent OID as a single request before calling the instrumentation 
+ layer. This minimizes the number of requests processed by the agent and 
+ also increases the performance of the agent as the response time is minimal.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, add the nodes of scalar group 
+ and nodes of tabular group in AGENT-SAMPLE-MIB to the multi-varbind text 
+ field as shown below:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>.iso.org.dod.internet.private.enterprises.adventnet.demo.agentSystem.agentDescr.0:</p>
+
+<p class=Sub-topic2-Content>.iso.org.dod.internet.private.enterprises.adventnet.demo.agentSystem.agentLocation.0:</p>
+
+<p class=Sub-topic2-Content>.iso.org.dod.internet.private.enterprises.adventnet.demo.agentSystem.agentAvailMemory.0:</p>
+
+<p class=Sub-topic2-Content>.iso.org.dod.internet.private.enterprises.adventnet.demo.agentDisk.adiskTable.adiskEntry.adiskName.1:</p>
+
+<p class=Sub-topic2-Content>.iso.org.dod.internet.private.enterprises.adventnet.demo.agentDisk.adiskTable.adiskEntry.adiskUsed.1:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Here the agent processes <span style="font-weight: bold;"><B>two 
+ requests for five varbinds</B></span> send from the manager by grouping the 
+ scalar nodes of agentSystem as a request and tabular nodes of agentDisk 
+ as another.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To enable Multivarbind operation in MIB Browser 
+ UI,&nbsp;</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-style: italic;"><I>View-&gt; 
+ Display-&gt; Multi-Varbind</I></span> from the MIB Browser UI. A dialog or 
+ text field provided for Multivarbind requests opens in UI.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Check <span style="font-weight: bold;"><B>Multi-Var</B></span> 
+ option.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select a node, say 
+ agentDescr and click <span style="font-weight: bold;"><B>Add</B></span>. &nbsp;Similarly 
+ add other varbinds.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Then do a GET/SET 
+ (for a SET you should have specified a value in the SET value text-field)/ 
+ GET-NEXT/ GET-BULK operation.&nbsp;</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>If there is a read-only variable, the SET operation 
+ will not be successful. Similarly GET-BULK will not be successful if the 
+ Max-Repetitions and Time Out value do not synchronize with each other.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;"><a name=atomicity></a>7.4.6.1 
+ Atomicity or MultiVarbind SET Requests </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>While processing a Multivarbind SET request, 
+ if the SET fails for any subsequent varbind, the previous successful SETs 
+ in the multivarbindare rolled back to the original values. This concept 
+ is known as Atomicity (Roll Back). This feature is handled within the 
+ &quot;processSetRequest&quot; of the XXXRequestHandler class and the Agent 
+ API. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Enabling Rollback 
+ Method </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>By default, Roll Back method is enabled in 
+ an Agent. When a Multivarbind SET request arrives from the Manager the 
+ processes carried out in an Agent are, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The Agent API first 
+ gets the existing values from the Instrument file and stores it temporarily. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Then it processes 
+ the Multivarbind Set Request and waits for the result. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>If the Multivarbind 
+ SET request is successful, then the Agent's API discards the previous 
+ values and returns the values set as a response. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>If the Multivarbind 
+ SET request fails, say, for the third varbind in a table having 5 columns, 
+ then an appropriate error message is returned for the failure occurred 
+ and all the values are restored with the previous values. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Also note, requests 
+ will not processed for the 4th and 5th varbind. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Disabling Rollback 
+ Method </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This Rollback functionality method can also 
+ be disabled using the following piece of code in the &quot;initSnmpExtensionNodes&quot; 
+ method of the Generated Main File of the Agent, </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs4">
+		<col class="whs44">
+		
+		<tr>
+		<td width="851px" class="whs45">
+		<p class=Code>hdlr.setRollBackEnabled(false); </td></tr>
+		</table>
+	</ul>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>By stating false, 
+ this will remove the Rollback functionality with the Agent. As stated 
+ earlier, by default this functionality will remain &quot;true&quot; in 
+ the Agent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>If this functionality 
+ is disabled and the Multivarbind SET Request is successful, the Agent 
+ responds with the latest values sent by the Manager. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>In case the Multivarbind 
+ Request is unsuccessful, then in that case, the varbinds for which the 
+ request is successful, would get SET with the latest values. Whereas the 
+ other varbinds remain with the old values. Further requests will not be 
+ processed as they are unsuccessful. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name=use_rowstatus></a>7.5 Using Row Status</p>
+
+<p>&nbsp;</p>
+
+<p>SNMP Operations also include Adding a Row and Deleting a Row from a 
+ Table using Row Status Textual Convention (v2c). To define Row Status, 
+ please refer to Defining a MIB section. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs46">Different Levels in Row Status</p>
+
+<p>&nbsp;</p>
+
+<p>The different levels supported by Row Status are: - </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>active 
+ (1)</B></span> : The active status indicates that the conceptual row is available 
+ for use by the Managed device. A row can be added and deleted using this 
+ active status. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>notInService 
+ (2)</B></span> : The conceptual row that exists is &quot;Not in service&quot; 
+ as per this range. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>notReady 
+ (3):</B></span> This range indicates that the conceptual row exists but is 
+ not in an usable state by the managed device. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>createAndGo 
+ (4)</B></span> : As the name indicates, the conceptual row gets created on 
+ specifying this range from the management station and automatically becomes 
+ active, thus allowing to add any number of rows. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>createAndWait 
+ (5):</B></span> -Using this range will create a row from the Management station 
+ but would not be accessible by the managed device. The values can be set 
+ only if the row is made &quot;active&quot;. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>destroy(6):</B></span> 
+ The conceptual row can be removed from a table by specifying the respective 
+ instance and making the status as &quot;destroy&quot;.</p></li>
+</ul>
+
+<p class="whs46">Adding a Row</p>
+
+<p>&nbsp;</p>
+
+<p>To add a new row to a Table from the Manager that particular Table should 
+ be an SNMPv2 Table having RowStatus column i.e., the MIB should be a V2 
+ MIB supporting Row Status . A new row can be added to the Table using 
+ any of these three ways. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CreateAndWait (5). 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CreateAndGo using Multiple-Varbind 
+ Set. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CreateAndGo using SNMP 
+ table UI. </p></li>
+</ul>
+
+<p class="whs46">CreateAndWait </p>
+
+<p>&nbsp;</p>
+
+<p>In this method, the RowStatus column should be first SET with the value 
+ 5 (CreateAndWait). Then, the other column values should be added. Finally, 
+ the RowStatus column should be made &quot;Active&quot;. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>For example, in the aaplicationTable 
+ of Agent-Sample-MIB, the <span style="font-weight: bold;"><B>aaplicationTablestatus</B></span> 
+ is the <span style="font-weight: bold;"><B>Row Status</B></span> Column. To add 
+ a row (with index value 3) in this table, </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>aaplicationTablestatus</B></span> 
+ and in the Object ID field add the table instance &quot;.3&quot; to the 
+ OID as follows .iso.org.dod.internet.private.enterprises.adventnet.demo.aapplications.aaplicationTable.aaplicationEntry.aaplicationTablestatus.3 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>and set the value with 
+ &quot;5&quot; (CreateandWait) in the Set value field. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Similarly, select aaplicationName 
+ and set the value for .3 instance as &quot;MIB Editor&quot;. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>aaplicationVersion</B></span> 
+ and set the value for .3 instance as &quot;5.0&quot; in the Set value 
+ field. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>aaplicationInstallDate</B></span> 
+ and set the value for .3 instance as &quot;2002&quot; in the Set value 
+ field. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>aaplicationTablestatus</B></span> 
+ and set the value for .3 instance as &quot;1&quot; (Active) in the Set 
+ value field. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Thus, a new row is created 
+ in the aaplication table with the aaplicationID (index) value as 3. </p></li>
+</ol>
+
+<p class="whs46">CreateAndGo Using MultivarbindSet </p>
+
+<p>&nbsp;</p>
+
+<p>Instead of sending multiple SET requests to the Agent, a new row can 
+ be created in a Table in a single SET method. For this, add some relevant 
+ values to the columns of a Table with the RowStatus column as &quot;4&quot; 
+ (CreateAndGo) using MultivarbindSET option. Check <span style="font-weight: bold;"><B>Multivarbind</B></span> 
+ option available in <span style="font-weight: bold;"><B>Edit -&gt; Settings</B></span> 
+ menu of MIB Browser UI. </p>
+
+<p>&nbsp;</p>
+
+<p>To explain it with an Example, take the aaplicationTable of Agent-Sample-MIB. 
+ The aaplicationTablestatus is the Row Status Column. To add a row (with 
+ index value 4) in this table, </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>aaplicationTablestatus</B></span>. 
+ In the Object ID field add the instance for the Table OID as <span style="font-weight: bold;"><B>&quot;.4&quot;.</B></span> 
+ Then, set the value for .<span style="font-weight: bold;"><B>4</B></span> instance 
+ as &quot;4&quot; in the Set Value field. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>In the right side bottom 
+ most part frame of MIB Browser UI, you can find the Multivar check box 
+ (after enabling it in MIB Browser settings). Check the MultiVar option 
+ and <span style="font-weight: bold;"><B>Add</B></span> to list. This will add 
+ the RowStatus column with its value in the list. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Similarly, add the following 
+ columns to the list. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select aaplicationName 
+ and in the Object ID field add the table instance <span style="font-weight: bold;"><B>&quot;.4&quot;</B></span> 
+ to the OID. Then set the value for <span style="font-weight: bold;"><B>.4</B></span> 
+ instance as &quot;MIB Browser&quot;. Later add it to the Multivarbind 
+ list. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select aaplicationVersion 
+ and in the Object ID field add the table instance <span style="font-weight: bold;"><B>&quot;.4&quot;</B></span> 
+ to the OID. Then set the value for <span style="font-weight: bold;"><B>.4</B></span> 
+ instance as &quot;1.0&quot;. Later add it to the Multivarbind list. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select aaplicationInstallDate 
+ and in the Object ID field add the table instance <span style="font-weight: bold;"><B>&quot;.4&quot;</B></span> 
+ to the OID. Then set the value for <span style="font-weight: bold;"><B>.4</B></span> 
+ instance as &quot;2002&quot;. Later add it to the Multivarbind list. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Now, do a single SET 
+ operation by which all the values are added to the Table. Thus a new row 
+ is created in the aaplication table with the aaplicationID (index) value 
+ as <span style="font-weight: bold;"><B>4.</B></span> </p></li>
+</ol>
+
+<p class="whs46">CreateAndGo using SNMP Table </p>
+
+<p>&nbsp;</p>
+
+<p>A new row for a table can also be created using SNMP table User Interface 
+ (UI). On enabling the SNMP Table icon after selecting the appropriate 
+ table from the left side MIB tree a dialog box opens. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>For example, in the 
+ aaplicationTable of the AGENT-SAMPLE-MIB, the column aaplicationTable 
+ status is the Row Status Column. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To add a row in this 
+ table, select the Table and choose SNMP Table from the View menu bar or 
+ from the toolbar icon. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click Add button of 
+ the SNMP Table. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Row Addition Editor 
+ pops up . Enter values for each column and press OK. Leave the RowStatus 
+ column to be the default one (4). </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>You can see the entry 
+ added to the Table by clicking the Start button. </p></li>
+</ul>
+
+<p class="whs46">Deleting a Row</p>
+
+<p>&nbsp;</p>
+
+<p>By changing the Row Status value to 6 (Destroy) a row can be deleted 
+ from the MIB Browser UI itself. You can also delete an entry using the 
+ SNMP Table. By selecting the entry to be removed, changing the row status 
+ value to 6 and refreshing the table, the entry gets removed.</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_configsettings.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_instrumentation.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

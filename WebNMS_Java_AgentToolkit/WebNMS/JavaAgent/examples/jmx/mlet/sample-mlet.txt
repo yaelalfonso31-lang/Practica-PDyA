@@ -1,0 +1,7 @@
+<MLET
+	CODE =myPackage.MySample
+	CODEBASE =http://localhost:8080/jars
+	ARCHIVE ="MySample.jar"
+	NAME =MLetGroup:description=myPackage.MySample
+>
+</MLET>

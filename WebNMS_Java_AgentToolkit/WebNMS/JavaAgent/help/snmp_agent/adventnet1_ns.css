@@ -1,0 +1,213 @@
+BODY { 
+      background-color:#ffffff; 
+      color:#000000; 
+      font-size:10pt; 
+      font-family:Arial,Helvetica,Verdana;  }
+H1 { 
+    font-size:16pt; 
+    font-family:Arial,Helvetica,Verdana; 
+    font-weight:bold; 
+    margin-top:1; 
+    margin-bottom:1; 
+    color:#000000;  }
+LI.kadov-H1 { 
+             font-size:16pt; 
+             font-family:Arial,Helvetica,Verdana; 
+             font-weight:bold;  }
+P { 
+   font-size:10pt; 
+   font-family:Arial,Helvetica,Verdana; 
+   margin-top:1; 
+   margin-bottom:1; 
+   color:#000000;  }
+LI.kadov-P { 
+            font-size:10pt; 
+            font-family:Arial,Helvetica,Verdana;  }
+P.Sub-topic-1 { 
+               font-size:12pt; 
+               font-weight:bold; 
+               font-style:normal;  }
+LI.kadov-P-CSub-topic-1 { 
+                         font-size:12pt; 
+                         font-weight:bold; 
+                         font-style:normal;  }
+P.Sub-topic-2 { 
+               font-size:12pt; 
+               font-weight:bold; 
+               font-style:normal; 
+               margin-left:40pt;  }
+LI.kadov-P-CSub-topic-2 { 
+                         font-size:12pt; 
+                         font-weight:bold; 
+                         font-style:normal;  }
+P.Sub-topic2-Content { 
+                      margin-left:40pt;  }
+LI.kadov-P-CSub-topic2-Content {  }
+P.Sub-topic-3 { 
+               font-size:10pt; 
+               font-weight:bold; 
+               font-style:normal; 
+               margin-left:80pt;  }
+LI.kadov-P-CSub-topic-3 { 
+                         font-size:10pt; 
+                         font-weight:bold; 
+                         font-style:normal;  }
+P.Sub-topic3-content { 
+                      margin-left:80pt;  }
+LI.kadov-P-CSub-topic3-content {  }
+P.Sub-topic4-content { 
+                      margin-left:120pt;  }
+LI.kadov-P-CSub-topic4-content {  }
+P.Code { 
+        font-family:Courier New; 
+        margin-left:20pt;  }
+LI.kadov-P-CCode { 
+                  font-family:Courier New;  }
+P.Code-Level-1 { 
+                font-family:Courier New; 
+                margin-left:40pt;  }
+LI.kadov-P-CCode-Level-1 { 
+                          font-family:Courier New;  }
+P.Code-Level-2 { 
+                font-family:Courier New; 
+                margin-left:60pt;  }
+LI.kadov-P-CCode-Level-2 { 
+                          font-family:Courier New;  }
+P.Code-Level-3 { 
+                font-family:Courier New; 
+                margin-left:80pt;  }
+LI.kadov-P-CCode-Level-3 { 
+                          font-family:Courier New;  }
+P.Code-Level-4 { 
+                font-family:Courier New; 
+                margin-left:100pt;  }
+LI.kadov-P-CCode-Level-4 { 
+                          font-family:Courier New;  }
+P.Numbered { 
+            list-style:decimal; 
+            margin-top:5pt; 
+            margin-bottom:5pt; 
+            margin-left:1;  }
+LI.kadov-P-CNumbered { 
+                      list-style:decimal;  }
+P.Bulletted { 
+             list-style:disc; 
+             margin-top:5pt; 
+             margin-bottom:5pt; 
+             margin-left:1;  }
+LI.kadov-P-CBulletted { 
+                       list-style:disc;  }
+P.Sub-level-Bullet { 
+                    margin-top:1; 
+                    margin-bottom:5pt; 
+                    list-style:circle; 
+                    margin-left:20pt;  }
+LI.kadov-P-CSub-level-Bullet { 
+                              list-style:circle;  }
+P.Removing-Bullet-Number {  }
+LI.kadov-P-CRemoving-Bullet-Number {  }
+OL LI { 
+       font-size:10pt; 
+       font-family:Arial,Helvetica,Verdana;  }
+a:link { 
+        color:#0000ff;  }
+a:visited { 
+           color:#0000ff;  }
+a:active { 
+          color:#0000ff;  }
+.navigator { 
+            border-width:0; 
+            border-color:#000000; 
+            width:100%;  }
+LI.kadov-Cnavigator {  }
+table { 
+       border-width:1; 
+       border-color:#000000; 
+       border-style:solid; 
+       width:100%;  }
+td { 
+    color:#000000; 
+    font-family:Arial,Helvetica,Verdana; 
+    font-size:10pt; 
+    border-width:1; 
+    border-color:#000000; 
+    border-style:Solid; 
+    padding-right:5px; 
+    padding-left:5px;  }
+th { 
+    background-color:#cccccc; 
+    color:#000000; 
+    font-family:Arial,Helvetica,Verdana; 
+    font-size:10pt; 
+    font-style:bold; 
+    align:center; 
+    border-width:1; 
+    border-color:#000000; 
+    border-style:solid;  }
+H5 { 
+    font-size:10pt; 
+    font-weight:bold; 
+    font-style:normal; 
+    background-color:#ff0000; 
+    font-family:Arial,Helvetica,Verdana; 
+    color:#000000;  }
+LI.kadov-H5 { 
+             font-size:10pt; 
+             font-weight:normal; 
+             font-style:normal;  }
+H6 { 
+    font-size:10pt; 
+    font-weight:bold; 
+    font-style:normal; 
+    background-color:#ff0000; 
+    font-family:Arial,Helvetica,Verdana; 
+    color:#000000;  }
+LI.kadov-H6 { 
+             font-size:10pt; 
+             font-weight:normal; 
+             font-style:normal;  }
+H2 { 
+    font-size:10pt; 
+    font-weight:bold; 
+    font-style:normal; 
+    background-color:#ff0000; 
+    font-family:Arial,Helvetica,Verdana; 
+    color:#000000;  }
+LI.kadov-H2 { 
+             font-size:10pt; 
+             font-weight:normal; 
+             font-style:normal;  }
+H3 { 
+    font-size:10pt; 
+    font-weight:bold; 
+    font-style:normal; 
+    background-color:#ff0000; 
+    font-family:Arial,Helvetica,Verdana; 
+    color:#000000;  }
+LI.kadov-H3 { 
+             font-size:10pt; 
+             font-weight:normal; 
+             font-style:normal;  }
+H4 { 
+    font-size:10pt; 
+    font-weight:bold; 
+    font-style:normal; 
+    background-color:#ff0000; 
+    font-family:Arial,Helvetica,Verdana; 
+    color:#000000;  }
+LI.kadov-H4 { 
+             font-size:10pt; 
+             font-weight:normal; 
+             font-style:normal;  }
+ol ol { 
+       margin-top:1; 
+       margin-bottom:1;  }
+ol ul { 
+       margin-top:1; 
+       margin-bottom:1;  }
+ul ul { 
+       margin-top:1; 
+       margin-bottom:1;  }
+ul ol { 
+       margin-top:1; 
+       margin-bottom:1;  }

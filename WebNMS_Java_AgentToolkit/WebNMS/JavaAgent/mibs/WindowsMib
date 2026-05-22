@@ -1,0 +1,347 @@
+
+-- File Name : WindowsMib
+-- Date      : Mon Feb 15 15:21:17 IST 2010
+-- Author    : WebNMS Agent Toolkit Java Edition - MIB Editor 6
+
+
+
+Windows-System-Mib	DEFINITIONS ::= BEGIN
+	org	OBJECT IDENTIFIER
+		::=  {  iso  3  }
+
+	dod	OBJECT IDENTIFIER
+		::=  {  org  6  }
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	directory	OBJECT IDENTIFIER
+		::=  {  internet  1  }
+
+	mgmt	OBJECT IDENTIFIER
+		::=  {  internet  2  }
+
+	experimental	OBJECT IDENTIFIER
+		::=  {  internet  3  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	snmpV2	OBJECT IDENTIFIER
+		::=  {  internet  6  }
+
+	mib-2	OBJECT IDENTIFIER
+		::=  {  mgmt  1  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	snmpDomains	OBJECT IDENTIFIER
+		::=  {  snmpV2  1  }
+
+	snmpProxys	OBJECT IDENTIFIER
+		::=  {  snmpV2  2  }
+
+	snmpModules	OBJECT IDENTIFIER
+		::=  {  snmpV2  3  }
+
+	zoho	OBJECT IDENTIFIER
+		::=  {  enterprises  2162  }
+
+	system1	OBJECT IDENTIFIER
+		::=  {  zoho  1  }
+
+	disk	OBJECT IDENTIFIER
+		::=  {  zoho  2  }
+
+	memory	OBJECT IDENTIFIER
+		::=  {  zoho  3  }
+
+	network	OBJECT IDENTIFIER
+		::=  {  zoho  4  }
+
+	userName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		""
+		REFERENCE		""
+		::=  {  system1  1  }
+
+	computerName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"This gives the Computer description"
+		REFERENCE		""
+		::=  {  system1  2  }
+
+	numOfProcessors	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		""
+		REFERENCE		"Number of Processors"
+		::=  {  system1  3  }
+
+	processorType	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Returns the Processor Type"
+		REFERENCE		""
+		::=  {  system1  4  }
+
+	oS	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Returns the Operating System"
+		REFERENCE		""
+		::=  {  system1  5  }
+
+	variableReferce	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Return values for environmental  variable like 'PATH'"
+		REFERENCE		""
+		::=  {  system1  6  }
+
+	sysDate	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Retrives the current date with the format mm-dd-yyyy 
+Use the same for set command also. "
+		REFERENCE		""
+		::=  {  system1  7  }
+
+	sysTime	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Retrives the current time  with the format hh:mm:ss
+Use the same for set command also. "
+		REFERENCE		""
+		::=  {  system1  8  }
+
+	diskTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  DiskEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		::=  { disk  1 }
+
+	diskEntry	OBJECT-TYPE
+		SYNTAX		DiskEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		INDEX		{  diskName  }
+		::=  { diskTable 1 }
+
+	DiskEntry  ::=  SEQUENCE {
+		diskName  DisplayString,
+		diskType  DisplayString,
+		sectorPerCluster  Integer32,
+		bytesPerSector  Integer32,
+		totalSpaceinBytes  Integer32,
+		freeSpaceinBytes  Integer32
+		}
+
+
+	diskName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Disk Name "
+		REFERENCE		""
+		::=  {  diskEntry  1  }
+
+
+	diskType	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Disk Type : like Removable Disk;CD ROM drive etc ..."
+		REFERENCE		""
+		::=  {  diskEntry  2  }
+
+
+	sectorPerCluster	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"No of Sectors per Cluster"
+		REFERENCE		""
+		::=  {  diskEntry  3  }
+
+
+	bytesPerSector	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"No of  bytes per Sector "
+		REFERENCE		""
+		::=  {  diskEntry  4  }
+
+
+	totalSpaceinBytes	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"total space in bytes of the specified drive"
+		REFERENCE		""
+		::=  {  diskEntry  5  }
+
+
+	freeSpaceinBytes	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"free space in bytes of the specified drive "
+		REFERENCE		""
+		::=  {  diskEntry  6  }
+
+	totalFreeSpaceInBytes	OBJECT-TYPE	
+		SYNTAX			Counter32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Return Total Free Space in the machine ( Calculated from the Hard Disk attached )"
+		REFERENCE		""
+		::=  {  disk  2  }
+
+	totalSpaceInBytes	OBJECT-TYPE	
+		SYNTAX			Counter32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Total Space in the machine (calculated from the Hard Disk attached )"
+		REFERENCE		""
+		::=  {  disk  3  }
+
+	totalOccupiedSpaceInBytes	OBJECT-TYPE	
+		SYNTAX			Counter32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Total Occupied space in the machine  (calculated from the Hard Disk attached )"
+		REFERENCE		""
+		::=  {  disk  4  }
+
+	processTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ProcessEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Process entry attributes stored"
+		::=  { memory  1 }
+
+	processEntry	OBJECT-TYPE
+		SYNTAX		ProcessEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		INDEX		{  processID  }
+		::=  { processTable 1 }
+
+	ProcessEntry  ::=  SEQUENCE {
+		processID  Integer32,
+		processModuleName  DisplayString,
+		processPriority  Integer32,
+		processBasePriority  Integer32,
+		processNumOfThreads  Integer32,
+		processAppType  DisplayString,
+		processFullPath  DisplayString,
+		processKill  Integer32
+		}
+
+
+	processID	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Process Identifier of the Selected process. This will be unique for processes"
+		::=  {  processEntry  1  }
+
+
+	processModuleName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Name of the  application "
+		REFERENCE		""
+		::=  {  processEntry  2  }
+
+
+	processPriority	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Refers the Process Priority"
+		::=  {  processEntry  3  }
+
+
+	processBasePriority	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Base process priority"
+		::=  {  processEntry  4  }
+
+
+	processNumOfThreads	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Number of threads of the given process"
+		::=  {  processEntry  5  }
+
+
+	processAppType	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Refer whether the application is a 16 Bit or 32 Bit application."
+		::=  {  processEntry  6  }
+
+
+	processFullPath	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Refers the full path of Application"
+		::=  {  processEntry  7  }
+
+
+	processKill	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Used to kill the given process "
+		REFERENCE		""
+		::=  {  processEntry  8  }
+
+	noOfProcess	OBJECT-TYPE	
+		SYNTAX			Counter32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"This return no of Processes that are running in the machine"
+		REFERENCE		""
+		::=  {  memory  2  }
+
+	noOfThreads	OBJECT-TYPE	
+		SYNTAX			Counter32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Return No of Threads running in the machine"
+		REFERENCE		""
+		::=  {  memory  3  }
+
+	adventnetV2 	OBJECT-IDENTITY
+	STATUS		current
+	DESCRIPTION	"The Events.."
+		::=  { zoho 0 }
+
+	netWorkTrap	NOTIFICATION-TYPE
+		STATUS		current
+		DESCRIPTION	"When Windows Network Drive is deleted/added this trap will be generated."
+		REFERENCE	""
+		::=  { adventnetV2	1 }
+
+END

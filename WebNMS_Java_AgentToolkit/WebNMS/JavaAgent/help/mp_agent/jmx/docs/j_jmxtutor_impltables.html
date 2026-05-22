@@ -1,0 +1,749 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Implementing Tables</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 25, 2004 2:34:33 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=5507>
+<meta name=layout-width content=808>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 851px;}
+td.whs4 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Tutorials\nSteps Involved in Developing the RI using Agent Toolkit  \nImplemented Tables");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Implemented Tables</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#implementing Tables - Overview">Overview</a> 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Implementing Tables - Instrumentation">Instrumentation</a> 
+ </p></li>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p><a href="#Get first entry">To Get the First Entry 
+ in the Table</a></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p><a href="#get entry for the give row">To Get 
+ the Entry for the Given&nbsp; Row</a></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p><a href="#to get the next entry">To Get the Next 
+ Entry for the Given Row</a></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p><a href="#to add a row to the table">To Add a 
+ Row to the Table</a></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p><a href="#to delete a row from the table">To 
+ Delete a Row from the Table</a></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p><a href="#to modify an existing row in the table">To 
+ Modify an Existing Row in the Table</a></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p><a href="#return the total number of rows">To 
+ Return the Total Number of Rows in the Table</a></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p><a href="#to get all entries">To Get All the 
+ Entries in the Table</a></li>
+	</ul>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="implementing Tables - Overview"></a><font 
+ style="font-family: Arial, Helvetica;"
+	face=Arial>Overview</font></p>
+
+<p>&nbsp;</p>
+
+<p>In this chapter we are going to see how instrumentation is done for 
+ the tables using the User Storage Model.&nbsp; The WebNMS Multi-Protocol 
+ agent supports storage of tabular data in text files, XML files, databases, 
+ and RAM.&nbsp; In some cases,&nbsp; tabular data may be held in some other 
+ form or stored externally in a different&nbsp; place.&nbsp; The <b>JmxTableModelListener 
+ Interface</b> is implemented to handle this type of&nbsp; user storage 
+ models . </p>
+
+<p>&nbsp;</p>
+
+<p>To use the JmxTableModelListener, the XXXTable.java has to implement 
+ the com.adventnet.utils.jmx.JmxTableModelListener interface. This interface 
+ is used for handling tables in JMX when user needs the choice of handling 
+ the table entries rather than the Multi-Protocol agent holding them in 
+ memory.&nbsp; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="Implementing Tables - Instrumentation"></a><font 
+ style="font-family: Arial, Helvetica;"
+	face=Arial>Instrumentation</font></p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=Arial>The file generated for the Table group ShoppingCartTable 
+ are,</font> </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>ShoppingCartTable.java<br>
+	This file contains the methods for updating or retrieving the whole 
+ Table,&nbsp; getting the first entry , getting the entry by passing the 
+ instance etc. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>ShoppingCartEntry.java<br>
+	This file contains the getter and setter methods for petName , unitCost, 
+ quantity , listPrice .&nbsp; The composite Data or a row in the table 
+ refers to a single table entry.</p></li>
+</ul>
+
+<p>As specified earlier in the code generation section, the storage option 
+ was specified as<b> User Defined</b> for the ShoppingCartTable of the 
+ shoppingCartMibModule.&nbsp; Hence, the following code is generated in 
+ ShoppingCartTable.java </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public class ShoppingCartTable implements JmxTableModelListener</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=Arial>With this, the ShoppingCartAgent gets initialized with 
+ User Storage Model and thus any request from the manager for that particular 
+ table is forwarded to the Interface implemented for this purpose. Data 
+ is retrieved from the table only when the request reaches the Agent&nbsp; 
+ The interface, when initialized, calls the respective methods present 
+ in the interface.&nbsp; These methods will be exposed to the MBeanServer 
+ through the ShoppingCartTable.xml file.&nbsp; In this tutorial, we have 
+ instrumented&nbsp; these methods , so that it returns the required information 
+ from the Shopping Cart application.&nbsp; Now, let us see how the methods 
+ present in the JmxTableModelListener interface are instrumented for this 
+ purpose.</font> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="Get first entry"></a><b>To Get the First 
+ Entry in the Table</b></p>
+
+<p>&nbsp;</p>
+
+<p>The <b>getFirstEntry()</b> method is used to get the first entry in 
+ the table.&nbsp; This method will be called when a walk is done on a table. 
+ After calling the getFirstEntry(), the getNextEntry() will be called while 
+ doing a walk on a Table. The return type of this method is a CompositeData 
+ entry object.</p>
+
+<p>&nbsp;</p>
+
+<p>The following instrumentation is done inside this method: </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public CompositeData getFirstEntry() { </p>
+<p class=Code>java.util.List table = null;<br>
+try {<br>
+table = getShoppingCartCollection()<br>
+} catch(Exception e1) {<br>
+// TODO: logging<br>
+return null;<br>
+}<br>
+if(table == null) {<br>
+// TODO: logging<br>
+return null;<br>
+}<br>
+com.adventnet.agent.application.shoppingcart.ShoppingItem shoppingItem 
+ = (com.adventnet.agent.application.shoppingcart.ShoppingItem)(table.get(0));<br>
+ShoppingCartEntry tableEntry = new ShoppingCartEntry(shoppingItem);<br>
+return makeCompositeData(tableEntry);<br>
+}</td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b>getShoppingCartCollection() 
+ </b>which is defined in the ShoppingCartTable returns the&nbsp; list of 
+ shopping items from the ShoppingCartApplication</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In order to retrieve 
+ the first shopping item from this list, we use the table.get(0) method.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The method makeCompositeData() 
+ of the ShoppingCartTable&nbsp; takes care of sending the corresponding 
+ entry&nbsp; for this shopping item.</p></li>
+</ul>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><a NAME="get entry for the give row"></a><b>To 
+ Get the Entry for the Given&nbsp; Row (Identified by the Instance)</b></b></p>
+
+<p>&nbsp;</p>
+
+<p>The<b> getEntry() </b>method is used to get the entry for the given 
+ row, identified by the instance. This method will be called when a GET 
+ is done on a Table specifying the instance. It takes an Object array with 
+ index objects, which identify the row, as the parameter. It returns the 
+ CompositeData object of that instance. Each row in the table is a CompositeData 
+ object. </p>
+
+<p>&nbsp;</p>
+
+<p>The following instrumentation is done inside this method: </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public CompositeData getEntry(Object[] indexObjects) {</p>
+<p class=Code>com.adventnet.agent.application.shoppingcart.ShoppingItem 
+ shoppingItem = getRowObject(indexObjects);<br>
+if(shoppingItem == null){<br>
+return null;<br>
+}<br>
+ShoppingCartEntry tableEntry = new ShoppingCartEntry(shoppingItem);<br>
+return makeCompositeData(tableEntry);<br>
+}</td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In the above instrumentation, 
+ inorder to retrieve the shopping item for the given instance(indexObjects) 
+ we use the getRowObject() method.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The method <i>makeCompositeData()</i> 
+ of the <i>ShoppingCartTable</i> takes care of sending the corresponding 
+ entry&nbsp; for this shopping item.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME="to get the next entry"></a>To Get the Next 
+ Entry for the Given Row (Identified by the Instance)</p>
+
+<p>&nbsp;</p>
+
+<p>The <b>getNextEntry()</b> method is used to get the next entry of the 
+ given row, identified by the instance.&nbsp; This method will be called 
+ while doing a&nbsp;&nbsp;walk on the Table, after calling the <b>getFirstEntry()</b>.&nbsp; 
+ It takes an Object array with index objects, which identify the row , 
+ as the parameter. It returns the CompositeData object of that instance.</p>
+
+<p>&nbsp;</p>
+
+<p>The following instrumentation is done inside this method:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public CompositeData getNextEntry(Object[] indexObjects) 
+ { </p>
+<p class=Code>java.util.List table = null;<br>
+try {<br>
+table = getShoppingCartCollection();<br>
+} catch(Exception e1) {<br>
+// TODO: logging<br>
+return null;<br>
+}<br>
+if(table == null) {<br>
+// TODO: logging<br>
+return null;<br>
+}<br>
+int len = table.size();<br>
+for(int i=0; i&lt;len; i++) {<br>
+com.adventnet.agent.application.shoppingcart.ShoppingItem shoppingItem 
+ = (com.adventnet.agent.application.shoppingcart.ShoppingItem)(table.get(i));<br>
+if(isIndexEqual(indexObjects, shoppingItem)) {<br>
+try {<br>
+ShoppingCartEntry tableEntry = new ShoppingCartEntry((com.adventnet.agent.application.shoppingcart.ShoppingItem)table.get(i+1));<br>
+return makeCompositeData(tableEntry);<br>
+} catch(Exception ee) {<br>
+// TODO: logging<br>
+return null;<br>
+}<br>
+}<br>
+}<br>
+return null;<br>
+} <br>
+&nbsp;</td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In the above instrumentation, 
+ the <b>getShoppingCartCollection()</b> which is defined in the ShoppingCartTable 
+ returns the&nbsp; list of shopping items from the ShoppingCartApplication</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using the for loop 
+ we are finding out the shopping item for the given index. We are getting 
+ the next shopping item by incrementing 1.</p></li>
+	
+	<li class=kadov-p
+		class=kadov-p>The method <b>makeCompositeData() </b>of the ShoppingCartTable 
+ takes care of sending the corresponding entry&nbsp; for this shopping 
+ item.</li>
+</ul>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><a NAME="to add a row to the table"></a><b><font 
+ style="font-family: Arial;"
+	face=Arial>To Add a Row to the Table</font></b> </b></p>
+
+<p>&nbsp;</p>
+
+<p>The &gt;<b>addRow()</b> method is used to add a row to the table. This 
+ method will be called when the manager is trying to add a row in the table.&nbsp; 
+ This method takes the following parameters: The Object array with index 
+ objects, which identify the row, and the Composite data entry.</p>
+
+<p>&nbsp;</p>
+
+<p>The following instrumentation is done inside this method:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public void addRow(Object[] indexObjects, CompositeData entry) 
+ throws Exception {</p>
+<p class=Code>if(isRowExists(indexObjects))<br>
+throw new AgentException(&quot;Row Already exists, CommonUtils.ROWCREATIONFAILED);<br>
+ShoppingCartEntry tableEntry = makeEntry(indexObjects, entry);<br>
+String petname = (java.lang.String)Utilities.convertStringToObject(&quot;java.lang.String&quot;, 
+ entry.getDataItem(&quot;PetName&quot;).toString());<br>
+Integer qty = (java.lang.Integer)Utilities.convertStringToObject(&quot;java.lang.Integer&quot;, 
+ entry.getDataItem(&quot;Quantity&quot;).toString());<br>
+addItem(petname, qty);<br>
+}</p>
+<p class=Code>&nbsp;</td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p
+		class=kadov-p>In the above instrumentation to add a new row, a 
+ verification is made if the entry already exists in the application using 
+ the <b>isRowExists()</b>method by passing the index object.</li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>If the entry does not 
+ already exist in the application a new entry is created using the <b>makeEntry()</b> 
+ method passing the index objects and the entry as parameters.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>By calling the <b>addItem()</b>of 
+ the ShoppingCartTable, the shopping item for the corresponding entry is 
+ created and added to the ShoppingCart Application.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME="to delete a row from the table"></a> <b style="font-weight: bold;">To 
+ Delete a Row from the Table </b></p>
+
+<p>&nbsp;</p>
+
+<p>The <b>deleteRow()</b> method is used a delete a row from the table. 
+ This method will be called when the manager is trying to delete a row 
+ from the table. This method takes the object array with index objects, 
+ which identifies the row, as its parameter.</p>
+
+<p>&nbsp;</p>
+
+<p>The following instrumentation is done inside this method: </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public void deleteRow(Object[] indexObjects) throws Exception 
+ {<br>
+java.util.List table = getShoppingCartCollection();<br>
+for(int i=0; i&lt;table.size(); i++) {<br>
+com.adventnet.agent.application.shoppingcart.ShoppingItem shoppingItem 
+ = (com.adventnet.agent.application.shoppingcart.ShoppingItem)(table.get(i));<br>
+if(isIndexEqual(indexObjects, shoppingItem)) {<br>
+removeItem(shoppingItem.getPetName());<br>
+}<br>
+}<br>
+}</td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In the above instrumentation 
+ to delete an existing row,&nbsp; we first get the list of shopping items 
+ by calling <i>getShoppingCartCollection()</i>method.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the list, we find 
+ out the shopping item for the given instance and the same is removed using 
+ the <b>removeItem()</b>from the ShoppingCartApplicationTable. (ie) corresponding 
+ entry of the given instance is removed.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME="to modify an existing row in the table"></a>To 
+ Modify an Existing Row in the Table</p>
+
+<p>&nbsp;</p>
+
+<p>The <b>modifyRow()</b> method is used to modify the values of a row 
+ in the table.This method will be called when the manager is trying to 
+ modify a row in the table. This method takes the following parameters 
+ : The Object array with index objects, which identify the row,&nbsp; and 
+ the Composite data entry.</p>
+
+<p>&nbsp;</p>
+
+<p>The following instrumentation is done inside this method:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public void modifyRow(Object[] indexObjects, CompositeData 
+ entry) throws Exception { </p>
+<p class=Code>if(!isRowExists(indexObjects))<br>
+throw new AgentException(&quot;Row doesn't exists&quot;, CommonUtils.MODIFYROWNOTEXIST);<br>
+com.adventnet.agent.application.shoppingcart.ShoppingItem shoppingItem 
+ = getRowObject(indexObjects);<br>
+if(shoppingItem == null)<br>
+return;<br>
+String key = null;<br>
+ShoppingCartEntry tableEntry = new ShoppingCartEntry(shoppingItem);<br>
+String petname = (java.lang.String)Utilities.convertStringToObject(&quot;java.lang.String&quot;, 
+ entry.getDataItem(&quot;PetName&quot;).toString());<br>
+Integer qty = (java.lang.Integer)Utilities.convertStringToObject(&quot;java.lang.Integer&quot;, 
+ entry.getDataItem(&quot;Quantity&quot;).toString());<br>
+updateItem(petname, qty);<br>
+} </td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In the above instrumentation 
+ to modify an an existing row, a verification is made if the entry&nbsp; 
+ exists in the application using the <i><b>isRowExists()</b></i>&nbsp; 
+ method by passing the index object.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The shopping item for 
+ the given instance(indexObjects) is obtained using the <b>getRowObject() 
+ </b>method.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The values to be modified 
+ are modified in the composite data using the methods available in the 
+ Utlities object.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b>updateItem()</b> 
+ updates the values of the pet name and quantity in the ShoppingCartApplication.</p></li>
+</ul>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><a NAME="return the total number of rows"></a>To 
+ Return the Total Number of Rows in the Table</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The <b>totalRows()</b> method is used to give the total number of rows 
+ in the table as an integer. The following instrumentation is done inside 
+ this method: </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public int totalRows() { </p>
+<p class=Code>java.util.List table = null;<br>
+try {<br>
+table = getShoppingCartCollection();<br>
+} catch(Exception e1) {<br>
+// TODO: logging<br>
+return 0;<br>
+}<br>
+if(table == null) {<br>
+// TODO: logging<br>
+return 0;<br>
+}<br>
+return table.size();<br>
+}</p>
+<p class=Code>&nbsp;</td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b>getShoppingCartCollection()</b> 
+ which is defined in the ShoppingCartTable returns the&nbsp; list of shopping 
+ items from the ShoppingCartApplication</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The total rows in the 
+ table (i.e) the size of the list is obtained and returned.</p></li>
+</ul>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><font style="font-family: Arial;"
+														face=Arial><a NAME="to get all entries"></a><b>To 
+ Get Instances in the Table between given two index values</b> </font></b></p>
+
+<p>&nbsp;</p>
+
+<p>The <b>getEntries()</b> method is used to get all the instances in the 
+ table between given two index values. It takes the startIndex and endIndex 
+ (both as int datatype) as the parameters and returns an ArrayList of instances 
+ in the table.&nbsp; The HTML adaptor calls this method while viewing the 
+ entries in the table. The TL1Adaptor calls this method while doing a GETALL 
+ on the Table.</p>
+
+<p>&nbsp;</p>
+
+<p>The following instrumentation is done inside this method:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public java.util.List getEntries(int startIndex, int endIndex) 
+ { <br>
+java.util.List table = null;<br>
+try {<br>
+table = getShoppingCartCollection();<br>
+} catch(Exception e1) {<br>
+// TODO: logging<br>
+return new ArrayList();<br>
+}<br>
+int i = startIndex - 1;<br>
+ArrayList arrayList = new ArrayList((endIndex - startIndex)+1);<br>
+while (i &lt; endIndex) {<br>
+try {<br>
+Object[] instances = new Object[indexNames.length];<br>
+com.adventnet.agent.application.shoppingcart.ShoppingItem shoppingItem 
+ = (com.adventnet.agent.application.shoppingcart.ShoppingItem)(table.get(i));<br>
+instances[0] = shoppingItem.getPetName();<br>
+if (!arrayList.add(instances)) {<br>
+// TODO: logging<br>
+return null;<br>
+}<br>
+i++;<br>
+} catch(ArrayIndexOutOfBoundsException aiobe) {<br>
+// TODO: logging<br>
+return arrayList;<br>
+} catch(Exception e) {<br>
+// TODO: logging<br>
+return arrayList;<br>
+}<br>
+}<br>
+return arrayList;<br>
+}</p>
+<p>&nbsp;</td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In the above instrumentation 
+ to get the table instances between the given range,&nbsp; we first get 
+ the list of shopping items by calling <b>getShoppingCartCollection()</b> 
+ method.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>An array list is created 
+ to store the instances.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using the while loop 
+ we get the shopping item and its instance (pet name). This instance is 
+ added to the array list. This continues until it reaches the end index.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The created array list 
+ now containing the instances is returned</p></li>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: AdiskTable.xml,v 1.3 2009/08/26 04:29:04 babji Exp $ -->
+<Table>
+    <row>
+        <column name="adiskID"  value="1" ></column>
+        <column name="adiskName"  value="adiskName not initialized" ></column>
+        <column name="adiskCapacity"  value="3" ></column>
+        <column name="adiskUsed"  value="1" ></column>
+        <column name="adiskFree"  value="1" ></column>
+    </row>
+</Table>

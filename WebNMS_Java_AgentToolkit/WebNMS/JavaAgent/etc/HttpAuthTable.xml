@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModelMBean>
+    <ModelMBeanDescriptor name="com.adventnet.adaptors.http.HttpAuthTable"  descriptorType="mbean"  displayName="HttpAuthTable"  log="T"  logfile="jmxagent.log"  currencyTimeLimit="10"  export="null"  visibility="1"  persistPolicy="Never"  persistLocation="jmxstore"  persistName="HttpAuthTable"  description="the trapHttpAuthTable"  presentationString="notValid" ></ModelMBeanDescriptor>
+    <attributeDescriptors>
+        <attribute name="com.adventnet.adaptors.http.HttpAuthTable"  descriptorType="attribute"  type="javax.jmx.openmbean.TabularData"  description="Description"  isReadable="T"  isWritable="T"  isIs="F"  displayName="HttpAuthTable"  getMethod="getHttpAuthTable"  setMethod="setHttpAuthTable"  iterable="F" >
+            <protocolMap name="SNMP"  type="table"  value=".1.3.6.1.4.1.2.1.1" ></protocolMap>
+            <columnAttribute name="User"  descriptorType="attribute"  type="java.lang.String"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.4.1.2.1.1.1" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="Password"  descriptorType="attribute"  type="java.lang.String"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.4.1.2.1.1.2" ></protocolMap>
+            </columnAttribute>
+         </attribute>
+    </attributeDescriptors>
+    <operationDescriptors>
+        <operation name="com.adventnet.adaptors.http.HttpAuthTable"  descriptorType="operation"  displayName="HttpAuthTableDefaultConstructor"  description="default constructor"  role="constructor" >
+            <params></params>
+        </operation>
+        <operation name="getHttpAuthTable"  descriptorType="operation"  displayName="getHttpAuthTable"  description="gets the HttpAuthTablevalues"  role="getter"  impact="INFO"  operResponseType="javax.jmx.openmbean.TabularData" >
+            <params></params>
+        </operation>
+        <operation name="setHttpAuthTable"  descriptorType="operation"  displayName="setHttpAuthTable"  description="sets  the HttphttpAuthTablevalues"  role="setter"  impact="ACTION" >
+            <params>
+                <param name="httpAuthTable"  type="javax.jmx.openmbean.TabularData" ></param>
+            </params>
+        </operation>
+        <operation name="getIndexNames"  descriptorType="operation"  displayName="getIndexNames"  description="gets the index column names of the table"  role="operation"  impact="INFO"  operResponseType="[Ljava.lang.String;" >
+            <params></params>
+        </operation>
+    </operationDescriptors>
+    <notificationDescriptors></notificationDescriptors>
+</ModelMBean>

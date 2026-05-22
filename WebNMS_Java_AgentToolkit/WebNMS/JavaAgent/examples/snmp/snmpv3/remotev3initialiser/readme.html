@@ -1,0 +1,160 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="Author"
+ content="AdventNet Agent Toolkit (Java Edition) 4.2 release">
+  <meta name="GENERATOR"
+ content="Mozilla/4.76 [en] (WinNT; U) [Netscape]">
+  <title>Readme for the Remote V3 Intialiser Example</title>
+</head>
+<body>
+<center>
+<h2><b>Example on RemoteV3 Initialiser</b></h2>
+</center>
+<p><b><font size="+1"><u>Introduction</u>:</font></b></p>
+<p>This example explains how the Snmp Agent when started as a V3 Agent
+can
+be configured for different users using the V3Initialiser interface
+rather
+than reading from the storage files.</p>
+<p><b><font size="+1"><u>Overview</u>:</font></b></p>
+<p>This example is developed for AGENT-SAMPLE-MIB. The example uses
+V3Initialiser
+interface to configure the V3 Agent instead of reading the user
+configuration
+from the storage files.</p>
+<p><b><font size="+1"><u>Source files</u>:</font></b><br>
+&nbsp;</p>
+<ul>
+  <li>RemoteV3Initialiser.java</li>
+  <ul>
+    <li>creates an instance of the V3InitialiserImpl and registers with
+the
+main file.</li>
+  </ul>
+</ul>
+<ul>
+  <li>V3InitialiserImpl.java</li>
+  <ul>
+    <li>&nbsp;This class implements the V3Initialiser interface.</li>
+  </ul>
+</ul>
+<ul>
+  <li>SampleV3Entries.java</li>
+  <ul>
+    <li>This file has a sample list of VACM configuration which will be
+used
+by the V3Initialiser.</li>
+  </ul>
+</ul>
+<u>Note:</u> You can find the modifications done in the generated code
+with
+in the following user tags in the RemoteV3Initialiser.java file to
+achieve
+the Remote V3Initialiser functionality.<br>
+<br>
+/* User code starts here */<br>
+<br>
+modified code...<br>
+<br>
+/* User code ends here */<br>
+<p><br>
+<b><font size="+1"><u>Compilation</u>:</font></b></p>
+<p>1. Go to the directory, &nbsp;</p>
+<p>&nbsp;&nbsp; "<i>&lt;Installation Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\snmpv3\remotev3initialiser</i>\agent\bin"
+to
+compile the source.</p>
+<p>2. Compile the source by executing,</p>
+<p>&nbsp;&nbsp; <i>sh compile.sh </i>(for Linux users) OR<br>
+&nbsp;&nbsp; <i>compile </i>(for Windows Users)</p>
+<p><b><font size="+1"><u>Running the Agent</u>:</font></b></p>
+<p>1. Go to the <i>"</i><i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\snmpv3\remotev3initialiser\agent\bin"
+</i>directory and execute,</p>
+<p>&nbsp;&nbsp; <i>sh run.sh &lt;options&gt;</i>(OR)<br>
+&nbsp;&nbsp; <i>run &lt;options&gt;</i></p>
+<p>where, <i>&lt;options&gt;</i> specify the options in which you run
+the
+Agent.</p>
+<p>The Agent will be configured for the following users,</p>
+<p></p>
+<table width="100%" border="1" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td bgcolor="#ccffff" valign="top">User Name<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Security Level<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Auth Protocol<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Priv Protocol<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Auth Password<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Priv Password<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Context Name<br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">noAuthUser<br>
+      </td>
+      <td valign="top">NOAUTH_NOPRIV<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">noAuth<br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">authUser<br>
+      </td>
+      <td valign="top">AUTH_NOPRIV<br>
+      </td>
+      <td valign="top">MD5<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">authUser<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">auth<br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">privUser<br>
+      </td>
+      <td valign="top">AUTH_PRIV</td>
+      <td valign="top">MD5<br>
+      </td>
+      <td valign="top">CBC-DES<br>
+      </td>
+      <td valign="top">authUser<br>
+      </td>
+      <td valign="top">privUser<br>
+      </td>
+      <td valign="top">priv<br>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p></p>
+<p>Test the Agent for the above users.<br>
+&nbsp;<br>
+&nbsp;</p>
+<p><img src="../../../../images/logo_small.jpg" nosave=""
+ alt="AdventNet oval logo" width="234" height="72"><br>
+Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.<br>
+</p>
+<br>
+</body>
+</html>

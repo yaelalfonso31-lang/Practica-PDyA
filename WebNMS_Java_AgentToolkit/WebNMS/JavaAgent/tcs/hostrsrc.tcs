@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--File Name		: hostrsrc-->
+<!--Date			: Wed Aug 08 14:30:53 GMT+05:30 2001-->
+<!--Author			: WebNMS Agent Toolkit (Java/JMX Edition) - TL1 Message Builder 4.2 -->
+
+<TL1MESSAGE-COMMANDSET>
+
+<INPUT-MESSAGE  CMD-VERB="GET">
+
+	<CMD-MODIFIER VALUE="MEM">
+		<DESCRIPTION>This command is used to get memory status.The response
+block will have total , used and free memory.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="memtype "/>
+			<PARAM NAME="memtype" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="total" TYPE="INTEGER" DELIMITER =","/>
+			<PARAM NAME="used" TYPE="INTEGER" DELIMITER =","/>
+			<PARAM NAME="free" TYPE="INTEGER" DELIMITER =","/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="DSPACE">
+		<DESCRIPTION>This command is used to get diskspace. The response block
+will have partition name,total memory,used and free memory.</DESCRIPTION>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="partition" TYPE="STRING" DELIMITER =","/>
+			<PARAM NAME="total" TYPE="INTEGER" DELIMITER =","/>
+			<PARAM NAME="used" TYPE="INTEGER" DELIMITER =","/>
+			<PARAM NAME="free" TYPE="INTEGER" DELIMITER =","/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="UPTIME">
+		<DESCRIPTION>This is used to get uptime of hostsystem</DESCRIPTION>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="uptime" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="ED">
+
+	<CMD-MODIFIER VALUE="IP">
+		<DESCRIPTION>This command is used to set ip  detail in host system</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="dltype "/>
+			<PARAM NAME="dltype" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ip" TYPE="STRING" NAME_EQ_VAL="true"/>
+			<PARAM NAME="mask" TYPE="STRING" NAME_EQ_VAL="true"/>
+			<PARAM NAME="broadcast" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="RTRV">
+
+	<CMD-MODIFIER VALUE="PS">
+		<DESCRIPTION>This command is used to get process running in host system.</DESCRIPTION>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="pid" TYPE="INTEGER" DELIMITER =","/>
+			<PARAM NAME="stat" TYPE="CHARACTER" DELIMITER =","/>
+			<PARAM NAME="command" TYPE="STRING" DELIMITER =","/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IP">
+		<DESCRIPTION>This command used  to ip interface details.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="dltype "/>
+			<PARAM NAME="dltype" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="ip" TYPE="STRING"  NAME_EQ_VAL="true" DELIMITER =","/>
+			<PARAM NAME="mask" TYPE="STRING"  NAME_EQ_VAL="true" DELIMITER =","/>
+			<PARAM NAME="broadcast" TYPE="STRING"  NAME_EQ_VAL="true" DELIMITER =","/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="CPY">
+
+	<CMD-MODIFIER VALUE="FILE">
+		<DESCRIPTION>This command is used to copy file. Source file is given in fist
+parameter of MPB and destination file will be given as second
+parameter.</DESCRIPTION>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="srcfile" TYPE="STRING" />
+			<PARAM NAME="destfile" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="DEL">
+
+	<CMD-MODIFIER VALUE="FILE">
+		<DESCRIPTION>This command is used to delete file. The file to be deleted will
+be given as first parameter.</DESCRIPTION>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="file" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+</TL1MESSAGE-COMMANDSET>

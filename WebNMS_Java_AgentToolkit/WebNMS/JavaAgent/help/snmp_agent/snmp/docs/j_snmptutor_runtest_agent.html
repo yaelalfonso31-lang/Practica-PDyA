@@ -1,0 +1,398 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>snmpagentarch</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=4507>
+<meta name=layout-width content=740>
+<meta name=date content="07 9, 2003 7:30:19 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+p.whs2 {text-align: center;}
+img_whs3 {border: none; width: 471px; height: 355px; float: none;}
+img_whs4 {border: none; width: 617px; height: 361px; float: none;}
+img_whs5 {border: none; width: 342px; height: 330px; float: none;}
+img_whs6 {border: none; width: 720px; height: 498px; float: none;}
+img_whs7 {border: none; width: 471px; height: 352px; float: none;}
+img_whs8 {border: none; width: 600px; height: 397px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Tutorials\nRunning and Testing the Application ");
+addTocInfo("Tutorials\nRunning and Testing the Application \nRunning the Agent ");
+addTocInfo("Tutorials\nRunning and Testing the Application \nTesting the Agent with default values ");
+addTocInfo("Tutorials\nRunning and Testing the Application \nPlacing Orders for Pets ");
+addTocInfo("Tutorials\nRunning and Testing the Application \nTesting the Agent for Traps ");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Running and Testing the Application</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#runtest">Running 
+ the Agent</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#testagent">Testing 
+ the Agent with default values</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#orderpets">Placing 
+ Orders for Pets</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#traptesting">Testing 
+ the Agent for Traps </a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>Reading through this section will help you start the Agent and the Shopping 
+ Cart application and work on it directly. To know how we developed the 
+ Agent and the Application please refer to the <i>&quot;Steps Involved 
+ in Developing the Application&quot;</i> section.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=runtest></a>Running the Agent</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Go to &lt;<b><i>Agent 
+ Toolkit Home&gt;</i></b><b>/reference/snmp/agent/bin</b> directory from 
+ the command prompt.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Set the JAVA_HOME path.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Now execute <b>run.bat/.sh</b> 
+ file.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>This will start the Agent 
+ at default port 8001.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Once the Agent is started, 
+ the Shopping Cart application UI also gets opened as follows :</p></li>
+	
+	<p>&nbsp;</p>
+	
+	<p align="center" class="whs2"><img src="../images/j_snmp_shopcart.jpg" x-maintain-ratio="TRUE" width="471px" height="355px" border="0" class="img_whs3"></p>
+</ol>
+
+<p class=Sub-topic-1><a NAME=testagent></a>Testing the Agent with Default 
+ Values</p>
+
+<p>&nbsp;</p>
+
+<p>The Shopping Cart Agent can be tested using the MIB Browser application. 
+ This application creates a Manager environment. By querying from the Manager 
+ side, you will be acting as a Shopkeeper where you can add rows/delete 
+ rows and so on. Whereas by placing orders using the application you become 
+ the customer and you are restricted to place orders only on the available 
+ stock. To test the Agent using MIB Browser,</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Go to &lt;<b><i>Agent 
+ Toolkit Home&gt;</i></b><b><i>/bin</i></b> directory and start the MIB 
+ Browser application using <b>MibBrowser.bat/.sh</b> file.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Load the <b>ShoppingCartMib.mib</b> 
+ from &lt;<b><i>Agent Toolkit Home&gt;</i></b><b><i>/mibs</i></b> directory 
+ either using the <i><span style="font-weight: bold;"><B>Load MIB Module</B></span> 
+ </i>toolbar icon or <i style="font-weight: bold;">File -&gt; Load MIB</i> 
+ menu bar.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A Load MIB Dialog opens 
+ up wherein you have to go to the URL using the <i>Browse </i>button. Various 
+ Load options are available. Let us leave them to be with the default settings.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click <b>OK</b> and 
+ the MIB gets loaded.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start querying the 
+ following groups :</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>shoppingCartTable</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>shoppingCartSummary</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The tables can be queried 
+ by doing a GET&nbsp;/&nbsp;GET_NEXT / SET&nbsp;&nbsp; request. By default 
+ there will not be any entries and hence you will get &quot;No data available 
+ in this tree&quot; error. Follow the steps given to below to add entries 
+ through the application or through the MIB Browser and query the Table 
+ for it to respond with the values.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Scalars can be 
+ queried with GET / GET-NEXT requests alone as they are read-only variables.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>You can find the Agent 
+ responding with the values present in the shopping cart.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=orderpets></a>Placing Orders for Pets&nbsp;</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Say for example, you 
+ add an entry in the Shopping Cart application as follows and click OK,</p></li>
+</ul>
+
+<ul>
+	
+	<p align="center" class="whs2"><img src="../images/addpet.jpg" x-maintain-ratio="TRUE" width="617px" height="361px" border="0" class="img_whs4"></p>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The entry gets added 
+ as below in the UI. </p></li>
+</ul>
+
+<p align="center" class="whs2"><img src="../images/parrotadd.jpg" x-maintain-ratio="TRUE" width="342px" height="330px" border="0" class="img_whs5"> </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Then, on querying the 
+ Table columns from the MIB Browser, the following results gets displayed 
+ :</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>PetName 
+ : Parrot</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>unit 
+ cost: $20</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Quantity 
+ : 1</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>List 
+ Price :$20</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The scalar group responds 
+ with totalItemCount as 1 and totalPrice as 20.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Even if values are 
+ set from the MIB Browser the Shopping cart application gets updated with 
+ the values.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Say, if the pet &quot;dog&quot; 
+ needs to be purchased, the ASCII values of d-o-g has to be given as an 
+ instance in the MIB Browser object field and a Multivarbind request has 
+ to be sent to the Table column. This will add a row and the Shopping Cart 
+ Application UI also gets updated with these values. The screen shot given 
+ below depicts the scenario :</p></li>
+</ul>
+
+<p align="center" class="whs2"><img src="../images/mibbrowser.jpg" x-maintain-ratio="TRUE" width="720px" height="498px" border="0" class="img_whs6"></p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="../images/dogadd.jpg" x-maintain-ratio="TRUE" width="471px" height="352px" border="0" class="img_whs7"> </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Even if the row is 
+ deleted or modified in the Shopping Cart Application , the values are 
+ removed/modified accordingly when queried from MIB Browser. This happens 
+ vice versa also.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=traptesting></a>Testing The Agent for Traps</p>
+
+<p>&nbsp;</p>
+
+<p>For this Reference Implementation, the Agent has been configured such 
+ that it generates Traps when the stock level reaches 15 for any pet item. 
+ To test the same follow the steps given below. To know how Trap or Notification 
+ is implemented go through the steps mentioned in &quot;Implemented SNMP 
+ Traps&quot; section.</p>
+
+<p>&nbsp;</p>
+
+<p>To view Traps from the Agent, follow the steps given below : - </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the Agent from 
+ &lt;<b><i>Agent Toolkit Home&gt;</i></b><b><i>/reference/snmp/agent/bin</i></b> 
+ directory using <b>run.bat or run.sh file</b>. Set the <b>JAVA-HOME</b> 
+ path in case it is not set.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Agent gets started 
+ along with the Shopping Cart Application UI.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the MIB Browser 
+ application from<b><i> &lt;</i></b><b><i>Agent Toolkit Home&gt;</i></b><b><i>/bin</i></b> 
+ directory.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Load the Shopping Cart 
+ MIB in MIB Browser.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Also open the Trap 
+ Viewer in MIB Browser application. The Traps are listened at port 162 
+ by default. Change the port settings to 8003 (Manager's Port)&nbsp; and 
+ click on <b>Add</b> in the Trap Viewer and <b>Start</b> listening for 
+ Traps.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Now go to the Shopping 
+ Cart Application and use <b>Add </b>button to place an order for16 Parrot 
+ items. You can also add 16 Parrot items from the Manager (MIB Browser) 
+ itself.</p></li>
+</ul>
+
+<p align="center" class="whs2"><img src="../images/trap_addparrot.jpg" x-maintain-ratio="TRUE" width="471px" height="355px" border="0" class="img_whs3"></p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Whichever way the Pet 
+ item is added a Trap is generated and can be viewed in the Trap Viewer 
+ as below, as the inventory level has reached 15.</p></li>
+</ul>
+
+<p align="center" class="whs2"><img src="../images/trapviewer.jpg" x-maintain-ratio="TRUE" width="600px" height="397px" border="0" class="img_whs8"></p>
+
+<p>&nbsp;</p>
+
+<p>To know more on Testing, please refer to Testing the Agent section in 
+ Building SNMP Agents of Product Help documentation. Further chapters will 
+ discuss the implementation details of Scalar group and Tabular group.</p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

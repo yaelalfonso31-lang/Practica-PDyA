@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RULESET>
+
+    <!-- This table associates the RuleSets with the SnmpAgent -->
+    <AGENT_RULESET_TABLE>
+        <AGENT>
+            <AGENTID>1</AGENTID>
+            <RULESETID>1</RULESETID>
+        </AGENT>
+    </AGENT_RULESET_TABLE>
+
+    <!--Table having details about the RuleSet(s).
+    The <STATUS> column should be 1(active) for the RuleSet to be executed-->
+    <RULESET_TABLE>
+        <RULESET>
+            <RULESETID>1</RULESETID>
+            <NAME>Example for RuleEngine</NAME>
+            <VERSION>6.0.0</VERSION>
+            <AUTHOR>ADVENTNET AGENT TOOLKIT</AUTHOR>
+            <DESCRIPTION>Sample project for testing the RuleEngine capabilities</DESCRIPTION>
+            <STATUS>1</STATUS>
+        </RULESET>
+    </RULESET_TABLE>
+
+    <!-- Table listing Rule(s) in the RuleSet(s).
+    In our case we are having only one RuleSet and all the seven Rules belongs to it-->
+    <RULESET_RULE_RELATION_TABLE>
+        <RULESET>
+            <RULESETID>1</RULESETID>
+            <RULEID>1</RULEID>
+        </RULESET>
+        <RULESET>
+            <RULESETID>1</RULESETID>
+            <RULEID>2</RULEID>
+        </RULESET>
+        <RULESET>
+            <RULESETID>1</RULESETID>
+            <RULEID>3</RULEID>
+        </RULESET>
+        <RULESET>
+            <RULESETID>1</RULESETID>
+            <RULEID>4</RULEID>
+        </RULESET>
+        <RULESET>
+            <RULESETID>1</RULESETID>
+            <RULEID>5</RULEID>
+        </RULESET>
+        <RULESET>
+            <RULESETID>1</RULESETID>
+            <RULEID>6</RULEID>
+        </RULESET>
+        <RULESET>
+            <RULESETID>1</RULESETID>
+            <RULEID>7</RULEID>
+        </RULESET>
+    </RULESET_RULE_RELATION_TABLE>
+
+    <!-- Table having details about the Rule(s)
+    For each rule,a Expression(denoted by <EXPRESSIONID> column) will be executed.
+    If the result is 'TRUE',a set of Actions(denoted by </ACTIONSETID> column) will be performed.-->
+    <RULE_TABLE>
+        <RULE>
+            <RULEID>1</RULEID>
+            <EXPRESSIONID>1</EXPRESSIONID>
+            <ACTIONSETID>3</ACTIONSETID>
+            <NAME>RULE_1</NAME>
+            <POLLINGINTERVAL>5000</POLLINGINTERVAL>
+            <DESCRIPTION>Sends trap on set</DESCRIPTION>
+            <STATUS>1</STATUS>
+        </RULE>
+        <RULE>
+            <RULEID>2</RULEID>
+            <EXPRESSIONID>2</EXPRESSIONID>
+            <ACTIONSETID>1</ACTIONSETID>
+            <NAME>RULE_2</NAME>
+            <POLLINGINTERVAL>5000</POLLINGINTERVAL>
+            <DESCRIPTION>Sends trap on set</DESCRIPTION>
+            <STATUS>1</STATUS>
+        </RULE>
+        <RULE>
+            <RULEID>3</RULEID>
+            <EXPRESSIONID>3</EXPRESSIONID>
+            <ACTIONSETID>1</ACTIONSETID>
+            <NAME>RULE_3</NAME>
+            <POLLINGINTERVAL>5000</POLLINGINTERVAL>
+            <DESCRIPTION>Sends trap on set</DESCRIPTION>
+            <STATUS>1</STATUS>
+        </RULE>
+        <RULE>
+            <RULEID>4</RULEID>
+            <EXPRESSIONID>4</EXPRESSIONID>
+            <ACTIONSETID>4</ACTIONSETID>
+            <NAME>RULE_4</NAME>
+            <POLLINGINTERVAL>5000</POLLINGINTERVAL>
+            <DESCRIPTION>Sends trap on set</DESCRIPTION>
+            <STATUS>1</STATUS>
+        </RULE>
+        <RULE>
+            <RULEID>5</RULEID>
+            <EXPRESSIONID>5</EXPRESSIONID>
+            <ACTIONSETID>2</ACTIONSETID>
+            <NAME>RULE_5</NAME>
+            <POLLINGINTERVAL>5000</POLLINGINTERVAL>
+            <DESCRIPTION>Sends trap on set</DESCRIPTION>
+            <STATUS>1</STATUS>
+        </RULE>
+        <RULE>
+            <RULEID>6</RULEID>
+            <EXPRESSIONID>6</EXPRESSIONID>
+            <ACTIONSETID>2</ACTIONSETID>
+            <NAME>RULE_6</NAME>
+            <POLLINGINTERVAL>5000</POLLINGINTERVAL>
+            <DESCRIPTION>Sends trap on set</DESCRIPTION>
+            <STATUS>1</STATUS>
+        </RULE>
+        <RULE>
+            <RULEID>7</RULEID>
+            <EXPRESSIONID>7</EXPRESSIONID>
+            <ACTIONSETID>2</ACTIONSETID>
+            <NAME>RULE_7</NAME>
+            <POLLINGINTERVAL>5000</POLLINGINTERVAL>
+            <DESCRIPTION>Sends trap on set</DESCRIPTION>
+            <STATUS>1</STATUS>
+        </RULE>
+    </RULE_TABLE>
+
+    <!-- Table having all the Expressions(both EOE and COMPOSED expression) used in this .rule file-->
+    <EXPRESSION>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>1</EXPRESSIONID>
+            <NAME>Expression checking whether 'agentNetstat' has changed</NAME>
+        </EXPRESSION_ROW>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>2</EXPRESSIONID>
+            <NAME>Expression checking whether 'agentLocation' has changed</NAME>
+        </EXPRESSION_ROW>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>3</EXPRESSIONID>
+            <NAME>Expression checking whether 'agentAvailMemory' has changed</NAME>
+        </EXPRESSION_ROW>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>4</EXPRESSIONID>
+            <NAME>Expression checking whether 'agentPing' has changed</NAME>
+        </EXPRESSION_ROW>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>5</EXPRESSIONID>
+            <NAME>Expression checking whether 'adiskName' has changed</NAME>
+        </EXPRESSION_ROW>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>6</EXPRESSIONID>
+            <NAME>Checking the Expression ('aaplicationUserName'==adventnet) AND ('aaplicationID' == 1)</NAME>
+        </EXPRESSION_ROW>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>7</EXPRESSIONID>
+            <NAME>Expression checking whether 'adiskUsed' has changed</NAME>
+        </EXPRESSION_ROW>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>8</EXPRESSIONID>
+            <NAME>Evaluating the expression 'aaplicationUserName'==adventnet</NAME>
+        </EXPRESSION_ROW>
+        <EXPRESSION_ROW>
+            <EXPRESSIONID>9</EXPRESSIONID>
+            <NAME>Evaluating the expression 'aaplicationID' == 1</NAME>
+        </EXPRESSION_ROW>
+    </EXPRESSION>
+
+    <!-- Table having all the COMPOSED expressions.COMPOSED expression is used for evaluating complex expression
+    The columns </LEFTBOOLEANEXPID> and </RIGHTBOOLEANEXPID> denotes a COMPOSED/EOE expression
+    The <OPERATOR> coulmn should have a boolean operator-->
+    <COMPOSEDEXPRESSION>
+    	<ROW>
+            <BOOLEANEXPID>6</BOOLEANEXPID>
+            <RIGHTBOOLEANEXPID>9</RIGHTBOOLEANEXPID>
+            <OPERATOR>AND</OPERATOR>
+            <LEFTBOOLEANEXPID>8</LEFTBOOLEANEXPID>
+    	</ROW>
+    </COMPOSEDEXPRESSION>
+
+    <!-- Table having all the EOE expressions used in this .rule file
+    EOE expressions are the simple expressions of the form 'data1 (Operator) data2'
+    The columns <LEFTEXPID> and <RIGHTEXPID> denotes the <DATAID> column in DATA_TABLE-->
+    <EOE>
+        <EOE_ROW>
+            <BOOLEANEXPID>8</BOOLEANEXPID>
+            <LEFTEXPID>6</LEFTEXPID>
+            <OPERATOR>==</OPERATOR>
+            <RIGHTEXPID>9</RIGHTEXPID>
+        </EOE_ROW>
+        <EOE_ROW>
+            <BOOLEANEXPID>9</BOOLEANEXPID>
+            <LEFTEXPID>8</LEFTEXPID>
+            <OPERATOR>==</OPERATOR>
+            <RIGHTEXPID>10</RIGHTEXPID>
+        </EOE_ROW>
+        <EOE_ROW>
+            <BOOLEANEXPID>1</BOOLEANEXPID>
+            <LEFTEXPID>1</LEFTEXPID>
+            <OPERATOR>IsChanged</OPERATOR>
+        </EOE_ROW>
+        <EOE_ROW>
+            <BOOLEANEXPID>2</BOOLEANEXPID>
+            <LEFTEXPID>2</LEFTEXPID>
+            <OPERATOR>IsChanged</OPERATOR>
+        </EOE_ROW>
+        <EOE_ROW>
+            <BOOLEANEXPID>3</BOOLEANEXPID>
+            <LEFTEXPID>3</LEFTEXPID>
+            <OPERATOR>IsChanged</OPERATOR>
+        </EOE_ROW>
+        <EOE_ROW>
+            <BOOLEANEXPID>4</BOOLEANEXPID>
+            <LEFTEXPID>4</LEFTEXPID>
+            <OPERATOR>IsChanged</OPERATOR>
+        </EOE_ROW>
+        <EOE_ROW>
+            <BOOLEANEXPID>5</BOOLEANEXPID>
+            <LEFTEXPID>5</LEFTEXPID>
+            <OPERATOR>IsChanged</OPERATOR>
+        </EOE_ROW>
+        <EOE_ROW>
+            <BOOLEANEXPID>7</BOOLEANEXPID>
+            <LEFTEXPID>7</LEFTEXPID>
+            <OPERATOR>IsChanged</OPERATOR>
+        </EOE_ROW>
+    </EOE>
+
+    <!-- Table listing Data(s) in a DataList-->
+    <DATA_LIST_TABLE>
+        <DATALIST>
+            <DATALISTID>1</DATALISTID>
+            <DATAID>1</DATAID>
+        </DATALIST>
+        <DATALIST>
+            <DATALISTID>1</DATALISTID>
+            <DATAID>2</DATAID>
+        </DATALIST>
+        <DATALIST>
+            <DATALISTID>1</DATALISTID>
+            <DATAID>3</DATAID>
+        </DATALIST>
+        <DATALIST>
+            <DATALISTID>1</DATALISTID>
+            <DATAID>4</DATAID>
+        </DATALIST>
+        <DATALIST>
+            <DATALISTID>2</DATALISTID>
+            <DATAID>5</DATAID>
+        </DATALIST>
+        <DATALIST>
+            <DATALISTID>2</DATALISTID>
+            <DATAID>6</DATAID>
+        </DATALIST>
+        <DATALIST>
+            <DATALISTID>2</DATALISTID>
+            <DATAID>7</DATAID>
+        </DATALIST>
+    </DATA_LIST_TABLE>
+
+    <!-- Table having details about the data
+    <TYPEID> 17 denotes SNMP data and <TYPEID> 18 denotes Constant data-->
+    <DATA_TABLE>
+        <DATA>
+            <DATAID>1</DATAID>
+            <TYPEID>17</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>2</DATAID>
+            <TYPEID>17</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>3</DATAID>
+            <TYPEID>17</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>4</DATAID>
+            <TYPEID>17</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>5</DATAID>
+            <TYPEID>17</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>6</DATAID>
+            <TYPEID>17</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>7</DATAID>
+            <TYPEID>17</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>8</DATAID>
+            <TYPEID>17</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>9</DATAID>
+            <TYPEID>18</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>10</DATAID>
+            <TYPEID>18</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>11</DATAID>
+            <TYPEID>18</TYPEID>
+        </DATA>
+    </DATA_TABLE>
+
+    <!-- Table listing all the constant datas used in this .rule file -->
+    <CONSTANT_DATA_TABLE>
+        <DATA>
+            <DATAID>9</DATAID>
+            <VALUE>adventnet</VALUE>
+            <TYPEID>27</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>10</DATAID>
+            <VALUE>1</VALUE>
+            <TYPEID>28</TYPEID>
+        </DATA>
+        <DATA>
+            <DATAID>11</DATAID>
+            <VALUE>AdventNet Agent Toolkit Java Edition</VALUE>
+            <TYPEID>27</TYPEID>
+        </DATA>
+    </CONSTANT_DATA_TABLE>
+
+    <!-- Table listing all the SNMP datas used in this .rule file -->
+    <SNMP_DATA_TABLE>
+        <DATA>
+            <DATAID>1</DATAID>
+            <GROUPNAME>utilities</GROUPNAME>
+            <SUBID>2</SUBID>
+            <INSTANCE>NONE</INSTANCE>
+        </DATA>
+        <DATA>
+            <DATAID>2</DATAID>
+            <GROUPNAME>agentSystem</GROUPNAME>
+            <SUBID>4</SUBID>
+            <INSTANCE>NONE</INSTANCE>
+        </DATA>
+        <DATA>
+            <DATAID>3</DATAID>
+            <GROUPNAME>agentSystem</GROUPNAME>
+            <SUBID>5</SUBID>
+            <INSTANCE>NONE</INSTANCE>
+        </DATA>
+        <DATA>
+            <DATAID>4</DATAID>
+            <GROUPNAME>utilities</GROUPNAME>
+            <SUBID>3</SUBID>
+            <INSTANCE>NONE</INSTANCE>
+        </DATA>
+        <DATA>
+            <DATAID>5</DATAID>
+            <GROUPNAME>adiskTable</GROUPNAME>
+            <SUBID>2</SUBID>
+            <INSTANCE>ALL</INSTANCE>
+        </DATA>
+        <DATA>
+            <DATAID>6</DATAID>
+            <GROUPNAME>aaplicationUserTable</GROUPNAME>
+            <SUBID>2</SUBID>
+            <INSTANCE>.1.1</INSTANCE>
+        </DATA>
+        <DATA>
+            <DATAID>7</DATAID>
+            <GROUPNAME>adiskTable</GROUPNAME>
+            <SUBID>4</SUBID>
+            <INSTANCE>ALL</INSTANCE>
+        </DATA>
+        <DATA>
+            <DATAID>8</DATAID>
+            <GROUPNAME>aaplicationUserTable</GROUPNAME>
+            <SUBID>1</SUBID>
+            <INSTANCE>.1.1</INSTANCE>
+        </DATA>
+    </SNMP_DATA_TABLE>
+
+    <!-- Table listing the Actions in the ActionSet -->
+    <ACTIONSET_TABLE>
+        <ACTIONSET>
+            <ACTIONSETID>1</ACTIONSETID>
+            <ACTIONID>1</ACTIONID>
+        </ACTIONSET>
+        <ACTIONSET>
+            <ACTIONSETID>2</ACTIONSETID>
+            <ACTIONID>2</ACTIONID>
+        </ACTIONSET>
+        <ACTIONSET>
+            <ACTIONSETID>3</ACTIONSETID>
+            <ACTIONID>3</ACTIONID>
+        </ACTIONSET>
+        <ACTIONSET>
+            <ACTIONSETID>4</ACTIONSETID>
+            <ACTIONID>4</ACTIONID>
+        </ACTIONSET>
+    </ACTIONSET_TABLE>
+
+    <!-- Table having details about the Action.
+    <TYPEID> column denotes the type of action to be performed.
+    <TYPEID> 23 denotes SnmpTrap action
+    <TYPEID> 22 denotes SnmpSET action
+    <TYPEID> 20 denotes EMail action -->
+    <ACTION_TABLE>
+        <ACTION>
+            <ACTIONID>1</ACTIONID>
+            <TYPEID>23</TYPEID>
+            <DATALISTID>1</DATALISTID>
+            <ISMACROALLOWED>0</ISMACROALLOWED>
+        </ACTION>
+        <ACTION>
+            <ACTIONID>2</ACTIONID>
+            <TYPEID>23</TYPEID>
+            <DATALISTID>2</DATALISTID>
+            <ISMACROALLOWED>0</ISMACROALLOWED>
+        </ACTION>
+        <ACTION>
+            <ACTIONID>3</ACTIONID>
+            <TYPEID>22</TYPEID>
+            <DATALISTID>1</DATALISTID>
+            <ISMACROALLOWED>0</ISMACROALLOWED>
+        </ACTION>
+        <ACTION>
+            <ACTIONID>4</ACTIONID>
+            <TYPEID>20</TYPEID>
+            <DATALISTID>1</DATALISTID>
+            <ISMACROALLOWED>1</ISMACROALLOWED>
+        </ACTION>
+    </ACTION_TABLE>
+
+    <!-- Table used for performing the SnmpTrap action
+    <TFTABLEID> 0 denotes that Traps will be sent to all the entries in ForwardingTable.
+    If <TFTABLEID> is other than zero,TRAP_FORWARDING_TABLE will be used for selecting the entries in Forwarding Table
+    <DATALISTID> column in ACTION_TABLE lists the varbinds to be attached in the Trap PDU -->
+    <SNMP_TRAP_ACTION_TABLE>
+        <SNMP_TRAP>
+            <ACTIONID>1</ACTIONID>
+            <TFTABLEID>1</TFTABLEID>
+            <TRAPOID>.1.3.6.1.4.1.2162.4.7.1</TRAPOID>
+        </SNMP_TRAP>
+        <SNMP_TRAP>
+            <ACTIONID>2</ACTIONID>
+            <TFTABLEID>0</TFTABLEID>
+            <TRAPOID>.1.3.6.1.4.1.2162.4.7.2</TRAPOID>
+        </SNMP_TRAP>
+    </SNMP_TRAP_ACTION_TABLE>
+
+    <!-- Table used while sending SnmpTraps.
+    This is used for selecting a entry from the ForwardingTable for which trap has to be sent.-->
+    <TRAP_FORWARDING_TABLE>
+    	<ROW>
+		<TFTABLEID>1</TFTABLEID>
+		<MANAGERHOSTTYPE>1</MANAGERHOSTTYPE>
+		<MANAGERHOST>127.0.0.1</MANAGERHOST>
+		<MANAGERPORT>8003</MANAGERPORT>
+    	</ROW>
+    </TRAP_FORWARDING_TABLE>
+
+    <!-- Table used for performing the SNMP SET action.
+    <TYPEID> demotes SNMP type of the value to be set -->
+    <SNMP_SET_ACTION_TABLE>
+    	<ROW>
+    		<ACTIONID>3</ACTIONID>
+    		<VERSION>2</VERSION>
+    		<OID>adiskTable</OID>
+    		<SUBID>2</SUBID>
+    		<TYPEID>29</TYPEID>
+    		<VALUE>netstat</VALUE>
+    		<INSTANCE>.1</INSTANCE>
+    	</ROW>
+    </SNMP_SET_ACTION_TABLE>
+
+    <!-- Table used for performing the E-mail action
+    <EMAILID> column denotes the 'From' address of the e-mail
+    For using macros in SUBJECT and MESSAGEBODY, <ISMACROALLOWED> column in ACTION_TABLE should be 1 -->
+    <EMAIL_ACTION_TABLE>
+    	<ROW>
+    		<ACTIONID>4</ACTIONID>
+    		<SERVERID>1</SERVERID>
+    		<EMAILID>1</EMAILID>
+    		<SUBJECT>Testing the RuleEngine of $product$ </SUBJECT>
+    		<MESSAGEBODY>Snmp SET operation is performed for agentPing attribute.The current value is $ping$ </MESSAGEBODY>
+    	</ROW>
+    </EMAIL_ACTION_TABLE>
+
+    <!-- Table having the SMTP server settings -->
+    <EMAIL_SERVER_SETTINGS_TABLE>
+    	<ROW>
+    		<SERVERID>1</SERVERID>
+    		<SERVERNAME>smtp</SERVERNAME>
+    		<PORT>25</PORT>
+    	</ROW>
+    </EMAIL_SERVER_SETTINGS_TABLE>
+
+    <!-- Table having list of e-mail addresses to be used in From,To,CC and BCC fields -->
+    <EMAIL_ADDRESS_TABLE>
+    	<ROW>
+    		<EMAILID>1</EMAILID>
+    		<EMAILADDR>testing@test.com</EMAILADDR>
+    	</ROW>
+    	<ROW>
+    		<EMAILID>2</EMAILID>
+    		<EMAILADDR>testing@test.com</EMAILADDR>
+    	</ROW>
+    </EMAIL_ADDRESS_TABLE>
+
+    <!-- Table used for denoting the Recipient type. i.e To(1),CC(2) or BCC(3) -->
+    <EMAIL_ACTION_RELATION_TABLE>
+    	<ROW>
+    		<EMAILID>2</EMAILID>
+    		<ACTIONID>4</ACTIONID>
+    		<RECIPIENTTYPE>1</RECIPIENTTYPE>
+    	</ROW>
+    	<!--ROW>
+    		<EMAILID>2</EMAILID>
+    		<ACTIONID>4</ACTIONID>
+    		<RECIPIENTTYPE>2</RECIPIENTTYPE>
+    	</ROW>
+    	<ROW>
+    		<EMAILID>2</EMAILID>
+    		<ACTIONID>4</ACTIONID>
+    		<RECIPIENTTYPE>3</RECIPIENTTYPE>
+    	</ROW-->
+    </EMAIL_ACTION_RELATION_TABLE>
+
+    <!-- Table used for defining the macros to be used in e-mails
+    <DATAID> column is used for retreiving the value of the macro -->
+    <MACRO_TABLE>
+		<MACRO>
+			<MACROID>1</MACROID>
+			<MACRONAME>product</MACRONAME>
+			<DATAID>11</DATAID>
+		</MACRO>
+		<MACRO>
+			<MACROID>2</MACROID>
+			<MACRONAME>ping</MACRONAME>
+			<DATAID>4</DATAID>
+		</MACRO>
+   </MACRO_TABLE>
+
+</RULESET>

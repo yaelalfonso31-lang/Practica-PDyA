@@ -1,0 +1,787 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>instrumentation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="06 17, 2003 10:48:54 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=5335>
+<meta name=layout-width content=900>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+col.whs2 {width: 851px;}
+td.whs3 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_test_agent.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_notifications.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Instrumenting Generated Code");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure\nMain File");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure\nInstrumentation Files");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure\nXML File");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure\nOther Files");
+addTocInfo("Instrumenting Generated Code\n Instrumenting the Generated Code");
+addTocInfo("Instrumenting Generated Code\n Instrumenting the Generated Code\nEditing Files Generated for Scalars");
+addTocInfo("Instrumenting Generated Code\n Instrumenting the Generated Code\nEditing Files Generated for Tables ");
+addTocInfo("Instrumenting Generated Code\n Instrumenting the Generated Code\nCode Merging ");
+addAvenueInfo("Untitled","jmx/j_jmx_test_agent.html","jmx/j_jmx_notifications.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>7.0 Instrumenting Generated Code</h1>
+
+<p>&nbsp; </p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>7.1 <a href="#overview">Overview</a></p>
+
+<p>7.2 <a href="#generated%20code%20structure">Generated Code Structure</a> 
+ </p>
+
+<p>7.3 <a href="#instrumenting%20the%20generated%20code">Instrumenting 
+ the Generated Code</a> </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>7.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Instrumentation of the managed resources, an application, a service 
+ or an object representing a device, is the way that you can expose their 
+ desired output.&nbsp; As specified in the previous chapter, the Agent 
+ Toolkit supports code generation for JMX instrumentation for a given MIB, 
+ using the JMX Compiler.</p>
+
+<p>&nbsp;</p>
+
+<p>The generated code will be based on the Model MBeans specified by JMX 
+ specification. Following the Model MBean, the specification provides the 
+ flexibility for Initialization with XML file, Persistence, and Caching 
+ for the attribute values. </p>
+
+<p>This chapter explains the process of adding the actual functionality 
+ to the generated code, so that the agent responds with the desired information. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="generated code structure"></a>7.2 Generated 
+ Code Structure</p>
+
+<p>&nbsp;</p>
+
+<p>On generating the code, the instrumentation file and relevant XML files 
+ for the RequiredModelMBean will be generated along with the main file 
+ under respective directories.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrumentation files 
+ are generated under <b>jmxprojects/&lt;projectname&gt;/agent/src/com/myCompany/myPackage/</b>directory.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>XML files are created 
+ under <b>jmxprojects/projectname/agent/bin/conf/xml/mbeans/</b> directory.</p></li>
+</ul>
+
+<p>The typical set of files generated for a MIB group are explained below:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="main file"></a>7.2.1 Main File</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The default name of the Main File is <b>WebNMSJMXAgent.java</b>. 
+ You can configure the Main file name in the JMX Compiler by selecting 
+ <i>Source Code Generation -&gt; General</i>&nbsp; option, from the <i>Project 
+ -&gt; Settings</i> tree.&nbsp; Specify the Main file name in the Agent 
+ Name option. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Composition of 
+ the Main File</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The main file has the MBean Server instantiated 
+ and the code for the initialization of all the adaptors lies here. Also, 
+ the generated instrumented objects are made as Model MBeans (using the 
+ RequiredModelMBean) and registered with the MBean Server. Thus, it does 
+ the following: </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Instantiates the 
+ MBean Server.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Initializes the interested 
+ adaptors (which are chosen while code generation).<br>
+		<br>
+		Necessary code for sending traps (if trap definition is present 
+ in the MIB) will be present here.<br>
+		Any WebNMS SNMP Agent bean (e.g., SNMP Proxy, Dynamic Registration, 
+ etc.,) plug-in to SNMP Adaptor can be done here. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Makes all the generated 
+ JMX instrumentation codes into ModelMBean using the javax.management.RequiredModelMBean&nbsp; 
+ class, initialized with the relevant XML file and registered with the 
+ MBeanServer.&nbsp; For example, the following code is generated in the 
+ main file WebNMSJMXAgent.java, for registering the agentSystem MBean 
+ of&nbsp; the AGENT-SAMPLE-MIB,</p></li>
+	</ol>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		
+		<tr>
+		<td width="851px" class="whs3">
+		<p class=Code>agentSystemInstrumentExt=new AgentSystemInstrumentExt();<br>
+		xmlLocation = this.getClass().getResourceAsStream (&quot;/conf/xml/mbeans/AgentSystemInstrument.xml&quot;);<br>
+		rmm = new RequiredModelMBean(com.adventnet.utils.jmx.Utilities.convertXmlToModelMBeanInfo(xmlLocation));<br>
+		rmm.setManagedResource(agentSystemInstrumentExt, &quot;objectReference&quot;);<br>
+		notifTable.put(agentSystemInstrumentExt , rmm);<br>
+		name = &quot;WebNMSJMXAgent:type=AgentSystemInstrumentExt&quot;;<br>
+		server.registerMBean(rmm, new ObjectName(name));<br>
+		rmm.load();</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Because Notification is defined for the scalar 
+ group &quot;agentSystem&quot;, the code gets generated as AgentSystemInstrumentExt&nbsp; 
+ with the code <b>notifTable.put(agentSystemInstrumentExt , rmm);</b> </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Note that the following 
+ code will be generated in the Main File, if any notification is defined 
+ for that MIB. While sending notifications, this method will be called 
+ from the xxxInstrumentExt file or xxxEntryExt file which will return a 
+ ModelMBeanNotificationBroadcaster and the sendNotification() method of 
+ this object will be called.</p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		
+		<tr>
+		<td width="851px" class="whs3">
+		<p class=Code>private static Hashtable notifTable = new Hashtable();<br>
+		public static ModelMBeanNotificationBroadcaster getNotifHandler(Object<br>
+		source)<br>
+		{<br>
+		return (ModelMBeanNotificationBroadcaster)notifTable.get(source);<br>
+		}</p>
+		<p>&nbsp;</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>If the user has written his own MBean (such 
+ as Dynamic MBean, Standard MBean), then it can be registered with the 
+ MBean Server in this main file. Look at the example in</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">&lt;Agent Toolkit 
+ Home&gt;/examples/jmx/dynamicMBean</b> directory for Dynamic MBean and<b><br>
+&lt;Agent Toolkit Home&gt;/examples/jmx/standardMBean</b> directory for 
+ Standard MBean. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The AgentSystemInstrument.java and AdiskTable.java 
+ are the objects to be wrapped by the RequiredModelMBean for the agentSystem 
+ group and the adiskTable in the MIB respectively. The RequiredModelMBean 
+ for these classes are initialized by their relevant XML files generated, 
+ namely AgentSystemInstrument.xml and AdiskTable.xml.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The stub files where the user has to fill in 
+ the code are AgentSystemInstrument and AdiskEntry java files. Note that 
+ the AgentSystemInstrument will be persisted using the Model MBean persistence 
+ support as specified in its XML file, while for AdiskTable,the persistence 
+ is through the FileToVector support. If FileToVector option is turned 
+ off while code generation, then the AdiskTable also gets persisted using 
+ the Model MBean persistence support.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="instrument file"></a>7.2.2 Instrumentation 
+ Files</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The JMX protocol-independent instrumentation 
+ file will be generated for each scalar and table MBean defined in the 
+ MIB.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Instrument Files</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For each scalar MBean, one instrument file 
+ will be generated with the name xxxInstrument.java. This file will have 
+ the getter and setter methods for all the attributes in the MBean. For 
+ example,&nbsp; the instrument file generated for the scalar group agentSystem 
+ of the agent-sample-mib is&nbsp; <b>AgentSystemInstrument.java. </b>Following 
+ are the key features of Instrument files: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Instrument files 
+ are generated for all scalar MBeans.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Instrument files 
+ have the getters and setters for each attribute in the scalar MBean.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Instrumentation 
+ for the attributes present in the scalar Mbean can be done in this file 
+ only.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Entry Files</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For each table MBean, one instrument file will 
+ be generated with the name xxxEntry.java. This file will have the getter 
+ and setter methods for all the columns in the table. In addition to this 
+ file, one more file will be generated for each table MBean with the name 
+ xxxTable.java. This file is registered as a modelMbean in the MBean server. 
+ This file is used to identify an entry in the table and call the corresponding 
+ getter and setter methods in the xxxEntry.java file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, the instrument file generated 
+ for the table group adiskTable of the agent-sample-mib is <b>AdiskEntry.java 
+ .&nbsp; </b>The AdiskTable.java is registered as a model MBean in the 
+ MBean server. Following are the key features of Entry files: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Entry files generated 
+ for all table MBeans.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Entry files have 
+ the getters and setters for each table attribute</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Instrumentation 
+ for tables can be done in these Entry files.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2><a name="xml file"></a>7.2.3 XML File</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For each scalar / table MBean , the relevant 
+ XML file is generated with the name xxxInstrumentr.xml for scalars and 
+ xxxTable.xml for tables. This file contains the attribute/operation information 
+ for making xxxInstrument.java or xxxTable.java as model Mbean.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>It also has the protocol-dependent details 
+ (for example, OID SYNTAX type details for SNMP) for each attribute of 
+ the MBean. These information get converted to relevant descriptor objects 
+ when its RequiredModelMBean instance is initialized with the XML file. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, the XML file generated for the 
+ scalar group agentSystem of the agent-sample-mib is <b>AgentSystemInstrument.xml</b> 
+ . The XML file generated for the table group adiskTable is <b>AdiskTable.xml</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="other files"></a>7.2.4 Other Files</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Notification 
+ File</b></p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This file gets generated when Notification 
+ is defined for that particular group. This file extends the xxxInstrument.java 
+ file for a scalar MBean and xxxEntry.java file for a table MBean and has 
+ all Notification details present in it. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, Notifications are defined in agentSystem 
+ group and adiskTable of the agent-sample-mib. Hence, the Notification 
+ file generated for the scalar group agentSystem is <b>AgentSystemInstrumentExt.java 
+ </b>and for adiskTable is<b> AdiskEntryExt.java</b> </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Persistence Files</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The XMLtoVector file/FiletoVector file is generated&nbsp; 
+ if persistence for tables in 'File to Vector' format or 'XML to Vector' 
+ format is provided. Depending on the storage option, this file is generated. 
+ This file has methods such as readFromfile() and writeIntoFile() for reading 
+ and writing into file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, if storage option for the adiskTable 
+ Mbean is provided in XML format, the <b>AdiskTableXMLToVector.java</b> 
+ file is generated.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">TL1 Command Set 
+ and Data Set Files</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To support common instrumentation for TL1 Adaptors 
+ (to be chosen in the UI of the JMX Compiler), two files get generated 
+ additionally. This is used to query the agent. The tcs folder gets generated 
+ when the TL1 Adaptor option is selected in the JMX Compiler. The two files 
+ that are generated additionally (.dat and .tcs) get stored under the <b>jmxprojects/&lt;projectname&gt;/agent/src/com/myCompany/myPackage/</b>folder. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">run.bat/sh File</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This file is used to run the Multi-Protocol 
+ agent. This file is generated in the <b>&lt;Agent Toolkit Home&gt;<i>/jmxprojects/projectname/agent/bin</i></b> 
+ directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="instrumenting the generated code"></a>7.3 
+ Instrumenting the Generated Code</p>
+
+<p>&nbsp;</p>
+
+<p>Instrumentation (editing the generated code) for a desired function 
+ is done based on the&nbsp; application and requirement of the user. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=scalars></a>7.3.1 Editing Files Generated 
+ for Scalars</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In section 5.4.2.2. Instrument files, we saw 
+ what are the stub files generated for a scalar group for the given MIB 
+ using JMX Compiler tool.&nbsp; In this section, we will see how to instrument 
+ or fill in the stub file of the agentSystem group present in the agent-sample-mib. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;"><b style="font-weight: bold;">AgentSystemInstrument.java</b> 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This class contains the protocol - independent 
+ stubs for the various objects defined in the agentSystem group of agent-sample-mib.txt 
+ MIB file. Users can fill in their stubs here. The instrumentation code 
+ has to be filled between these tags in order to support code merging when 
+ regenerated.</p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		
+		<tr>
+		<td width="851px" class="whs3">
+		<p class=Code>/* User code starts here */<br>
+		&nbsp;/* User code ends here */</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>These are the custom tags, which can be used 
+ anywhere in the generated code. The user has to just include his code 
+ in the file with these tags. When code is regenerated, the JMX Compiler 
+ looks for these tags and preserves the changes in the newly generated 
+ code. If either of the tags is not given, code merging will not be proper.&nbsp; 
+ Please refer to the topic &quot;<a href="#codemerging">Code Merging</a>&quot; 
+ for more information. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, the getter method generated for 
+ the attribute agentDescr of the agentSystem Mbean is given below. </p>
+
+<ol>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		
+		<tr>
+		<td width="851px" class="whs3">
+		<p class=Code>/**<br>
+		* Handles the JMX Get Request for agentDescr<br>
+		*/<br>
+		public String&nbsp; getAgentDescr()<br>
+		throws AgentException {<br>
+		// Fill up the stub with required processing</p>
+		<p class=Code>return agentDescr;<br>
+		}</td></tr>
+		</table>
+	</ul>
+</ol>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This getter method will be called from the 
+ adaptors when any GET/GETNEXT request is meant for the attribute agentDescr. 
+ By &nbsp;default, it returns the default value &quot;agentDescr not initialized&quot;.&nbsp; 
+ You have to add the required code within the user tags, so that the attribute 
+ agentDescr returns the desired output. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=tables></a>7.3.2 Editing Files Generated for 
+ Tables </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The files generated for adiskTable of the agent-sample-mib 
+ are as follows : </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>AdiskTable.java</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>AdiskTable.xml</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>AdiskEntry.java</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">AdiskTable.java 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This class contains getter and setter methods 
+ for just one attribute which is of type javax.jmx.openmbean. TabularData 
+ of name &quot;AdiskTable&quot;. The utility methods in com.adventnet.utils.jmx.Utilities 
+ class take care of conversion of entries (AdiskEntry) to TabularData. 
+ AdiskTable class also has provision for setting the Vector/Hashtable of 
+ AdiskEntrys (the key for the Hashtable is Object[ ] of index objects.) 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">AdiskTable.xml 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This XML file has only one attribute descriptor 
+ for &quot;AdiskTable&quot;. The table's column information is furnished 
+ as various attribute descriptors inside the AdiskTable attribute description. 
+ This kind of specifying column information is of proprietary manner. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">AdiskEntry</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Instance of this class specifies a row of this 
+ table. It has the column's getter and setter methods. Users can fill in 
+ their stubs here. </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		
+		<tr>
+		<td width="851px" class="whs3">
+		<p class=Code>&nbsp;</p>
+		<p class=Code>/**&nbsp;<br>
+		*Handles the&nbsp; JMX&nbsp; Get Request for adiskID<br>
+		*/<br>
+		public Integer getAdiskID()<br>
+		throws AgentException {<br>
+		// fill up with necessary processing</p>
+		<p class=Code>return adiskID;<br>
+		}</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name=codemerging></a>7.3.3 Code Merging </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Code merging, is an option provided for users 
+ who prefer to shift between releases. It is mainly used for migration 
+ purposes. Say, if a developer using 5.0 version of Agent Toolkit decides 
+ to migrate to the 5.1 version, then he can make use of this Merging option 
+ wherein the manually added code (using the tags) is merged with the code, 
+ present in the file generated by the new version of the toolkit, to attain 
+ the functions available in the old version. If this option is not enabled 
+ before regenerating a file, all the code added by the user would be lost.<br>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The user code is normally&nbsp; added to the 
+ generated files using the following tags. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>// User code starts here<br>
+//Add your code here....<br>
+// User code ends here</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">OR</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>/* User code starts here */</p>
+
+<p class=Sub-topic2-Content>Add your code here </p>
+
+<p class=Sub-topic2-Content>/* User code ends here */</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">OR </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>// <span style="font-style: italic;"><I>WebNMS</I></span> 
+ code ends here</p>
+
+<p class=Sub-topic2-Content>// Your code can be added here </p>
+
+<p class=Sub-topic2-Content>// <span style="font-style: italic;"><I>WebNMS</I></span> 
+ code starts here</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>These are the custom tags which can be used 
+ anywhere in the generated code. The user has to just include his code 
+ in the file with these tags. When regenerated, the JMX Compiler looks 
+ for these tags and preserves the changes in the newly generated code. 
+ If either of the tags are not given merging will not be proper. Please 
+ note that the last tags are also supported and when these get generated 
+ in certain files, the user has to just include the codes between these 
+ tags which is generated, by default. Thus code merging is supported on 
+ all generated java files.</p>
+
+<p>&nbsp;</p>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span 
+ style="font-weight: bold;"><B>Enabling Code 
+ Merging Option in the JMX Compiler UI</B></span> 
+
+<br>&nbsp; 
+ 
+
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This 
+ feature is enabled/disabled in the JMX Compiler UI as follows: 
+
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1)Click 
+ <b>Project-&gt;Settings-&gt;Source Code Generation-&gt;General</b> 
+
+<br><b>&nbsp;&nbsp;&nbsp;</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2)Enable/Disable 
+ <b>Merge with previous stub files</b> in the General panel of Source Code 
+ Generation 
+
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp; 
+ 
+
+<p class=Sub-topic-3>&nbsp;</p>
+
+&nbsp; 
+
+<p>&nbsp;</p>
+
+&nbsp; <br>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_test_agent.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_notifications.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

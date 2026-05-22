@@ -1,0 +1,333 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>j_http_auth</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="Author" content="Karen Emma Mercy">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="2297">
+  <meta name="layout-width" content="786">
+  <meta name="date" content="05 30, 2003 5:35:15 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+p.whs2 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.6.2 Authentication in HTTP Connector </h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+<p>9.6.2.1 <a href="#enabling">Enabling Authentication</a> </p>
+<p>9.6.2.2 <a href="#adding">Adding User Name and Password</a> </p>
+<p>9.6.2.3 <a href="#deleting">Deleting User Name and Password</a> </p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+<p>&nbsp;</p>
+<p>The AdventNet HTTP Connector supports Authentication feature. It follows
+ a simple challenge-response authentication, where the server challenges
+ (when the feature is enabled) the client to authenticate itself and the
+ client responds with the authentication information. This Authentication
+ is based on User name and Password and is a basic authentication. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="enabling"></a>9.6.2.1 Enabling Authentication</p>
+<p>&nbsp;</p>
+<p>The agent authenticates the users, when they connect through the HTTP
+ Connector, only if the Authentication feature is enabled. This feature  
+can be enabled either from the JMX Compiler user interface or&nbsp; using
+ API calls. </p>
+<p>&nbsp; </p>
+<p class="whs2">9.6.2.1.1 Using JMX Compiler UI </p>
+<p>&nbsp;</p>
+<p>Follow the steps given below to enable the Authentication feature from
+ the JMX Compiler UI.</p>
+<ul>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Select Project-&gt;Settings   menu option. Settings
+dialog appears.</p>
+  </li>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Select Adaptors-&gt;HTTP-&gt;Authentication   option
+from the tree in the Settings dialog.</p>
+  </li>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Enable the Authentication   option in the HTTP Authentication
+panel that appears on the right hand   side.</p>
+  </li>
+</ul>
+<p>Now, on generating code for the agent, code is generated to authenticate
+ the users when they connect to the agent using HTTP Connector. The user
+ entries that have been added are stored in a text file, HttpAuthTable.txt.
+ This file is created under the &lt;projectdir&gt;/agent/bin/etc directory
+ during code generation. </p>
+<p>&nbsp;</p>
+<p>If user entries are added from the JMX Compiler user interface, this  
+file is created with these entries. In case user entries are not added  
+from the UI before generating the code, the file is created with a default
+ user entry where user name and password are jmx and root respectively.  
+</p>
+<p>&nbsp;</p>
+<p class="whs2">9.6.2.1.2 Using API </p>
+<p>&nbsp;</p>
+<p>The authentication feature can be enabled by adding the following code
+ (shown in bold) to the registerAdventNetAdaptors() method in the agent  
+main file: </p>
+<p>&nbsp; </p>
+<p>httpconnector= new HttpConnector();</p>
+<p>httpconnector.setParentDir(agentDir); </p>
+<p>httpconnector.registerAuthentication();&nbsp;</p>
+<p>&nbsp;</p>
+<p>httpconnector.addHttpServerInterface(new HttpConnectorServerImpl());</p>
+<p>name = "Adaptors:type=HTTPConnector";</p>
+<p>server.registerMBean(httpconnector, new ObjectName(name));&nbsp;&nbsp;</p>
+<p>&nbsp;</p>
+<p>The line of code (shown in bold in the above code snippet), when added
+ to the agent main file, enables Authentication support. When you enable
+ authentication using APIs, the HttpAuthTable.xml file present in the <b>&lt;Agent
+Toolkit Home&gt;/etc</b>   directory has to be copied to the &lt;projectdir&gt;/agent/bin/etc
+directory.</p>
+<p>&nbsp;</p>
+<p>In addition to this, check if the text file HttpAuthTable.txt is present
+ in the &lt;projectdir&gt;/agent/bin/etc&nbsp; directory. If it is not  
+present, it has to be copied from <b>&lt;Agent Toolkit Home&gt;/etc</b> directory
+and   placed here. For a user entry with User name and Password: jmx and</p>
+<p>root, the HttpAuthTable.txt file must have the following lines: </p>
+<p>&nbsp; </p>
+<p>&lt;?xml version="1.0" encoding="UTF-8"?&gt; </p>
+<p>&lt;Table&gt; </p>
+<p>&lt;row&gt; </p>
+<p>&lt;column name="user" value="root" &gt;&lt;/column&gt;   </p>
+<p>&lt;column name="password" value="public" &gt;&lt;/column&gt;   </p>
+<p>&lt;/row&gt; </p>
+<p>&lt;/Table&gt;</p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="adding"></a>9.6.2.2 Adding User Name
+ and Password</p>
+<p>&nbsp;</p>
+<p>In case user entries are added from the JMX compiler user interface,  
+the HttpAuthTable.txt file is created with these entries. Otherwise, the
+ text file is created with the default user name and password entries,&nbsp;
+ jmx and root respectively. New user entries</p>
+<p>can be added using any one of the following: </p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Using the JmxCompiler   UI (requires re-generation
+of code)</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Modifying the HtmlAuthTable.txt&nbsp;   ( requires
+the agent to be restarted)</p>
+  </li>
+</ol>
+<p class="whs2">9.6.2.2.1 Using JMX Compiler UI </p>
+<p>&nbsp;</p>
+<p>User entries may be added from the JMX compiler user interface before
+ generating code for the agent. If entries are added after code generation,
+ the code has to be re-generated. Follow the steps given below to add user
+ name and password from the JMX Compiler user interface:&nbsp;</p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Project-&gt;Settings   menu option. The Settings
+dialog appears.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Adaptors-&gt;HTTP-&gt;Authentication   option
+from the tree in the Settings dialog.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Ensure Authentication   option is enabled.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Click the Add button   at the bottom of the table.&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Enter the following values   in the dialog that appears:</p>
+  </li>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">User Name</p>
+    </li>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Password</p>
+    </li>
+	
+  </ul>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Press OK button.</p>
+  </li>
+</ol>
+<p>Any number of users can be added for authentication using the above  
+option. All the user entries added from the UI are persisted in the HttpAuthTable.txt
+ file. </p>
+<p>&nbsp;</p>
+<p class="whs2">9.6.2.2.2 Editing HttpAuthTable.txt </p>
+<p>&nbsp;</p>
+<p>The HttpAuthTable.txt file is present in the &lt;projectdir&gt;/agent/bin/etc
+ directory. User name and password entries can also be added directly to
+ this file. To add a sample entry with the following values, user name:  
+xyz and password: mypass, the</p>
+<p>following lines should be added to the HttpAuthTable.txt file: </p>
+<p>&nbsp; </p>
+<p>&lt;row&gt; </p>
+<p>&lt;column name="user"&nbsp; value="xyz" &gt;&lt;/column&gt;   </p>
+<p>&lt;column name="password"&nbsp; value="mypass"   &gt;&lt;/column&gt;
+</p>
+<p>&lt;/row&gt;</p>
+<p>&nbsp;</p>
+<p>The user entries added to the file are reflected only when the agent  
+is restarted.</p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="deleting"></a>9.6.2.3 Deleting User
+ Name and Password</p>
+<p>&nbsp;</p>
+<p>The user entries can be deleted by any one of the following methods:  
+</p>
+<p>&nbsp;</p>
+<p class="whs2">9.6.2.3.1 From JMX Compiler UI </p>
+<p>&nbsp;</p>
+<p>The JMX Compiler user interface allows you to view the HttpAuthTable.
+ All the user entries are listed in the table. Follow the steps given below
+ to delete an entry:&nbsp;</p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Project-&gt;Settings   menu option. The Settings
+dialog appears.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Adaptors-&gt;HTTP-&gt;Authentication   option
+from the tree in the Settings dialog.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Ensure Authentication   is enabled. The HttpAuthTable
+is displayed.&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select the rows to be   deleted.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Press the Delete button   at the bottom of the table.
+The selected entries are deleted.</p>
+  </li>
+</ol>
+<p class="whs2">9.6.2.3.2 Editing the HttpAuthTable.txt file
+ </p>
+<p>&nbsp;</p>
+<p>The user entry can also be deleted by editing the HttpAuthTable.txt  
+file present in the &lt;projectdir&gt;/agent/bin/etc directory. This can
+ be done by deleting the rows corresponding to the user entry in the text
+ file. But, these changes will be reflected only when the agent is restarted.
+ </p>
+<p>&nbsp;</p>
+<p>A sample entry was given in the section Adding User name and passwords.
+ In order to delete this entry from the text file, the following lines  
+(that were inserted while adding the entry) must be deleted from the file.
+ </p>
+<p>&nbsp; </p>
+<p>&lt;row&gt; </p>
+<p>&lt;column name="user"&nbsp; value="xyz" &gt;&lt;/column&gt;   </p>
+<p>&lt;column name="password"&nbsp; value="mypass"   &gt;&lt;/column&gt;
+</p>
+<p>&lt;/row&gt;</p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>Note:</B></span> All the entries in the  
+HttpAuthTable.txt file must not be deleted at a time. In case all entries
+ are deleted, you will not be able to log in to access the agent through
+ HTTP Connector. </p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>snmpagentarch</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=405>
+<meta name=layout-width content=666>
+<meta name=date content="10 19, 2004 6:53:31 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../../nav_home.jpg" border=0 ></a>
+<a href="../../snmp/j_snmp_troubleshoot.html"><img SRC="../../nav_prev.jpg" border=0></a>
+<a href="../../snmp/j_snmp_migguide.html"><img SRC="../../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Tutorials");
+addAvenueInfo("Untitled","snmp/j_snmp_troubleshoot.html","snmp/j_snmp_migguide.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>30.0 Reference Implementation - Standalone SNMP Agent</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_snmptutor_intro.html">Introduction 
+ to SNMP Agents</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_snmptutor_objectives.html">Objective 
+ of the Tutorial</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_snmptutor_getstart.html">Getting 
+ Started with the Tutorial</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_snmptutor_appnotes.html">Application 
+ Notes</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_snmptutor_runtest_agent.html">Running 
+ and Testing the Application</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Steps 
+ Involved in Developing the RI</B></span> </p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a href="j_snmptutor_createmib.html">Created a MIB</a> </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a href="j_snmptutor_gencode.html">Generated Code for the MIB</a> </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a href="j_snmptutor_implscalars.html">Implemented Scalars</a> </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a href="j_snmptutor_impltables.html">Implemented Tables</a> </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a href="j_snmptutor_traps.html">Implemented SNMP Traps</a> </p></li>
+	</ul>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../../nav_home.jpg" border=0 ></a>
+<a href="../../snmp/j_snmp_troubleshoot.html"><img SRC="../../nav_prev.jpg" border=0></a>
+<a href="../../snmp/j_snmp_migguide.html"><img SRC="../../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

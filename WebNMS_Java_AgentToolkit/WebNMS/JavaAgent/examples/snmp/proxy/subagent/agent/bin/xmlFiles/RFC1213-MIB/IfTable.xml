@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: IfTable.xml,v 1.2 2009/08/26 04:29:09 babji Exp $ -->
+<Table>
+    <row>
+        <column name="ifIndex"  value="1" ></column>
+        <column name="ifDescr"  value="Test Interface" ></column>
+        <column name="ifType"  value="32" ></column>
+        <column name="ifMtu"  value="1" ></column>
+        <column name="ifSpeed"  value="0" ></column>
+        <column name="ifPhysAddress"  value="ifPhysAddress not initialized" ></column>
+        <column name="ifAdminStatus"  value="1" ></column>
+        <column name="ifOperStatus"  value="1" ></column>
+        <column name="ifLastChange"  value="0" ></column>
+        <column name="ifInOctets"  value="0" ></column>
+        <column name="ifInUcastPkts"  value="0" ></column>
+        <column name="ifInNUcastPkts"  value="0" ></column>
+        <column name="ifInDiscards"  value="0" ></column>
+        <column name="ifInErrors"  value="0" ></column>
+        <column name="ifInUnknownProtos"  value="0" ></column>
+        <column name="ifOutOctets"  value="0" ></column>
+        <column name="ifOutUcastPkts"  value="0" ></column>
+        <column name="ifOutNUcastPkts"  value="0" ></column>
+        <column name="ifOutDiscards"  value="0" ></column>
+        <column name="ifOutErrors"  value="0" ></column>
+        <column name="ifOutQLen"  value="0" ></column>
+        <column name="ifSpecific"  value=".1.3.6.1.2.1" ></column>
+    </row>
+    <row>
+        <column name="ifIndex"  value="2" ></column>
+        <column name="ifDescr"  value="Test Interface" ></column>
+        <column name="ifType"  value="32" ></column>
+        <column name="ifMtu"  value="1" ></column>
+        <column name="ifSpeed"  value="0" ></column>
+        <column name="ifPhysAddress"  value="ifPhysAddress not initialized" ></column>
+        <column name="ifAdminStatus"  value="2" ></column>
+        <column name="ifOperStatus"  value="1" ></column>
+        <column name="ifLastChange"  value="0" ></column>
+        <column name="ifInOctets"  value="0" ></column>
+        <column name="ifInUcastPkts"  value="0" ></column>
+        <column name="ifInNUcastPkts"  value="0" ></column>
+        <column name="ifInDiscards"  value="0" ></column>
+        <column name="ifInErrors"  value="0" ></column>
+        <column name="ifInUnknownProtos"  value="0" ></column>
+        <column name="ifOutOctets"  value="0" ></column>
+        <column name="ifOutUcastPkts"  value="0" ></column>
+        <column name="ifOutNUcastPkts"  value="0" ></column>
+        <column name="ifOutDiscards"  value="0" ></column>
+        <column name="ifOutErrors"  value="0" ></column>
+        <column name="ifOutQLen"  value="0" ></column>
+        <column name="ifSpecific"  value=".1.3.6.1.2.1" ></column>
+    </row>
+</Table>

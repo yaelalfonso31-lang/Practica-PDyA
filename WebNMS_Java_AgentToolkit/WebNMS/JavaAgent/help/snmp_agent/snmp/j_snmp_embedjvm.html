@@ -1,0 +1,857 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Embedded JVM Support</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 19, 2004 6:49:13 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=4854>
+<meta name=layout-width content=622>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_jbuilder_6.0.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_packagent.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Embedded JVM Support");
+addAvenueInfo("Untitled","snmp/j_snmp_jbuilder_6.0.html","snmp/j_snmp_packagent.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>25.0 Embedded JVM Support </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>25.1 <a href="#overview">Overview</a> </p>
+
+<p>25.2 <a href="#newmonics">Newmonics Support</a> </p>
+
+<p>25.3 <a href="#ibmvame">IBM VAME</a> </p>
+
+<p>25.4 <a href="#gcj">GCJ</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>25.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Embedded JVMs are preferred in machine critical applications requiring 
+ less memory footprint, with a limited set of APIs. WebNMS agents now support 
+ a variety of Embedded JVMs that are compliant to Personal Java Specification 
+ released by Sun Micro Systems. This is achieved by WebNMS Agent Toolkit, 
+ as it is compliant to Sun's JDK1.1.6. </p>
+
+<p>&nbsp;</p>
+
+<p>The basic idea here is that,&nbsp; the Agent Toolkit can be used to 
+ build an agent and bundle it as a Jar and this jar is given as an input&nbsp; 
+ to the Embedded JVM to build an executable file, targeted for a specific 
+ OS on a specific hardware. </p>
+
+<p>&nbsp; </p>
+
+<p>WebNMS officially supports compliance to the following JVMs. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Newmonics (PERC VM)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>GCJ (GNU)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>IBM sualAgeME</p></li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: It is possible to run any WebNMS 
+ Agents in Embedded JVM compliant to Personal Java specifications. </td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=newmonics></a>25.2 Newmonics Support</p>
+
+<p>&nbsp;</p>
+
+<p>Here is the procedure to create an executable SNMP Agent using the NewMonics 
+ Perc3.1 package, </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generate an SNMP Agent 
+ with the MIB Compiler</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generate the jar for 
+ the Agent like &quot;myAgent.jar&quot;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Place the following 
+ jars in the &lt;Perc3.1&gt;\lib directory,</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>AdventNetSnmpAgent_NEWMMONICS.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>myAgent.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>jaxp.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>xalan.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>crimson.jar</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add the above jars 
+ in the PERC_CLASSPATH environment variable</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Edit the image file 
+ in the &lt;PERC3.1&gt;\examples\WinNT directory with the Agent's main 
+ file class, like<br>
+	com.myCompany.myPackage.AGENT_SAMPLE_MIB </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Edit the command caller 
+ Romizer to the following line at line no: 56 in the</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Makefile present in 
+ the &lt;PERC3.1&gt;\examples\WinNT directory<br>
+	cmd /c romize -target X86 -os Windows -v imagefile </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Then run nmake command 
+ from commandline from the &lt;PERC3.1&gt;\examples\WinNT directory.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>After successful completion 
+ of the nmake command, a pvm.exe will be created in the &lt;PERC3.1&gt;\examples\WinNT 
+ directory</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Agent can be executed 
+ with the command pvm com.myCompany.myPackage.AGENT_SAMPLE_MIB</p></li>
+</ul>
+
+<ol>
+	
+	<p class=Sub-topic-2>25.2.1 Limitations</p>
+</ol>
+
+<p class=Sub-topic2-Content>The main limitations of using NEWMONICS to 
+ produce an executable SNMP Agent are: </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>No SNMP V3 Agent 
+ support</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>There is no security 
+ packages support in PERC3.1 so SNMP V3 Agents are not supported</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Object serialization 
+ and de-serialization is not supported in PERC3.1 so SNMP V3 Agents are 
+ not supported</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Single Agent Beans 
+ are not supported since Beans are not supported in PERC3.1</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name=ibmvame></a>25.3 IBM Visual Agent Micro Edition 
+ (VAME) Support</p>
+
+<p>&nbsp;</p>
+
+<p>The procedure to create an SNMP Agent using the VAME IDE version 1.3 
+ is :-</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The VAME IDE at startup, 
+ asks to open an existing Workspace or create a new Workspace,</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Tell 
+ the destination of the new workspace and click OK.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add a new project as 
+ a library project and name it as <b>JCL_CORE</b></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the JCL_CORE project and select, Import menu-item from the Selected menu.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the upcoming dialog box, select Jar/Zip file and specify the location 
+ <b><i>&lt;VAME&gt;\ive\lib\jclMax\classes.zip.</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ in the Import files as option as Jar (requires project with no packages) 
+ and click Finish.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add a new project as 
+ a library project and name it as <b>DUMMY_APPLET</b></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Create 
+ a Dummy java.applet.Applet class with package java.applet and create a 
+ DummyApplet.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the JCL_CORE project and select, Import menu-item from the Selected menu.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the upcoming dialog box, select Jar/Zip file and specify the location 
+ <b><i>&lt;YourImplementation&gt;\DummyApplet.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ in the Import files as option as Jar (requires project with no packages) 
+ and click Finish.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add a new project as 
+ a library project and name it as <b>SNMP_CORE</b></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the SNMP_CORE project and select, Import menu-item from the Selected menu.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the upcoming dialog box, select Jar/Zip file and specify the location&nbsp;<b>&lt;Agent 
+ Toolkit Home&gt;</b><b><i>\jars\AdventNetSnmp.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ in the Import files as option as Jar (requires project with no packages) 
+ and click Finish.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add a new project as 
+ a library project and name it as <b>SNMP_AGENT_CORE</b></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the SNMP_AGENT_CORE project and select, Import menu-item from the Selected 
+ menu.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the upcoming dialog box, select Jar/Zip file and specify the location&nbsp;<b>&lt;Agent 
+ Toolkit Home&gt;</b><b><i>\jars\AdventNetSnmpAgent.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ in the Import files as option as Jar (requires project with no packages) 
+ and click Finish.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add a new project as 
+ a library project and name it as <b>JAXP</b></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the JAXP project and select, Import menu-item from the Selected menu.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the upcoming dialog box, select Jar/Zip file and specify the location&nbsp;<b>&lt;Agent 
+ Toolkit Home&gt;</b><b><i>\jars\jaxp.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ in the Import files as option as Jar (requires project with no packages) 
+ and click Finish.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add a new project as 
+ a library project and name it as <b>XALAN</b></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the XALAN project and select, Import menu-item from the Selected menu.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the upcoming dialog box, select Jar/Zip file and specify the location&nbsp;<b>&lt;Agent 
+ Toolkit Home&gt;</b><b><i>\jars\xalan.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ in the Import files as option as Jar (requires project with no packages) 
+ and click Finish.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add a new project as 
+ a library project and name it as <b>CRIMSON</b></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the CRIMSON project and select, Import menu-item from the Selected menu.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the upcoming dialog box, select Jar/Zip file and specify the location 
+ <b>&lt;Agent Toolkit Home&gt;<i>\jars\crimson.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ in the Import files as option as Jar (requires project with no packages) 
+ and click Finish.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Add a new project for 
+ the Agent classes as <b>AGENT</b></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the AGENT project and select Import menu-item from the Selected menu.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the upcoming dialog box, select Directory file and specify the location.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ in the Import files as option as Individual files and click Finish.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select Properties menu-item 
+ from the Workspace menu</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>In 
+ the popup select the Class Path Tab.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ <b>JCL_CORE</b> and Select the execution path to be <b><i>&lt;VAME&gt;\ive\lib\jclMax\classes.zip</i></b> 
+ and move it up so that it appends itself to the Boot Classpath settings.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ <b>DUMMY_APPLET</b> and Select the execution path to be <b><i>&lt;YourImplementation&gt;\DummyApplet.jar 
+ </i></b>and make sure this remains at the top of the Application Classpath 
+ settings.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ <b>SNMP_CORE</b> and Select the execution path to be <b>&lt;Agent Toolkit 
+ Home&gt;<i>\jars\AdventNetSnmp.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ <b>SNMP_AGENT_CORE</b> and Select the execution path to be <b>&lt;Agent 
+ Toolkit Home&gt;<i>\jars\AdventNetSnmpAgent.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select<b> 
+ JAXP</b> and Select the execution path to be <b>&lt;Agent Toolkit Home&gt;<i>\jars\jaxp.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ <b>XALAN</b> and Select the execution path to be <b>&lt;Agent Toolkit 
+ Home&gt;<i>\jars\xalan.jar</i></b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ <b>CRIMSON</b> and Select the execution path to be <b>&lt;Agent Toolkit 
+ Home&gt;<i>\jars\crimson.jar</i></b></p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Workspace--&gt;Full 
+ Build</b> to do the build.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Now select the Agent 
+ project, AGENT, and then select <b>Smartlinker--&gt;Generate options</b> 
+ menu-items from Selected menu.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In the pop-up specify 
+ the name of the JXE to be created and click Finish.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Now the error output 
+ will show a missing of Java security packages and some classes such as 
+ java.sql.* are not found, these errors are known errors which will not 
+ influence the Agent's runtime performance.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Now, the Agent can 
+ be started from this directory, &lt;NEW_WORKSPACE&gt;Caches\Target\Agent<br>
+	&nbsp;j9 -ms:32&nbsp;&nbsp; -jxe:&lt;NEW WORKSPACE&gt;\SmartLinker\&lt;JXE 
+ GENERATED&gt;\ &lt;JXE GENERATED&gt;.jxe &lt;options&gt; </p></li>
+</ul>
+
+<ul>
+	
+	<p class=Sub-topic-2><b style="font-weight: bold;">25.3.1 Known Issues</b></p>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The XML Storage 
+ facility in the Agent, makes VAME throw an</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Unsupported Encoding 
+ Exception, but this does not restrict the Agent's performance.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>In some cases, 
+ VAME throws a Class Not Found Exception on crimson.jar classes. If the 
+ agent is developed without XMLToVector persistence this error can be prevented.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2>25.3.2 Limitations</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Vame does not support 
+ Security packages and hence SNMP V3 Agents are not supported.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name=gcj></a>25.4 GCJ Compiler Support</p>
+
+<p>&nbsp;</p>
+
+<p>The GNU Compiler for Java or GCJ compiler is a portable, optimizing, 
+ ahead-of-time compiler for the Java Programming Language. It can compile; 
+ </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Java source code to 
+ native machine code,</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Java source code to 
+ Java bytecode (class files),</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Java bytecode to native 
+ machine code.</p></li>
+</ul>
+
+<p>Since 4.2 release, support for GCJ compilation is included for the WebNMS 
+ Agent Toolkit. Developers can use this support for developing native run-time 
+ SNMP agents .The jar that is bundled for supporting GCJ is AdventNetSnmpAgent_GCJ.jar 
+ This jar can be found in the &lt;Agent Toolkit Home&gt;/jars directory.</p>
+
+<p>This jar contains WebNMS's implementation of java.applet.Applet,&nbsp; 
+ com.adventnet.snmp.snmp2.SASClient, and other classes for GCJ compilation. 
+ These classes provide a work around for those java classes that are not 
+ supported by the GCJ compiler (like the java.applet.Applet). The jar also 
+ includes classes for serializing USM and VACM Tables which is necessary 
+ for SNMPv3 support.</p>
+
+<p>&nbsp;</p>
+
+<p>The GCJ compilation libraries - libgcj and the GCJ compiler itself. 
+ The libgcj consists of;</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The core class libraries.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A garbage collector 
+ library.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>An abstraction over 
+ the system threads.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>And, optionally, a 
+ bytecode interpreter.</p></li>
+</ul>
+
+<p>This can be downloaded from http://sourceware.cygnus.com/java. </p>
+
+<p>&nbsp;</p>
+
+<p>Extracting the AdventNetSnmpAgent_GCJ.jar : Since the GCJ compiler does 
+ not look into jar files for the classes, the AdventNetSnmpAgent_GCJ.jar 
+ file has to be manually extracted. This can be done using the JDK's jar 
+ tool in any one of the following ways: </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>25.4.1 Environment Setting for GCJ Compilation </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>There is a file called snmp.properties in the 
+ directory (classes/com/adventnet/snmp/snmp2/). This file has to be edited 
+ to have the option called GCJ_COMPILE which needs to be set equal to 1. 
+ The following line has to be present in the snmp.properties file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>GCJ_COMPILE = 1 </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The default value of this option in the AdventNetSnmpAgent_GCJ.jar 
+ is 1. Compiling with the WebNMS SNMP Low Level API. The following diagram 
+ illustrates how the user could develop a native SNMPAgent application 
+ using the WebNMS API with the GCJ compiler. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Step I</B></span> 
+ - To create a native library of the WebNMS agent package </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>All the classes are given to the GCJ compiler 
+ to get the SNMP Agent libraries. Either a shared or a static library archive 
+ can be created. The shared library (eg libsnmp2.so) will be created by 
+ the GCJ compiler itself. To create a static library the classes should 
+ be converted first to object files (extension .o files) using GCJ. Then 
+ a library archive (e.g., using the ar archive command) of the object files 
+ can be created. For example : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To create a Shared Library (in Unix based systems) 
+ : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>gcj -shared classes classes -o libsnmp2 </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>So, this will create a shared library file 
+ where the classes are the classes that were extracted from the jar. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To create a Static Library (in Unix based systems): 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Create the object (.o) files </p>
+
+<p class=Sub-topic3-content
+	style="font-weight: bold;">gcj -c classes </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Create the object files archive created 
+ in step 1 </p>
+
+<p class=Sub-topic3-content
+	style="font-weight: bold;">ar rv libsnmp2.a *.o </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Create the library </p>
+
+<p class=Sub-topic3-content
+	style="font-weight: bold;">ranlib libsnmp2.a </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Step II</B></span> 
+ - Creating the executable of the SNMP application that uses the WebNMS's 
+ package. The user application could be compiled and linked with the snmp2 
+ library (created in step 1) to produce the native Application. For example</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>gcj -lsnmp2 user classes or java source files 
+ -o UserExecutable </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This will create the native executable called 
+ UserExecutable linked with the libsnmp2 library created in Step 1. The 
+ user classes or java source files are the classes or .java files of the 
+ user's Application. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>25.4.2 Known Issues in the GCJ Compiler</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>It does not work 
+ with gcj 2.95.1 release. This is because of a problem with receive() methods 
+ in Datagram sockets when used inside threads. The application hangs indefinitely 
+ inside the receive() call. Also the library does not have a full implementation 
+ of the java.security package which is needed in case of SNMPv3. </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>WorkAround:</B></span> It is better to use the 
+ latest cvs or the latest rpm version of the compiler. </p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Latest RPM and 
+ CVS versions of the compiler works only for the noAuthNoPriv security 
+ level in SNMP v3. The authPriv and authNoPriv security levels in SNMPv3 
+ version cannot be supported since the libgcj library (from the latest 
+ rpm and cvs) does not have an implementation of the MD5 algorithm by default 
+ (as in JDK) which is used for calculating digests of the SNMP messages 
+ for these levels. At run time this will result in NoSuchAlgorithmException 
+ thrown since the MD5 algorithm will not be found. Also for Privacy we 
+ require the DES encryption which is not available in the library. </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>WorkAround:</B></span> Third party implementations 
+ of these algorithms (sources) can be downloaded and integrated with the 
+ libgcj library source and compiled. There is an implementation of Message 
+ Digest and DES encryption from Cryptix and this can be downloaded for 
+ freely from http://www.cryptix.org. </p></li>
+		</ul>
+	</ul>
+</ul>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_jbuilder_6.0.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_packagent.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

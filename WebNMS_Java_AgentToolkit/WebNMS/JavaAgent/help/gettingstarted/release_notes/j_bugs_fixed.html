@@ -1,0 +1,341 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>bugs_fixed</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 26, 2004 11:28:51 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1436>
+<meta name=layout-width content=654>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../release_notes/j_ki_limitations.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../release_notes/j_package_structure.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Release Notes\nBugs Fixed");
+addAvenueInfo("Untitled","release_notes/j_ki_limitations.html","release_notes/j_package_structure.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Bugs Fixed </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#bugsfixedin6.0.0release">Bugs 
+ Fixed in 6.0.0 Release</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#bugsfixedin5.1.0release">Bugs 
+ Fixed in 5.1.0 Release</a></p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><a href="#snmpagent">SNMP 
+ Agent</a> </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><a href="#jmxagent">Multi-Protocol 
+ Agent</a> </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><a href="#tl1agent">TL1 
+ Agent</a> </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><a href="#tools">Tools</a> 
+ </p></li>
+	</ul>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p class=Sub-topic-1><a name=bugsfixedin6.0.0release></a>Bugs fixed in 
+ 6.0.0 Release</p>
+
+<p>&nbsp;</p>
+
+<p>Some of the important bugs fixed after the 5.1.0 release of WebNMS Agent 
+ Toolkit are listed below:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The performance of 
+ Mib Compiler has been improved. The amount of time taken to generate agent 
+ source if target directory is in the remote network drive has been reduced 
+ greatly.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>DateandTime syntax 
+ allows octet string of length 8 and 11 bytes. Thus, the methods dateString() 
+ and dateStringToByteArray() in CommonUtils.java have been modified to 
+ handle both 8 and 11 bytes.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Provision for redirecting 
+ logging has been incorporated.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In SNMP DB Adaptor, 
+ ConnectionManager has been introduced to reuse the database connections.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>While terminating the 
+ SNMP agent, all the threads started by it and other allocated resources 
+ will be cleared perfectly.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=bugsfixedin5.1.0release></a>Bugs Fixed in 
+ 5.1.0 Release</p>
+
+<p>&nbsp;</p>
+
+<p>Some of the bugs that have been fixed after the 5.0 release of WebNMS 
+ Agent Toolkit are listed under different modules : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=snmpagent></a>SNMP Agent </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The instance value 
+ with the Scalar VarBind OID's sent along with the Agent Traps are appended</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The TimeStamp value 
+ in the Traps sent out from the Agent is getting updated </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SNMP Request processing 
+ problem when a Table is defined within a Scalar Group is fixed.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SubAgentPoller 
+ related Threads closure problem is fixed.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Duplicate VarBinds 
+ while forwarding SubAgent Traps were removed</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SNMP Proxy failure, 
+ if the &nbsp;ProxyOID 
+ is the last registered OID in the Master Agent is solved.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Request Processing 
+ issues in Proxy architecture were fixed</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Code generation 
+ Related Issues in MIB Compiler were fixed</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Error handling 
+ in Standalone as well as Proxy Agents is improvised</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Issue with NoAccess 
+ community error handling has been fixed</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SNMP Examples were 
+ improvised.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a NAME=jmxagent></a>Multi-Protocol Agent</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&nbsp;setHostAdress(String 
+ IpAddress) is added in DiscoveryService.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&nbsp;External 
+ Index Handling is done in JMX Snmp Proxy</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&nbsp;Problem 
+ in updating the snmpEnableAuthenTraps variable through protocol Adaptors 
+ other than SNMP &nbsp;&nbsp;<br>
+		Adaptor is resolved.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&nbsp;UserStorageModel 
+ code generation &nbsp;problem 
+ in JMX Compiler is fixed. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&nbsp;Improper 
+ removal of Notification ID in Timer Service is fixed. &nbsp;&nbsp;</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a NAME=tl1agent></a>TL1 Agent</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Problem while performing 
+ a tl1 request without &quot;&lt;&quot; symbol is solved.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>UserRequestHandler 
+ interface is added to extend TL1Request and TL1Response processing.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name=tools></a>Tools</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Code merging problem 
+ when user codes are added above the package declaration of the generated 
+ source is fixed.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Table index and 
+ column conversion based enhancements and issue fixes in MIB Editor is 
+ done.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Alternative workaround 
+ while loading workspace where the project location specific in it doesn't 
+ exists is being fixed. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>KeyListener based 
+ issues occurring with JDK1.4 is fixed.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Problem while loading 
+ a project file from a directory other than default directory is solved. 
+ </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Special characters 
+ encoding done while writing into Framework based XML &nbsp;files. 
+ &nbsp;&nbsp;</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Problem with receiving 
+ String &nbsp;Monitor, 
+ Gauge Monitor and Counter Monitor Notifications by the RMI Client is solved.</p></li>
+	</ul>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../release_notes/j_ki_limitations.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../release_notes/j_package_structure.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

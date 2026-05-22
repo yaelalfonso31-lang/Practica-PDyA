@@ -1,0 +1,179 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="GENERATOR"
+ content="Mozilla/4.75 [en] (X11; U; Linux 2.2.16-22 i686) [Netscape]">
+  <title>Readme for ContextBasedProxy Example</title>
+</head>
+<body vlink="#ff0000" alink="#ff0000" bgcolor="#ffffff" link="#3065ff"
+ text="#000000">
+<center><b><u><font color="#000000"><font size="+1">Context Based
+Dynamic
+Registration</font></font></u></b></center>
+<p><b><u><font color="#000000">Introduction:</font></u></b></p>
+<p><font color="#000000">This application allows subagents to
+dynamically
+register with the master agent. Uses SNMP for the master subagent
+linkage
+(Relaying). Proxies requests to Subagents based on the Community and
+OID with
+which the subagent is registered to the master agent in the
+contextBasedProxyTable
+of AGENT-SNMP-CONFIG MIB.</font></p>
+<p><b><u><font color="#000000">Overview:</font></u></b></p>
+<p>This example is generated with contextBased proxy enabled in the
+MibCompiler-&gt;Project
+-&gt; Settings-&gt;Proxy panel. The SubAgent details are configured in
+the
+contextBasedProxyTable are as shown in the below Table,<br>
+</p>
+<table width="100%" border="1" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td width="20" valign="top">S.No<br>
+      </td>
+      <td valign="top">Oid<br>
+      </td>
+      <td valign="top">ContextName<br>
+      </td>
+      <td valign="top">Host<br>
+      </td>
+      <td valign="top">PortNumber<br>
+      </td>
+      <td valign="top">Version<br>
+      </td>
+      <td valign="top">Community<br>
+      </td>
+      <td valign="top">Timeout<br>
+      </td>
+      <td valign="top">Retries<br>
+      </td>
+      <td valign="top">RowStatus<br>
+      </td>
+    </tr>
+    <tr>
+      <td width="20" valign="top">1<br>
+      </td>
+      <td valign="top"><b>.1.3.6.1.2.1</b><br>
+      </td>
+      <td valign="top"><b>public</b><br>
+      </td>
+      <td valign="top">localhost<br>
+      </td>
+      <td valign="top">8010</td>
+      <td valign="top">2<br>
+      </td>
+      <td valign="top">public<br>
+      </td>
+      <td valign="top">4000<br>
+      </td>
+      <td valign="top">0<br>
+      </td>
+      <td valign="top">1<br>
+      </td>
+    </tr>
+    <tr>
+      <td width="20" valign="top">2<br>
+      </td>
+      <td valign="top"><b>.1.3.6.1.2.1.2</b><br>
+      </td>
+      <td valign="top"><b>auth</b><br>
+      </td>
+      <td valign="top">localhost<br>
+      </td>
+      <td valign="top">8010</td>
+      <td valign="top">2<br>
+      </td>
+      <td valign="top">public<br>
+      </td>
+      <td valign="top">4000</td>
+      <td valign="top">0<br>
+      </td>
+      <td valign="top">1<br>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p><br>
+In this case master agent can be run at any port and the subagent
+should
+be started at 8010. So the query for the OID under <font
+ color="#000000"><b>.1.3.6.1.2.1
+</b>group with <b>public </b>as community will be forwarded to the
+subagent.
+Similarly a V3 Request for the OID commin under <b>.1.3.6.1.2.1.2 </b>(IfTable)
+with
+contextName as <b>auth </b>will be forwarded to the SubAgent.<br>
+<br>
+Similarly we can also add some more entries in the proxytable with
+different
+communities and we can test more subagents. New row can be added either
+from
+the manager or through <b>ProxyTable.xml</b>file available under the<br>
+</font><i><b> </b>&lt;Installation Directory&gt;\WebNMS\JavaAgent\</i><font
+ color="#000000"><i>examples\snmp\proxy\contextbased\agent\bin</i></font><font
+ color="#000000"><i>\conf</i> directory.</font></p>
+<p><b><u><font color="#000000">Source files:</font></u></b></p>
+<p><font color="#000000">1. <b>Master Agent:</b></font></p>
+<p><font color="#000000">MasterAgent.java</font></p>
+<p>* DynamicRegistrationWithCommunity class is instantiated.</p>
+<p>* Created instance is registered with PduRequestHandler.</p>
+<p><font color="#000000">2. <b>SubAgent:</b></font></p>
+<p>Subagent is generated for RFC1213 mib.</p>
+<p><b><u><font color="#000000">Compilation:</font></u></b></p>
+<p><font color="#000000">1. Go to </font><i><b>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</b></i><font color="#000000"><b><i>examples\snmp\proxy\contextbased\agent\bin
+</i></b>directory
+and compile the source using,</font></p>
+<p><font color="#000000">&nbsp;&nbsp;&nbsp; <b>sh compile.sh</b> (for
+Linux
+users) OR</font><br>
+<font color="#000000">&nbsp;&nbsp;&nbsp; <b>compile</b> (for Windows
+Users)</font>
+</p>
+<p><font color="#000000">&nbsp;&nbsp;&nbsp; This will compile the
+MasterAgent
+sources.</font></p>
+<p><b><u><font color="#000000">Starting the Agents:</font></u></b></p>
+<p>1. Start the master agent from <b><i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\proxy\contextbased\agent\bin</i></b>
+directory using,</p>
+<p><font color="#000000">&nbsp;&nbsp;&nbsp; <b>sh run.sh</b> (for
+Linux users)
+OR</font><br>
+<font color="#000000"><b>&nbsp;&nbsp;&nbsp; run</b>(for Windows Users)</font>
+<br>
+&nbsp;</p>
+<p>2. Start the subagent from the <b><i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\proxy\subagent\agent\bin</i></b>
+directory</p>
+<p><font color="#000000"><b>&nbsp;&nbsp;&nbsp; sh run.sh&nbsp;</b><b></b>(for
+Linux
+users) OR</font><br>
+<font color="#000000"><b>&nbsp;&nbsp;&nbsp; run&nbsp;</b></font><font
+ color="#000000"><b></b></font><font color="#000000">(for Windows Users)</font><br>
+&nbsp;</p>
+<p><font color="#000000">Now query the Interfaces group present in the
+RFC1213-MIB
+by giving public as community. The master agent will proxy the request
+to
+localhost, port 8010 if the community is public.</font> <br>
+<br>
+If you query the master agent with a V3 Request and contextname value
+as
+auth for the ItTable vairable, the Request will be proxied to the same
+subagent.<br>
+&nbsp;</p>
+<p><img src="../../../../images/logo_small.jpg" nosave=""
+ alt="AdventNet oval logo" width="234" height="72"><br>
+<font color="#000000">Copyright (c) 2009&nbsp; ZOHO Corp.
+All
+Rights Reserved.</font><br>
+&nbsp;</p>
+<br>
+<br>
+<br>
+</body>
+</html>

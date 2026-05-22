@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- $Id: HttpConnectorSSLConf.xml,v 1.2 2009/08/26 06:15:40 babji Exp $ -->
+	<HttpAdaptor>
+			<store name="keyStore">
+				<property name="Name" value="etc/adventnetkey"/>
+				<property name="Password" value="adventnet"/>
+				<property name="Keypassword" value="adventnet"/>
+				<property name="Type" value="JKS"/>
+				<property name="Provider" value="SunJSSE"/>
+				<property name="ManagerAlgorithm" value="SunX509"/>
+			</store>
+			<property name="clientAuth" value="false"/>
+			<store name="trustStore">
+				<property name="Name" value="etc/cacerts"/>
+				<property name="Password" value="changeit"/>
+				<property name="Type" value="JKS"/>
+				<property name="Provider" value="SunJSSE"/>
+				<property name="ManagerAlgorithm" value="SunX509"/>
+			</store>
+	</HttpAdaptor>

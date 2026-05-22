@@ -1,0 +1,476 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_v2comp</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 19, 2004 6:42:12 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2190>
+<meta name=layout-width content=670>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+p.whs2 {font-weight: bold;}
+table.whs3 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs4 {width: 851px;}
+td.whs5 {width: 851px;}
+col.whs6 {width: 97px;}
+col.whs7 {width: 143px;}
+col.whs8 {width: 242px;}
+col.whs9 {width: 274px;}
+th.whs10 {width: 97px;}
+th.whs11 {width: 143px;}
+th.whs12 {width: 242px;}
+th.whs13 {width: 274px;}
+td.whs14 {width: 97px;}
+p.whs15 {text-align: center;}
+td.whs16 {width: 143px;}
+td.whs17 {width: 242px;}
+td.whs18 {width: 274px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmpagent_ruleengine.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_storagetype.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Making the SNMPv2c Agent Compliant to SNMPv2c Standards");
+addAvenueInfo("Untitled","snmp/j_snmpagent_ruleengine.html","snmp/j_snmp_storagetype.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>18.0 Making the SNMPv2c Agent Compliant to SNMPv2c Standards </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>18.1 <a href="#overview">Overview</a> </p>
+
+<p>18.2 <a href="#enablev2comp">Enabling V2 Compliance</a> </p>
+
+<p>18.3 <a href="#stdssupported">Supported Standards</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>18.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>The SNMPv2c Agent does a lot of processing such as Authentication, Processing 
+ Requests, Sending Notifications, etc., as defined in the standards. You 
+ may encounter errors when doing the above functions. In such a case, the 
+ Management stations require the details of the errors. They might also 
+ need some common (standard) information such as sysName, sysUpTime, sysObjectId, 
+ etc., from the agents in order to define uniform management.</p>
+
+<p>&nbsp;</p>
+
+<p>The above requirements are addressed using RFC 3418 (SNMPv2-MIB). It 
+ has different groups namely :<i>System Group, Set Group, SNMP Group Counters, 
+ sysORTable, and SNMP Notification Group</i>. WebNMS SNMP Agent has implemented 
+ this MIB and provides support for the same. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=enablev2comp></a>18.2 Enabling V2 Compliance</p>
+
+<p>&nbsp;</p>
+
+<p>SNMPv2c Compliance can be enabled, either using MIB Compiler UI options 
+ or using API Calls.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs2">Using MIB Compiler UI</p>
+
+<p>&nbsp;</p>
+
+<p>By default, V2 Compliance is enabled for an SNMPv2c and SNMPv3 Agent. 
+ To disable it, </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs3">
+<col class="whs4">
+
+<tr>
+<td width="851px" class="whs5">
+<p class=Code>Clear the V2 Compliance option in Project -&gt; Settings 
+ menu -&gt; General Panel of MIB Compiler UI. </td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class="whs2">Using API calls</p>
+
+<p>&nbsp;</p>
+
+<p>To implement V2 Compliance through API calls, add the following piece 
+ of code in the main file generated below all the registrations made in 
+ initSnmpExtensionNodes() </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs3">
+<col class="whs4">
+
+<tr>
+<td width="851px" class="whs5">
+<p class=Code>// For Snmp Group counters support (for both v1 and v2) </p>
+<p class=Code-Level-1>AgentSnmpGroup grp = new AgentSnmpGroup(); </p>
+<p class=Code-Level-1>grp.addRegistrationListener(hdlr); </p>
+<p class=Code-Level-1>super.addAuthenticationListener(grp.getAuthenticationListener()); 
+ </p>
+<p class=Code>// SysORTable support for SnmpV2 Compliance </p>
+<p class=Code-Level-1>sysORTable = new com.adventnet.snmp.snmp2.agent.SysORTableRequestHandler((SnmpAgent)this, 
+ &quot;conf&quot;, &quot;SysORTable.xml&quot;, false); </p>
+<p class=Code-Level-1>sysORTable.addRegistrationListener(hdlr); </p>
+<p class=Code>// System Group support for SnmpV2 Compliance </p>
+<p class=Code-Level-1>SystemGroupInstrument instru = new SystemGroupInstrument(); 
+ </p>
+<p class=Code-Level-1>super.addSystemGroupListener(instru); </p>
+<p class=Code>// SnmpSet Group support for SnmpV2 Compliance </p>
+<p class=Code-Level-1>snmpSetGroupListener = new com.adventnet.snmp.snmp2.agent.SnmpSetRequestHandler((SnmpAgent)this); 
+ </p>
+<p class=Code-Level-1>super.addSnmpSetGroupListener(snmpSetGroupListener);</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>This would implement V2 Compliance. Also, include the following lines 
+ between the codes given for Variable Declarations in the Main file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=stdssupported></a>18.3 Supported Standards</p>
+
+<p>&nbsp;</p>
+
+<p>SNMPv2 Compliance supports the following groups along with their implementations. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=snmpgroupcounters></a>18.3.1 SNMP Group Counters 
+ (Compliant to v1 Standards)</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SNMP Group Counters are defined in SNMPv2 MIB 
+ to count the number of packets received in each category such as valid 
+ PDU, invalid PDU, bad authentication, GET, GET-NEXT, SET, etc., of an 
+ SNMP entity. The WebNMS Agent Toolkit has implemented these counters as 
+ per the RFC1213 MIB specification. This implementation is optional. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=sysgroupsupport></a>18.3.2 System Group Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The WebNMS Agent Toolkit provides methods for 
+ instrumenting the System Group of SNMPv2 Mib. This group is a collection 
+ of objects common to all managed systems. The objects that are defined 
+ in this group are as follows: </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysDescr - Description 
+ of the managed node. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysObjectID - Object 
+ Identifier of the node. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysUpTime - Time 
+ (in hundredth of a second) since the network management portion of the 
+ system was reinitialized. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysContact - Contact 
+ person for the managed node. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysName - Name 
+ of the managed node. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysLocation - Physical 
+ location of the node. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysServices - Value 
+ that indicates the set of services offered by this node. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysORLastChange 
+ - The value of sysUpTime at the time of the most recent change in state 
+ or value of any instance of sysORID. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Implementing a Listener To Read Your System 
+ Values </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The SystemGroupListener class in com.adventnet.snmp.snmp2.agent 
+ package acts as an interface for the SystemGroup. You can implement this 
+ class to read the original values from your managed object. For example, 
+ you can have your own implementation of SystemGroupListener and add the 
+ registration code in the Main file, below all the registrations made in 
+ initSnmpExtensionNodes(), </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs3">
+	<col class="whs4">
+	
+	<tr>
+	<td width="851px" class="whs5">
+	<p class=Code>SystemGroupListener impl = new MySystemGroupImpl(); </p>
+	<p class=Code>super.addSystemGroupListener(impl); </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-2><a name=snmpset></a>18.3.3 SNMP SET Group Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The WebNMS Agent Toolkit provides methods for 
+ instrumenting the SnmpSet Group of the SNMPV2 MIB. The objects defined 
+ in this group provide a locking mechanism for the Managers for providing 
+ SNMP SET requests. The object defined in this group is snmpSetSerialNo. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=sysortable></a>18.3.4 sysORTable</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The sysORTable defined in SNMPv2 Mib has the 
+ following columns defined in it : </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysORIndex - the 
+ index column. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysORID - the OID 
+ of the Mib Module supported by the Agent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysORDescr - the 
+ Description of the Mib Module. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>sysORUpTime - the 
+ sysUpTime when the row was last instantiated. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">18.3.4.1 Storing the Table Data </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The sysORTable information gets stored in a 
+ data file called the <span style="font-weight: bold;"><B>SysORTable.xml.</B></span> 
+ This file gets created under the conf folder in <span style="font-style: italic;"><I>&lt;Agent 
+ Toolkit Home&gt;/snmpprojects/projectname/agent/bin</I></span> directory. 
+ The Agent is started by reading this text file that contains the default 
+ entry as : </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs3">
+	<col class="whs6">
+	<col class="whs7">
+	<col class="whs8">
+	<col class="whs9">
+	
+	<tr>
+	<th width="97px" class="whs10">Index</th>
+	<th colspan="1" rowspan="1" width="143px" class="whs11">
+	<p>OID of Mib Module</th>
+	<th width="242px" class="whs12">
+	<p>Description of Mib Module</th>
+	<th width="274px" class="whs13">
+	<p>sysORUpTime</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="97px" class="whs14">
+	<p align="center" class="whs15">1</td>
+	<td colspan="1" rowspan="1" width="143px" class="whs16">
+	<p align="center" class="whs15">.1.3.6.1.6.3.1</td>
+	<td colspan="1" rowspan="1" width="242px" class="whs17">
+	<p align="center" class="whs15">The Mib Module for SnmpV2 entities.</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs18">
+	<p align="center" class="whs15">agent uptime</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmpagent_ruleengine.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_storagetype.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

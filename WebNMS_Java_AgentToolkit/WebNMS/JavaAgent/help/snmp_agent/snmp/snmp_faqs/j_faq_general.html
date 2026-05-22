@@ -1,0 +1,587 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>general</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=windows-1252">
+  <meta name="Author" content="agent-support">
+  <meta name="date" content="05 24, 2004 9:13:28 PM">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="4708">
+  <meta name="layout-width" content="622">
+<!--(Links)=========================================================-->
+  <link rel="stylesheet" href="../../adventnet1_ns.css">
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+  </script><!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style>
+  <style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+p.whs2 {text-align: right; font-weight: bold;}
+hr.whs3 {color: #000000; float: aligncenter;}
+table.whs4 {border-spacing: 0px; border-spacing: 0px;}
+col.whs5 {width: 851px;}
+td.whs6 {width: 851px;}
+p.whs7 {font-weight: bold;}
+p.whs8 {font-weight: normal;}
+-->
+  </style>
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+  </script>
+  <style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+  </style>
+  <script type="text/javascript" language="javascript1.2"
+ src="../../whmsg.js"></script>
+  <script type="text/javascript" language="javascript"
+ src="../../whver.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../../whproxy.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../../whutils.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../../whtopic.js"></script><!--(Body)==========================================================-->
+</head>
+<body>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("FAQ\nGeneral");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><a name="questions1"></a>General FAQs</h1>
+<ol>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl1">What is a MIB?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl2">What are the SNMP versions
+supported by the &nbsp;Agent?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl3">When processing a Set request,
+does the WebNMS SNMP Agent support the atomicity requirement?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl4">Can you tell me how/where we
+can register to get our own enterprise number?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl5">How is the selection of SNMP
+V2 Compliance/SNMP V3 Compliance related to Version V1/V2/V3 option in
+Project -&gt; Settings menu of MIB Compiler UI?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl6">If we choose to use the WebNMS
+Agent Development Kit (Java) to develop our network management system,
+what other language bindings are available to us? Do you support
+interfaces to C/C++?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl7">What are variable bindings?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl8">Say that ifTable has as its
+indexes ifTableType and ifTableSubType. Lets assume that for a
+particular row, those values are "11245" and "4543", respectively.
+Would you do a GET like: .ifTable.ifEntry.ifColumnIWant.11245.4543?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl9">What do I need if I want to
+install a minimal version of the agent toolkit with only the MIB
+browser?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl10">Can an Agent have multiple
+clients (e.g. EMS + direct SNMP monitoring access)?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl11">Can you, please, tell me if
+your SnmpTimeticks class can successfully convert a long value? I'm
+having issues with it.</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl12">I know there are some fields
+inside the getResponse packet like "error Messages" that are SNMP
+standard (for example "bad value" etc..). Can I insert through your
+Snmp API my own message inside this field? For example, the SNMP agent
+should return the Snmp Get Response with the error field named as
+"Frequency SET operation Failed !"</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl13">How can I compile the agent
+in JBuilder 6.0?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl14">Is WebNMS support Solaris as
+development plat form?</a> </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl15">Can we know the method to
+create the *.class files without the toolkit GUI. As far as we know the
+toolkit uses the javac-compiler. Can you give us some information about
+the environment the toolkit uses??</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl16">What are Maximum Repetitions
+and Non-Repeaters? Where do I have to specify these values.?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#genl17">Is it possible to generate
+code for Multiple MIBs? If so, how?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#new_jsdk">I've upgraded to the latest
+release of the java SDK. I uninstalled the previous version and how do
+i run the Agent Toolkit with the new version of java?</a></p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><a href="#system_group">While trying to perform
+an SNMP GET for the "sysUptime" parameter of RFC-1213 of the SNMP
+Agent, it doesn't get updated. Why?</a></p>
+  </li>
+</ol>
+<!--(HR)============================================================-->
+<hr class="whs1" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl1"></a>1. What is a MIB?</b>
+</p>
+<p>&nbsp;</p>
+<p>A MIB (Management Information Base) is defined as a structured
+collection of data variables called objects. Each object represents
+some resource to be managed. Each system in a network maintains a MIB
+that reflects the status of the managed resources. </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl2"></a>2. What are the
+SNMP versions supported by the&nbsp; Agent?</b> </p>
+<p>&nbsp;</p>
+<p>The&nbsp;Agent supports SNMPv1, v2c and v3 versions.&nbsp; </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><a name="genl3"></a>3. When processing
+a Set request, does the WebNMS SNMP Agent support the atomicity
+requirement?</b> </p>
+<p>&nbsp;</p>
+<p>The WebNMS SNMP Agent supports the atomicity requirements for
+processing a Set request with multiple varbinds. </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><a name="genl4"></a>4. Can you tell me
+how/where we can register to get our own enterprise number?</b> </p>
+<p>&nbsp;</p>
+<p>You have to register with the Internet Assigned Numbers Authority(
+IANA), to get your own unique enterprise number. Here is the contact
+info for IANA: </p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">Internet Assigned Numbers Authority <br>
+4676 Admiralty Way, Suite 330<br>
+Marina del Rey, CA 90292<br>
+USA<br>
++1-310-823-9358 x20 (voice/mail)<br>
++1-310-823-8649 (facsimile)<br>
+iana@iana.org</p>
+<p>You can also look into http://www.iana.org/ and click on Protocol
+Numbers and Assignment Services link. In that click on E and click on
+Enterprise Numbers link for seeing the Enterprise Numbers listing or
+click on Online<br>
+Application for a Private Enterprise Number for registering. <a
+ href="http://www.iana.org/numbers.html">http://www.iana.org/numbers.html</a>
+</p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><a name="genl5"></a>5. How is the
+selection of SNMP V2 Compliance/SNMP V3 Compliance related to Version
+V1/V2/V3 option in Project -&gt; Settings menu of MIB Compiler UI?</b> </p>
+<p>&nbsp;</p>
+<p>The "Version" in Project -&gt; Settings menu of MIB Compiler UI
+allows you to create an agent of your choice. v1, v2c and v3 are the
+standard versions of SNMP. By default, the&nbsp; v3 option is checked
+and the Agent is generated as a SNMPv3 agent. You can also create a
+SNMPv2c agent or a SNMPv1 agent. </p>
+<p>&nbsp;</p>
+<p>On the other hand, any agent created as a v2c agent is by default V2
+compliant. Meaning the standard RFC 1907 specifies some compliances to
+be implemented if an Agent claims as an SNMP V2 Agent. The Agent will
+be compliant to the following items : </p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">SNMP Group Counters<br>
+System Group<br>
+SNMP Notification Group<br>
+sysORTable </p>
+<p>&nbsp;</p>
+<p>However if the option is unchecked the necessary codes for the SNMP
+V2 compliance won't be generated. This holds good for SNMP V3
+compliance also. But the RFC's implemented for v3 are different. Please
+refer <a href="../j_snmp_v2comp.html">SNMP v2 compliance</a> and <a
+ href="../j_snmp_v3.html#makev3tosnmpstd">SNMP V3 compliance</a>
+section for detailed&nbsp; information. And with regard to Compliance,
+the agent can be v3 compliant only when the agent is of versionv3. </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl6"></a>6.&nbsp; If we
+choose to use the WebNMS Agent Development Kit (Java) to&nbsp; develop
+our network management system, what other language bindings are
+available to us?&nbsp; Do you support interfaces to C/C++?</b> </p>
+<p>&nbsp;</p>
+<p>Using JNI , you can interact with C, C++. You can also refer to the
+Window-System-Example bundled in examples directory section for
+detailed explanation on this.</p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl7"></a>7. What are
+variable bindings?</b> </p>
+<p>&nbsp;</p>
+<p>The Variable Bindings (or varbinds for short) are the actual data
+that is transported back and forth inside SNMP messages. This data is
+stored in the varbinds list of each message. </p>
+<p>&nbsp;</p>
+<p>They are so named because they bind an OID name with a value. The
+OID is that of a single managed object defined in a MIB. The value may
+be any of the ASN.1 scalar data types or the NULL value if the value
+field is not used. The size of each binding and the number of bindings
+that may be included in any PDU is variable. </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl8"></a>8. Say that
+ifTable has as its indexes ifTableType and ifTableSubType. Lets assume
+that for a particular row, those values are "11245" and "4543",
+respectively. Would you do a GET like:&nbsp;
+.ifTable.ifEntry.ifColumnIWant.11245.4543?</b> </p>
+<p>&nbsp;</p>
+<p>Yes. The GET operation should be done in the manner you have
+mentioned. To GET a particular column in a particular row you will have
+to specify all the index values in the same order. </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl9"></a>9. What do I need
+if I want to install a minimal version of the agent toolkit with only
+the MIB browser?</b> </p>
+<p>&nbsp;</p>
+<p>You can download the SNMP Utilities product from our website. This
+has&nbsp; the MIB Browser and Trap Browser applications only.</p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl10"></a>10. Can an Agent
+have multiple clients (e.g. EMS + direct SNMP monitoring access)?</b> </p>
+<p>&nbsp;</p>
+<p>Yes, any number of Manager can access the Agents. There is no
+restriction as to how many managers can access an agent. </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl11"></a>11. Can you,
+please, tell me if your SnmpTimeticks class can successfully&nbsp;
+convert&nbsp; a long value? I'm having issues with it.</b> </p>
+<p>&nbsp;</p>
+<p>Here I am explaining SnmpTimeTicks behavior. </p>
+<p>&nbsp;</p>
+<p>For example if you create a SnmpTimeticks object for the&nbsp; long
+value 100 then the corresponding timetick value will be (using
+toString() method) </p>
+<p>&nbsp;</p>
+<p>0 Hours, 0 minutes, 1 seconds </p>
+<p>&nbsp;</p>
+<p>For 6000 </p>
+<p>&nbsp;</p>
+<p>0 Hours, 1 minutes, 0 seconds </p>
+<p>&nbsp;</p>
+<p>For 6100 <br>
+0 Hours, 1 minutes, 1 seconds </p>
+<p>&nbsp;</p>
+<p>i.e. . A timeticks value has the unit of hundredth of a second </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl12"></a>12. I know there
+are some fields inside the getResponse packet like "error Messages"
+that are SNMP standard (for example "bad value" etc..). Can I insert
+through your Snmp API my own message inside this field? For example,
+the SNMP agent should return the Snmp Get Response with the error field
+named as "Frequency SET operation Failed !"</b> </p>
+<p>&nbsp;</p>
+<p>You can send your own ErrorStatus value (but not "error message")
+from the agent but the standard manager application would not know any
+thing about your own error status value in the response PDU. So you
+have to map the response PDU errstat to your own Error&nbsp; Message on
+the manager application. For Example in the generated
+xxxInstrument.java file&nbsp; import the new package as </p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table x-use-null-cells="" class="whs4" border="1" bordercolor="#000000"
+ cellspacing="0">
+  <col class="whs5">
+  <tbody>
+    <tr>
+      <td class="whs6" width="851">
+      <p class="Code">import com.adventnet.snmp.snmp2.agent.*;<br>
+and in the set Methods should throw AgentSnmpException instead of
+AgentException. The below is the code snippet for set Method </p>
+      <p class="Code">public void setxxxMethod(String value) throws
+AgentSnmpException{ </p>
+      <p class="Code">if(value.equals("frequency")) </p>
+      <p class="Code-Level-1">throw new
+AgentSnmpException("",(byte)50); </p>
+      <p class="Code">} </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl13"></a>13. How can I
+compile the agent in JBuilder 6.0?</b> </p>
+<p>&nbsp;</p>
+<p>Please refer our <a href="../j_snmp_jbuilder_6.0.html">Help
+documentation</a> for the same. </p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><a name="genl14"></a>14</b>. </p>
+<ol>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Is &nbsp;WebNMS
+support Solaris as development plat form? </b>- Yes</p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Is &nbsp;WebNMS
+supports GCC 2.95.2. on Solaris? </b>-Yes</p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Is &nbsp;WebNMS
+support psos 2.5.0 and dcc rel 4.2 for target agent running? - </b>Yes.
+Some of our customers are using it. </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Is WebNMS
+supports Real time Linux as target platform? </b>- Yes </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Is WebNMS
+supports subagent development? </b>- Yes. Both Master agent and
+subagent can be developed using WebNMS Agent Toolkit. </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Can I add
+sub-agent to Master Agent at run time with out bring other agents down?
+-</b> <br>
+Yes. The Master Agent acts as an extensible agent and can include any
+number of subagents during runtime. The Master Agent maintains a Proxy
+Table for this purpose and adding Subagent entries to this table is
+very simple. It is similar to adding a row to any SNMP Table.
+Additionally we provide support for configuring subagent entries in the
+Master Agent based on OID, Context and Instance. </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">What is the
+protocol between Master Agent and sub agent?</b> - SNMP </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Is WebNMS support
+C++ development? - </b>Yes, our source code can be compiled with G++
+compiler. </p>
+  </li>
+</ol>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl15"></a>15. Can we know
+the method to create the *.class files without the toolkit GUI. As far
+as we know the toolkit uses the javac-compiler. Can you give us some
+information about the environment the toolkit uses??</b> </p>
+<p>&nbsp;</p>
+<p>You can make use of the setenv.bat/sh file that is available in
+the&nbsp;<span style="font-style: italic;"><i>AdventNet</i></span>\JavaAgent\bin
+directory. This will set all the environment that you require for&nbsp;
+compiling the *.java files that has been generated. Kindly do follow
+the following steps to convert the *.java files to&nbsp; *.class files
+with out using the GUI, </p>
+<ol>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered">Go to&nbsp; <span
+ style="font-style: italic; font-weight: bold;">WebNMS\</span><span
+ style="font-weight: bold;"></span><b><i>JavaAgent\bin</i></b>&nbsp; in
+a Command Prompt. </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered">Execute the setenv.bat/sh file by setting a
+valid Java path. This will&nbsp; set to the required environment under
+the <span style="font-style: italic; font-weight: bold;">WebNMS</span><span
+ style="font-weight: bold;"><b><b><i>\</i></b></b></span><b><i>JavaAgent</i></b>
+directory. </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered">Change Directory to <b>"<span
+ style="font-style: italic; font-weight: bold;">WebNMS</span></b><span
+ style="font-weight: bold;"><b><b>\</b></b></span><b>JavaAgent" </b>using
+the command "cd .." </p>
+  </li>
+  <li class="kadov-p-CNumbered">
+    <p class="Numbered">Use javac -d &lt;output dir&gt; &lt;source
+dir&gt;\*.java&nbsp; This will put the *.class files under the output
+dir that you have mentioned in the command. </p>
+  </li>
+</ol>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl16"></a>16. What are
+Maximum Repetitions and Non-Repeaters? Where do I have to specify these
+values?</b></p>
+<p>&nbsp;</p>
+<p>Maximum Repetitions and Non-Repeaters value need to be specified in
+the MIB Browser settings while sending a v2c GET Bulk request. By
+default it will be 0 and 50 respectively. If these values are not set
+properly errors might be thrown when a request is sent.</p>
+<p>&nbsp;</p>
+<p>As per RFC 1905 : The values of the non-repeaters and
+max-repetitions fields in the request specify the processing requested.
+One variable binding in the Response-PDU is requested for the first N
+variable bindings in the request and M variable bindings are requested
+for each of the R remaining variable bindings in the request.
+Consequently, the total number of requested variable bindings
+communicated by the request is given by N + (M * R),&nbsp;</p>
+<p>&nbsp;</p>
+<p>where N is the minimum of: a) the value of the non-repeaters field
+in the request, and b) the number of variable bindings in the request.</p>
+<p>&nbsp;</p>
+<p>M is the value of the max-repetitions field in the request; and</p>
+<p>&nbsp;</p>
+<p>R is the maximum of: a) number of variable bindings in the request -
+N, and b) zero.</p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs3" align="center" color="#000000">
+<p><b style="font-weight: bold;"><a name="genl17"></a>17. Is it
+possible to generate code for Multiple MIBs? If so, how?</b></p>
+&nbsp;
+<p>Yes, you can generate code for Multiple MIBs.&nbsp; All that you
+have to do is load both the MIBs, right click on it and <b>Add to List</b>.&nbsp;
+This<b> </b>gets loaded in the <b>Selected Nodes</b> Panel of <b>MIB
+View</b> tab.&nbsp; When you click on Generate Stubs icon or menu item,
+two options namely : Generate Code for <b>Selected MIB or Selected
+Nodes</b> are shown. You can choose Selected nodes which will generate
+code for Multiple MIBs as we have selected both the mibs already.</p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs1" align="center" color="#000000">
+<p class="whs7"><a name="new_jsdk"></a>18. I've upgraded to the latest
+release of the java SDK. I uninstalled the previous version and how do
+i run the Agent Toolkit with the new version of java?</p>
+<p class="whs7">&nbsp;</p>
+<p class="whs8">Set the JAVA_HOME for the new JDK version in
+setenv.bat/setenv.sh which is available at <span
+ style="font-weight: bold; font-style: italic;"><i><b>&lt;</b></i></span><span
+ style="font-style: italic; font-weight: bold;">WebNMS</span><span
+ style="font-weight: bold; font-style: italic;"><i><b>/Javaagent&gt;/bin</b></i></span>
+directory. This file is used to store information about the
+environmental variables, which are used in WebNMS Agent Toolkit product
+to execute the tools.</p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<!--(HR)============================================================-->
+<hr class="whs1" align="center" color="#000000">
+<p class="whs7"><a name="system_group"></a>19. While trying to perform
+an SNMP Operations on the System Group Parameters of RFC-1213 of the
+SNMP Agent, it doesn't get updated. Why?</p>
+<p class="whs7">&nbsp;</p>
+<p class="whs8">The System Group Counters are implemented as per the
+RFC1213 MIB specification. While generating the source using MIB
+Compiler, please go to the Settings (under Project Menu) window and
+de-select the "V2 Compliance" &nbsp;available in "General" panel and
+then generate the agent. Now when the agent generated by
+Agent-Toolkit-Java Edition is queried, it responds with the
+&nbsp;updated information.</p>
+<p class="whs2" align="right"><a href="#questions1">Questions</a></p>
+<p class="whs2" align="right">&nbsp;</p>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br>
+<hr size="1" width="100%"> <font color="#666666" face="arial,helvetica"
+ size="-1"> Copyright © 2009, <a href="http://www.zohocorp.com"
+ target="_blank">ZOHO Corp.</a> All Rights Reserved.</font>
+</body>
+</html>

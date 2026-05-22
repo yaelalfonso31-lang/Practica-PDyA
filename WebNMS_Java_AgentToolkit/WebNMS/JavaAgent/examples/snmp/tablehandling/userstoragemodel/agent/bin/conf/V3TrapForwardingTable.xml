@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: V3TrapForwardingTable.xml,v 1.3 2009/08/26 04:29:15 babji Exp $ -->
+<Table>
+    <row>
+        <column name="v3ManagerHostType"  value="1" ></column>
+        <column name="v3ManagerHost"  value="127.0.0.1" ></column>
+        <column name="v3ManagerPort"  value="8003" ></column>
+        <column name="v3ManagerVersion"  value="3" ></column>
+        <column name="v3ManagerCommunity"  value="public" ></column>
+        <column name="v3ManagerUserName"  value="noAuthUser" ></column>
+        <column name="v3ManagerUserSecModel"  value="3" ></column>
+        <column name="v3SecurityLevel"  value="0" ></column>
+        <column name="v3ManagerUserContextName"  value="noAuth" ></column>
+        <column name="v3ManagerTimeOut"  value="5000" ></column>
+        <column name="v3ManagerRetries"  value="0" ></column>
+        <column name="v3RowStatus"  value="1" ></column>
+    </row>
+</Table>

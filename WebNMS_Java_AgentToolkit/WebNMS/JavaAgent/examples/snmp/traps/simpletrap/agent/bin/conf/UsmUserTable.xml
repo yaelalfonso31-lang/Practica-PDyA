@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: UsmUserTable.xml,v 1.2 2009/08/26 04:29:17 babji Exp $ -->
+<Table>
+    <row>
+        <column name="usmUserSecurityName"  value="privUser" ></column>
+        <column name="usmUserSecurityLevel"  value="3" ></column>
+        <column name="usmUserCloneFrom"  value=".0.0" ></column>
+        <column name="usmUserAuthProtocol"  value="MD5_AUTH" ></column>
+        <column name="usmUserPrivProtocol"  value="CBC_DES" ></column>
+        <column name="usmUserPublic"  value="757365725075626c6963" ></column>
+        <column name="usmUserAuthPassword"  value="7a78817495778578" ></column>
+        <column name="usmUserPrivPassword"  value="7a78817495778578" ></column>
+        <column name="usmUserStorageType"  value="3" ></column>
+        <column name="usmUserStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="usmUserSecurityName"  value="authUser" ></column>
+        <column name="usmUserSecurityLevel"  value="1" ></column>
+        <column name="usmUserCloneFrom"  value=".0.0" ></column>
+        <column name="usmUserAuthProtocol"  value="MD5_AUTH" ></column>
+        <column name="usmUserPrivProtocol"  value="NO_PRIV" ></column>
+        <column name="usmUserPublic"  value="757365725075626c6963" ></column>
+        <column name="usmUserAuthPassword"  value="8975768295778578" ></column>
+        <column name="usmUserPrivPassword"  value="ca" ></column>
+        <column name="usmUserStorageType"  value="3" ></column>
+        <column name="usmUserStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="usmUserSecurityName"  value="noAuthUser" ></column>
+        <column name="usmUserSecurityLevel"  value="0" ></column>
+        <column name="usmUserCloneFrom"  value=".0.0" ></column>
+        <column name="usmUserAuthProtocol"  value="NO_AUTH" ></column>
+        <column name="usmUserPrivProtocol"  value="NO_PRIV" ></column>
+        <column name="usmUserPublic"  value="757365725075626c6963" ></column>
+        <column name="usmUserAuthPassword"  value="c8" ></column>
+        <column name="usmUserPrivPassword"  value="c8" ></column>
+        <column name="usmUserStorageType"  value="3" ></column>
+        <column name="usmUserStatus"  value="1" ></column>
+    </row>
+</Table>

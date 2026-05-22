@@ -1,0 +1,867 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>j_jmx_migration_guide</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="Author" content="Karen Emma Mercy">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="3794">
+  <meta name="layout-width" content="658">
+  <meta name="date" content="10 25, 2004 9:00:42 PM">
+<!--(Links)=========================================================-->
+  <link rel="stylesheet" href="../adventnet1_ns.css">
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+  </script>
+  <style type="text/css">
+<!--
+p.whs1 {font-weight: bold;}
+table.whs2 {border-spacing: 0px;}
+col.whs3 {width: 274px;}
+th.whs4 {width: 274px;}
+table.whs5 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs6 {width: 343px;}
+tr.whs7 {height: 15px;}
+th.whs8 {width: 343px;}
+tr.whs9 {height: 21px;}
+col.whs10 {width: 279px;}
+col.whs11 {width: 406px;}
+th.whs12 {width: 279px;}
+th.whs13 {width: 406px;}
+p.whs14 {font-family: Arial, Helvetica;}
+p.whs15 {font-size: 12pt; font-weight: bold;}
+p.whs16 {font-size: 10pt; font-weight: normal;}
+-->
+  </style>
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+  </script>
+  <style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+  </style>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whmsg.js"></script>
+  <script type="text/javascript" language="javascript" src="../whver.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whproxy.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whutils.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whtopic.js"></script><!--(Body)==========================================================-->
+</head>
+<body>
+<table class="navigator" border="0" width="100%">
+  <tbody>
+    <tr>
+      <td class="navigator" align="right"> <a
+ href="http://www.webnms.com" target="_blank"><img src="../nav_home.jpg"
+ border="0"></a><a href="../jmx/docs/j_jmxtutor_index.html"><img
+ src="../nav_prev.jpg" border="0"></a> </td>
+    </tr>
+  </tbody>
+</table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Migration Guide");
+addAvenueInfo("Untitled","jmx/docs/j_jmxtutor_index.html","");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>26.0 Migration Guide for Multi-Protocol Agent</h1>
+<p>&nbsp;</p>
+<p>This section will be helpful for users who are using Multi-Protocol
+agents in the earlier versions of Agent Toolkit Java Edition and now
+wish to migrate to the latest release of the Toolkit. The document
+explains how to migrate between 4.2 to 5.1.0 and 5.1.0 to 6.0.0 release<br>
+</p>
+<p><br>
+</p>
+<br>
+<p><big><span style="font-weight: bold;">26.2 Migrating to Agent
+Toolkit 6.0.0<br>
+</span></big><span style="font-weight: bold;"><br>
+</span>The following change needs to be made while migrating from 5.1.0
+to 6.0.0</p>
+<p>&nbsp;</p>
+<p class="whs1">Modify the package structure:</p>
+<p>&nbsp;</p>
+<p>The package structure has been modified for certain imports. The
+following table depicts the changes in package structure in 6.0.0
+compared to 5.1.0:</p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table x-use-null-cells="" class="whs2" border="1" bordercolor="#000000"
+ cellspacing="0">
+  <col class="whs3"> <col class="whs3"><tbody>
+    <tr>
+      <th class="whs4">Package Structure in 5.1.0</th>
+      <th class="whs4">Package Structure in 6.0.0</th>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.agent.utilities.common.*</p>
+      </td>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.utilities.common.*</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.agent.utilities.xml.XMLIntender</p>
+      </td>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.utilities.xml.indenter.XMLIntender</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.agent.logging</p>
+      </td>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.utilities.logging</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.agent.framework.xml</p>
+      </td>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.utilities.xml.sax</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.agent.utilities.xml</p>
+      </td>
+      <td colspan="1" rowspan="1" width="274">
+      <p>com.adventnet.utilities.xml.dom</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p>Before generating the agent, you need to ensure that the latest
+package structure is followed.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1">26.3 Migrating to Agent Toolkit 5.1.0</p>
+&nbsp;
+<p>The step by step procedure for migrating to release 5.1.0 is given
+below: </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">For easy migration, create a New Project with
+the JMX Compiler in 5.1.0 release product.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">The source files for the new project will be
+generated under <b><i>&lt;Agent Toolkit
+Home&gt;/jmxprojects/projectname/agent/src/ </i></b>directory.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Remove all the generated files under this
+directory.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Move the source files of the agent developed
+using the previous release product and place them in the <b><i>&lt;A</i></b><b><i>gent
+Toolkit Home</i></b><b><i>&gt;/jmxprojects/projectname/agent/src/ </i></b>directory
+of the new project created using the latest release product.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Change the import statement as specified in
+"Package Structure Modified" section.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Modify the xml Location for all MBeans in the
+initialize( ) method of the agent main file.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">If HtmlAdaptor is enabled,</p>
+  </li>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">Modify the location of HtmlNotif.ser
+file using htmladaptor.setLogFile() in the agent main file.</p>
+    </li>
+  </ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Then compile the Agent.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">This will make your Agent work in 5.1.0
+release.</p>
+  </li>
+</ul>
+<p class="Sub-topic-1">26.4 Package Structure Modified</p>
+<p>&nbsp; </p>
+<p>The Package structure for certain imports have been modified and
+before generation the older import statements have to be commented and
+new import statements have to be added in the source files generated in
+the previous version product. Package structure have been changed for
+the following import : </p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table x-use-null-cells="" class="whs5" border="1" bordercolor="#000000">
+  <col class="whs6"> <col class="whs6"><tbody>
+    <tr class="whs7">
+      <th class="whs8"><b style="font-weight: bold;">Import statement
+to be Commented</b></th>
+      <th class="whs8">
+      <p><b style="font-weight: bold;">Import statement to be Included</b></p>
+      </th>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.common.agent.*;</b></span></td>
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import
+com.adventnet.agent.utilities.common.*</b></span></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.ssiparser.*;</b></span></td>
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.html.dynamic.*;</b></span></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.utils.xml.*;</b></span></td>
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import
+com.adventnet.agent.utilities.xml.*;</b></span></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.clients.common.*;</b></span></td>
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.adaptors.clients.*;</b></span></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.clients.rmi</b></span></td>
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.adaptors.clients.rmi</b></span></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.clients.corba</b></span></td>
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import
+com.adventnet.adaptors.clients.corba</b></span></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import com.adventnet.clients.http</b></span></td>
+      <td colspan="1" rowspan="1" width="343"><span
+ style="font-weight: bold;"><b>import
+com.adventnet.adaptors.clients.http</b></span></td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp; </p>
+<p class="Sub-topic-1">26.5 Jars Replaced</p>
+&nbsp;
+<p>For easy migration, the latest jars have to be used instead of the
+existing jars. These jars are available in <b><i>&lt;A</i></b><b><i>gent
+Toolkit Home</i></b><b><i>&gt;/jars </i></b>directory of 5.1.0
+release. The jars that have been changed: </p>
+<p>&nbsp;</p>
+<p>xmojo.jar has been replaced with </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">xmojo.jar</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">AdventNetJmxAgent.jar and</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">AdventNetAgentRuntimeUtilities.jar</p>
+  </li>
+</ul>
+<p class="Sub-topic-1">26.6 Adaptor Framework Changes</p>
+<p>&nbsp; </p>
+<p>One of the major features of this release is the enhancement of
+Adaptor and Client Framework. The existing Adaptor Framework has been
+completely revamped. The major changes are documented in this section
+to enable you to switch over to the new Framework easily. The following
+classes and interfaces have been renamed: </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Adaptor Classes</p>
+  </li>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">Interface <b><i>ServiceInfo</i></b>
+has been renamed as Interface <b><i>Adaptor</i></b>.</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">Class <b><i>SimpleAdaptor </i></b>has
+been renamed as Class <b><i>AbstractAdaptor</i></b>.</p>
+    </li>
+  </ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted" style="font-weight: normal;"><b
+ style="font-weight: normal;">Client Classes</b></p>
+  </li>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet"><b style="font-weight: bold;">Class&nbsp;<i>
+SimpleClient&nbsp;</i> has been renamed as Class&nbsp;<i> AbstractClient</i></b><b>.</b></p>
+    </li>
+  </ul>
+</ul>
+<p class="Sub-topic-1"><b style="font-weight: bold;">26.7 Changes made
+to ServiceInfo interface :</b></p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table x-use-null-cells="" class="whs5" border="1" bordercolor="#000000">
+  <col class="whs6"> <col class="whs6"><tbody>
+    <tr class="whs7">
+      <th class="whs8"><b style="font-weight: bold;">Interface
+ServiceInfo</b> </th>
+      <th class="whs8">
+      <p><b style="font-weight: bold;">Interface Adaptor</b> </p>
+      </th>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>isActive</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p>isActive</p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>stopService</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p>stopService <b>throws IllegalStateException</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>startService</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p>startService <b>throws llegalStateException,Exception</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>getAdaptorVersion</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p>getAdaptorVersion</p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>getProtocol</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p>getProtocol</p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">getHost</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">getPort</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">getS</b><b>tate</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">getStateInString</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">setPort(int) throws
+IllegalStateException</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">isSecure()</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">getAdaptorObjectName()</b> <b><i><br>
+Note:</i></b> This function was previously associated with the client.</p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">enableAuthentication(boolean)throws
+UnsupportedOperationException</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="343">
+      <p><b style="font-weight: bold;">enableAuthorisation(boolean)
+throws UnsupportedOperationException</b></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p class="Sub-topic-1">26.8 Changes made to SimpleAdaptor class :</p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table x-use-null-cells="" class="whs5" border="1" bordercolor="#000000">
+  <col class="whs10"> <col class="whs11"><tbody>
+    <tr class="whs7">
+      <th class="whs12"><b style="font-weight: bold;">SimpleAdaptor&nbsp;
+implements ServiceInfo</b> </th>
+      <th class="whs13">
+      <p><b style="font-weight: bold;">AbstractAdaptor extends
+Thread&nbsp; implements
+Adaptor,MBeanRegistration,NotificationBroadcaster,Serializable</b> </p>
+      </th>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">public isActive</td>
+      <td colspan="1" rowspan="1" width="406">public isActive</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">public stopService</td>
+      <td colspan="1" rowspan="1" width="406">public synchronized&nbsp;
+stopService() <b>throws IllegalStateException</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">public startService</td>
+      <td colspan="1" rowspan="1" width="406">public synchronized&nbsp;
+startService() <b>throws IllegalStateException</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public getHost</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public getPort</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public abstract getProtocol *</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public getState</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public getStateinString</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406">
+      <p class="whs14"><b style="font-weight: bold;">public setPort
+throws IllegalStateException</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">
+      <p class="whs14">&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="406">
+      <p class="whs14"><b style="font-weight: bold;"><i
+ style="font-style: italic;">public isSecure</i></b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">
+      <p class="whs14">&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="406">
+      <p class="whs14"><b style="font-weight: bold;">public abstract
+enableAuthentication *</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public abstract enableAuthorisation *</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">
+      <p>&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public getAdaptorVersion</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406">
+      <p class="whs14"><b style="font-weight: bold;">public abstract
+getAdaptorObjectName *</b></p>
+      </td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public addNotificationListener</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">
+      <p class="whs14">&nbsp;</p>
+      </td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public removeNotificationListenet</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">public getNotificationInfo</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;"><i style="font-style: italic;">public
+preRegister</i></b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;"><i style="font-style: italic;">public
+postRegister</i></b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;"><i style="font-style: italic;">public
+preDeregister</i></b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;"><i style="font-style: italic;">public
+postDeregister</i></b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">protected abstract instantiateAdaptor()
+throws instantiationException *</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">protected abstract bind() *</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">protected abstract unbind() *</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">protected abstract processClientRequests *</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="279">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="406"><b
+ style="font-weight: bold;">protected abstract destroyAdaptor *</b></td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p>* These methods need to be implemented by the adaptors.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1">26.9 Changes made to ClientInfo Interface :</p>
+<p>&nbsp;</p>
+<p>The Client interface&nbsp; extends from the MBeanServer instead of
+re-declaring them ( Hence the respective adaptors must implement
+de-serialize functions of the MBeanServer as well&nbsp; ).</p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table x-use-null-cells="" class="whs5" border="1" bordercolor="#000000">
+  <col class="whs6"> <col class="whs6"><tbody>
+    <tr class="whs7">
+      <th class="whs8"><b style="font-weight: bold;">Interface
+ClientInfo</b> </th>
+      <th class="whs8"><b style="font-weight: bold;">Interface Client</b>
+      </th>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">public interface
+ClientInfo</td>
+      <td colspan="1" rowspan="1" width="343">public interface Client
+extends MBeanServer</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">connect</td>
+      <td colspan="1" rowspan="1" width="343">connect</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">disconnect</td>
+      <td colspan="1" rowspan="1" width="343">disconnect</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">isConnectedWithAdaptor</td>
+      <td colspan="1" rowspan="1" width="343">isConnectedWithAdaptor</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">getAdaptorObjectName</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">Moved to Adaptor</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">getAdaptorVersion</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">Moved to Adaptor</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">enableHeartBeat</td>
+      <td colspan="1" rowspan="1" width="343">enableHeartBeat</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">isHeartBeatEnabled</td>
+      <td colspan="1" rowspan="1" width="343">isHeartBeatEnabled</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">getHeartBeatRate</td>
+      <td colspan="1" rowspan="1" width="343">getHeartBeatRate</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">setHeartBeatRate</td>
+      <td colspan="1" rowspan="1" width="343">setHeartBeatRate</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">addHeartBeatListener</td>
+      <td colspan="1" rowspan="1" width="343">addHeartBeatListener</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">removeHeartBeatListener</td>
+      <td colspan="1" rowspan="1" width="343">removeHeartBeatListener</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">MBeanServerFunctions</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">derives it from the super interface
+MBeanServer</b></td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p class="Sub-topic-1">26.10 Changes in SimpleClient class :</p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">SimpleClient&nbsp; is split into two
+classes&nbsp; AbstractClient and ClientFactory</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">AbstractClient implements all the heartbeat
+functions</p>
+  </li>
+</ul>
+<!--(Table)=========================================================-->
+<table x-use-null-cells="" class="whs5" border="1" bordercolor="#000000">
+  <col class="whs6"> <col class="whs6"><tbody>
+    <tr class="whs7">
+      <th class="whs8">
+      <p><b style="font-weight: bold;">Class Simple Client</b> </p>
+      </th>
+      <th class="whs8"><b style="font-weight: bold;">Class
+AbstractClient</b> </th>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">createClient()</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">Moved to&nbsp; Class ClientFactory</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract connect</td>
+      <td colspan="1" rowspan="1" width="343">abstract connect</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract disconnect</td>
+      <td colspan="1" rowspan="1" width="343">abstract disconnect</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract
+isConnectedWithAdaptor</td>
+      <td colspan="1" rowspan="1" width="343">abstract
+isConnectedWithAdaptor</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract getAdaptorVersion</td>
+      <td colspan="1" rowspan="1" width="343">--</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract
+getAdaptorObjectName</td>
+      <td colspan="1" rowspan="1" width="343">--</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract enableHeartBeat</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">enableHeartBeat(boolean flag)&nbsp;<i>Note:</i></b>
+Not abstract.</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract
+isHeartBeatEnabled</td>
+      <td colspan="1" rowspan="1" width="343">isHeartBeatEnabled ()</td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract
+addHeartBeatListener</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">synchronized addHeartBeatListener</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract&nbsp;
+removeHeartBeatListener</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">synchronized removeHeartBeatListener</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">asbtract getHeartBeatRate</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">getHeartBeatRate</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">abstract
+setHeatBeatRate(int rate)</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">setHeartBeatRate(int)</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">&nbsp;</td>
+      <td colspan="1" rowspan="1" width="343"><b
+ style="font-weight: bold;">abstract sendHeartBeatEvent</b></td>
+    </tr>
+    <tr class="whs9">
+      <td colspan="1" rowspan="1" width="343">MBeanServerFunctions</td>
+      <td colspan="1" rowspan="1" width="343">--</td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p class="whs15">26.11 Changes in setMethod Argument types for
+Discovery Service</p>
+<p class="whs15">&nbsp;</p>
+<p class="whs16">If discovery service is enabled and setMutlicastPort
+and setTimetoLive methods are called, then the data type of the
+arguments should be changed from primitive 'int' to integer object,
+java.lang.integer.</p>
+<p class="whs16">&nbsp;</p>
+&nbsp;
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table class="navigator" border="0" width="100%">
+  <tbody>
+    <tr>
+      <td class="navigator" align="right"> <a
+ href="http://www.webnms.com" target="_blank"><img src="../nav_home.jpg"
+ border="0"></a><a href="../jmx/docs/j_jmxtutor_index.html"><img
+ src="../nav_prev.jpg" border="0"></a> </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<hr size="1" width="100%"> <font color="#666666" face="arial,helvetica"
+ size="-1"> Copyright &copy; 2009, <a href="http://www.zohocorp.com"
+ target="_blank">ZOHO Corp.</a> All Rights Reserved.</font>
+</body>
+</html>

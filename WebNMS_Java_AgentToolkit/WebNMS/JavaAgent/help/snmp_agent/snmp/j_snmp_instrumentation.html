@@ -1,0 +1,710 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_instrumentation</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 28, 2004 12:30:51 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=4361>
+<meta name=layout-width content=622>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+col.whs2 {width: 851px;}
+td.whs3 {width: 851px;}
+p.whs4 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_testagent.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_tablehdlg.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Instrumenting the Generated Code");
+addTocInfo("Instrumenting the Generated Code\nGenerated Code Structure");
+addTocInfo("Instrumenting the Generated Code\nGenerated Code Structure\nMain File");
+addTocInfo("Instrumenting the Generated Code\nGenerated Code Structure\nRequest Handler Files");
+addTocInfo("Instrumenting the Generated Code\nGenerated Code Structure\nInstrument Files");
+addTocInfo("Instrumenting the Generated Code\nGenerated Code Structure\nEntry Files");
+addTocInfo("Instrumenting the Generated Code\nGenerated Code Structure\nPersistence Files");
+addTocInfo("Instrumenting the Generated Code\nGenerated Code Structure\nNotification File");
+addTocInfo("Instrumenting the Generated Code\nInstumenting the Generated Code");
+addAvenueInfo("Untitled","snmp/j_snmp_testagent.html","snmp/j_snmp_tablehdlg.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>8.0 Instrumenting the Generated Code </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p><a href="#overview">8.1 Overview</a><a href="#gencode"><br>
+8.2 Generated Code Structure</a> </p>
+
+<p><a href="#instrumentation">8.3 Instrumenting the Generated Code</a> 
+ </p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>8.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>To get the device or application specific data,&nbsp;a few files in 
+ the generated source files need to be instrumented to include the desired 
+ function. This will depend on how the MIB is defined, how the data associated 
+ with the MIB can be accessed, how it needs to be delivered to the Manager 
+ etc. This section clearly explains the files generated for a MIB and the 
+ steps involved in instrumenting the same for retrieving application specific 
+ details. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=gencode></a>8.2 Generated Code Structure</p>
+
+<p>&nbsp;</p>
+
+<p>On generating code for a MIB, 
+ the following files get generated by default in <b><i>&lt;Agent Toolkit 
+ Home&gt;/snmpprojects/projectname/agent/src/com/myCompany/myPackage</i></b> 
+ directory. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Main file</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrument Files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Entry Files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Persistence Files and</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Other Files (Trap File 
+ and Base Table Files)</p></li>
+</ul>
+
+<p>Let us see in detail how these files are organized.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="main file"></a>8.2.1 Main File</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Agent Main file is normally generated as 
+ WebNMSSnmpAgent.java. This Main File name can be modified as per your 
+ requirement by specifying it in the text field provided for <b>Agent Name</b> 
+ in <b><i>Project -&gt; Settings </i></b>menu bar<b><i> -&gt; Source Generation 
+ Panel -&gt; General </i></b>of MIB Compiler UI. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Main methods are generated in the Main 
+ file and it is very important to know the code organization of this file 
+ as this would help you implement methods at a later stage for attaining 
+ specific functionality. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Composition of 
+ Main File</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Any main file will be organized as given below. 
+ </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>It extends <b>com.adventnet.snmp.snmp2.agent.SnmpAgent</b></p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Since 
+ &lt;MainFile Name&gt; object extends SnmpAgent, SnmpAgent will get instantiated 
+ when &lt;MainFile Name&gt; object is instantiated.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>On 
+ instantiating the SnmpAgent, the Agent will be started at the specified 
+ port and will wait for SNMP requests.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>All 
+ requests sent to the Agent will reach the SnmpAgent and later given to 
+ PduRequestHandlers, if the request is valid.</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Instantiates <b>com.adventnet.snmp.snmp2.agent.PduRequestHandler</b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Instantiates 
+ all the generated xxxRequestHandler's (for every scalar and table group) 
+ and registers them with the PduRequestHandler with the group/tableEntry 
+ OIDs.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ registration tree in the PduRequestHandler will be registered with OID's 
+ corresponding to the group or tableEntry.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>PduRequestHandler 
+ takes care of finding out the proper listener based on the OID after getting 
+ the request from the SnmpAgent</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Instantiates all 
+ the <b>Registration Listeners</b>.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Provides Agent 
+ Param Options for starting the Agent in commandline.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Provides methods 
+ for Acl and Trap Forwarding Table Instantiation.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Provides methods 
+ for implementing V2 Compliance.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Provides some Variable 
+ Declarations.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Provides code for 
+ stopping the Agent.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name="request handler file"></a>8.2.2 Request Handler 
+ File for a Scalar/Tabular Group</p>
+
+&nbsp; 
+
+<p class=Sub-topic2-Content>Request Handler Files get generated for every 
+ group of the MIB and these handler files takes care of forwarding the 
+ requests from the Manager to the respective OID. Thus, the basic functionality 
+ of this file is to register each module with the Agent and handle all 
+ requests from the Managers such as<br>
+GET, GET-NEXT, and SET. The Request Handler files also handles row creation 
+ in case of a table. The methods get generated by default and you need 
+ not edit this file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">XXXRequestHandler.java 
+ file for a Scalar Group</b></p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Extends SimpleRequestHandler 
+ class.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The processGetRequest, 
+ processSetRequest, processGetNextRequest methods are generated in this 
+ class overriding the SimpleRequestHandler's methods.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>These methods will 
+ take care of processing various requests received by the Agent.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">XXXRequestHandler.java 
+ file for a Tabular Group</b></p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Similar to Scalars, 
+ this file extends BaseTableRequestHandler class.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The processGetRequest, 
+ processSetRequest, processGetNextRequest methods are generated in this 
+ class overriding the BaseTableRequestHandler's methods.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>These methods will 
+ take care of processing the various requests received by the Agent.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>These Request Handler 
+ Files also have methods for adding row entries to a Table at agent start-up. 
+ Please refer to SNMP Table Handling to know more on the <a href="j_snmp_tablehdlg.html#createandAdd">createAndAddEntry</a> 
+ method and other methods.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name="instrument file"></a>8.2.3 Instrument File 
+ for a Scalar</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>These are the files that get created for every 
+ scalar group and implements <span style="font-weight: bold;"><B>InstrumentHandlerInterface</B></span>. 
+ The file can be edited to retrieve specific or expected values, i.e. you 
+ can modify this file depending upon your requirements. Each instrument 
+ file contains a getter and setter for every scalar variable, and also 
+ a getAttributes and setAttributes method.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The getAttributes and setAttributes method 
+ will be called from their respective handlers when there is a GET, GET-NEXT, 
+ or SET requests to the scalar variables. The advantage of using these 
+ methods are</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>It reduces the 
+ user implementation in every getter and setter methods generated for every 
+ scalar variable.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>It is not required 
+ to collect data from the external application every time the getter and 
+ setter request is processed. The getAttributes and the setAttributes method 
+ contact the external application once, to retrieve the data for all the 
+ scalar variables.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The methods are 
+ used for grouping the attributes of a scalar group while performing multi-varbind 
+ requests.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name="entry file"></a>8.2.4 Entry File for a Table</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>These files get generated for tables and are 
+ similar to Instrument files generated for scalar variables, but extends 
+ <span style="font-weight: bold;"><B>BaseTableEntry class</B></span>. They contain 
+ getters and setters for each variable in the table and also getAttributes 
+ and setAttributes method. These entry files are stub files to perform 
+ user implementation and pertains to the same advantages mentioned in the 
+ Instrument file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="persistence file"></a>8.2.5 Persistence Files</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">xxxFileToVector.java</b> 
+ file is generated when the storage option chosen during generation is 
+ <b>Text file</b>. This file implements <b>com.adventnet.snmp.snmp2.agent.UpdateListener</b> 
+ and has methods such as readFromfile() and writeIntoFile() for reading 
+ and writing into the text file. It is generated to make it simple for 
+ the users and to make the data available to the Agent in a flat file. 
+ You can also disable the option for generating &quot;xxxFileToVector&quot; 
+ by choosing RAM storage option in the MIB Compiler UI. This does not store 
+ the values anywhere except in runtime memory. </p>
+
+<p class=Sub-topic2-Content>Alternatively, the <span style="font-style: italic;"><I>xxxXMLToVector.java</I></span> 
+ file is generated when the <b>XML</b> storage option is chosen before 
+ generation. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="notification file"></a>8.2.6 Notification 
+ File</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">&lt;MainFileName&gt;Trap.java<span 
+ style="font-weight: normal;">:</span> </b>This file has required methods 
+ for sending traps/notifications for the objects, which are grouped under 
+ Notification-Type/Trap-Type macros in the MIB module.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=instrumentation></a><b>8.3 Instrumenting the 
+ Generated Code</b></p>
+
+<p>&nbsp;</p>
+
+<p>Editing a file for a desired function (Instrumentation) needs to be 
+ done based on the application and the requirement of the user. This section 
+ has been explained assuming that the code generated for RFC1213 MIB is 
+ instrumented for retrieving specific values from the &quot;<i>sysDescr&quot;</i> 
+ scalar node of<i>systemGroup </i>and <i>&quot;ifDescr&quot;</i> column 
+ of <i>ifTable</i>group. Assume that the Agent is a v2c Agent. </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Editing Files Generated for Scalars</b></p>
+
+<p>&nbsp;</p>
+
+<p>The getter method of the scalar variable sysDescr in the System group 
+ of RFC 1213 MIB would be generated as follows in the <b>SystemInstrument.java</b></p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+
+<tr>
+<td width="851px" class="whs3">
+<p class=Code>/<b>**</b></p>
+<p class="Code<b">* Handles the SNMP Get Request for sysDescr</p>
+<p class=Code-Level-1>public String getSysDescr()<br>
+throws AgentException {</p>
+<p class=Code-Level-1>// Fill up the stub with required processing</p>
+<p class=Code-Level-1>return sysDescr;</p>
+<p class=Code>}</td></tr>
+</table>
+
+<p>On sending a GET request, the value of the sysDescr scalar variable 
+ is retrieved.</p>
+
+<p>&nbsp;</p>
+
+<p>You can fill in your own stubs here. The instrumentation code has to 
+ be filled between these tags in order to support code merging when regenerated. 
+ </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+
+<tr>
+<td width="851px" class="whs3">
+<p class=Code>/* User code starts here */<br>
+/* User code ends here */</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>These are the custom tags which can be used anywhere in the generated 
+ code. You just have to include your code in the file within these tags. 
+ When code is regenerated, the MIB Compiler looks for these tags and preserves 
+ the changes in the newly generated code. If&nbsp; either of the tags is 
+ not given, code merging will not be proper. Please refer to the topic 
+ &quot;<a href="#codemerging">Code Merging</a>&quot; for more information. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Similarly, the setter method of the scalar variable sysDescr would be 
+ generated as follows.</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+
+<tr>
+<td width="851px" class="whs3">
+<p class=Code><b style="font-weight: bold;">/**<br>
+* Handles the SNMP Set Request for sysDescr<br>
+* @param value - The String value to be set<br>
+*/</b><br>
+public synchronized void setSysDescr(String value){ </p>
+<p class=Code><b style="font-weight: bold;">// Fill up the stub with required 
+ processing</b><br>
+<br>
+sysDescr = value;<br>
+}</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>On sending a SET request to this scalar object with a new value, the 
+ new value is set to the OID. You can also edit these files to fill up 
+ your required processing. </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Editing Files Generated for Tables</b></p>
+
+<p>&nbsp;</p>
+
+<p>The getter methods of the table variable &quot;ifDescr&quot; in the 
+ ifTable group would be generated as follows in the <b>ifEntry.java</b></p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+
+<tr>
+<td width="851px" class="whs3">
+<p class=Code><b style="font-weight: bold;">/**<br>
+* Handles the SNMP Get Request for ifDescr <br>
+*/ <br>
+public String getIfDescr()<br>
+throws AgentException {</b></p>
+<p class=Code><b><b style="font-weight: bold;">// fill up with necessary 
+ processing</b></b></p>
+<p class=Code><b style="font-weight: bold;">return ifDescr;<br>
+}</b></td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>On doing a GET request for this column with the instance value would 
+ retrieve the value of that columnar variable. </p>
+
+<p>Similarly, the setter methods of the table variable &quot;ifDescr&quot; 
+ would be generated as follows. On sending a SET request to this variable 
+ the value will be SET.</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+
+<tr>
+<td width="851px" class="whs3">
+<p class=Code><b style="font-weight: bold;">/**<br>
+* Handles the SNMP Set Request for ifDescr<br>
+* @param value - The String value to be set<br>
+*/</b><br>
+public synchronized void setIfDescr(String value){<br>
+// Fill up with necessary processing<br>
+<br>
+ifDescr = value;<br>
+}</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Edit these files to include the required values. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs4"><a name=codemerging></a>Code Merging</p>
+
+<p>&nbsp;</p>
+
+<p>Code merging, is an option provided for users who prefer to shift between 
+ releases. It is mainly used for migration purposes. Say, if a developer 
+ using 5.0 version of Agent Toolkit decides to migrate to the 5.1 version, 
+ then he can make use of this Merging option wherein the manually added 
+ code (using the tags) is merged with the code, present in the file generated 
+ by the new version of the toolkit, to attain the functions available in 
+ the old version.If this option is not enabled before regenerating a file, 
+ all the code added by the user would be lost.<br>
+<br>
+The user code is normally&nbsp; added to the generated files using the 
+ following tags.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b>// User code starts here</b><br>
+//Add your code here....<b><br>
+// User code ends here</b><br>
+OR<b><br>
+<br>
+/* User code starts here */</b><br>
+Add your code here<span style="font-weight: bold;"><B><br>
+/* User code ends here */</B></span><br>
+<br>
+OR<span style="font-weight: bold;"><B><br>
+<br>
+// WebNMS code ends here</B></span><br>
+// Your code can be added here<span style="font-weight: bold;"><B><br>
+// WebNMS code starts here</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p>These are the custom tags which can be used anywhere in the generated 
+ code. The user has to just include his code in the file with these tags. 
+ When regenerated, the Mib Compiler looks for these tags and preserves 
+ the changes in the newly generated code. If either of the tags are not 
+ given merging will not be proper. Please note that the last tags are also 
+ supported and when these get generated in certain files, the user has 
+ to just include the codes between these tags which is generated, by default. 
+ Thus code merging is supported on all generated java files.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs4">Enabling Code Merging Option in the Mib Compiler 
+ UI</p>
+
+<p>&nbsp;</p>
+
+This feature is enabled by default in the tool. It can be enabled/disabled 
+ in the Mib Compiler UI as follows: 
+
+<ol>
+	
+	<li class=kadov-p
+		class=kadov-p>Click <b>Project-&gt;Settings-&gt;Source Generation-&gt;General</b></li>
+	
+	<li class=kadov-p
+		class=kadov-p>Enable/Disable <b>Merge with previous stub files</b> 
+ in the General panel of Source Code Generation</li>
+</ol>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_testagent.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_tablehdlg.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

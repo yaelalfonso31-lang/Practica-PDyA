@@ -1,0 +1,151 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Configuring Root OID</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="05 15, 2003 5:54:19 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=509>
+<meta name=layout-width content=740>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+table.whs1 {border-spacing: 0px; border-spacing: 0px;}
+col.whs2 {width: 851px;}
+td.whs3 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<p class=Sub-topic-1><a NAME=configrootoid></a>6.5 Configuring Root OID</p>
+
+<p>&nbsp;</p>
+
+<p>Root OID of a MIB can be changed after generating the code for an Agent. 
+ By modifying the root oid, the Agent is accessed from that particular 
+ oid. It is not necessary that you have to stick on to an oid that is already 
+ present in the MIB. To configure the Root OID, use the API call given 
+ below.</p>
+
+<p>&nbsp;</p>
+
+<p>Using API calls</p>
+
+<p>&nbsp;</p>
+
+<p>Add the following piece of code in the generated Main file, below the 
+ code for traplistener.addRegistrationListener. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+<col class="whs2">
+
+<tr>
+<td width="851px" class="whs3">
+<p class=Code>hdlr.setRootOid(required root, existing root);</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>For example, if the existing root is .1.3.6.1.2.1 and you prefer to 
+ change this to .1.3.6.1.7.2 this feature can be used. These root oids 
+ have to be specified in the above said code and after compilation and 
+ you will be able to access the Agent only with the root oid .1.3.6.1.7.2 
+ thereafter. The required root OID and existing root OID are to be represented 
+ as a String OID. </p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

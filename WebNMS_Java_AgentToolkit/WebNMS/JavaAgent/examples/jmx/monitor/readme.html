@@ -1,0 +1,86 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="GENERATOR"
+ content="Mozilla/4.78 [en] (X11; U; Linux 2.4.7-10 i686) [Netscape]">
+  <title></title>
+</head>
+<body>
+<center><b><font size="+1">Example on Monitor</font></b></center>
+<p><b>Contents:</b></p>
+<ul>
+  <li><a href="#Introduction">Introduction</a></li>
+  <li><a href="#Overview">Overview</a></li>
+  <li><a href="#Getting%20Started%20:">Getting Started</a></li>
+  <ul>
+    <li><a href="#Compilation">Compilation</a></li>
+    <li><a href="#Running%20the%20Agent">Running</a></li>
+    <li><a href="#Testing">Testing</a></li>
+  </ul>
+</ul>
+<a name="Introduction"></a><b>Introduction</b>
+<p>This is a simple example to illustrate the usage of Monitor MBeans
+.It uses the String Monitor MBean for monitoring the attribute of a
+StandardMBean. <br>
+__________________________________________________________________________________________________________________________
+</p>
+<p><a name="Overview"></a><b>Overview</b></p>
+<p>This example contains a Multi-Protocol Agent (StandardJmxAgent.java)
+that has one StandardMBean(SimpleClass) registered with it.<br>
+It also registers a StringMonitor to monitor the String attribute("
+ServiceName") of the StandardMBean.<br>
+The main file <i>StandardJmxAgent.java</i> has 2 adaptors (HTML/RMI)
+registered with the MBeanServer.<br>
+__________________________________________________________________________________________________________________________
+</p>
+<p><a name="Getting Started :"></a><b>Getting Started :</b></p>
+<p><b><u>Source files</u></b></p>
+<p>The source files are,</p>
+<ul>
+  <li>SimpleClass.java</li>
+  <li>SimpleClassMBean.java and</li>
+  <li>StandardJmxAgent.java</li>
+</ul>
+<a name="Compilation"></a><b><u>Compilation</u></b>
+<p>To compile the source files go to <b><i>WebNMS/JavaAgent/examples/jmx/monitor</i></b>
+directory in the command prompt and type,</p>
+<p>compile *.java [Windows]<br>
+sh compile sh *.java [Linux/Solaris]</p>
+<p>This will compile the source files in the respective directory.</p>
+<p><a name="Running the Agent"></a><b><u>Running the Agent</u></b></p>
+<p>To start the agent go to <b><i>WebNMS/JavaAgent/examples/jmx/monitor</i></b>
+directory in the command prompt and</p>
+<p>1. Run the run.bat or run.sh.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; By default<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(a) RMI registry service will be started at port 1099<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(b) HTML&nbsp;Adaptor will be started at port 8030</p>
+<p>2. Use any webbrowser to connect to the Multi-Protocol (JMX) server
+(through HTML adaptor) by specifying the URL as <b>http://localhost:8030</b></p>
+<p>3. Use MBean browser to access the data through RMI(Start MBean
+Browser using MBeanBrowser.bat/MBeanBrowser.sh in <b><i>WebNMS/JavaAgent/bin</i></b>
+directory)</p>
+<p><a name="Testing"></a><b><u>Testing</u></b></p>
+<p>1. The agent will be started.<br>
+2. Goto the command prompt of the agent and press any key to activate
+the monitor.<br>
+3. Once the String monitor is started, the value of the attribute is
+compared with the StringtoCompare( "Test", in this example).Since it
+differs , a MonitorNotification of the type
+"jmx.monitor.string.differs" is emitted which is seen on the agent
+console.<br>
+4. Try to set the attribute value to Test using the WebBrowser or the
+MBeanBrowser. <br>
+5. A MonitorNotification of the type "jmx.monitor.string.matches" is
+emitted which is seen on the agent console.<br>
+__________________________________________________________________________________________________________________________
+</p>
+<p><img src="../../../images/logo_small.jpg" width="234" height="72"></p>
+<p>Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.</p>
+<br>
+<br>
+</body>
+</html>

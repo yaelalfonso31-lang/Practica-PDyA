@@ -1,0 +1,559 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>createagent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 4, 2004 11:36:06 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2823>
+<meta name=layout-width content=622>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+p.whs2 {margin-left: 0px;}
+table.whs3 {border-spacing: 0px; border-spacing: 0px;}
+col.whs4 {width: 851px;}
+td.whs5 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs2 {margin-left:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_definemib.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_configsettings.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Creating a Simple SNMP Agent using MIB Compiler ");
+addTocInfo("Creating a Simple SNMP Agent using MIB Compiler \nCreating a New Project");
+addTocInfo("Creating a Simple SNMP Agent using MIB Compiler \n Loading the MIB in MIB Compiler");
+addTocInfo("Creating a Simple SNMP Agent using MIB Compiler \nGenerating Source Code for the MIB");
+addTocInfo("Creating a Simple SNMP Agent using MIB Compiler \nCompiling the Generated Code");
+addTocInfo("Creating a Simple SNMP Agent using MIB Compiler \nStarting and Stopping the Agent");
+addAvenueInfo("Untitled","snmp/j_snmp_definemib.html","snmp/j_snmp_configsettings.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>5.0 Creating a Simple SNMP Agent using MIB Compiler </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>5.1 <a href="#createagent">Overview</a><br>
+5.2 <a href="#createproj">Creating a New Project</a><br>
+5.3 <a href="#loadmib">Loading the MIB in MIB Compiler</a><br>
+5.4<a href="#gencode"> Generating Source Code for the MIB</a><br>
+5.5 <a href="#compilecode">Compiling the Generated Code</a><br>
+5.6 <a href="#startagent">Starting and Stopping the Agent</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=createagent></a>5.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>This section will help you develop a simple SNMP agent using WebNMS 
+ Agent Toolkit. The basic operations that need to be performed for developing 
+ an SNMP Agent are: -</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Define MIBs using MIB 
+ Editor. To know how to define a MIB, please refer <a href="j_snmp_definemib.html">Defining 
+ a MIB</a> section . It is not necessary that MIBs should be defined using 
+ MIB Editor. If MIBs are defined already, they can also be used.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Create a project and 
+ generate source code for the defined MIB using MIB Compiler.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Compile the generated 
+ code </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Instrument the agent 
+ stub files and</p></li>
+	
+	<li class=kadov-p><p>Start the agent.</p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=createproj></a>5.2 Creating a New Project</p>
+
+<p>&nbsp;</p>
+
+<p>The first step towards creating an agent is <i>Creating a Project </i>for 
+ the agent. To create a project in MIB Compiler,</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the MIB Compiler 
+ application. You will be prompted with the following options. </p></li>
+	
+	<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Recent 
+ Workspaces </p></li>
+	
+	<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Open 
+ Workspace </p></li>
+	
+	<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>New Project 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Choose <span style="font-weight: bold;"><B>New 
+ Project</B></span> here or from the <span style="font-weight: bold;"><B>File 
+ -&gt; New</B></span> <span style="font-weight: bold;"><B>Project</B></span> menu 
+ bar. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>You have to fill in 
+ the following details in the wizard for new project : - </p></li>
+	
+	<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Create or Add to Existing Workspace</B></span> 
+ - This will add the project to a new workspace. Use &quot;Browse&quot; 
+ option to store the project under an already existing workspace (.wsp). 
+ </p></li>
+	
+	<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Project Name</B></span> - Specify a name for the 
+ project. By default it would be as snmpproject01. The project is identified 
+ by its .prj extension. </p></li>
+	
+	<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Project Directory</B></span> - Specify the directory 
+ location in which the project should be placed. Use Browse option to navigate 
+ the location. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click <span style="font-weight: bold;"><B>OK.</B></span> 
+ The new project gets created and displayed under the workspace area. </p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=loadmib></a>5.3 Loading the MIB in MIB Compiler</p>
+
+<p>&nbsp;</p>
+
+<p>Now that a project is created, you will have to load the MIB for which 
+ the agent has to be created. To load a MIB in the Compiler,</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>MIB 
+ -&gt; Load MIB</B></span> option from the menu bar. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select a MIB from the 
+ list, say <span style="font-weight: bold;"><B>AGENT-SAMPLE-MIB.</B></span> The 
+ MIBs in <span style="font-style: italic; font-weight: bold;"><I><B>&lt;Agent 
+ Toolkit Home&gt;/mibs</B></I></span> directory get listed by default. You can 
+ make choose these MIBs or from any other location where it is defined 
+ and </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click <span style="font-weight: bold;"><B>Load 
+ MIB.</B></span> The MIB gets loaded under the <span style="font-weight: bold;"><B>Loaded 
+ MIB Modules</B></span> in the <span style="font-weight: bold;"><B>MIB View.</B></span> 
+ You can also load Multiple MIBs following the same procedure. </p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=gencode></a>5.4 Generating Source Code for 
+ the MIB</p>
+
+<p>&nbsp;</p>
+
+<p>Source files can be generated either from MIB compiler or using commandline 
+ options. The MIB Compiler generates source files by reading the loaded 
+ MIB file. Bulk of effort involved in developing an agent is complete with 
+ the generation of source files.</p>
+
+<p>&nbsp;</p>
+
+<p>The agent to be developed can be of v1, v2c, or v3 type. The <b>Project 
+ -&gt; Settings</b> option in the menu bar can be used to configure the 
+ settings for an agent. By default, the version of the agent is v3. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>From MIB Compiler UI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To generate source code for a given MIB, </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Build 
+ -&gt; Generate Source</B></span> from the menu bar. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The files generated 
+ are listed in the Debug Window. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>On successful generation 
+ <span style="font-weight: bold;"><B>'Code generation succeeded for project 
+ : snmpproject01.prj'</B></span> can be seen. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>These files get 
+ stored under <span style="font-style: italic; font-weight: bold;"><I><B>&lt;Agent 
+ Toolkit Home&gt;/snmpprojects/projectname/agent/src/com/myCompany/myPackage</B></I></span> 
+ directory. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>They also get listed 
+ in the <span style="font-weight: bold;"><B>File View</B></span> frame of MIB 
+ Compiler UI. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2>From CommandLine Tool</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Agent Toolkit provides command line options 
+ for code generation. This feature is not designed to be used as a standalone 
+ utility but intended to add command line control to GUI-assisted agent 
+ development process. The project file serves as the input.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Location of Commandline Utilities</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The script files responsible for invoking the 
+ Command Line Utilities are available under &lt;ATKT_Home&gt;/bin directory 
+ where &lt;ATKT_Home&gt; is the working directory of Command Line Utility. 
+ The relevant script files are generated under the working directory as 
+ SnmpAgentSourceGen.bat / SnmpAgentSourceGen.sh files.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Operating the Commandline Utilities</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To accomplish the command line source generation, 
+ the following command has to be executed.</p>
+
+<p class="whs2">&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs3">
+<col class="whs4">
+
+<tr>
+<td width="851px" class="whs5">
+<p class=Code
+	style="font-style: italic;"><span style="font-style: italic;"><I>//Syntax 
+ of the Command in Windows Operating Environment</I></span></p>
+<p class=Code>ATKT_Home\bin\XXXAgentSourceGen.bat -x &lt;Project file location&gt;</p>
+<p class=Code>&nbsp;</p>
+<p class=Code
+	style="font-style: italic;"><span style="font-style: italic;"><I>//Syntax 
+ of the Command in Linux/Solaris Operating Environment</I></span></p>
+<p class=Code>sh ATKT_Home\bin\XXXAgentSourceGen.sh -x&lt;Project file 
+ location&gt;</p>
+<p class=Code>&nbsp;</p>
+<p class=Code
+	style="font-style: italic;"><span style="font-style: italic;"><I>//A typical 
+ input will look like this:</I></span></p>
+<p class=Code>ATKT_Home\bin\SnmpAgentSourceGen -x C:\WebNMS\JavaAgent\snmpprojects\TestProject\TestProject.prj</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=compilecode></a>5.5 Compiling the Generated 
+ Code</p>
+
+<p>&nbsp;</p>
+
+<p>The MIB Compiler generates a set of source files for each MIB file. 
+ Some of the source or stub files need to be instrumented to include the 
+ desired function. This section is explained with the notion of developing 
+ a simple agent with the default values. Hence the instrumentation part 
+ is not covered here. To know more on the same, refer <a href="j_snmp_instrumentation.html">Instrumenting 
+ the generated code of a MIB</a> section.</p>
+
+<p>&nbsp;</p>
+
+<p>The next step is to compile the generated code to form a complete agent. 
+ The agent can be compiled either from MIB Compiler UI or from Command 
+ line. For compiling the code, </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>From MIB Compiler UI</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Build 
+ -&gt; Compile Source</B></span> from the menu bar. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The files compiled 
+ are listed in the Debug Window. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>On successful compilation 
+ <span style="font-weight: bold;"><B>&quot;Compilation succeeded.&quot;</B></span> 
+ message can be seen. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2>From Commandline</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Open a command 
+ prompt/ terminal.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to the <span 
+ style="font-style: italic; font-weight: bold;"><I><B>&lt;Agent Toolkit Home&gt;/snmpprojects/projectname</B></I></span> 
+ directory and set the classpath. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Then, execute the 
+ following command:<span style="font-weight: bold;"><B><br>
+		javac </B></span><span style="font-style: italic; font-weight: bold;"><I><B>-d 
+ agent\bin agent\src\com\myCompany\myPackage\*.java</B></I></span> </p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The above command 
+ will compile all the source files under <span style="font-style: italic; font-weight: bold;"><I><B>agent/src</B></I></span> 
+ directory. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>If compilation 
+ is successful, the compiled class files will get stored under <span style="font-style: italic; font-weight: bold;"><I><B>&lt;Agent 
+ Toolkit Home&gt;/snmpprojects/projectname/agent/bin</B></I></span> directory. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Now, all the files 
+ have been compiled and the simple SNMP agent has been created. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-1><a name=startagent></a>5.6 Starting and Stopping the 
+ Agent</p>
+
+<p>&nbsp;</p>
+
+<p>Once the agent is developed, it can be started from MIB Compiler UI 
+ or from commandline.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>From MIB Compiler UI</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select<span style="font-weight: bold;"><B> 
+ Build -&gt; Start Agent</B></span> from the menu bar. By default,this would 
+ start the agent at port 8001. To stop the agent, use <span style="font-weight: bold;"><B>Build 
+ -&gt; Stop Agent</B></span> in the menu bar.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2>From Commandline</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Open a command 
+ prompt/ terminal. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to <span style="font-style: italic; font-weight: bold;"><I><B>&lt;Agent 
+ Toolkit Home&gt;/snmpprojects/projectname/agent/bin</B></I></span> directory. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Execute the <span 
+ style="font-weight: bold;"><B>run.bat/ run.sh</B></span> command. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The agent gets 
+ started at the default port 8001. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To stop the agent, 
+ use Ctrl + C. This would kill the application. </p></li>
+	</ul>
+</ol>
+
+<p>Now that the agent is developed and started, the next step is to test 
+ the agent by sending SNMP requests. To know how to perform Testing on 
+ the Agent, please refer to <a href="j_snmp_testagent.html">Testing the 
+ Agent</a> section.</p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_definemib.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_configsettings.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

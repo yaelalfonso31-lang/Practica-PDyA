@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<tocdata>
+<item name="SNMP Master Agent" url="snmp/j_snmp_proxy.html#masteragent" />
+<item name="SNMP Subagent" url="snmp/j_snmp_proxy.html#subagent" />
+<item name="Creating a Master Agent" url="snmp/j_snmp_proxy.html#createma" />
+<item name="Creating a Subagent" url="snmp/j_snmp_proxy.html#createsa" />
+<book name="Registering the Subagent to the Master Agent" url="snmp/j_snmp_proxy.html#registersa" >
+  <item name="Before Agent Startup" url="snmp/j_snmp_proxy.html#agent_startup" />
+  <item name="During Runtime" url="snmp/j_snmp_proxy.html#runtime" />
+</book>
+<item name="Different Types of Master Subagent Relationship" url="snmp/j_snmp_proxy.html#typesofreg" />
+<item name="Knowing the Status of the Subagent (Heart Beat Mechanism)" url="snmp/j_snmp_proxy.html#status_sa" />
+<book name="Sending Traps From Subagent" url="snmp/j_snmp_proxy.html#sendtrap_sa" >
+  <item name="Filtering Traps Received from Subagent Using Trap Filtering Table" url="snmp/j_snmp_proxy.html#filtering_traps" />
+  <item name="Enabling Trap Filtering Table" url="snmp/j_snmp_proxy.html#enabletrap" />
+  <item name=" Adding Subagent Entries to Trap Filtering Table" url="snmp/j_snmp_proxy.html#addsaentreis" />
+</book>
+<item name="Security in Proxy (Using SNMPv3)" url="snmp/j_snmp_proxy.html#snmpproxy" />
+<book name=" Making WebNMS Agents as Subagents to Third-Party Agents (including OS Native" >
+  <item name="Configuring WebNMS Agent as Subagent to Solaris Agent" url="snmp/j_snmp_proxy.html#sa_solaris" />
+  <item name="Configuring WebNMS Agent as Subagent to Windows Agent Using apadll " url="snmp/j_snmp_proxy.html#sa_windows" />
+  <item name="Configuring WebNMS Agent as Subagent to Linux Agent" url="snmp/j_snmp_proxy.html#linuxagent" />
+  <item name="MIB-II Support Using Native Agent as Subagent " url="snmp/j_snmp_proxy.html#nativeas_sa" />
+</book>
+<item name="Running the Example" url="snmp/j_snmp_proxy.html#runeg" />
+
+</tocdata>

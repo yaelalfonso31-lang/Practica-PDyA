@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--File Name	 		: selfmonitor-->
+<!--Date			: Thu Apr 25 19:00:57 GMT+06:30 2002-->
+<!--Author			: AdventNet Agent Toolkit Java/JMX Edition - TL1 Message Builder 5.0 (Beta) -->
+
+<TL1MESSAGE-COMMANDSET>
+
+<INPUT-MESSAGE CMD-VERB="STA" CMD-CODE="NO">
+
+	<CMD-MODIFIER VALUE="PM" CMD-CODE="YES" INHERIT="NO">
+		<DESCRIPTION>This command instructs AGENT to start sending selfmonitoring details periodically.</DESCRIPTION>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+<AUTONOMOUS-MESSAGE CMD-VERB="REPT" CMD-CODE="NO">
+
+	<CMD-MODIFIER VALUE="SELFMON" TYPE="NONALARM" CMD-CODE="YES" INHERIT="YES">
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="IN" TYPE="INTEGER"  NAME_EQ_VAL="true" DELIMITER =","/>
+			<PARAM NAME="OUT" TYPE="INTEGER"  NAME_EQ_VAL="true" DELIMITER =","/>
+			<PARAM NAME="ACK" TYPE="INTEGER"  NAME_EQ_VAL="true" DELIMITER =","/>
+			<PARAM NAME="AUT" TYPE="INTEGER" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+</AUTONOMOUS-MESSAGE>
+
+
+<INPUT-MESSAGE CMD-VERB="STP" CMD-CODE="NO">
+
+	<CMD-MODIFIER VALUE="PM" CMD-CODE="YES" INHERIT="NO">
+		<DESCRIPTION>This command instructs NE to stop sending performance details to the NE.</DESCRIPTION>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+</TL1MESSAGE-COMMANDSET>

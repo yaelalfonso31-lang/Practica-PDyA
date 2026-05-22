@@ -1,0 +1,522 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>cascader</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 7, 2003 3:28:06 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=3587>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+p.whs2 {text-align: center;}
+img_whs3 {border-style: none; width: 428px; height: 436px; float: none;}
+p.whs4 {text-align: center; font-weight: bold;}
+col.whs5 {width: 851px;}
+td.whs6 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_mlet_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_discovery_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Master - SubAgent Architecture in Multi-Protocol Agent");
+addTocInfo("Master - SubAgent Architecture in Multi-Protocol Agent\nThe Cascader Service MBean");
+addTocInfo("Master - SubAgent Architecture in Multi-Protocol Agent\nCreating the Cascading Service MBean in the Master Agent");
+addTocInfo("Master - SubAgent Architecture in Multi-Protocol Agent\nStarting the Cascader Service MBean");
+addTocInfo("Master - SubAgent Architecture in Multi-Protocol Agent\nCascader Service MBean Attributes");
+addTocInfo("Master - SubAgent Architecture in Multi-Protocol Agent\nCascading Service Functionality");
+addTocInfo("Master - SubAgent Architecture in Multi-Protocol Agent\nRunning the Cascader Service Example");
+addAvenueInfo("Untitled","jmx/j_jmx_mlet_service.html","jmx/j_jmx_discovery_service.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>15.0 Master Subagent Architecture in Multi-Protocol Agent</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>15.1 <a href="#overview">Master - Subagent Architecture in Multi-Protocol 
+ : An Overview</a> </p>
+
+<p>15.2 <a href="#cascader%20service%20mbean">The Cascader Service MBean</a> 
+ </p>
+
+<p>15.3 <a href="#creating%20cascader%20service%20mbean">Creating the Cascading 
+ Service MBean in the Master Agent</a> </p>
+
+<p>15.4 <a href="#starting%20cascader%20service%20mbean">Starting the Cascader 
+ Service MBean</a> </p>
+
+<p>15.5 <a href="#cascader%20service%20mbean%20attributes">Cascader Service 
+ MBean Attributes</a> </p>
+
+<p>15.6 <a href="#cascading%20issues">Cascading Service Functionality</a> 
+ </p>
+
+<p>15.7 <a href="#running%20the%20cascader%20service%20example">Running 
+ the Cascader Service Example</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>15.1 Master - Subagent Architecture 
+ in Multi-Protocol Agent : An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>It is easy to manage a large number of agents when they have a hierarchical 
+ structure of master agents and subagents. Managers communicate only with 
+ the master agents and access the subagents transparently, as if the information 
+ actually resided in the master agent. This Master - Subagent architecture 
+ in JMX can be achieved in three ways :</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using the Cascader 
+ Service MBean when the subagent is a RMI/CORBA/HTTP&nbsp;agent</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using JMX SNMP Proxy 
+ when the subagent is a SNMP agent</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using <b><a href="j_jmx_snmp_proxy.html" style="x-text-underline: off;
+			x-text-overline: off;
+			x-text-line-through: off;
+			/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">SNMP 
+ Proxy</a> (Note: </b>This feature would be applicable only if SNMP Adaptor 
+ is instantiated in the master-agent and the sub-agent is a Multi-Protocol 
+ agent with SNMP Adaptor or a standalone SNMP agent. The MBean server is 
+ eliminated in this transaction. The communication medium between the master-agent 
+ and the sub-agent is SNMP.) </p></li>
+</ul>
+
+<p class=Bulletted>WebNMS SNMP Adaptors can be used as subagent to Third-party 
+ agents (including OS Native agent). For more details, refer <a href="../../snmp_agent/snmp/j_snmp_proxy.html#agentas_sanative"
+	target=_blank
+	style="x-text-underline: off;
+			x-text-overline: off;
+			x-text-line-through: off;
+			/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">Making 
+ WebNMS Agents as Subagents to Third-Party Agents (including OS Native 
+ agents)</a> from Implementing SNMP proxy of Building SNMP Agent section.</p>
+
+<p>This topic deals with Master - Subagent Architecture in Multi-Protocol 
+ Agent using the <b>Cascader Service MBean</b>. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="cascader service mbean"></a>15.2 The Cascader 
+ Service MBean</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Master Agent</b> : The agent whose MBean 
+ server contains an active cascading service is called a <i>master agent</i> 
+ in relation to the other agent which is mirrored. Master agents concentrate 
+ and relay the information in their subagents and can provide their own 
+ specific information as well.</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Subagent</b> :The agent to which the cascading 
+ service is connected is called the <i>subagent</i> in relation to its 
+ master agent.</p>
+
+<p>A Master agent can have any number of subagents, each controlled individually 
+ by a different Cascader MBean. The Cascader service can work with RMI, 
+ CORBA and HTTP protocols.</p>
+
+<p>&nbsp;</p>
+
+<p>The cascading service allows you to access the MBeans of a subagent 
+ directly through the MBean server of the master agent. The cascader service 
+ can be configured to use RMI, CORBA or&nbsp; HTTP protocol to connect 
+ with the subagent.&nbsp; There will be a cascader MBean instance per subagent 
+ configured&nbsp; with subagent's host:port. </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/cascader_service.jpg" width="428px" height="436px" border="0" class="img_whs3"> </p>
+
+<p align="center" class="whs4">Figure 1: WebNMS Cascading service architecture</p>
+
+<p>&nbsp;</p>
+
+<p>For each of the subagent’s MBeans, the cascading service instantiates 
+ a mirror MBean that is registered in the master agent. The mirror MBeans 
+ are actual MBean objects registered in the master agent’s MBean server 
+ with the same object name. All attributes, operations, and notifications 
+ may be accessed through the mirror MBean. The mirror MBean forwards all 
+ management requests through the cascading service to the corresponding 
+ MBean in the subagent.</p>
+
+<p>&nbsp;</p>
+
+<p>The cascading service is dynamic, i.e., whenever MBeans in a subagent 
+ are registered or deregistered,&nbsp; mirrored MBeans get registered or 
+ deregistered.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="creating cascader service mbean"></a>15.3 
+ Creating the Cascading Service MBean in the Master Agent</p>
+
+<p>&nbsp;</p>
+
+<p>A Cascader Service&nbsp; MBean is created for every subagent you wish 
+ to manage through the master agent.&nbsp; This can be done from the JMX 
+ Compiler UI or using the API.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>A cascader service MBean is created for each 
+ subagent entry.&nbsp; A subagent entry can be added using JMX Compiler 
+ UI, as given below: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project&nbsp; 
+ -&gt; Settings</b> option.&nbsp; In the Settings Tree Structure, select 
+ <b>WebNMS Services -&gt; Cascader Service</b>,&nbsp; which displays 
+ the Cascader dialog on the right side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Add</b> 
+ option, which displays the Entry Parameters for the subagent. Here, you 
+ can specify the following details :</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ subagent host IP Address or name.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ port number at which the subagent is running.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ Protocol used by the subagent - RMI/CORBA/HTTP.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ timeout value to receive a response from the subagent.</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click the OK button 
+ to add the subagent entry to the Cascading Table.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Similarly, you can add any number of subagent 
+ entries in the Cascading Table. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using API : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following code snippet, added in the main 
+ file, creates a cascader service MBean for a subagent running at localhost 
+ with port number 1099, using RMI protocol. </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs5">
+		
+		<tr>
+		<td width="851px" class="whs6">
+		<p class=Code>// add the following import statement<br>
+		import com.adventnet.services.cascading.Cascader; </p>
+		//register the cascading service with the MBean server<br>
+		Cascader cascader_0 = new Cascader(&quot;localhost&quot;,1099,&quot;RMI&quot;);<br>
+		name = &quot;Services:type=Cascader,name=Cascader_0;<br>
+		server.registerMBean(cascader_0, new ObjectName(name));<br>
+		cascader_0.startService();</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Similarly, you can add any number of subagent 
+ entries, by adding the given code snippet for each subagent . The subagent 
+ host name, port number, and protocol used&nbsp; must be configured in 
+ the code.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="starting cascader service mbean"></a>15.4 
+ Starting the Cascader Service MBean</p>
+
+<p>&nbsp;</p>
+
+<p>To start the Cascader Service MBean we have to explicitly call the <b>startService</b> 
+ method of the Cascader MBean after which the MBeans of subagent will get 
+ reflected under Master Agent. The subagent should be started beforehand 
+ with the protocol with which we want to communicate our cascader to subagent. 
+ It can also be started in the following ways : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the manager (MBean 
+ Browser) by connecting to the Master Agent and invoking the <i>startService 
+ operation </i>of Cascader MBean listed in the Services Domain.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>From the API, by calling 
+ the startService() method of the corresponding Cascader MBean.</p></li>
+</ul>
+
+<p>Once the cascader service is activated the MBeans in the subagent are 
+ mirrored in the master agent.&nbsp; For example, lets say the subagent1 
+ (running in 'localhost' with RMI adaptor at port 1099) has 2 MBeans registered 
+ with it&nbsp; with below object names: </p>
+
+<p>&nbsp;</p>
+
+<p>SubAgent1:type=MBean5<br>
+SubAgent1:type=MBean6</p>
+
+<p>&nbsp;</p>
+
+<p>When the cascader service corresponding to subagent1 is activated : 
+ </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The cascader service 
+ will use Agent Toolkit client API&nbsp; to connect to the subagent1 using 
+ RMI. Thus cascader in RMI client role will know the MBeans and its object 
+ names in subagent1. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>This cascader service 
+ instance will register itself with the master agent for the above 2 MBean 
+ object names.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Request 
+ Handling</b>:&nbsp; When manager queries the master agent for SubAgent1:type=MBean5, 
+ the query reaches the cascader service instance (since it has registered 
+ for this objectname).&nbsp; This cascader service instance will proxy 
+ the request to the subagent1 using RMI.&nbsp; Get the response from the 
+ subagent1, which will be sent as response to the manager. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Notification 
+ handling</b>:&nbsp; The cascader service will register with the subagent1 
+ as NotificationListener for remote notifications.&nbsp; Any notifications 
+ emitted by the MBeans in the subagent1 will be propagated to cascader 
+ service by the subagent1 protocol adaptor (here, RMI adaptor).&nbsp; After 
+ receiving the notifications the cascader service acting in NotificationBroadcaster 
+ role will broadcast the notification to its notification listeners.&nbsp; 
+ The protocol adaptors in the master agent are listeners for all the notification 
+ broadcaster mbeans in the local agent (master agent).&nbsp; Hence the 
+ protocol adaptors in master agent will receive the notifications send 
+ by the cascader service and notifies to the managers. </p></li>
+</ol>
+
+<p class=Sub-topic-1><a name="cascader service mbean attributes"></a>15.5 
+ Cascader Service MBean Attributes</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Exposing Writable Attributes </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Cascader MBean exposes three writable attributes 
+ : the subagent host, port, and protocol. Neither of these attributes may 
+ be modified when the cascading service is active. In order to start the 
+ service with different host, port and protocol, we must first do the stopService 
+ operation of cascader mbean from any of the browsers. This disconnects 
+ masteragent from the subagent thereby all the mirrored mbean taken from 
+ subagent will be removed.&nbsp; After modifying the port number or protocol 
+ of the subagent, we have to start the service by doing startService operation 
+ of CascaderMbean. Now you could see the list of all MBeans mirrored from 
+ specified subagent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Exposing the Readable Attributes</p>
+
+&nbsp; 
+
+<p class=Sub-topic2-Content>The Cascader MBean exposes three readable attributes:&nbsp; 
+ the state of the Cascader MBean (Active/Inactive),&nbsp; the total number 
+ of&nbsp; Remote Objects in the Subagent, and the list of Remote Objects.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When the cascading service is stopped or its 
+ MBean is removed from the master agent, all of its mirror MBeans are deregistered. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="cascading issues"></a>15.6 Cascading Service 
+ Functionality</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Adding or removing 
+ an MBean in the master agent will trigger a notification that any cascading 
+ service connected to the master agent will receive.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>When an MBean is unregistered 
+ from the subagent, the cascading service MBean removes its mirror MBean 
+ from the master agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>When a new MBean is 
+ registered in the subagent, the cascading service instantiates its mirror 
+ MBean, sets up its connection to the new MBean, and registers the mirror 
+ with the master agent’s MBean server.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Mirror MBeans are registered 
+ in the master agent with the same object name as the mirrored MBean in 
+ the subagent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Any changes in the 
+ subagent’s MBeans are automatically applied to the set of mirror MBeans, 
+ to ensure that both master agent and subagent remain consistent.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name="running the cascader service example"></a>15.7 
+ Running the Cascader Service Example</p>
+
+<p>&nbsp;</p>
+
+<p>Please refer&nbsp; the Cascader Example present in the&nbsp;<b><i>&lt;Agent 
+ Toolkit Home&gt;</i></b><b><i>/example/jmx/cascader</i></b> directory. 
+ This is a simple example to illustrate the usage of Cascading service 
+ provided by the XMOJO JMX implementation. This creates a Master-Sub agent 
+ architecture in JMX.</p>
+
+<p>&nbsp;</p>
+
+<p>The <b><a href="../../../examples/jmx/cascader/readme.html">Readme.html</a></b> 
+ file&nbsp; explains the usage of the example and the steps involved in 
+ running the example.</p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<br>&nbsp; 
+ <br>
+<br>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_mlet_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_discovery_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

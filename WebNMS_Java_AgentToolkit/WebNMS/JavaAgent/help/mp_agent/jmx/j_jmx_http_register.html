@@ -1,0 +1,549 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>j_http_register</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="Author" content="Karen Emma Mercy">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="4306">
+  <meta name="layout-width" content="729">
+  <meta name="date" content="06 4, 2003 3:50:01 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+p.whs2 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.6.1 Creating Multi-Protocol agent with HTTP Connector </h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+<p>9.6.1.1&nbsp; <a href="#overview">Overview</a> </p>
+<p>9.6.1.2&nbsp; <a href="#register">Registering HTTP Connector</a> </p>
+<p>9.6.1.3&nbsp; <a href="#testimg">Testing the Agent Using MBean Browser</a>
+ </p>
+<p>9.6.1.4&nbsp; <a href="#testing%20the%20agent">Testing the Agent Through
+ Client APIs</a>&nbsp; </p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+<p>&nbsp;</p>
+<p class="whs2"><a name="overview"></a>9.6.1.1 Overview</p>
+<p>&nbsp;</p>
+<p>A Multi-Protocol agent has common instrumentation that can be accessed
+ through different protocols such as SNMP, TL1, HTML, CORBA, RMI, and HTTP.
+ For accessing the agent information using HTTP protocol, the Multi-Protocol
+ agent has to be created with an HTTP connector. </p>
+<p>&nbsp;</p>
+<p>This topic guides you through the steps of creating a Multi-Protocol  
+agent with HTTP Connector. Once the agent is created, you can test it   using
+the MBean Browser or using client APIs. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="register"></a>9.6.1.2 Registering
+ HTTP Connector </p>
+<p class="whs2">&nbsp;</p>
+<p>The HTTP Connector is registered with the MBean server of the agent  
+as an MBean. It exposes the MBean information of the Multi-Protocol agent
+ with which it is registered. Therefore, before trying to register an HTTP
+ Connector, you must first create a Multi-Protocol agent. For this, please
+ refer to the topic "Creating a Simple Multi-Protocol agent using   JMX Compiler"</p>
+<p>&nbsp;</p>
+<p>As the HTTP Connector itself is registered with the MBean server as  
+an MBean, its configuration parameters ( e.g., Port number, Authentication
+ ) can also be viewed and changed through other protocol adaptors. The  
+methods of registering the HTTP Connector are explained in the ensuing  
+sections. </p>
+<p>&nbsp;</p>
+<p>The steps involved in creating a Multi-Protocol agent using the JMX  
+Compiler are: </p>
+<ol>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Creating a new project</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Loading MIB in the JMX   Compiler</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Configuring the parameters   for the Multi-Protocol
+agent</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Generating code for the   agent</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Instrumenting the code</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Compiling the code</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Starting the Agent</p>
+  </li>
+</ol>
+<p>While creating the Multi-Protocol agent, the HTTP Connector can be registered
+ with the Multi-Protocol agent in two ways: </p>
+<p>&nbsp;</p>
+<p class="whs2">9.6.1.2.1 Using UI </p>
+<p class="whs2">&nbsp;</p>
+<p>The HTTP Connector can be added to the Multi-Protocol agent by configuring
+ the required parameters from the JMX compiler user interface before generating
+ code for the agent. In case code has already been generated, then code  
+has to be regenerated after configuring</p>
+<p>the required parameters. &nbsp;</p>
+<p>&nbsp;</p>
+<p>The steps to register the connector from the JMX compiler UI are given
+ below: </p>
+<ol>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Select Project-&gt;Settings   menu option. The Settings
+dialog appears.</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Select Adaptors-&gt;HTTP-&gt;General   option from
+the tree in the dialog.</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Configure the following   options in the General
+panel that appears on the right side:</p>
+  </li>
+	 	
+  <ul>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted">Enable HTTP Connector   option.</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted">Enter the Port   Number (port at which HTTP Connector
+must be started). By default the   port number is 8030</p>
+    </li>
+	
+  </ul>
+</ol>
+<p>Now, on generating code for the agent , code is generated to register
+ the HTTP Connector with the MBean server of the Multi-Protocol agent.  
+When the code is compiled and the Multi-Protocol agent is started, the  
+HTTP Connector is started at the specified port. The default port is 8050.
+ The agent can be started from the JMX Compiler UI or from the command  
+line using run.bat (for windows)/ run.sh (for Unix) file present in the  
+&lt;projectdir&gt;/agent/bin directory. </p>
+<p>&nbsp;</p>
+<p>Starting the agent from the command line offers you the flexibility  
+of configuring port number using command line options. The option [-hcp  
+http_port] allows you to specify the port at which the HTTP Connector   must
+be started. For more information on command line options, please   refer
+to the section "Starting and stopping the Agent".</p>
+<p>&nbsp;</p>
+<p class="whs2">9.6.1.2.2 Using APIs </p>
+<p>&nbsp;</p>
+<p>The HTTP Connector can also be initialized by using API calls. This  
+method can be used when the code has already been generated for the agent.
+ Here, the code for registering the HTTP Connector can directly be added
+ to the agent's main file. This code can be compiled and the agent can  
+be started. &nbsp;</p>
+<p>&nbsp;</p>
+<p>The com.adventnet.adaptors.http.HttpConnector class acts as the HTTP  
+Connector. It implements the com.adventnet.adaptors.AbstractAdaptor class.
+ To initialize the HTTP Connector using API calls, the following code has
+ to be added to the registerAdventNetAdaptors()&nbsp; method of the agent's
+ main file. </p>
+<p>&nbsp; </p>
+<p>httpconnector= new HttpConnector();</p>
+<p>httpconnector.setParentDir(agentDir);</p>
+<p>httpconnector.addHttpServerInterface(new HttpConnectorServerImpl());</p>
+<p>name = "Adaptors:type=HTTPConnector";</p>
+<p>server.registerMBean(httpconnector, new ObjectName(name)); </p>
+<p>&nbsp;</p>
+<p>AdventNet HTTP Connector uses the Tomcat Web server. HttpConnectorServerImpl
+ is the default implementation of HttpServerInterface for plugging in the
+ Tomcat Server. You can also use your own Web server. For more information
+ on this, please refer to the topic Plugging in Your Own Web Server. </p>
+<p>&nbsp;</p>
+<p>The classes HttpConnector and HttpConnectorServerImpl also need to be
+ imported and this can be done by adding the following code at the beginning
+ of the agent main file: </p>
+<p>&nbsp; </p>
+<p>import com.adventnet.adaptors.http.HttpConnector; </p>
+<p>import com.adventnet.adaptors.http.HttpConnectorServerImpl;</p>
+<p>&nbsp;</p>
+<p>The following code (given in bold) must be added to the method shutDownJMXAgent()
+ in the agent main file to stop the adaptor when the agent is shut down:
+ </p>
+<p>&nbsp; </p>
+<p>snmpadaptor.stopService();&nbsp; </p>
+<p>httpconnector.stopService();&nbsp; </p>
+<p>MBeanServerFactory.releaseMBeanServer(server);&nbsp;</p>
+<p>&nbsp;</p>
+<p>For registration, the HTTP Connector implements javax.management.MBeanRegistration
+ interface. It is in the preRegister(...) method that the HTTP connector
+ actually gets registered. This preRegister() method also allows the connector
+ to perform any operations before getting registered with the MBean server.
+ &nbsp;The code
+ snippet given above starts the HTTP connector at the port 8050.&nbsp;  
+</p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>Note:</B></span> AdventNet HTTP connector
+ uses Tomcat 3.2.4 Web server. In case you want to use a different Web  
+server, please refer to the topic "Plugging in Your Own Web Server".</p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="testimg"></a>9.6.1.3 Testing the Agent
+ Using MBean Browser</p>
+<p>&nbsp;</p>
+<p>Once the Multi-Protocol agent with HTTP connector is created, the attributes
+ and operations associated with the MBeans are exposed through the HTTP  
+connector. These can be viewed and manipulated using HTTP protocol. &nbsp;</p>
+<p>&nbsp;</p>
+<p>This can be done either using the UI tool, MBean Browser, bundled with
+ AdventNet Agent Toolkit or using the Client APIs. This section deals with
+ testing the agent using MBean Browser. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="connecting"></a>9.6.1.3.1 Connecting
+ to the Agent Through HTTP Connector </p>
+<p>&nbsp;</p>
+<p>The MBean Browser is a UI tool that allows you to test the Multi-Protocol
+ agent using RMI, CORBA, or HTTP protocol. To test the agent using HTTP  
+protocol, you have to connect to the agent through the HTTP connector.  
+</p>
+<p>&nbsp;</p>
+<p>Once you connect to the agent through the HTTP connector, all MBeans  
+registered with the MBean server of the Multi-Protocol agent are listed  
+in the MBean Browser's GUI. You can now view the MBean's attributes, perform
+ operations on the MBeans, view the notifications sent by the agent, and
+ even create and register new MBeans with the MBean server.&nbsp;</p>
+<p>&nbsp;</p>
+<p>Follow the steps given below to connect to the agent through HTTP connector:
+ </p>
+<ol>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Start MBean Browser from   the Launcher or by executing
+the MBeanBrowser.bat/ MBeanBrowser.sh from   the <b>&lt;Agent Toolkit Home&gt;/bin</b>
+directory.&nbsp;</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Select Settings-&gt;Client   Settings menu option.
+Enter the following the following details in the   dialog that appears:</p>
+  </li>
+	 	
+  <ul>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted">Client: Select   the client through which you
+would like to connect to the server (select   HTTP Client).</p>
+    </li>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted">Host Name: Specify   the machine name where the
+agent is running. If the agent is running in   the same machine, specify
+Host Name as localhost.</p>
+    </li>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted">Port Number: Specify   the port in which the HTTP
+connector is running (default port is 8050).</p>
+    </li>
+	
+  </ul>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">If you created the agent   with SSL support for HTTP
+connector, select Settings-&gt;HTTP SSL menu   option and enter the following
+details in the dialog that appears: </p>
+  </li>
+	 	
+  <ul>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted">Enable Use SSL   option. </p>
+    </li>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted">Select SSL tab   and enter the details such as:
+Key store, Key Password, Type and Manager   Algorithm.</p>
+    </li>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted">Select Trusted   Clients tab and enter the details
+such as: Trust Store, Key Password,   Type, and Manager Algorithm.</p>
+    </li>
+	
+  </ul>
+</ol>
+<ol start="4">
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Now, select Operations-&gt;Connect   menu option.</p>
+  </li>
+</ol>
+<p>In case Authentication is enabled, a dialog is displayed where you have
+ to enter the user name and password. The default user name and password
+ are root and public. Now, connection is established with the agent and  
+all MBeans registered with the MBean server are listed in the left side  
+tree of the MBean Browser. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="viewing"></a>9.6.1.3.2 Viewing MBean
+ Attributes </p>
+<p>&nbsp;</p>
+<p>Once you have connected to the agent using the HTTP Connector, as described
+ in the previous section, all MBeans registered with the Multi-Protocol  
+agent are grouped according to their respective Domains and listed under
+ the root domain in the left side tree. The attributes and the operations
+ of each MBean are listed as nodes. &nbsp;</p>
+<p>&nbsp;</p>
+<p>Click the Attributes node of an MBean. The attributes of the MBean are
+ displayed on the right frame. &nbsp;</p>
+<ul>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">If the MBean is a scalar,   the attributes and their
+corresponding values are listed on the right   frame.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">Values of attributes   having Read-Write access
+are displayed in editable format. Their values   can be changed directly.
+Enter the new value for the attribute and press   Submit button.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">In case the MBean is   of tabular data type, the
+table is displayed on the right frame. The index   columns are highlighted.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">New rows can be added   to table MBeans using the
+Add Row button.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">Existing rows can be   modified or deleted by selecting
+a particular row in the table and clicking   the Modify Row button or Delete
+Row button .</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">If an attribute's value   is of type array, a button
+is displayed and on pressing the button, all   the values are listed in a
+separate pop-up dialog.</p>
+  </li>
+</ul>
+<p>When you connect to the Agent through the HTTP Connector, all the MBeans
+ registered with the MBeans server are listed in the left hand side tree
+ by default. The Filter MBean option can be used to restrict the MBeans  
+that are listed in the tree view. For this you can use a filter condition
+ such that only those MBeans having object names that satisfy the filter
+ condition are displayed in the tree. </p>
+<p>&nbsp;</p>
+<p>The syntax for the Object name is Domain:key=value. The filter condition
+ may be a &nbsp;part
+ of the object name such as: </p>
+<ul>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">Domain name alone.   e.g., Adaptors:*<br>
+	Here, all the MBeans registered under the domain "Adaptors"   are listed
+in the tree.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">Key-value pair alone.   e.g., *:type=AdiskTable<br>
+	Here, all MBeans having the key-value pair "type=AdiskTable"   are listed
+in the tree eventhough they are registered under different   domains. </p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">Object name.&nbsp;   e.g., JMImplementation:type=MBeanServerDelegate<br>
+	Here, the MBean registered with object name specified (JMImplementation:type=MBeanServerDelegate)
+ alone is listed in the tree.</p>
+  </li>
+</ul>
+<p>Follow the steps given below to filter the MBeans: </p>
+<ol>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Enter the Filter condition   at the top of the MBean
+tree. (The filter condition must resemble the   format of the MBean's object
+name Domain:key=value.)</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Press the Requery button   at the bottom of the tree.</p>
+  </li>
+</ol>
+<p>All MBeans with object names satisfying the filter condition specified
+ are listed in the tree. To view all the MBeans enter the filter condition
+ as *:*. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="performing"></a>9.6.1.3.3 Performing
+ Operations on MBeans </p>
+<p>&nbsp;</p>
+<p>To view the operations available for an MBean, click the Operations  
+node for the MBean from the tree. All operations associated with the MBean
+ are displayed as buttons in the right frame. Press the corresponding button
+ to perform the operation. &nbsp;</p>
+<p>&nbsp;</p>
+<p>If the operation is a GET operation, the value retrieved is displayed
+ in a pop-up dialog. If the operation is a SET operation, the dialog appears
+ with a text field to enter the new value. Specify the value and press  
+OK. This will perform the SET operation. Other operations such as Start  
+service, Stop service, etc. are performed when the operation button is  
+pressed. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="viewing notification"></a>9.6.1.3.4
+ Viewing Notifications Sent by the Agent </p>
+<p class="whs2">&nbsp;</p>
+<p>Notifications are unsolicited messages sent by the agent to the managers
+ when it encounters some critical events. Some of the critical events that
+ trigger&nbsp; notifications are registering/ de-registering an MBean,  
+performing SET on some MBean attribute</p>
+<p>(only when the Generate trap on SET option is enabled in the JMX Compiler
+ UI), etc.</p>
+<p>&nbsp;</p>
+<p>Some services such as timer service (used to send predefined notifications
+ at specified date and time) and monitor service (used to send notifications
+ when the monitored attribute reaches a threshold value) also trigger notifications
+ depending upon their</p>
+<p>configurations. </p>
+<p>&nbsp;</p>
+<p>Notifications sent by the Multi-Protocol agent can be viewed through  
+the HTTP Connector. Follow the steps given below to view notifications  
+using MBean Browser. </p>
+<ol>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Select View -&gt; Notifications   menu option.</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">A dialog is displayed   with the list of notifications.</p>
+  </li>
+</ol>
+<p>All the notifications sent by the agent are displayed in table format
+ containing the following information: Sequence number, Type of Notification,
+ Source from which the notification was received, Time stamp, Notification
+ Message, and additional User data, if any. The Remarks button at the bottom
+ of the table can be used to view detailed information pertaining to a  
+notification. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="testing the agent"></a>9.6.1.4 Testing
+ the Agent Through Client APIs</p>
+<p>&nbsp;</p>
+<p>The HTTP Connector of the agent acts as a server and exposes the agent
+ information. In order to view this information AdventNet Agent Toolkit  
+provides client side APIs. These APIs can be used to test or manage the  
+Multi-Protocol agent through HTTP Connector. </p>
+<p>&nbsp;</p>
+<p>AdventNet MBean Browser has been built using these client side APIs.  
+They make the task of MBean management easier. They also support remote  
+notifications allowing you to view the notifications sent by the agent.  
+</p>
+<p>&nbsp;</p>
+<p>The HttpClient API is present in the com.adventnet.adaptors.clients.http
+ package. This class extends the com.adventnet.adaptors.clients.AbstractClient
+ and implements the com.adventnet.adaptors.clients interface. This interface
+ is a common interface to be implemented by all connector clients. </p>
+<p>&nbsp;</p>
+<p>This HttpClient API has methods that allow you to do the following:  
+</p>
+<ul>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">connect to the agent   using the RMI Adaptor</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">query MBeans registered   with the MBean server</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">get MBean attributes</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">set MBean attributes</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">
+    <p class="Bulletted">listen to remote notifications</p>
+  </li>
+</ul>
+<p>Please refer to the javadocs for more information on each method of  
+HttpClient API.</p>
+<p>&nbsp;</p>
+<p>The remote notifications can be viewed through the client side APIs  
+by implementing the NotificationListenerInterface. The addNotificationListener
+ method can be used to add the listener to any MBean registered with the
+ MBean server of the Multi-Protocol agent. This hides the complexity involved
+ in handling remote notifications and allows you to view the notifications
+ easily.&nbsp;</p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

@@ -1,0 +1,1179 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>configure_jmx_agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 4, 2004 11:52:57 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=8055>
+<meta name=layout-width content=622>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+table.whs9 {border-spacing: 0px; border-spacing: 0px;}
+col.whs10 {width: 851px;}
+td.whs11 {width: 851px;}
+p.whs12 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_simple_agent.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_test_agent.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Configuring the Multi-Protocol Agent ");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring Source code generation");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring SNMP Adaptor");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring HTML Adaptor");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring RMI Adaptor");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring CORBA Adaptor");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring HTTP Connector");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring TL1 Adaptor");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring JMX Standard Services");
+addTocInfo("Configuring the Multi-Protocol Agent \nConfiguring WebNMS Services");
+addTocInfo("Configuring the Multi-Protocol Agent \nCompile Options");
+addAvenueInfo("Untitled","jmx/j_jmx_simple_agent.html","jmx/j_jmx_test_agent.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>5.0 Configuring the Multi-Protocol agent</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p class=Removing-Bullet-Number>5.1 <a href="#overview">Overview</a> </p>
+
+<p class=Removing-Bullet-Number>5.2 <a href="#Configuring%20Source%20code%20generation">Configuring 
+ Source Code Generation</a> </p>
+
+<p>5.3 <a href="#configuring%20snmp%20adaptor">Configuring SNMP Adaptor</a> 
+ </p>
+
+<p>5.4 <a href="#configuring%20html%20adaptor">Configuring HTML Adaptor</a> 
+ </p>
+
+<p>5.5 <a href="#configuring%20rmi%20adaptor">Configuring RMI Adaptor</a> 
+ </p>
+
+<p>5.6 <a href="#configuring%20corba%20adaptor">Configuring CORBA Adaptor</a> 
+ </p>
+
+<p>5.7 <a href="#configuring%20http%20connector">Configuring HTTP Adaptor</a> 
+ </p>
+
+<p>5.8 <a href="#configtl1adap">Configuring TL1 Adaptor</a></p>
+
+<p>5.9 <a href="#configure%20jmx%20standard%20services">Configuring JMX 
+ Standard Services</a> </p>
+
+<p>5.10 <a href="##configure%20adventnet%20services">Configuring WebNMS 
+ Services</a> </p>
+
+<p>5.11 <a href="##configure%20compile%20options">Compile Options</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>5.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>JMX Compiler allows you to configure the Project from the User Interface 
+ (UI) itself. This configuration is done using the Settings panel invoked 
+ using any one of the following: (1) Project -&gt; Settings menu option 
+ (2) Settings icon from the toolbar (3) Ctrl+Shift+S hot key.&nbsp; This 
+ chapter describes the various settings that can be configured while working 
+ with the Multi-Protocol agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="Configuring Source code generation"></a>5.2 
+ Configuring Source code generation</p>
+
+<p>&nbsp;</p>
+
+<p>Selecting Source <i>Code Generation -&gt; General </i>option, from the 
+ Project -&gt; Settings tree,&nbsp; provides general code generation options, 
+ based on which code is generated for the Multi-Protocol agent. Each option 
+ provided in this panel, is explained below.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="configuring - package name"></a>5.2 1Package 
+ Name</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Package Name provided in this option, will 
+ be taken as the package name for the generated Java files. The default 
+ package name provided is com.myCompany.myPackage. You can specify any 
+ other name other than the default name provided. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="configuring agent name"></a>5.2.2 Agent Name 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Agent Name provided in this option, refers 
+ to the Main File Name.&nbsp; The default name specified is WebNMSJMXAgent. 
+ You can specify any other name other than the default name provided.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="configure - merge with stub files"></a>5.2.3 
+ Merge with previous stub files </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option is used to merge the user added 
+ code, with the newly generated code. If this option is not selected, the 
+ information added by the user will be lost.&nbsp; By default, merge with 
+ stub files option is checked.&nbsp;For more information on Merging, please 
+ refer the topic <a href="j_jmx_instru.html#codemerging">Code Merging.</a> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="configure jmx notification on set"></a>5.2.4 
+ JMX Notification on Set</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The easiest way to test the Notification generation 
+ is, send the Notification, if the trap variable is accessed by the manager. 
+ If the option, <i>JMX Notification on Set</i> is selected in <i>Settings 
+ -&gt; Source generation</i>, the JMX Compiler will generate code fragment 
+ (call to send the corresponding notification) in the following files :</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For a Scalar group 
+ : <span style="font-weight: bold;"><B>xxxInstrumentExt.java</B></span></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For a Table group 
+ : <span style="font-weight: bold;"><B>xxxEntryExt.java</B></span></p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>This code is generated for each trap variable 
+ defined in the MIB. The corresponding Notification function is generated 
+ in the Main file. On calling this function the corresponding Notification 
+ will be sent to the registered managers. This function can be called from 
+ anywhere in the agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If this&nbsp; flag is not SET, then the code 
+ fragment will not be generated. This option is selected by default. </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs3">
+		<col class="whs4">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs5">
+		<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs8">
+		<p><b style="font-weight: bold;">Note</b>: Trap variable, is one 
+ of the objects defined in the trap or notification construct of the MIB. 
+ Hence it is required to define the <a href="../../snmp_agent/snmp/j_snmp_definemib.html#trap">Trap 
+ type or Notification type</a> before choosing the option to generate notification 
+ on SET. </td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2><a name="using commandline tool"></a>5.2.5 Using CommandLine 
+ Tool</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Agent Toolkit provides command line options 
+ for code generation. This feature is not designed to be used as a standalone 
+ utility but intended to add command line control to GUI-assisted agent 
+ development process. The project file serves as the input.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="location of commandline utilities"></a>5.2.6 
+ Location of Commandline Utilities</p>
+
+<p class=sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The script files responsible for invoking the 
+ Command Line Utilities are available under &lt;ATKT_Home&gt;/bin directory 
+ where &lt;ATKT_Home&gt; is the working directory of Command Line Utility. 
+ The relevant script files are generated under the working directory as 
+ JMXAgentSourceGen.bat / JMXAgentSourceGen.sh files.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="operating the commandline utilities"></a>5.2.7 
+ Operating the Commandline Utilities</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To accomplish the command line source generation, 
+ the following command has to be executed.</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs9">
+<col class="whs10">
+
+<tr>
+<td width="851px" class="whs11">
+<p class=Code
+	style="font-style: italic;"><span><span style="font-style: italic;"><I>//Syntax 
+ of the Command in Windows Operating Environment</I></span></span></p>
+<p class=Code>ATKT_Home\bin\XXXAgentSourceGen.bat -x &lt;Project file location&gt;</p>
+<p class=Code>&nbsp;</p>
+<p class=Code
+	style="font-style: italic;"><span style="font-style: italic;"><I>//Syntax 
+ of the Command in Linux/Solaris Operating Environment</I></span></p>
+<p class=Code>sh ATKT_Home\bin\XXXAgentSourceGen.sh -x&lt;Project file 
+ location&gt;</p>
+<p class=Code>&nbsp;</p>
+<p class=Code
+	style="font-style: italic;"><span style="font-style: italic;"><I>//A typical 
+ input will look like this:</I></span></p>
+<p class=Code>ATKT_Home\bin\JMXAgentSourceGen -x C:\WebNMS\JavaAgent\jmxprojects\TestProject\TestProject.prj</td></tr>
+</table>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="configure instrument with interface"></a>5.2.8 
+ Instrument with Interface </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Select the option to support interface mode 
+ of code generation. For a non-table group node, the Interface file will 
+ be generated as <span style="font-weight: bold;"><B>xxxInterface.java</B></span>. 
+ For a table node, the Interface file will be generated as <span style="font-weight: bold;"><B>xxxEntryInterface.java</B></span> 
+ file.&nbsp; You have to implement this interface. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option is not selected by default. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="configure synchronized set methods"></a>5.2.9 
+ Synchronized Set Methods </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The option<i> Synchronized set methods</i> 
+ generates code with the set methods in the entry/instrument files as synchronized. 
+ This option may be extremely useful when running the multiple agents in 
+ a single JVM with the same stubs answering for requests on all the agents 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option is selected by default. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="package agent"></a>5.2.10 Package Agent </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The option <i>Package Agent in Build Menu</i>, 
+ when selected,&nbsp; copies the required agent binaries for running the 
+ agent from the&nbsp; <span style="font-style: italic;"><I>&lt;WebNMS/JavaAgent&gt; 
+ directory into &lt;Agent Toolkit Home&gt;/jmxprojects/&lt;projectname&gt;/agent</I></span> 
+ folder. This makes the agent self-contained and it can be used as an independent 
+ project.&nbsp; Please refer the topic <b style="font-weight: normal;"><a href="j_jmx_package_agent.html">Packaging the Agent</a></b> for more information. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="asynchronous message processing"></a>5.2.11 
+ Asynchronous Message Processing </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Asynchronous Message Processing is supported 
+ in SNMP and TL1 protocols.&nbsp; It enables the SNMP/TL1 adaptor in the 
+ Multi-Protocol agent to handle more than one request simultaneously. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Asynchronous Message processing is achieved 
+ by using Multithreading. Every functionality of the SNMP/TL1 Agent runs 
+ in a separate thread and can be accessed for Asynchronous Message processing. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The user can enter the number of threads that 
+ the agent needs to support. The default number of threads configured in 
+ the JMX Compiler is 2.&nbsp; The maximum number of requests that can be 
+ handled at a time is 20. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Configuring Asynchronous Message Processing using 
+ API calls :</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For running the SNMP adaptor in asynchronous 
+ mode add the following piece of code in the Main file generated inside 
+ the method generated for registering the SNMP adaptor.</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>snmpadaptor.setAsynchronousMode(new Boolean(true));</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>By default the number of threads created will 
+ be one. And the maximum number of threads that can be handled is 20. This 
+ can be altered by calling <b>snmpadaptor.setMaxThreads(int)</b> in the 
+ Main file. This code gets generated, if asynchronous mode is set &quot;true&quot;. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="view based authorization"></a>5.2.12 View 
+ based Authorization</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>View-Based Authorization Support provides an 
+ authentication mechanism to restrict the users' access to a Multi-Protocol 
+ agent. The users entitled to log on to the system alone would be configured 
+ with a user name and password, along&nbsp; with the details of the privileges 
+ they can avail,&nbsp; i.e., the extent of access allowed. The unauthorized 
+ client would not be able to infiltrate. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic, <a href="j_jmx_authorization.html"><b>View-Based 
+ Access Support for MBeans in Multi-Protocol Agent</b></a> for more information.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="debug level"></a>5.2.13 Debug Level </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When the Agent is running, it generates log 
+ messages for you to know about the Agent processing. These log messages 
+ are stored in a text file called agent(n).log.&nbsp; Each log message 
+ has an associated log Level. The Level gives a rough idea about the importance 
+ and urgency of a log message. You can select the level of log message 
+ to be recorded in the log file. Each of these Debug levels are explained 
+ in the topic,&nbsp; <a href="j_jmx_logging_service.html"><b>Logging support 
+ for the Multi-Protocol agent.</b></a> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="storage model"></a>5.2.14 Storage Model </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Data held by the Multi-Protocol agent may either 
+ be stored&nbsp; in Text files, XML files, Databases, runtime Memory or 
+ can be retrieved from external applications (user storage model). The 
+ storage options depend on the data held by the run time agent. Please 
+ refer the topic <a href="j_jmx_storage_types.html">Supported Storage Types 
+ for MBeans</a> to know more about the storage options provided by the 
+ Multi-Protocol agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="configuring snmp adaptor"></a>5.3 Configuring 
+ SNMP Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p>The JMX Compiler provides options to configure the SNMP adaptor supported 
+ by the Multi-Protocol agent. By default code is generated for SNMP adaptor, 
+ with the default configurations. </p>
+
+<p>&nbsp;</p>
+
+<p>To disable support for the SNMP adaptor or configure the SNMP adaptor 
+ settings, select <i>Adaptors -&gt; SNMP -&gt; General</i>&nbsp; in the 
+ Settings tree structure. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="snmp adaptor - general configuration"></a>5.3.1 
+ General Configuration</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following general options for the SNMP 
+ adaptor can be configured here. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SNMP Adaptor : When this option is selected,&nbsp; 
+ code is generated for SNMP Adaptor to get registered with MBean Server 
+ thus allowing management through SNMP.&nbsp; If this option is not selected, 
+ the Multi-Protocol agent will be generated without SNMP support. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SNMP Port :&nbsp; Specify the port number where 
+ the SNMP agent is started.&nbsp; The default port number is 8001. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Version: The supported SNMP versions are v1/v2c/v3.&nbsp; 
+ Select the version to be supported by the SNMP agent.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Disable Startup Trap: By default, the generated 
+ agent sends coldstart trap at the agent startup to the managers being 
+ configured. The user can disable the trap at agent startup by enabling 
+ the option provided in the MIB Compiler UI by choosing <span style="font-weight: bold;"><B>Project-&gt;Settings-&gt;Source 
+ Generation -&gt;Disable Startup Trap.</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="snmp adaptor - configuring acl/vacl table"></a>5.3.2 
+ Configuring acl table/vacl table for v1v2Authentication </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The SNMP Adaptor of the Multi-Protocol agent 
+ supports Community based Authentication and View based access control 
+ for SNMPv1 and SNMPv2c requests. On receiving a SNMPv1 or SNMPv2c message 
+ from the manager, the agent will check for authentication with the received 
+ community string and the received SNMP message type (GET,GET-NEXT etc.). 
+ The view based access for v1/v2c agents is specified purely based on the 
+ community specified in the aclTable. Only if the community is authenticated 
+ in the aclTable, can that be given view based&nbsp; access. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic, <b>SNMP Adaptor - Authentication</b> 
+ which explains the options provided in the JMX compiler to configure the 
+ acl and vacl Tables. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="snmp adaptor - configuring trap forwarding table"></a>5.3.3 
+ Configuring Trap Forwarding Table </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For sending Traps and Notifications to multiple 
+ Managers, a table called the Trap Forwarding or Manager Table is maintained 
+ by the SNMP agent. This table stores all the Manager's information. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic <b>SNMP Adaptor - Traps</b> 
+ which explains the options provided in the JMX Compiler to configure the 
+ Trap Forwarding Tables.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="configuring usm and vacm tables"></a>5.3.4 
+ Configuring USM and VACM Tables</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To configure the SNMPv3 agent with USM and 
+ VACM entries,the USMUserTable and VACM tables are maintained by the SNMP 
+ agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic,<b>SNMP Adaptor - SNMPv3</b> 
+ which explains the options provided in the JMX Compiler to configure the 
+ USM and VACM Tables.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="configuring html adaptor"></a>5.4 Configuring 
+ HTML Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p>The JMX Compiler provides options to configure the HTML adaptor supported 
+ by the Multi-Protocol agent. By default code is generated for HTML adaptor, 
+ with the default configurations. To disable support for the HTML adaptor 
+ or configure the HTML adaptor settings, select&nbsp; <i>Adaptors -&gt; 
+ HTML -&gt; General</i> in the Settings tree structure. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="html adaptor - general configuration"></a>5.4.1 
+ General Configuration</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following general options for the HTML 
+ adaptor can be configured here. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">HTML Adaptor 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When this option is selected, code is generated 
+ for HTML Adaptor to get registered with MBean Server thus allowing management 
+ through HTML. If this option is not selected, the Multi-Protocol agent 
+ will be generated without HTML support.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">HTML Port </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Specify the port number where the HTML service 
+ is started. The default port number is 8030. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="html adaptor - ssl support"></a>5.4.2 SSL</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SSL refers to the Secured Socket Layer protocol 
+ which provides authenticated and encrypted communication between clients 
+ and servers.&nbsp; Select the <i>SSL Support</i>&nbsp; option in <i>Adaptors 
+ -&gt; HTML -&gt; SSL&nbsp;</i> to provide SSL support to the HTML Agent. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic <b>HTML Adaptor - Using 
+ SSL for Communication Through HTML Adaptor</b> to know more about SSL. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="html_adaptor - authentication"></a>5.4.3 
+ Authentication</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The HTML Adaptor of &nbsp;WebNMS 
+ Agent Toolkit supports authentication feature. A simple challenge-response 
+ authentication mechanism is adopted, where the server may challenge the 
+ client and the client responds with the authentication information. When 
+ a user connects to the agent through the HTML Adaptor, authentication 
+ is done based on user name and password.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic <b>HTML Adaptor -&nbsp; 
+ Authentication</b> to know more about the authentication feature </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="configuring rmi adaptor"></a>5.5 Configuring 
+ RMI Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following options provided in Settings 
+ -&gt; Adaptors -&gt; RMI,&nbsp; is used for configuring the RMI Connector.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>RMI Connector</B></span> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When this option is selected, code is generated 
+ for RMI Connector to get registered with MBean Server thus allowing management 
+ through RMI. If this option is not selected, the Multi-Protocol agent 
+ will be generated without RMI support. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">RMI Port</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Specify the port number where the RMI Service 
+ gets&nbsp; started. The default port number is 1099.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Authentication</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The RMI adaptor exposes the attributes and 
+ operations of all the MBeans registered with the MBean server of the JMX 
+ Agent. You may want to restrict the access to the MBean information. This 
+ can be done using the Authentication feature. Here, the user is authenticated 
+ based on the user name and password. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Authentication feature may be enabled either 
+ from the JMX Compiler user interface or by using API calls.&nbsp; Please 
+ refer the topic <a href="j_jmx_rmi_adaptor.html">RMI Adaptor</a> to know 
+ more about&nbsp; configuring authentication</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="configuring corba adaptor"></a>5.6 Configuring 
+ CORBA Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following options provided in Settings 
+ -&gt; Adaptors -&gt; CORBA,&nbsp; is used for configuring the&nbsp; CORBA 
+ Connector. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">CORBA Connector</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When this option is selected, code is generated 
+ for CORBA Connector to get registered with MBean Server thus allowing 
+ management through CORBA.&nbsp;&nbsp; If this option is not selected, 
+ the Multi-Protocol agent will be generated without CORBA support.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">CORBA Port</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Specify the port number where the CORBA Service 
+ gets&nbsp; started. The default port number is 1050. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Authentication 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The CORBA connector exposes the attributes 
+ and operations of all the MBeans registered with the MBean server of the 
+ Multi-Protocol agent. You may want to restrict the access to the MBean 
+ information. This can be done using the Authentication feature. Here, 
+ the user is authenticated based on the user name and password.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Authentication feature may be enabled either 
+ from the JMX Compiler user interface or by using API calls.&nbsp; Please 
+ refer the topic <a href="j_jmx_corba_adaptor.html"><b>CORBA Adaptor</b></a> 
+ to know more about configuring authentication.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="configuring http connector"></a>5.7 Configuring 
+ HTTP Connector</p>
+
+<p>&nbsp;</p>
+
+<p>The following options provided in&nbsp; Adaptors -&gt; HTTP,&nbsp; is 
+ used for configuring the&nbsp; HTTP Connector. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="http connector - configure general options"></a>5.7.1 
+ General</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">HTTP connector</b> 
+ </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When this option is selected, code is generated 
+ for HTTP Connector to get registered with the HTTP; Server thus allowing 
+ management through HTTP. If this option is not selected, the Multi-Protocol 
+ agent will be&nbsp; generated without HTTP support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">HTTP Port</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Specify the port number where the HTTP Service 
+ gets&nbsp; started. The default port number is 8050. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="http connector - configure ssl"></a>SSL</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SSL refers to the Secured Socket Layer protocol 
+ which provides authenticated and encrypted communication between clients 
+ and servers.&nbsp; Select the <i>SSL Support</i>&nbsp; option in <i>Adaptors 
+ -&gt; HTTP -&gt; SSL&nbsp;</i> to provide SSL support to the HTTP Agent. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic <b>HTTP Connector - 
+ Using SSL for Communication Through HTTP Connector</b>&nbsp; to know more 
+ about SSL. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="http connector - configure authentication"></a>5.7.2 
+ Authentication</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The HTTP Connector of WebNMS Agent Toolkit 
+ supports authentication feature. A simple challenge-response authentication 
+ mechanism is adopted, where the server may challenge the client and the 
+ client responds with the authentication information. When a user connects 
+ to the agent through the HTTP Connector, authentication is done based 
+ on user name and password. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic <b>HTTP Connector -&nbsp; 
+ Authentication </b>to know more about the authentication feature </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=configtl1adap></a>5.8 Configuring TL1 Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="tl1 adaptor - configure general options"></a>5.8.1 
+ General</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The options provided in Settings -&gt; Adaptors 
+ -&gt; TL1,is only for configuring the TL1 adaptor. The following General 
+ Settings options are available for the TL1 Adaptor. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">TL1 Adaptor</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When this option is selected, code is generated 
+ for TL1 Adaptor to get registered with MBean Server thus allowing management 
+ through TL1. If this option is not selected, the Multi-Protocol agent 
+ will be generated without TL1 support.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Craft Interface</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>TL1 managed devices can be managed both locally 
+ by craft interface and remotely over any transportation protocol by an 
+ OSS. Selecting this option will take Craft&nbsp; interface as the default 
+ startup mode.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">TCP/IP Interface</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If this option is selected by default then 
+ the TL1 agent use TCP/IP interface on startup. This option is selected 
+ by default. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Self-Monitoring</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Selecting this option will enable the self 
+ monitoring feature in the TL1 Agent. The Self Monitoring feature allows 
+ the TL1 Agent to monitor the following agent details :</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Input Request Received</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Autonomous Messages 
+ Sent</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Acknowledgement 
+ Messages Sent</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Pending Messages</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Output Responses</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Please refer the topic <b>Self Monitoring</b> 
+ to know more about using this feature.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Built-In-Commands</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Selecting this option will add the Build in 
+ Commands support in the TL1 Agent. The following Built in Commands are&nbsp; 
+ supported by the TL1 Agent.</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Inhibit Autonomous 
+ Messages</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Allowing Autonomous 
+ Messages</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Clearing Autonomous 
+ Messages</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Setting Source 
+ Identification</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Getting list of 
+ build in commands</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Getting all registered 
+ commands</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Please refer the topic <b>Build in commands</b> 
+ to know more about using this feature.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">TL1 Port</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Specify the port number from where the TL1 
+ agent should be started. The default port number is 9099.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="tl1 adaptor - configure security"></a>5.8.2 
+ Security</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Security is implemented in the TL1 Agent as 
+ per GR 815 and 835, to prevent the possibility of deliberate or accidental 
+ attack on the TL1 NE.&nbsp; The Settings --&gt;Adaptors -&gt; TL1 Security 
+ option opens the TL1 Security Table Configurations Dialog for the TL1 
+ security.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following options are available in the Security 
+ settings. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Enable Security</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If you do not require security for your project, 
+ do not enable this option. If this option is enabled, User Security gets 
+ enabled by default. It is mandatory, if security is enabled. The other 
+ securities namely Command, Channel, Operation, and resource can be enabled 
+ here if required. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Log File Size</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This is the size of the log file in Kilobytes 
+ which logs the security-related information. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Security View</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For the securities enabled in the Security 
+ Block, the corresponding security view can be selected here, and the values 
+ for its parameters can be added and modified from the table below the 
+ Security View. Please refer the topic, <b>TL1 Adaptor - Security</b> to 
+ know more.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="configure jmx standard services"></a>5..9 
+ Configuring JMX Standard Services</p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS Agent Toolkit supports the following JMX standard services. These 
+ services can be configured from the JMX Compiler by selecting <i>JMX Standard 
+ Services</i>&nbsp; in the<i> Project -&gt;</i> <i>Settings</i> tree.&nbsp; 
+ The links provided will take you to the respective chapter which describes 
+ in detail the implementation details and the procedure to configure the 
+ service from JMX Compiler UI. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_jmx_mlet_service.html">Management 
+ Applet service</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_jmx_timer_service.html">Timer 
+ service</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_jmx_monitor_service.html">Monitor 
+ service</a></p></li>
+</ul>
+
+<p class=Sub-topic-1><a name="#configure WebNMS services"></a>5.10 Configuring 
+ WebNMS Services</p>
+
+<p>&nbsp;</p>
+
+<p>In addition to the JMX Mandatory services WebNMS Agent Toolkit provides 
+ the following some proprietary services. The JMX Compiler allows you to 
+ configure these services&nbsp; by selecting<i> <span style="font-style: normal;">WebNMS</span> 
+ Services</i>&nbsp; in the<i> Project -&gt;</i> <i>Settings</i> tree. The 
+ links provided will take you to the respective chapter which describes 
+ in detail the implementation details and the procedure to configure the 
+ service from JMX Compiler UI.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_jmx_cascader.html">Cascader 
+ service</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_jmx_discovery_service.html">Discovery 
+ service</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="j_jmx_proxy.html">JMX-SNMP 
+ Proxy service</a></p></li>
+</ul>
+
+<p class=Sub-topic-1><a name="#configure compile options"></a>5.11 Compile 
+ Options</p>
+
+<b><b style="font-weight: bold;">&nbsp; </b></b>
+
+<p>The following options are available under Settings --&gt;Compile Options.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs12">Compile Options</p>
+
+<p>&nbsp;</p>
+
+<p>This option is used for giving &quot;javac&quot; options as input while 
+ compiling. The various options of &quot;javac&quot;&nbsp; can be got by 
+ typing &quot;javac&nbsp; -help&quot; in the command line.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs12">Classpath Settings</p>
+
+<p>&nbsp;</p>
+
+<p>This option is used to add the required classpath settings that will 
+ be used during the source compilation.</p>
+
+<p>You can browse and select the required class files/jar files to be added 
+ to the classpath settings, using the Add button. Similarly, if any settings 
+ are not required, the same can be deleted using the delete button.</p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_simple_agent.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_test_agent.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+</body>
+
+</html>

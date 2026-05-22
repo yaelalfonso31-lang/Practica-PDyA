@@ -1,0 +1,1475 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=9764>
+<meta name=layout-width content=731>
+<meta name=date content="06 4, 2003 5:47:59 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: alignleft;}
+table.whs2 {border-spacing: 0px;}
+col.whs3 {width: 851px;}
+tr.whs4 {height: 17px;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+p.whs7 {text-align: center;}
+img_whs8 {border: none; width: 42px; height: 42px; float: none;}
+img_whs9 {border: none; width: 217px; height: 380px; float: none;}
+ol.whs10 {list-style: decimal;}
+img_whs11 {border: none; width: 433px; height: 119px; float: none;}
+img_whs12 {border: none; width: 378px; height: 281px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Security in TL1 Agent\nSystem Access Control ");
+addTocInfo("Security in TL1 Agent\nSystem Access Control \nUser-Related Security View ");
+addTocInfo("Security in TL1 Agent\nSystem Access Control \nChannel-Related Security View");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>17.3 System Access Control </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="left" class="whs1">
+
+
+<p class=Removing-Bullet-Number>17.3.0 <a href="##system access">What is 
+ System Access Control</a> </p>
+
+<p class=Removing-Bullet-Number>17.3.1 <a href="##usersecurity">User-Related 
+ Security View</a> </p>
+
+<p class=Removing-Bullet-Number>17.3.2 <a href="##channel">Channel-Related 
+ Security View</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="left" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="#system access"></a>17.3.0 What is System 
+ Access Control </p>
+
+<p>&nbsp;</p>
+
+<p>System Access Control authorizes the establishment of a session (i.e., 
+ login) and its continuation until logoff. </p>
+
+<p>Before granting a session, the TL1 Agent will validate and authenticate 
+ the session requester. In addition, the NE/NS also ensures that the communication 
+ path between the NE/NS and the session requester is trusted so that no 
+ intruder can enter the channel. </p>
+
+<p>&nbsp;</p>
+
+<p>The main objective of System Access Control feature is to reduce the 
+ risk of unauthorized access to the NE/NS. </p>
+
+<p>User-Related Security View and Channel-Related Security View, help in 
+ achieving system access control. Commands that are available for System 
+ Access Control are explained in User-Related Security View and Channel-Related 
+ Security View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=#usersecurity></a>17.3.1 User-Related Security 
+ View </p>
+
+<p>&nbsp;</p>
+
+<p>User-Related Security View is essential for identification and authentication 
+ of the users accessing the TL1 Agent. The User-Related Security View contains 
+ the security parameters and its values associated with all the users authorized 
+ to access the TL1 Agent. </p>
+
+<p>&nbsp;</p>
+
+<p>Using the User-Related Security View system access control is possible. 
+ The user details and various other privileges associated with the user 
+ are entered in the User related Security View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="#enable user"></a>17.3.1.1 Enabling User-Related 
+ Security View</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to enable User 
+ Security view in TL1 Agent</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>In the <span style="font-weight: bold;"><B>TL1Compiler,</B></span> 
+ choose <span style="font-weight: bold;"><B>Project&gt;&gt;Settings</B></span> 
+ from the <span style="font-weight: bold;"><B>Menu Bar</B></span> or using the 
+ shortcut key <span style="font-weight: bold;"><B>CNTRL+SHIFT+S.</B></span> A 
+ Dialog Box will appear with Settings tree on the left frame of the box. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose the node <span 
+ style="font-weight: bold;"><B>Security</B></span> from the Settings tree. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Here enable Security 
+ Option. Now you can choose any of the five security views available. User 
+ Security is enabled by default </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2><a name="#user param"></a>17.3.1.2 User Security Related 
+ Parameters </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following are the user detail parameters 
+ that are available in the User Related Security View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>User Name 
+ (UID):</B></span> This parameter contains the User Name of the user. User 
+ Name can be a maximum of 10 Alpha Numeric characters. </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Password (PID):</B></span> 
+ This parameter contains the password for the corresponding user name. 
+ password will be present in encrypted format. MD5 Algorithm is used for 
+ encryption. </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>User Status 
+ (STATE):</B></span> This parameter determines if the particular user name 
+ is functioning i.e. in service (IS) or not functioning i.e. out of service 
+ (OS). </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Password Aging 
+ Time (PAGE):</B></span> This is the expiry duration for the password. When 
+ an user logs in after the page period, he/she will be intimated with the 
+ details of the PCNN and PCND. The user has to change the password before 
+ the PCND or the PCNN period. The password aging time is in days. Default 
+ value is 60. Range is between 0 to 999 days. </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Early warning 
+ on imminent password aging (PCND)</B></span>: This is the time period in number 
+ of days after the PAGE, which is allowed for the user to change his password. 
+ The unit of PCND is in days. Default value is 7. Range is between 0 to 
+ 999 days </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Early warning 
+ on imminent password aging (PCNN):</B></span> This is the number of times 
+ that a user can log in after PAGE limit was reached and before which the 
+ user has to change his password. Default value 3. . Range is between 0 
+ to 999 times </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Time of Last 
+ Log in (LastLoginTimeStamp):</B></span> This is the last recorded Login time 
+ of a user. This time will be displayed every time a user logs in. </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Password Obsolescence 
+ Interval (POINT):</B></span> This is the minimum time interval that is required 
+ if the User wishes to use a password that was already used. Unit of POINT 
+ is in days. Please note that POINT has not been implemented in this release. 
+ Default value 180. Range is between 0 to 999 days </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>User ID Aging 
+ Interval (UOUT):</B></span> This parameter specifies the aging or expiry interval 
+ of a particular User Id. At the end of this interval, the UID is disabled 
+ if during this interval it has never been used to setup a session. Default 
+ value is 90. Range is between 0 to 999 days. </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Channel Identifier 
+ List (CID)</B></span> : This is the list of channels (like TCP UDP etc) through 
+ which a particular user has access. Default value is TCP. </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>User Access 
+ Privilege (UAP):</B></span> This parameter contains information about the 
+ access privileges. UAP is alphanumeric. By default the TL1 compiler takes 
+ the UAP value of &quot;priv1&quot;. </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>List of Ports 
+ (LSTOI):</B></span> This is the list of objects or ports (or directory numbers) 
+ that a particular user is authorized to access. The user needs to handle 
+ this parameter. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="#user commands auth"></a>17.3.1.3 User Related 
+ Security View Commands for Authentication </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">1. Command for User Authentication </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following is the input message format for User 
+ Authentication. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ACT-USER::&lt;UID&gt;:&lt;CTag&gt;::&lt;PID&gt;; 
+ </p>
+
+<p class=Sub-topic2-Content>The User Name (or User ID) has to be entered 
+ in the Access Identifier Block and the Password is to be entered in the 
+ Message payload block </p>
+
+<p class=Sub-topic2-Content>e.g. Input Message.:- <span style="font-weight: bold;"><B>ACT-USER::root:1::public;</B></span> 
+ </p>
+
+<p class=Sub-topic2-Content>The above example <span style="font-weight: bold;"><B>Logs 
+ in</B></span> the user with UID <span style="font-weight: bold;"><B>&quot;root&quot;</B></span> 
+ and PID <span style="font-weight: bold;"><B>&quot;public&quot;</B></span> from 
+ the TL1Agent </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">2. Command for logging out of the TL1 Agent 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following is the input message format for logging 
+ out. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">CANC-USER::&lt;UID&gt;:&lt;CTag&gt;::; </p>
+
+<p class=Sub-topic2-Content>CANC-USER just closes the connection of the 
+ user with the TL1 Agent, but the session will not be closed. UID is the 
+ Username of the user who wishes to log out. </p>
+
+<p class=Sub-topic2-Content>e.g. Input Message:- <span style="font-weight: bold;"><B>CANC-USER::root:2::;</B></span> 
+ </p>
+
+<p class=Sub-topic2-Content>The above example <span style="font-weight: bold;"><B>Logs 
+ out</B></span> the user with UID <span style="font-weight: bold;"><B>&quot;root&quot;</B></span> 
+ from the TL1Agent </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">3. Command for Editing the Password </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Using the below command any user can edit his/her 
+ password </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ED-PID::&lt;UID&gt;:&lt;CTag&gt;::a,b; </p>
+
+<p class=Sub-topic2-Content>where &quot;a&quot; is the old Password (PID) 
+ and &quot;b&quot; is the new Password (PID ). UID is the Username of the 
+ user who wishes to change the PID. </p>
+
+<p class=Sub-topic2-Content>e.g.:- <span style="font-weight: bold;"><B>ED-PID::root:3::public,secret;</B></span> 
+ </p>
+
+<p class=Sub-topic2-Content>The above example changes the password of the 
+ user &quot;root&quot; from &quot;public&quot; to &quot;secret&quot; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">4. Command for Retrieving the User Security 
+ Parameters. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This command can be used by a user to retrieve 
+ the Security Parameters associated with that said user (except password, 
+ which cannot be retrieved). </p>
+
+<p class=Sub-topic2-Content>Following is the input message format for the 
+ command for retrieving the User Security Parameter details. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">RTRV-USER-SECU:&lt;TID&gt;:&lt;UID&gt;:&lt;CTag&gt;::; 
+ </p>
+
+<p class=Sub-topic2-Content>UID is the User ID of the user who is retrieving 
+ the security-related parameters related to that UID. </p>
+
+<p class=Sub-topic2-Content>e.g. Input Message: <span style="font-weight: bold;"><B>RTRV-USER-SECU::root:12::;</B></span> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above Input command example <span style="font-weight: bold;"><B>retrieves</B></span> 
+ the User Security Details of the user <span style="font-weight: bold;"><B>&quot;root&quot;</B></span> 
+ as shown below in the Output Response</p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr class="whs4">
+		<td width=851>
+		<p class=Code>Response Message Received From :localhost</p>
+		<p class=Code>&lt;CR&gt;</p>
+		<p class=Code>&lt;LF&gt;&lt;LF&gt; Source 02-01-09 20:25:02&lt;CR&gt;</p>
+		<p class=Code>&lt;LF&gt;M 12 RTRV&lt;CR&gt;</p>
+		<p class=Code>&lt;LF&gt; </p>
+		<p class=Code>&lt;LF&gt;; </td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2><a name=#sysadminusercmds></a>17.3.1.4 User-Related 
+ Security View Commands for System Administration </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following commands are administrator commands. 
+ Only the root user can use the following commands. The default user name 
+ and password for the administrator are <span style="font-weight: bold;"><B>&quot;root&quot;</B></span> 
+ and <span style="font-weight: bold;"><B>&quot;public&quot;</B></span> respectively. 
+ The administrator cannot change the user name but can change the password 
+ using the ED-USER-SECU (Edit) command which is explained in the proceeding 
+ sections. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">1. Entering New User Details into the User 
+ Security View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following is the input message format for entering 
+ user details in the User Security View. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ENT-USER-SECU ::&lt;UID&gt;:&lt;CTag&gt;: 
+ PID,CID,UAP : PCND,PCNN,POINT,UOUT,LSTOILIST; </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Using this command, a new user and his details 
+ can be added to the User Security View. The first list in the MPB namely 
+ PID,CID and UAP are position defined and their values have to be entered 
+ in that order. The next list namely PCND, PCNN, POINT, UOUT, LSTOILIST, 
+ is keyword defined and can be entered in any sequence provided the right 
+ values are assigned to the appropriate parameters. Also please remember 
+ that only either of the two values PCNN and PCND should be given. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">e.g.:- </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ENT-USER-SECU::user1:13::user1,TCP,2:page=56,pcnd=8,uout=30,point=87, 
+ </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">lstoi=file; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above Input command example creates a new 
+ user &quot;user1&quot; with User Security Parameter values shown in it. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">2. Editing Existing User Details in the 
+ User Security View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following is the input message format for editing 
+ the user details in the User Security View. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ED-USER-SECU::&lt;UID&gt;:&lt;CTag&gt;: 
+ UID,PID,CID,UAP : PCND,PCNN,POINT,UOUT,LSTOILIST; </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Using the above command, the administrator 
+ can edit and modify the details of any user in the User Security View. 
+ The first list in the MPB namely UID, PID, CID and UAP are position defined 
+ and their values have to be entered in that order. The next list in the 
+ MPB is Keyword defined and can be entered in any sequence provided the 
+ right values are assigned to the appropriate parameters. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">e.g. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ED-USER-SECU::user1:13::user1,pswd,TCP,2:page=56,pcnd=4,uout=32, 
+ </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">point=84,lstoi=file; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above input command example edits the User 
+ Security details of the User quot;user1&quot; with new User Security parameter 
+ values shown in it. Please note that it is not mandatory that during editing 
+ all the MPB values should be given. Only the parameter which is to be 
+ changed can be given. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">3.Deleting a User from the User Security 
+ View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following is the input message format for deleting 
+ a user from the User Security View. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">DLT-USER-SECU ::&lt;UID&gt;:&lt;CTag&gt;::; 
+ </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Using the above command, any user can be permanently 
+ removed from the User Security View by the administrator. </p>
+
+<p class=Sub-topic2-Content>The User Name (UID) of the user to be removed 
+ is entered in the Access IDentifier (AID) block </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">e.g.:- DLT-USER-SECU::user1:14::; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above Input command example deletes the 
+ user &quot;user1&quot; from the User Security view. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">4. Retrieving User-Related Security View 
+ Details </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following command is used by the administrator 
+ to retrieve the User-Related Security View details of a particular user. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following is the input message format for terminating 
+ the session of the user from the User Security View. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">RTRV-USER-SECU :&lt;TID&gt;:&lt;UID&gt;:&lt;CTag&gt;:&lt;GB&gt;:; 
+ </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>UID s the User ID of the user whose user security 
+ details are to be retrieved. </p>
+
+<p class=Sub-topic2-Content>e.g. <span style="font-weight: bold;"><B>RTRV-USER-SECU::user1:4::;</B></span> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above example retrieves the user security 
+ details of the user with User ID&quot;user1&quot;. </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs5">
+		<col class="whs6">
+		
+		<tr>
+		<td colspan=1
+			rowspan=1
+			width=44>
+		<p align="center" class="whs7"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+		<td colspan=1
+			rowspan=1
+			width=792>
+		<p><b style="font-weight: bold;">Note</b>: After adding, editing 
+ or deleting an entry in the security view, the respective security entry 
+ will be updated in the corresponding text file available under the &lt;Your 
+ Project&gt;/agent/bin/conf directory.</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2><a name="#using user"></a>17.3.1.5 Using User-Related 
+ Security View </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This section will teach you how to use the 
+ User-Related Security View and add a new user to it. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-3>17.3.1.5.1 Logging in and Logging Out</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Logging in and Logging out can otherwise be 
+ called as Authentication. Follow the steps given below to login and logout 
+ of the TL1 Agent. Here we will be logging in as the <span style="font-weight: bold;"><B>administrator</B></span> 
+ whose default user name and password are <span style="font-weight: bold;"><B>&quot;root&quot;</B></span> 
+ and <span style="font-weight: bold;"><B>&quot;public&quot;</B></span> respectively. 
+ </p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<ol>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Create a 
+ <span style="font-weight: bold;"><B>Simple</B></span> <span style="font-weight: bold;"><B>TL1 
+ Agent</B></span> for the TCS <span style="font-weight: bold;"><B>tl1sample.tcs</B></span> 
+ as explained in section 6.0 &quot;Creating a simple TL1 Agent&quot;&lt;.</p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Start the 
+ Agent at a specified port, say 9099, as explained in section<span style="font-weight: bold;"><B> 
+ 6.0 &quot;Creating a Simple TL1 Agent&quot;.</B></span> </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Start the 
+ <span style="font-weight: bold;"><B>TL1Browser</B></span> by selecting the <span 
+ style="font-weight: bold;"><B>Tools &gt;&gt; TL1Browser</B></span> option from 
+ the <span style="font-weight: bold;"><B>Menu Bar</B></span> of the TL1 Compiler. 
+ Please note that if the TL1Compiler is started from the Launcher, then 
+ the TL1Browser cannot be started from the TL1Compiler. </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Load the 
+ <span style="font-weight: bold;"><B>tl1sample.tcs</B></span> and <span style="font-weight: bold;"><B>tl1security.tcs</B></span> 
+ file using the <span style="font-weight: bold;"><B>File&gt;&gt;Load</B></span> 
+ option in the <span style="font-weight: bold;"><B>Menu Bar.</B></span> </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Choose <span 
+ style="font-weight: bold;"><B>Operations&gt;&gt;Connect</B></span> option in 
+ the <span style="font-weight: bold;"><B>Menu Bar.</B></span> </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Enter the 
+ <span style="font-weight: bold;"><B>Host Name</B></span> and <span style="font-weight: bold;"><B>Port 
+ Number</B></span> where the agent is running in the dialog box that appears. 
+ </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Click <span 
+ style="font-weight: bold;"><B>OK.</B></span> Now you will be connected to the 
+ TL1 Agent.</p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Authenticate 
+ into the TL1 Agent by using the Input message <span style="font-weight: bold;"><B>&quot;ACT-USER::root:1::public;&quot;.</B></span> 
+ After typing the message, choose <span style="font-weight: bold;"><B>Operations&gt;&gt;Send</B></span> 
+ in the Menu Bar or using the shortcut key <span style="font-weight: bold;"><B>CTRL+N.</B></span> 
+ <br>
+				<br>
+				The Agent will respond by sending the following Autonomous 
+ Message which can be viewed in the Autonomous Message Block. <span style="font-weight: bold;"><B><br>
+				<br>
+				Autonomous Message Received From :localhost <br>
+				&lt;CR&gt; <br>
+				&lt;LF&gt;&lt;LF&gt; rajeshm 2002-04-11 12:22:25&lt;CR&gt; 
+ <br>
+				&lt;LF&gt;** 1 REPT EVT SESSION&lt;CR&gt; <br>
+				&lt;LF&gt; &quot;rajeshm:NO&quot;&lt;CR&gt; <br>
+				&lt;LF&gt; /*NOTICE:This is a private computer system. 
+ &lt;LF&gt; Unauthorised access or use may lead to prosecution*/&lt;CR&gt;<br>
+				&lt;LF&gt;;</B></span> <br>
+				<br>
+				The Agent will also send the following response message 
+ which can be viewed in the Response Message Block. <span style="font-weight: bold;"><B><br>
+				<br>
+				Request Sent = &lt;CR&gt;<br>
+				ACT-USER::root:1::public;<br>
+				Response Message Received From :localhost<br>
+				&lt;CR&gt;<br>
+				&lt;LF&gt;&lt;LF&gt; rajeshm 2002-04-11 12:22:25&lt;CR&gt;<br>
+				&lt;LF&gt;M 1 COMPLD&lt;CR&gt;<br>
+				&lt;LF&gt; &quot;root:\&quot;2002-6-8 14:48:25\&quot;,0&quot;&lt;CR&gt;<br>
+				&lt;LF&gt;;</B></span> <br>
+				<br>
+				This means that you have successfully authenticated into 
+ the TL1 Agent. </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>You can <span 
+ style="font-weight: bold;"><B>logout</B></span> of the TL1 Agent anytime using 
+ the CANC-USER command shown below <br>
+				CANC-USER::root:2::;</p></li>
+			</ol>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic-3>17.3.1.5.2 Adding User-Related Security Parameter 
+ Values </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Values for the User-Related Security Parameters 
+ can be added or modified in the following two ways: </p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<ol>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>From the 
+ <span style="font-weight: bold;"><B>TL1 Compiler</B></span> Security Settings 
+ before <span style="font-weight: bold;"><B>code generation</B></span> </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>From the 
+ <span style="font-weight: bold;"><B>TL1 Browser</B></span> using the commands 
+ related to User Security View. This can be done only <span style="font-weight: bold;"><B>during 
+ runtime.</B></span> </p></li>
+			</ol>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic3-content
+	style="font-weight: bold;">1. From the TL1 Compiler</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Follow the steps given below to add the values 
+ for User Security View parameters. In this chapter we will be taking an 
+ example of adding a new user with user name <span style="font-weight: bold;"><B>&quot;User1&quot;</B></span> 
+ and password <span style="font-weight: bold;"><B>&quot;pswd&quot;</B></span> 
+ to the User Security View. </p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<ol>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>In the <span 
+ style="font-weight: bold;"><B>TL1Compiler,</B></span> choose <span style="font-weight: bold;"><B>Project&gt;&gt;Settings</B></span> 
+ from the <span style="font-weight: bold;"><B>MenuBar</B></span> or using the 
+ shortcut key <span style="font-weight: bold;"><B>CNTRL+SHIFT+S.</B></span> A 
+ Dialog Box will appear with Settings tree on the left frame of the box. 
+ </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Choose the 
+ node <span style="font-weight: bold;"><B>Security</B></span> from the Settings 
+ tree. </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Here enable 
+ <span style="font-weight: bold;"><B>Security</B></span> Option. Now you can choose 
+ any of the five security views available. User Security is enabled by 
+ default. </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Choose <span 
+ style="font-weight: bold;"><B>User Security</B></span> from the <span style="font-weight: bold;"><B>Security 
+ View</B></span> option. Now the new User Security entries and values can be 
+ added or modified from the table below the &quot;Security View&quot; option. 
+ </p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Click the 
+ <span style="font-weight: bold;"><B>Add</B></span> button below the table to 
+ add a new entry to the User Security View. A <span style="font-weight: bold;"><B>&quot;Security 
+ Settings&quot;</B></span> dialog box will appear, where you will have to enter 
+ the new user details as shown below. </p></li>
+			</ol>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Numbered
+	style="text-align: center;"
+	align=center><img src="images/user_add.jpg" x-maintain-ratio="TRUE" width="217px" height="380px" border="0" class="img_whs9"></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Please note that by default PCND is enabled 
+ in the TL1Compiler. This is achieved by giving negative value to PCNN. 
+ However the user can enable PCNN just by giving any positive value less 
+ than 999. </p>
+
+<ul>
+	
+	<ul>
+		
+		<ol start="6" type="1" class="whs10">
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>After adding 
+ the new entry details as shown above click the <span style="font-weight: bold;"><B>OK</B></span> 
+ button. The new entry for the User Security View will be added to the 
+ table as shown below. </p></li>
+		</ol>
+	</ul>
+</ul>
+
+<p align="center" class="whs7"><img src="images/user_addedtable.jpg" x-maintain-ratio="TRUE" width="433px" height="119px" border="0" class="img_whs11"></p>
+
+<p>&nbsp;</p>
+
+<ul>
+	
+	<ul>
+		
+		<ol start="7" type="1" class="whs10">
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Now <span style="font-weight: bold;"><B>Generate</B></span> 
+ and <span style="font-weight: bold;"><B>Compile</B></span> the code for the loaded 
+ TCS and <span style="font-weight: bold;"><B>Start</B></span> the TL1 Agent </p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>The newly added 
+ user <span style="font-weight: bold;"><B>(User1)</B></span> can now authenticate 
+ into the TL1 Agent as explained in the <span style="font-weight: bold;"><B>Logging 
+ in and Logging out</B></span> section. The User Id to be passed in the AID 
+ block will be <span style="font-weight: bold;"><B>User1</B></span> and the Password 
+ will be pswd. Please remember the agent should be started from the console 
+ and the login should be done in the same console as the CID is &quot;craft&quot;. 
+ </p></li>
+		</ol>
+	</ul>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<!--(Table)=============================================-->
+			<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+			<col class="whs5">
+			<col class="whs6">
+			
+			<tr>
+			<td colspan=1
+				rowspan=1
+				width=44>
+			<p align="center" class="whs7"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+			<td colspan=1
+				rowspan=1
+				width=792>
+			<p><b style="font-weight: bold;">Note</b>: The values of the 
+ parameters of an existing users can also be modified from this configuration 
+ table.</td></tr>
+			</table>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic3-content><span style="font-weight: bold;"><B>2. From the 
+ TL1 Browser</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>New user and his/her details can also be added 
+ or the values of the parameters of the existing users can be modified 
+ from the <span style="font-weight: bold;"><B>TL1 Browser.</B></span> This can 
+ be done using the Commands related to User Security View available in 
+ the tl1security.tcs file. Please follow the steps given below. </p>
+
+<ul>
+	
+	<ul>
+		
+		<ol>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Start</B></span> 
+ a Simple TL1 Agent at a specified port and connect to the Agent from the 
+ <span style="font-weight: bold;"><B>TL1 Browser.</B></span> </p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Login 
+ as the administrator</B></span> as explained in the <span style="font-weight: bold;"><B>Logging 
+ in and Logging out</B></span> section. Only the Administrator has the authority 
+ to add a new user or modify the existing values of the user parameters 
+ of that user (Except PID) </p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>To Add a new 
+ user with user name <span style="font-weight: bold;"><B>&quot;User1&quot;</B></span> 
+ and password <span style="font-weight: bold;"><B>&quot;pswd&quot;</B></span> 
+ type the following input message in the input message block <span style="font-weight: bold;"><B><br>
+			ENT-USER-SECU :: User1:3::pswd,craft, priv1:Page=65,PCND=8,PCNN=-3,180,91,2;</B></span> 
+ <br>
+			ENT-USER-SECU can also be selected from the tl1security.tcs 
+ file tree. </p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Now send the 
+ input message by selecting <span style="font-weight: bold;"><B>Operations 
+ &gt;&gt; Send</B></span> from the <span style="font-weight: bold;"><B>Menu Bar</B></span> 
+ or pressing the shortcut key <span style="font-weight: bold;"><B>CTRL+N.</B></span> 
+ </p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>You will find 
+ the following message in the <span style="font-weight: bold;"><B>Response 
+ Message</B></span> block in the TL1 browser. <span style="font-weight: bold;"><B><br>
+			<br>
+			Request Sent = ENT-USER-SECU :: User1:3::pswd,craft, priv1:Page=65,PCND=8,PCNN=-3,180,91,2;<br>
+			Response Message Received From :localhost<br>
+			&lt;CR&gt;<br>
+			&lt;LF&gt;&lt;LF&gt; Source 02-01-10 13:55:46&lt;CR&gt;<br>
+			&lt;LF&gt;M 3 COMPLD&lt;CR&gt;<br>
+			&lt;LF&gt;;</B></span> <br>
+			<br>
+			The above response message means that the new user &quot;User1&quot; 
+ and his details have been added to the User Security View. </p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>The newly added 
+ user (User1) can now <span style="font-weight: bold;"><B>authenticate</B></span> 
+ into the TL1 Agent as explained in the <span style="font-weight: bold;"><B>Logging 
+ in and Logging out</B></span> section. The User Id to be passed in the AID 
+ block will be <span style="font-weight: bold;"><B>User1</B></span> and the Password 
+ will be <span style="font-weight: bold;"><B>pswd</B></span> </p></li>
+		</ol>
+	</ul>
+</ul>
+
+<p class=Sub-topic3-content>Similarly all the other User Security Related 
+ commands such as ED-USER-SECU, DLT-USER-SECU, RTRV-USER-SECU can be used 
+ from the TL1 Browser. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=#channel></a>17.3.2 Channel-Related Security 
+ View </p>
+
+<p>&nbsp;</p>
+
+<p>The channel related security view contains details related to security 
+ for each of the protocols. Using the Channel related Security View System 
+ Access control is possible. Using this view the administrator can restrict 
+ certain channels to certain users or certain resource of a system can 
+ be made accessible only through certain channels. </p>
+
+<p>&nbsp;</p>
+
+<p>The Channel-Related Security View contains the security parameters associated 
+ with all channels. Channels dealt with here are the Transport Protocols 
+ like the TCP, Craft Interface etc. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="#enable channel"></a>17.3.2.1 Enabling Channel 
+ Security View</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to enable Channel 
+ Security View in TL1 Agent</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>In the <span style="font-weight: bold;"><B>TL1Compiler,</B></span> 
+ choose <span style="font-weight: bold;"><B>Project&gt;&gt;Settings</B></span> 
+ from the <span style="font-weight: bold;"><B>Menu Bar</B></span> or using the 
+ shortcut key <span style="font-weight: bold;"><B>CNTRL+SHIFT+S.</B></span> A 
+ Dialog Box will appear with Settings tree on the left frame of the box. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose the node <span 
+ style="font-weight: bold;"><B>Security</B></span> from the Settings tree. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Here enable the <span 
+ style="font-weight: bold;"><B>Security</B></span> Option (Which is enabled. Now 
+ you can choose any of the security views available. User Security is enabled 
+ by default. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enable the <span 
+ style="font-weight: bold;"><B>Channel Security</B></span> Option.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now you will find 
+ the Channel Security listed in the Security View Table. You can modify 
+ the values of the Channel Security View parameters from this table. The 
+ default channel entry <span style="font-weight: bold;"><B>TCP</B></span> will 
+ be listed in the table. Also if craft is selected, it will be listed in 
+ the channel security view table. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>If Channel security is not enabled then session 
+ will be expired if kept idle for the duration &quot;Session timeout&quot;. 
+ As soon as Channel security is enabled session expiry is calculated only 
+ as per TMOUT of the channel. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="#channel param"></a>17.3.2.2 Channel Security 
+ Related Parameters </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Channel 
+ Identity (CID):</B></span> This is the key parameter that is used to identify 
+ the channel. CID can be any of the transport protocols such as TCP, UDP, 
+ Craft Interface etc. If only User security and Channel security are enabled 
+ then the user access through a channel is only with the channels specified 
+ with his CID List. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Channel 
+ Status (STATUS):</B></span> This parameter determines if the particular Channel 
+ is functioning (inservice) or not functioning (outofservice). </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Maximum 
+ Invalid Sessions (MXINV):</B></span> This is the maximum number of invalid 
+ username &amp; password entries that is allowed while trying to access 
+ to a particular channel. Once this value is reached, the agent will be 
+ in a state of alert. The unit of MXINV is count in the number of times. 
+ Default value is 5 and the range of MAXINV is 1 to 9. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Duration 
+ of Alert (DURAL):</B></span> This is the duration in time for which the TL1 
+ Agent will be in a state of alert after MAXINV value is reached. During 
+ this period any messages received from that particular client will not 
+ be processed till the DURAL period expires. Unit of DURAL is in minutes. 
+ While entering the values through the TL1 Browser, DURAL will have to 
+ be specified in HH-MM-SS format. Default value is one minute (00-01-00). 
+ The range of DURAL is 00-00-01 to 99-59-59. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Time 
+ Out Interval (TMOUT):</B></span> This is the maximum time for which a user 
+ who is logged in through a particular channel can stay idle. After the 
+ time out value is reached, the user will be automatically logged off. 
+ TMOUT is in minutes. While entering the values through the TL1 Browser, 
+ TMOUT will have to be specified in HH-MM-SS format. If channel TMOUT is 
+ reached then Autonomous will be sent to that session specifying canceling 
+ the session &quot;CANC&quot;. TMOUT has to be specified in HH-MM-SS format. 
+ Default value is 15 minutes and the range is upto 99 minutes. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Channel 
+ Access Privilege (CHAP):</B></span> This parameter contains the set of privileges 
+ that the user of a particular channel has. The privileges include list 
+ of commands, ports etc. CHAP will have to be specified in levels of 1, 
+ 2 etc. default privilege is priv1.The privilege values can be upto 8 AN 
+ characters long with a maximum of 25 characters </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2><a name="#channel commands"></a>17.3.2.3 Channel-Related 
+ Security View Commands </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following are the Channel-Related Security 
+ view commands that have been implemented in the TL1 Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Administrator 
+ Commands</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following commands are administrator commands 
+ in Command Security View. Only the &quot;root&quot; User can use the following 
+ commands. The default User Name and Password for the administrator are 
+ &quot;root&quot; and &quot;public&quot; respectively. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">1.Command for Entering a New Channel </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This command is used by the administrator to 
+ enter the Security Parameters associated with the Channel Identifiers 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Format of the Input Command is as follows 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ENT-CID-SECU : &lt;TID&gt; : &lt;CID&gt;: 
+ &lt;CTag&gt;:&lt;GB&gt;:CHAP:DURAL,MXINV,TMOUT; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Channel ID is entered in the AID block. 
+ The first list in the MPB namely CHAP is a position defined parameter. 
+ The next list in the MPB namely DURAL, MXINV, TMOUT are Keyword defined 
+ and can be entered in any sequence provided the right values are assigned 
+ to the appropriate parameters. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">e.g.</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ENT-CID-SECU::craft:10::2,MXINV=5,DURAL=00-13-23,TMOUT=26; 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above example adds a new channel &quot;craft&quot; 
+ with privilege as 2 to the Channel Security View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">2. Command for Editing Channel-Related Security 
+ Details. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Using the following command, the administrator 
+ can edit and modify the details of any Security Parameters associated 
+ with the Channel Identifiers </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Format of the Input Command is as follows 
+ </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ED-CID-SECU:&lt;TID&gt;:&lt;CID&gt;:&lt;CTag&gt;:&lt;GB&gt;:CHAP:DURAL,MXINV,TMOUT; 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>All parameter blocks are position defined, 
+ except DURAL, MXINV and TMOUT which are keyword defined. Only those Data 
+ Parameters that are to be edited are entered. Those that remain unaffected 
+ are omitted from the command. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">e.g. </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">ED-CID-SECU::craft:10::1&amp;2,MXINV=7,DURAL=00-13-23,TMOUT=26; 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above example changes the Channel Access 
+ Privilege (CHAP) and MAXINV values of the channel &quot;craft&quot;. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">3. Command for Deleting Channel Related 
+ Security Parameters. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Using the following command, the administrator 
+ can delete the Security Parameters associated with any channel identifier 
+ in the Channel Security View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Format of the Input Command is as follows 
+ </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">DLT-CID-SECU:&lt;TID&gt;:&lt;CID&gt;:&lt;CTag&gt;:&lt;GB&gt;:; 
+ </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">e.g. DLT-CID-SECU::craft:10::; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above example input command deletes the 
+ Channel Craft from the Channel Security View </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Channel ID (CID) of the Channel whose security 
+ parameters are to be deleted is entered in the Access IDentifier (AID) 
+ block </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">4. Command for Retrieving Channel Security 
+ Parameters </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This command is to retrieve the Security Parameters 
+ associated with any and all channel identifiers. (These identifiers may 
+ signify the user system interface ports of the NE/NS, or directory numbers 
+ of users authorized to have access to the NE/NS operations database.) 
+ This command al though is a administrator related command any user can 
+ retrieve the details of the cid mentioned in his cidList. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Format of the Input Command is as follows 
+ </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">RTRV-CID-SECU:&lt;TID&gt;:&lt;CID&gt;:&lt;CTag&gt;:&lt;GB&gt;:; 
+ </p>
+
+<p class=Sub-topic2-Content>CID is the channel identifier which may be 
+ a single CID or a block of CIDS, where the block may include all CIDS. 
+ </p>
+
+<p class=Sub-topic2-Content>e.g. <span style="font-weight: bold;"><B>RTRV-CID-SECU::tcp:2::</B></span></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The above example retrieves the Channel Related 
+ Security details of the channel &quot;tcp&quot; as shown in the response 
+ below.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Response Message Received From :localhost</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&lt;CR&gt;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&lt;LF&gt;&lt;LF&gt; Source 02-01-12 16:41:50&lt;CR&gt;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&lt;LF&gt;M 2 RTRV&lt;CR&gt;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&lt;LF&gt; &quot;TCP:1:MXINV=5,DURAL=0-1-0,TMOUT=15&quot;&lt;CR&gt;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&lt;LF&gt;; </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs5">
+		<col class="whs6">
+		
+		<tr>
+		<td colspan=1
+			rowspan=1
+			width=44>
+		<p align="center" class="whs7"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+		<td colspan=1
+			rowspan=1
+			width=792>
+		<p><b style="font-weight: bold;">Note</b>: After adding, editing 
+ or deleting an entry in the security view, the respective security entry 
+ will be updated in the corresponding text file available under the &lt;Your 
+ Project&gt;/agent/bin/conf directory. </td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2><a name="#using channel"></a>17.3.2.4 Using Channel-Related 
+ Security View. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Adding Channel-Related Security Parameter 
+ Values </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Values for the Channel-Related Security Parameters 
+ can be added or modified in the following two ways: </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>From the <span style="font-weight: bold;"><B>TL1 
+ Compiler</B></span> Security Settings before <span style="font-weight: bold;"><B>code 
+ generation</B></span> </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>From the <span style="font-weight: bold;"><B>TL1 
+ Browser</B></span> using the commands related to User Security View. This 
+ can be done only <span style="font-weight: bold;"><B>during runtime.</B></span> 
+ </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>In this chapter we will be taking an example 
+ of adding a new Channel <span style="font-weight: bold;"><B>CRAFT</B></span> 
+ to the Channel Security View along with the values for the Channel Security 
+ parameters </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">1. From the TL1 Compiler</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to add the values 
+ for Channel Security View parameters. </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>In the <span style="font-weight: bold;"><B>TL1Compiler,</B></span> 
+ choose <span style="font-weight: bold;"><B>Project&gt;&gt;Settings</B></span> 
+ from the <span style="font-weight: bold;"><B>Menu Bar</B></span> or using the 
+ shortcut key <span style="font-weight: bold;"><B>CNTRL+SHIFT+S.</B></span> A 
+ Dialog Box will appear with Settings tree on the left frame of the box. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose the node <span 
+ style="font-weight: bold;"><B>Security</B></span> from the Settings tree. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Here enable <span 
+ style="font-weight: bold;"><B>Security</B></span> Option. Now you can choose 
+ any of the five security views available. User Security is enabled by 
+ default </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>Channel 
+ Security</B></span> from the <span style="font-weight: bold;"><B>Security View</B></span> 
+ option. Now the new <span style="font-weight: bold;"><B>Channel Security</B></span> 
+ entries and values can be added or modified from the table below the &quot;Security 
+ View&quot; option </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the <span style="font-weight: bold;"><B>Add</B></span> 
+ button below the table to add a new entry to the Channel Security View. 
+ A <span style="font-weight: bold;"><B>&quot;Security Settings&quot;</B></span> 
+ dialog box will appear, where you will have to enter the new Channel details 
+ as shown below. </p></li>
+	</ol>
+</ul>
+
+<p align="center" class="whs7">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="images/j_tl1_chnl_add.jpg" x-maintain-ratio="TRUE" width="378px" height="281px" border="0" class="img_whs12"></p>
+
+<p>&nbsp;</p>
+
+<ul>
+	
+	<ol start="6" type="1" class="whs10">
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>After adding the 
+ new entry details as shown above click the OK button. The new entry for 
+ the Channel Security View will be added to the table as shown below.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now <span style="font-weight: bold;"><B>Generate</B></span> 
+ and <span style="font-weight: bold;"><B>Compile</B></span> the code for the loaded 
+ TCS and Start the TL1 Agent </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now the new Channel 
+ namely &quot;CRAFT&quot; has been added to the Channel Security view. 
+ </p></li>
+	</ol>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs5">
+		<col class="whs6">
+		
+		<tr>
+		<td colspan=1
+			rowspan=1
+			width=44>
+		<p align="center" class="whs7"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+		<td colspan=1
+			rowspan=1
+			width=792>
+		<p><b style="font-weight: bold;">Note</b>: The values of the parameters 
+ of an existing Channel can also be modified from this configuration table.</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">2. From the TL1 Browser</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>New Channel and its details can also be added 
+ or the values of the parameters of the existing channel can be modified 
+ from the TL1 Browser. This can be done using the Commands related to Channel 
+ Security View available in the <span style="font-weight: bold;"><B>tl1security.tcs</B></span> 
+ file. Following the steps be below. </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Start</B></span> 
+ a Simple TL1 Agent at a specified port and connect to the Agent from the 
+ <span style="font-weight: bold;"><B>TL1 Browser.</B></span> </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Login 
+ as the administrator</B></span> as explained in the <span style="font-weight: bold;"><B>Logging 
+ in and Logging out</B></span> section. Only the Administrator has the authority 
+ to add a new Channel or modify the existing values of the channel parameters. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>To Add a new Channel 
+ <span style="font-weight: bold;"><B>&quot;CRAFT&quot;</B></span> and its details 
+ to the Channel Security View, type the following input message in the 
+ input message block <span style="font-weight: bold;"><B><br>
+		ENT-CID-SECU::CRAFT:4::priv2,MXINV=7,DURAL=00-03-00,TMOUT=23;</B></span> 
+ <br>
+		ENT-CID-SECU can also be selected from the tl1security.tcs file 
+ tree. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now send the input 
+ message by selecting <span style="font-weight: bold;"><B>Operations &gt;&gt; 
+ Send</B></span> from the <span style="font-weight: bold;"><B>Menu Bar</B></span> 
+ or pressing the shortcut key <span style="font-weight: bold;"><B>CTRL+N.</B></span> 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>You will find the 
+ following message in the <span style="font-weight: bold;"><B>Response Message</B></span> 
+ block in the <span style="font-weight: bold;"><B>TL1 browser.</B></span> <span 
+ style="font-weight: bold;"><B><br>
+		<br>
+		Request Sent = ENT-CID-SECU::CRAFT:4::priv2,MXINV=7,DURAL=00-03-00,TMOUT=23;<br>
+		Response Message Received From :localhost <br>
+		&lt;CR&gt; <br>
+		&lt;LF&gt;&lt;LF&gt; Source 02-01-11 11:49:29&lt;CR&gt; <br>
+		&lt;LF&gt;M 4 COMPLD&lt;CR&gt; <br>
+		&lt;LF&gt;;</B></span> <br>
+		<br>
+		The above response message means that you have successfully added 
+ a new channel <span style="font-weight: bold;"><B>&quot;CRAFT&quot;</B></span> 
+ to the Channel Security View. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Similarly all the other Channel Security Related 
+ commands such as ED-CID-SECU, DLT-CID-SECU, CANC-CID-SECU and RTRV-CID-SECU 
+ can be used from the TL1 Browser. </p>
+
+<p class=Numbered>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

@@ -1,0 +1,520 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2275>
+<meta name=layout-width content=786>
+<meta name=date content="05 30, 2003 6:59:40 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {width: 100%; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs2 {font-family: Arial, Helvetica;}
+table.whs3 {width: 97%; x-border-left: #000000 table-solid; x-border-top: #000000 table-solid; x-border-right: #000000 table-solid; x-border-bottom: #000000 table-solid; border-collapse: separate;}
+table.whs4 {width: 651px; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+td.whs5 {width: 641px;}
+table.whs6 {width: 670px; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+td.whs7 {width: 660px;}
+p.whs8 {margin-bottom: 0px; margin-top: 0px;}
+table.whs9 {width: 674px; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+td.whs10 {width: 664px;}
+table.whs11 {width: 672px; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+td.whs12 {width: 662px;}
+p.whs13 {text-align: left;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs8 {margin-bottom:1;margin-top:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><b style="font-weight: bold;"><font style="color: #000000;"
+										color=#000000><font style="font-family: Arial, Helvetica;"
+															face=arial>9.3.3.4.5 
+ Security Log</font></font></b> </h1>
+
+<p>&nbsp;</p>
+
+<p><font style="font-size: x-small;"
+		size=2><a href="#what security log">9.3.3.4.5.1 What is Security 
+ Log?</a></font><font style="font-family: Arial, Helvetica;"
+						face=arial> </font><font style="font-size: x-small;"
+												size=2><a href="#events log"><br>
+9.3.3.4.5.2 Events Recorded by the Security Log</a></font><font style="font-family: Arial, Helvetica;"
+	face=arial> </font><font style="font-size: x-small;"
+							size=2><a href="#record format"><br>
+9.3.3.4.5.3 Record&nbsp; Format of Security Log</a></font><font style="font-family: Arial, Helvetica;"
+	face=arial> </font><font style="font-size: x-small;"
+							size=2><a href="#log file size"><br>
+9.3.3.4.5.4 Configuring Size of&nbsp; Security Log File</a></font><font 
+ style="font-family: Arial, Helvetica;"
+	face=arial> </font><font style="font-size: x-small;"
+							size=2><a href="#command secu log"><br>
+9.3.3.4.5.5 Commands for Security Log Feature</a></font><font style="font-family: Arial, Helvetica;"
+	face=arial> </font><font style="font-size: x-small;"
+							size=2><a href="#secu log auton msg"><br>
+9.3.3.4.5.6 Autonomous Messages for Security Log</a></font><font style="font-family: Arial, Helvetica;"
+	face=arial> </font></p>
+
+
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs1">
+
+
+<p><a NAME="what security log"></a><b><font style="font-family: Arial, Helvetica;"
+											face=arial>9.3.3.4.5.1 What 
+ is Security Log?</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Security log provides tools to establish an audit trail.&nbsp; 
+ If a security breach is&nbsp; suspected, an audit trail may be used to 
+ investigate whether/how the breach has occurred.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The security log&nbsp; feature provides adequate capabilities 
+ to investigate unauthorized activities after they occur so that proper 
+ remedial action can be taken. This feature supports to generate security 
+ logs and&nbsp; reports that help to establish&nbsp; audit trails.</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The security log has a&nbsp; circular&nbsp; recording&nbsp; 
+ mechanism (i.e., oldest record overwritten by newest when the log file 
+ is full), and the administrator&nbsp; has the capability to retrieve, 
+ print,&nbsp; copy, and upload the security log (typically to some OS or 
+ some other facility for long-term storage).</font></p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="events log"></a><b><font style="font-family: Arial, Helvetica;"
+									face=arial>9.3.3.4.5.2 Events Recorded 
+ by the Security Log</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Security log records the following information or 
+ events</font> </p>
+
+<ol>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>It will record invalid user authentication 
+ attempts and the alarms/alerts generated due to the invalid authentication 
+ attempts - EIUA</font> </li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>It will record any unauthorized 
+ attempt to access resources, data, transactions, and initiate any process. 
+ - EURA</font> </li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>It will record the details of the 
+ changes made in a user's security profiles and attributes. - EUSP</font> 
+ </li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>It will record the details of changes 
+ made in security profiles and attributes associated with a channel or 
+ port. - ECSP</font> </li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>It will record the details of changes 
+ made in access rights associated with resources (i.e., privileges required 
+ of a user and a channel/port to access a resource) - ERSP</font> </li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>It will record the details of changes 
+ made in the NE/NS security configuration - ESCC</font> </li>
+	
+	<li style="/*begin!kadov{{*/ font-family: Arial, Helvetica; /*}}end!kadov*/ "
+		class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>It will record creation and modification 
+ of NE/NS resources performed via&nbsp; standard operations and maintenance 
+ procedures. (This does&nbsp; not&nbsp; address&nbsp; creations and modifications 
+ carried offline.) - ECMR</font></li>
+</ol>
+
+<p><a NAME="record format"></a><b><font style="font-family: Arial, Helvetica;"
+										face=arial>9.3.3.4.5.3 Record&nbsp; 
+ Format of Security Log</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>For each recorded event, the record in the security 
+ log includes at least the following</font> </p>
+
+<ol>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Date and time of event</font> </li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>User identification including associated 
+ terminal, port, network&nbsp; address, or communication device</font> 
+ </li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Type of event</font> </li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Names of resources accessed</font> 
+ </li>
+	
+	<li style="/*begin!kadov{{*/ font-family: Arial, Helvetica; /*}}end!kadov*/ "
+		class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Success or failure of the event.</font></li>
+</ol>
+
+<p class="whs2">The&nbsp; Security Log record 
+ maintains a circular buffer for the log messages. If the number of records 
+ is greater than UPSLG , an autonomous message will be sent to administrator.</p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="log file size"></a><b><font style="font-family: Arial, Helvetica;"
+										face=arial>9.3.3.4.5.4 Configuring 
+ Size of&nbsp; Security Log File</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Follow the steps given below to configure the size of 
+ the Security Log</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="97%" border="4" bordercolor="#000000" class="whs3">
+
+<tr>
+<td>
+<blockquote>
+&nbsp; <font style="font-size: small; font-family: 'Courier New';"
+			size=3
+			face="courier new"><i><br>
+1. In the <b>JMX Compiler</b>, choose <b>Project&gt;&gt;Settings </b>from 
+ the <b>Menu Bar </b>or using the shortcut key <b>CNTRL+SHIFT+S</b>.&nbsp;</i> 
+ <i><br>
+A Dialog Box will appear with Settings tree on the left frame of the box.&nbsp;</i> 
+ <i><br>
+2. Choose the node <b>Security</b> under the <b>TL1 Adaptor</b>, from the 
+ Settings tree.&nbsp;</i> <i><br>
+3. Here you will find the option &quot;<b>Log File Size&quot; </b>using 
+ which you can modify the <b>size number of records </b>of the Security 
+ Log File. The default size is <b>60.&nbsp;</b></i></font>
+</blockquote></td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p><a NAME="command secu log"></a><b><font style="font-family: Arial, Helvetica;"
+											face=arial>9.3.3.4.5.5 Commands 
+ for Security Log Feature</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following input messages are implemented for the 
+ security feature.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">1.ALW-LOG-SECU </b>:&nbsp;&nbsp;&nbsp; 
+ This command can be used by the administrator to allow or permit the NE/NS 
+ to resume recording, in the security log, the events that have been inhibited 
+ using the INH-LOG-SECU command.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Request: ALW-LOG-SECU:::1::EIUA;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">2. INH-LOG-SECU</b>: This 
+ command can be used by the administrator to inhibit the NE/NS from recording 
+ specified events in the security log. The events specified herein must 
+ be from LOGEVENT, i.e., the list of events that are normally recorded 
+ in the security log. To annul this inhibition command message and reinstate 
+ the normal condition, the command ALLOW-LOG-SECURITY can be used.</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Request: INH-LOG-SECU:::1::EIUA;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">3.RTRV-ATTR-SECULOG</b>:This 
+ command is used by an appropriate administrator to retrieve the following 
+ attributes associated with the security log:</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>&nbsp; i.The list of events that, upon their occurrence, 
+ are to be recorded in the securitylog (i.e., events that are specified 
+ for logging, if they occur)</font><br>
+&nbsp; <font style="font-family: Arial, Helvetica;"
+			face=arial>ii.The WARN message</font><br>
+&nbsp; <font style="font-family: Arial, Helvetica;"
+			face=arial>iii.The value of UPSLG</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Request: RTRV-ATTR-SECULOG:::1:;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Response for the 
+ request</font></b><br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="651" border="1" bordercolor="#000000" class="whs4">
+
+<tr>
+<td class="whs5">&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Source 02-01-15 14:09:57<br>
+M&nbsp; 1 COMPLD<br>
+&quot;:60,NOTICE: This is a private computer system.<br>
+Unauthorised access or use may lead to prosecution\&quot;,\&quot;ECSP ERSP 
+ ECMR EIUA EUSP ESCC EURA\&quot;&quot;<br>
+;</i></font></td></tr>
+</table>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">4.RTRV-AUDIT-SECULOG</b>: 
+ This command can be used by the administrator to selectively retrieve 
+ various records from the security log (primarily, for audit purposes).</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Request: RTRV-AUDIT-SECULOG:::4::CID=TCP;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Response for the 
+ request</font></b><br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="670" border="1" bordercolor="#000000" class="whs6">
+
+<tr>
+<td class="whs7">&nbsp;
+<br><font 
+ style="font-family: 'Courier New';"
+	face="courier new"><i style="font-style: italic;">deviranir 2002-08-06 
+ 18:04:17<br>
+M 4 COMPLD<br>
+&quot;:\&quot;2002-8-6 15:59:23\&quot;:LOGEVENT=EIUA,STATUS=NO,CID=TCP,UID=root&quot;<br>
+&quot;:\&quot;2002-8-6 15:59:24\&quot;:LOGEVENT=EIUA,STATUS=NO,CID=TCP,UID=root&quot;<br>
+&quot;:\&quot;2002-8-6 15:59:24\&quot;:LOGEVENT=EIUA,STATUS=NO,CID=TCP,UID=root&quot;<br>
+;</i></font></td></tr>
+</table>
+
+<p><font ,Helvetica?
+		style="font-family: Arial;"
+		face=arial><b style="font-weight: bold;">RSC, UID </b>and <b>LOGEVENT</b> 
+ are the other parameters of the MPB of this command. They can be specified 
+ in any order.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">5.SET-ATTR-SECULOG</b>:This 
+ command can be used by the administrator to set the attributes associated 
+ with security-related alarms (e.g., severity of alarm, alarm type, text 
+ of the alarm message, type of notification, and routing details).</font> 
+ </p>
+
+<p class="whs8">&nbsp; </p>
+
+<p class="whs8"><font style="font-family: Arial, Helvetica;"
+														face=arial>e.g 
+ Requests: </font><font style="font-size: small; font-family: 'Courier New';"
+						size=3
+						face="courier new"><i>i.&nbsp; SET-ATTR-SECULOG:::1::UPSLG=5;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ii. SET-ATTR-SECULOG:::1::WARN=&quot;Unauthorized 
+ access or</i></font> <i><font style="font-size: small; font-family: 'Courier New';"
+								size=3
+								face="courier new">use may lead to prosecution&quot;;<br>
+&nbsp;</font></i> </p>
+
+<p><a NAME="secu log auton msg"></a><b><font style="font-family: Arial, Helvetica;"
+											face=arial>9.3.3.4.5.6 Autonomous 
+ Messages for Security Log</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following are the Security Log related Autonomous Messages 
+ that are generated by the TL1 Agent. These autonomous messages are sent 
+ only to the Administrator users.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>1.&nbsp;<b> Security log overflow is 90 percent full</b>: 
+ This Autonomous Message will be sent when the security log file is 90 
+ percent of its size full. An example is shown below.&nbsp;</font><br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="674" border="1" bordercolor="#000000" class="whs9">
+
+<tr>
+<td class="whs10">&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new">&nbsp; <i>Source 02-01-15 14:30:59<br>
+&nbsp;&nbsp; ** 1 REPT ALM SECU<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot;SECURITY LOG:CR,LOGBUFR90-SECULOG&quot; 
+ ;</i></font></td></tr>
+</table>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>2.<b> Security log overflow is full</b>: This Autonomous 
+ Message will be sent when the security log file is completely full. An 
+ example is shown below.</font><br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="672" border="1" bordercolor="#000000" class="whs11">
+
+<tr>
+<td class="whs12">&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Source 02-01-15 14:28:09<br>
+&nbsp;&nbsp; ** 2 REPT ALM SECU<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot;SECURITY LOG:CR,LOGBUFROVFL-SECULOG&quot;;</i></font></td></tr>
+</table>
+
+<p align="left" class="whs13"><font style="color: #000000; font-family: Arial, Helvetica;"
+					color=#000000
+					face=arial><b style="font-weight: bold;">Note</b>: 
+ When the Security Log file is full, the record entries in the beginning 
+ will get overwritten</font></p>
+
+&nbsp;
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

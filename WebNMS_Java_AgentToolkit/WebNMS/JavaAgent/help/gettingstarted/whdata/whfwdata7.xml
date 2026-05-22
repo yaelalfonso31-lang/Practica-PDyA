@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<ftswdata>
+<key name="would"> 14,16,1,30,22, </key>
+<key name="wrap"> 22, </key>
+<key name="writ"> 15,27,1,28,3,30,22,24, </key>
+<key name="written"> 30, </key>
+<key name="wtoolkit"> 2, </key>
+<key name="www"> 4,30, </key>
+<key name="x"> 4,8,30,31, </key>
+<key name="xalan"> 26,32, </key>
+<key name="xdsl"> 13, </key>
+<key name="xml"> 13,27,12,16,19,1,8,3,30,22,29, </key>
+<key name="xmlstr"> 22, </key>
+<key name="xmltm"> 32, </key>
+<key name="xmltovector"> 15,30, </key>
+<key name="xmojo"> 26,32, </key>
+<key name="xmx100m"> 9, </key>
+<key name="xxxentry"> 30, </key>
+<key name="xxxtablerequesthandler"> 30, </key>
+<key name="yes"> 1, </key>
+<key name="yet"> 3,30, </key>
+<key name="your"> 16,2,1,28,6,22,24,33, </key>
+<key name="zip"> 4,32, </key>
+
+</ftswdata>  

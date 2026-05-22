@@ -1,0 +1,998 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Configuring Agent Settings</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="05 24, 2004 5:24:25 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=6895>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 851px;}
+td.whs4 {width: 851px;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+td.whs7 {width: 44px;}
+p.whs8 {text-align: center;}
+img_whs9 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs10 {width: 792px;}
+p.whs11 {font-weight: bold; font-size: 12pt;}
+p.whs12 {font-size: 10pt; font-weight: normal;}
+p.whs13 {font-weight: bold; font-size: 11pt;}
+p.whs14 {font-weight: normal; font-size: 10pt;}
+ul.whs15 {list-style: disc; list-style-type: disc; list-style-position: outside; list-style-image: none;}
+col.whs16 {width: 240px;}
+col.whs17 {width: 494px;}
+th.whs18 {width: 240px;}
+th.whs19 {width: 494px;}
+td.whs20 {width: 240px;}
+td.whs21 {width: 494px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Configuring Agent Settings");
+addTocInfo("Configuring Agent Settings\nConfiguring General Settings");
+addTocInfo("Configuring Agent Settings\nConfiguring Source Generation Settings");
+addTocInfo("Configuring Agent Settings\nPackaging the Agent ");
+addTocInfo("Configuring Agent Settings\nConfiguring Root OID");
+addTocInfo("Configuring Agent Settings\nInitializing the Agent by Reading a Configuration File");
+addTocInfo("Configuring Agent Settings\nCommand Line Options");
+addTocInfo("Configuring Agent Settings\nOther Options");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>6.0 Configuring Agent Settings </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>6.1 <a href="#overview">Overview</a><br>
+6.2 <a href="#genlsettings">Configuring General Settings</a> </p>
+
+<p>6.3 <a href="#sourcegensettings">Configuring Source Generation Settings</a></p>
+
+<p>6.4 <a href="#copyaglib">Packaging the Agent</a> </p>
+
+<p>6.5 <a href="#configrootoid">Configuring Root OID</a></p>
+
+<p>6.6 <a href="#readconf_file">Initializing the Agent by Reading a Configuration 
+ File</a> </p>
+
+<p>6.7 <a href="#commandline">Command Line Options</a></p>
+
+<p>6.6 <a href="#otheroptions">Other Options</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>6.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>MIB Compiler allows you to configure the project from the User Interface 
+ (UI) itself. This configuration is done using the <b>Settings</b> panel 
+ invoked using any one of the following: (1) <b>Project -&gt; Settings</b> 
+ menu option (2) <b>Settings icon</b> from the toolbar (3) <b>Ctrl+Shift+S 
+ </b>hot key. </p>
+
+<p>&nbsp;</p>
+
+<p>This chapter describes various settings that can be configured while 
+ working with the agent. The &quot;<b>General Settings&quot;</b> topic 
+ talks about some of the general parameters that need to be configured 
+ such as Version, Compliance to Standards etc. and the <b>&quot;Source 
+ Generation Settings&quot;</b> lists the various parameters required while 
+ generating code for the agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=genlsettings></a>6.2 Configuring General Settings</p>
+
+<p>&nbsp;</p>
+
+<p>You can configure some general settings pertaining to your SNMP agent 
+ project using <b>Project -&gt;Settings -&gt;General </b>option. The options 
+ provided are :- </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Version</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Compliance to Standards</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Target, Community and 
+ Notification MIB Support</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Port Settings</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Debug Level</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Mode of Request Handling 
+ and</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Transport Protocol 
+ to be used.</p></li>
+</ul>
+
+<p>The panel for configuring these parameters is shown:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=version></a>6.2.1 SNMP Version </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The supported SNMP versions are :</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>V1 : Selecting this option will generate the 
+ agent as SNMPv1 agent.<br>
+V2c : Selecting this option will generate the agent as SNMPv2c agent.<br>
+V3 : Selecting this option will generate the agent as SNMPv3 agent, which 
+ supports USM as the default security model and VACM as the default access 
+ control model. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The default version selected is v3. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=compliance></a>6.2.2 Compliance to Standards 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The WebNMS SNMP agent has implemented standard 
+ MIBs to provide SNMP v1, v2c, and v3 compliance. By default, the implementations 
+ of these standard MIBs are added to the agent while generating the source 
+ code, depending upon the version selected. If the standard MIB implementations 
+ need not be added to the agent, then disable the options provided for 
+ compliance. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=targetandcommunity></a>6.2.3 Target, Community 
+ and Notification MIB Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The option &quot;Target, Community and Notification 
+ MIB Support&quot; has to be enabled if Coexistence and Notification MIB 
+ support is required in a V3 agent. Only if this option is enabled can 
+ the respective tables under SNMPv3 panel be accessed. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=port></a>6.2.4 Port Settings </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The <b>Agent Port </b>option is used to specify 
+ the port at which the SNMP agent, being developed, is to be started. By 
+ default, the SNMP agent is started at port number 8001. You can specify 
+ any other port from which the agent will be started. The agent processes 
+ the request (from the manager) from this port. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The <b>Trap Sending Port </b>is the port used 
+ by the agent to send traps to managers. By default the agent sends traps 
+ through port number 8002. You can specify the port from which the agent 
+ has to send traps, using this option. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=debug></a>6.2.5 Debug Level </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When the agent is running, it generates log 
+ messages that contains details regarding the agent processing. These log 
+ messages are stored in a text file called <b>agent.log</b>. Each log message 
+ has an associated log level. The level gives a rough idea about the importance 
+ and urgency of a log message. You can select the level of log message 
+ to be recorded in the log file. Each of these Debug levels are explained 
+ in <b><span style="font-weight: normal;"><a href="j_snmp_logging.html">Logging 
+ in SNMP Agent</a></span> </b>section. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=mode></a>6.2.6 Mode </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Asynchronous Message Processing enables the 
+ manager to send many requests to the SNMP agent simultaneously. This saves 
+ lot of time as the manager need not wait for the response from the agent 
+ for the previously sent message. The processing also enables more than 
+ one manager to access the SNMP agent and get the processes done in parallel. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Asynchronous Message processing is achieved 
+ by using Multi-threading. Every functionality of the SNMP agent runs in 
+ a separate thread and can be accessed for Asynchronous Message processing. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Enabling Asynchronous 
+ Message Processing</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Asynchronous Message Processing can be enabled 
+ either using MIB Compiler UI options or using API calls. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Using MIB Compiler 
+ UI </b></p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A dialog appears 
+ with Settings tree on the left frame of the box. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>General</B></span> 
+ Panel from the Settings tree. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Here, you can enable 
+ or disable Asynchronous Message Processing support. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>After enabling the Asynchronous Mode, the combo 
+ box for configuring the number of threads gets activated. You can configure 
+ the maximum number of threads that needs to be handled by the SNMP agent 
+ for Asynchronous Message Processing.&nbsp; Here you can increase or decrease 
+ the number of threads. The default number is 1 and the maximum number 
+ of threads that are permitted is 19. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Using API Calls</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For running in asynchronous mode, add the following 
+ piece of code </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code><b style="font-weight: bold;">super.setAsyncMode(true);</b></td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>in the main file generated. By default the 
+ number of threads created will be one and the maximum number of threads 
+ that can be handled is 19. This can be altered by calling <b>super.setMaxThreads(int) 
+ </b>in the main file. This code gets generated, if async mode is set &quot;true&quot;.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=transprotocol></a><b>6.2.7 Transport Protocol</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Transport Protocol option in General panel 
+ of <span style="font-style: italic;"><I>Project -&gt; Settings</I></span> menu 
+ specifies the communication protocol that will be used by the developed 
+ agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">TCP/IP </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Selecting this option will use TCP/IP as the 
+ communication protocol. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+	<col class="whs5">
+	<col class="whs6">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs7">
+	<p align="center" class="whs8"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs9"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs10">
+	<p><b style="font-weight: bold;">Note</b>: The agent developed using 
+ TCP/IP as the communication protocol cannot be tested using the MIB Browser. 
+ Please use commandline applications (TCP/IP) for testing. They are available 
+ in <b><i>&lt;Agent Toolkit Home&gt;/examples/snmp/low_level_tcpapps </i></b>directory. 
+ </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">UDP/IP</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Selecting this option will use UDP/IP as the 
+ communication protocol. The default transport protocol used is UDP/IP.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=sourcegensettings></a>6.3 Configuring Source 
+ Generation Settings</p>
+
+<p>&nbsp;</p>
+
+<p>Source generation settings allow you to customize the Agent and make 
+ it respond as required. These settings relate to parameters required for 
+ generating java source files for the Agent. If these settings are not 
+ configured, MIB Compiler generates an Agent which responds with default 
+ values. These parameters can be configured using the <b>General</b> option 
+ of <b>Source Generation panel </b>invoked using <b>Project -&gt;Settings 
+ </b>menu. The <b>Storage Model option </b>under the <i>Source Generation 
+ Panel</i> helps you to store the details of the Agent in a Text file, 
+ XML file or RAM. For more information refer to &quot;Supported Storage 
+ Types Option&quot;. </p>
+
+<p>&nbsp;</p>
+
+<p>This chapter describes how to configure the various parameters such 
+ as:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Package Name / Agent 
+ Name</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrument with Interface</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Merging with Previous 
+ Stub Files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Synchronized Set Methods</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Initialize with Default 
+ Values</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generate Trap on Set</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generate code for API 
+ Tables Info</p></li>
+</ul>
+
+<p>The panel for setting the above said parameters is shown in the screen 
+ shot below.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=agentname></a><b>6.3.1 Package Name/Agent 
+ Name</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Package Name</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Package Name provided in the Source Generation 
+ panel, will be taken as the package name for the generated Java files. 
+ The default package name provided is <b>com.myCompany.myPackage</b>. You 
+ can also specify any other name other than the default name provided. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Agent Name</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Agent Name provided in the Source Generation 
+ panel, refers to the Main File Name. By default, the Main file name gets 
+ generated as WebNMSSnmpAgent.java. You can specify any other name other 
+ than the default name.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=instruwithinterface></a><b>6.3.2 Instrument 
+ with Interface</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The WebNMS Agent Toolkit supports interface 
+ mode of code generation, if this option is enabled. For a scalar node/non-table 
+ group node, the Interface file will be generated as xxxInterface.java. 
+ For a columnar node/table node, the Interface file will be generated as 
+ xxxEntryInterface.java file. You have to implement this interface. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, the default code generated for 
+ AgentSystem group of AGENT-SAMPLE-MIB in the main file is given below: 
+ </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public AgentSystemInterface </p>
+		<p class=Code-Level-1>getAgentSystemInstance(){ </p>
+		<p class=Code-Level-2>AgentSystemInterface instrument = null; </p>
+		<p class=Code-Level-1>if(listener != null){ instrument </p>
+		<p class=Code-Level-2>=listener.getAgentSystemInstance(); </p>
+		<p class=Code-Level-1>} if(instrument == null){ instrument = new 
+ </p>
+		<p class=Code-Level-2>AgentSystemInstrument(); </p>
+		<p class=Code-Level-2>} return instrument; </p>
+		<p class=Code-Level-1>}</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>In the above code, AgentSystemInterface instruments 
+ the new AgentSystemInstrument() which is the default file generated by 
+ the MIB Compiler. You can replace this with your own instrument file, 
+ say, MyAgentSystemInstrument(). Now, the code will look like this, </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public AgentSystemInterface </p>
+		<p class=Code-Level-1>getAgentSystemInstance(){ </p>
+		<p class=Code-Level-2>AgentSystemInterface instrument = null; </p>
+		<p class=Code-Level-2>if(listener != null){ instrument = </p>
+		<p class=Code-Level-2>listener.getAgentSystemInstance(); </p>
+		<p class=Code-Level-2>} if(instrument == null){ instrument = new 
+ </p>
+		<p class=Code-Level-2>MyAgentSystemInstrument(); </p>
+		<p class=Code-Level-1>} return instrument; </p>
+		<p class=Code>}</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Thus, you need not edit any generated Java 
+ files from MIB Compiler. You also need not worry on migrating to releases 
+ (or) upgrading the MIB knowledge of SNMP Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=merge></a><b>6.3.3 Merge With Previous Stub 
+ Files</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>On regenerating the source files, the&nbsp; 
+ newly generated files will be over written or will not be modified. The 
+ information that you added will be lost if it is overwritten. To avoid 
+ this and merge your code with the newly generated code, you should select 
+ this option. By default, merge with stub files option is checked. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option is used when you are moving from 
+ one version of the product to another version. If there is any change 
+ in the generated code, then using the Merge option you can merge your 
+ changes with the newly generated code of the MIB Compiler. If the merging 
+ is not proper, a new file is created and thus intimates you that the merging 
+ for that particular file could not be done due to certain errors. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For more information on Merging, please refer 
+ to<b> </b>the topic Code Merging in &quot;Instrumenting the Generated 
+ Code&quot; (8.0) section. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=syncset></a><b>6.3.4 Synchronized Set Methods</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Synchronized set methods option in the 
+ Source Generation panel generates code with the set methods in the entry/instrument 
+ files as synchronized.&nbsp; This&nbsp; is extremely useful when running 
+ the Multiple Agents in a single JVM with the same stubs answering for 
+ requests on all the Agents. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=initializedefaultvar></a><b>6.3.5 Initialize 
+ with Default Values</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option, when enabled initializes all variables 
+ to the default values given in the MIB. If DEFVAL field is not present 
+ in the MIB then MIB Compiler will generate source code with default values 
+ based on data types. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, If Data Type is integer and DEFVAL 
+ is not present in the MIB, then MIB Compiler will initialize the variable 
+ to 1. For string type MIB Compiler will initialize the variable to &quot;&lt; 
+ node name &gt; not initialized&quot;. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=gentraponset></a><b>6.3.6 Generate Trap on 
+ Set</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the MIB has trap definition then the MIB 
+ Compiler will generate corresponding trap functions in the &quot;<i style="font-weight: bold;">WebNMSSnmpAgentTrap.java</i>&quot; 
+ file. On calling this function the corresponding trap will be sent to 
+ the registered Managers. This function can be called from anywhere in 
+ the Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the Generate Trap on Set option in the Source 
+ Generation panel of <span style="font-weight: bold;"><B>Project -&gt; Settings</B></span> 
+ menu is selected, then the MIB Compiler will generate code fragment in 
+ the set method of the handler file of the each trap variable. Thus, a 
+ trap is sent on every SET operation performed on the trap variable. If 
+ this option is not selected, then the code fragment will not be generated 
+ in the handler file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Trap variable is one of the objects defined 
+ in the trap or notification construct of the MIB. Hence, it is required 
+ to define the trap type or notification type before generating traps on 
+ SET. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=codeforapitable></a>6.3.7 Failover Support 
+ for API Tables </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This option enables the provision to get the 
+ API table info from the Main Agent. To know the necessity of this option 
+ please refer to the section <a href="j_snmp_apitable_getinfo.html" target="_blank">Failover Support for API 
+ Table</a>.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold; font-size: 12pt;">6.3.8 Disable Startup Trap</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>By default, the generated agent sends coldstart 
+ trap at the agent startup to the managers being configured. The user can 
+ disable the trap at agent startup by enabling the option provided in the 
+ MIB Compiler UI by choosing <span style="font-weight: bold;"><B>Project-&gt;Settings-&gt;Source 
+ Generation -&gt;Disable Startup Trap.</B></span> &nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=copyaglib></a>6.4 Packaging the Agent </p>
+
+<p>&nbsp;</p>
+
+<p>When an SNMP Agent is generated, the code for the Agent is generated 
+ in the <b><i>&lt;Agent Toolkit Home&gt;</i></b><b><i>/snmpProjects/&lt;projectName&gt;/agent/src 
+ </i></b>directory. But some library files required for running the Agent 
+ are accessed from folders in &lt;Agent Toolkit Home&gt; directory. </p>
+
+<p>&nbsp;</p>
+
+<p>When the <b>Package Agent </b>option is selected from the <b>Build</b> 
+ menu, the required binaries are copied into <b>&lt;Agent Toolkit Home&gt;<i>/snmpprojects/&lt;projectName&gt; 
+ </i></b>directory. This makes the Agent self-contained and it can be used 
+ as an independent project. The Agent project is made available as a zip 
+ file and thus it can be run in any environment. </p>
+
+<p>&nbsp;</p>
+
+<p>The changes that occur when this option is selected are: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The jars required for 
+ running the Agent will be copied from <b><i>&lt;Agent Toolkit Home&gt;/jars</i></b> 
+ directory to the.<b><i>/snmpprojects/&lt;projectName&gt;/agent/bin/jars 
+ </i></b>directory.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The working directory 
+ of the SNMP Agent specified in the <b><i>run.bat/run.sh </i></b>changes 
+ automatically to reflect the modifications mentioned above.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=configrootoid></a>6.5 Configuring Root OID</p>
+
+<p>&nbsp;</p>
+
+<p>Root OID of a MIB can be changed after generating the code for an Agent. 
+ By modifying the root oid, the Agent is accessed from that particular 
+ oid. It is not necessary that you have to stick on to an oid that is already 
+ present in the MIB. To configure the Root OID, use the API call given 
+ below.</p>
+
+<p>&nbsp;</p>
+
+<p>Using API calls</p>
+
+<p>&nbsp;</p>
+
+<p>Add the following piece of code in the generated Main file, below the 
+ code for traplistener.addRegistrationListener. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>hdlr.setRootOid(required root, existing root);</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>For example, if the existing root is .1.3.6.1.2.1 and you prefer to 
+ change this to .1.3.6.1.7.2 this feature can be used. These root oids 
+ have to be specified in the above said code and after compilation and 
+ you will be able to access the Agent only with the root oid .1.3.6.1.7.2 
+ thereafter. The required root OID and existing root OID are to be represented 
+ as a String. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs11"><a name=readconf_file></a>6.6 
+ Initializing the Agent by Reading a Configuration File</p>
+
+<p class="whs11">&nbsp;</p>
+
+<p class="whs12">The SNMP agent can be 
+ initialized by defining the parameters in a configuration file, &lt;projectname&gt;AgentStartup.xml. 
+ The xml file gets generated at the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;\snmpprojects\projectname\agent\bin\conf</B></span> directory 
+ while generating code using MIB Compiler.</p>
+
+<p class="whs12">&nbsp;</p>
+
+<p class="whs12">The configuration file 
+ is used to persist the agent configuration details which comprises SNMP 
+ version, agent port number, port from which agent sends the trap, debug 
+ level, compliance details, transport protocol, configuration table-related 
+ details etc. The advantage of the configuration file is that it can be 
+ edited dynamically i.e., the agent can be initialized again by just restarting 
+ the agent. This avoids the user for regenerating, compiling, and starting 
+ the agent again.</p>
+
+<p class="whs12">&nbsp;</p>
+
+<p class="whs12">The following are the 
+ steps to initialize the agent after editing the agent configuration file:</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered>
+	<p class=Numbered>Generate an SNMP agent using the MIB compiler. The 
+ configuration file is generated in the above-mentioned location with the 
+ details as shown below:<br>&nbsp;</p>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+	<col class="whs3">
+	
+	<tr>
+	<td width="851px" class="whs4">
+	<p class=Code
+		style="font-weight: bold;"><span style="font-weight: bold;"><B>&lt;AgentSettings&gt;</B></span></p>
+	<p class=Code-Level-1>&lt;SNMP targetComNotifSupport=&quot;false&quot; 
+ &nbsp;v1Compliance=&quot;true&quot; 
+ &nbsp;debugLevel=&quot;3&quot; 
+ &nbsp;agentPort=&quot;8001&quot; 
+ &nbsp;trapPort=&quot;8002&quot; 
+ &nbsp;version=&quot;V3&quot; 
+ &nbsp;v3Compliance=&quot;true&quot; 
+ &nbsp;v2Compliance=&quot;true&quot; 
+ &nbsp;protocol=&quot;UDP&quot; 
+ &gt;&lt;/SNMP&gt;</p>
+	<p class=Code-Level-1>&lt;MsgProcessing maxThreads=&quot;2&quot; &nbsp;asyncMode=&quot;true&quot; 
+ &gt;&lt;/MsgProcessing&gt;</p>
+	<p class=Code-Level-1>&lt;ConfigTables&gt;</p>
+	<p class=Code-Level-2>&lt;ConfigTable dynamicConfiguration=&quot;true&quot; 
+ &nbsp;tableName=&quot;V1V2TfTable&quot; 
+ &nbsp;isEnabled=&quot;false&quot; 
+ &nbsp;persistType=&quot;xml&quot; 
+ &nbsp;persistence=&quot;false&quot; 
+ &nbsp;fileName=&quot;V1V2TrapForwardingTable.xml&quot; 
+ &gt;&lt;/ConfigTable&gt;</p>
+	<p class=Code-Level-2>&lt;ConfigTable dynamicConfiguration=&quot;true&quot; 
+ &nbsp;tableName=&quot;VaclTable&quot; 
+ &nbsp;isEnabled=&quot;false&quot; 
+ &nbsp;persistType=&quot;xml&quot; 
+ &nbsp;persistence=&quot;false&quot; 
+ &nbsp;fileName=&quot;ViewAccessControlTable.xml&quot; 
+ &gt;&lt;/ConfigTable&gt;</p>
+	<p class=Code-Level-2>&lt;ConfigTable dynamicConfiguration=&quot;true&quot; 
+ &nbsp;tableName=&quot;V3TfTable&quot; 
+ &nbsp;isEnabled=&quot;true&quot; 
+ &nbsp;persistType=&quot;xml&quot; 
+ &nbsp;persistence=&quot;true&quot; 
+ &nbsp;fileName=&quot;V3TrapForwardingTable.xml&quot; 
+ &gt;&lt;/ConfigTable&gt;</p>
+	<p class=Code-Level-2>&lt;ConfigTable dynamicConfiguration=&quot;false&quot; 
+ &nbsp;tableName=&quot;SysORTable&quot; 
+ &nbsp;isEnabled=&quot;true&quot; 
+ &nbsp;persistType=&quot;xml&quot; 
+ &nbsp;persistence=&quot;true&quot; 
+ &nbsp;fileName=&quot;SysORTable.xml&quot; 
+ &gt;&lt;/ConfigTable&gt;</p>
+	<p class=Code-Level-2>&lt;ConfigTable dynamicConfiguration=&quot;true&quot; 
+ &nbsp;tableName=&quot;AclTable&quot; 
+ &nbsp;isEnabled=&quot;true&quot; 
+ &nbsp;persistType=&quot;xml&quot; 
+ &nbsp;persistence=&quot;true&quot; 
+ &nbsp;fileName=&quot;AccessControlTable.xml&quot; 
+ &gt;&lt;/ConfigTable&gt;</p>
+	<p class=Code-Level-1>&lt;/ConfigTables&gt;</p>
+	<p class=Code
+		style="font-weight: bold;">&lt;/AgentSettings&gt;</td></tr>
+	</table>
+	</li>
+	
+	&nbsp;<br><li class=kadov-p-CNumbered><p class=Numbered>Compile and start the 
+ agent</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>To edit the file, stop 
+ the agent. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Open the generated configuration 
+ file and make the changes.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Restart the agent.</p></li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs7">
+<p align="center" class="whs8"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs9"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs10">
+<p><b style="font-weight: bold;">Note</b>: The functionality is also enhanced 
+ by a DTD file, AgentStartup.dtd generated under the same location, which 
+ is used to validate the changes made in the configuration file. The user 
+ can also view the DTD file to know the agent configuration details.</td></tr>
+</table>
+
+<p class="whs12">&nbsp;</p>
+
+<p class=Sub-topic-1><a name=commandline></a>6.7 Command Line Options</p>
+
+<p class="whs13">&nbsp;</p>
+
+<p class="whs14">In addition to the configuration 
+ file provided for initializing the agent, command line option can also 
+ be used. The options can be used by giving <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;\snmpprojects\projectname\agent\bin&gt;run -</B></span> &nbsp;in 
+ the command line. The following are the keys listed and can be used as 
+ mentioned:</p>
+
+<ul type="disc" class="whs15">
+	
+	<li class=kadov-p><p class="whs14"><span 
+ style="font-weight: bold;"><B>[-d Logging level (0-6)]</B></span> -To change 
+ the debug level which could be between 0 to 6</p></li>
+	
+	<li class=kadov-p><p class="whs14"><span 
+ style="font-weight: bold;"><B>[-p port]</B></span> - To change the port at which 
+ the agent is running.</p></li>
+	
+	<li class=kadov-p><p class="whs14"><span 
+ style="font-weight: bold;"><B>[-v version]</B></span> - To change the version 
+ which can be v1/v2c/v3</p></li>
+	
+	<li class=kadov-p><p class="whs14"><span 
+ style="font-weight: bold;"><B>[-t TrapSendingPort]</B></span> - To change the 
+ trap sending port. </p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=otheroptions></a>6.8 Other Options</p>
+
+<p>&nbsp;</p>
+
+<p>Following options present under the <b>Project -&gt; Settings</b> menu 
+ are discussed in the topics mentioned below. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs16">
+<col class="whs17">
+
+<tr>
+<th width="240px" class="whs18">Options</th>
+<th width="494px" class="whs19">Topic</th></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="240px" class="whs20">
+<p>Storage Model options in Source Generation Panel</td>
+<td colspan="1" rowspan="1" width="494px" class="whs21">
+<p>discussed under the topic Supported Storage Types for Scalars and Tables 
+ (Section 16.0).</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="240px" class="whs20">
+<p>V1V2 Authentication Panel</td>
+<td colspan="1" rowspan="1" width="494px" class="whs21">
+<p>discussed under the topic Authenticating SNMPv1/v2c Requests (Section 
+ 10.0)</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="240px" class="whs20">
+<p>Proxy</td>
+<td colspan="1" rowspan="1" width="494px" class="whs21">
+<p>discussed under the topic Implementing SNMP Proxy (Section 13.0)</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="240px" class="whs20">
+<p>Trap</td>
+<td colspan="1" rowspan="1" width="494px" class="whs21">
+<p>discussed under the topic Sending Traps &amp; Informs (Section 12.0)</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="240px" class="whs20">
+<p>SNMPv3</td>
+<td colspan="1" rowspan="1" width="494px" class="whs21">
+<p>discussed under the topic Configuring SNMPv3 Agents (Section 14.0)</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="240px" class="whs20">
+<p>Compile Options</td>
+<td colspan="1" rowspan="1" width="494px" class="whs21">
+<p>This panel shows the jars used in the classpath of the Project. The 
+ jars used by default are listed out. You can add or remove a jar based 
+ on your requirement.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

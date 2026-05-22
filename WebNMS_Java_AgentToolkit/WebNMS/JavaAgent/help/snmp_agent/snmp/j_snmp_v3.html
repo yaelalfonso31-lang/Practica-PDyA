@@ -1,0 +1,3400 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_v3</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 20, 2004 6:07:37 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=18595>
+<meta name=layout-width content=948>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+col.whs2 {width: 851px;}
+td.whs3 {width: 851px;}
+col.whs4 {width: 44px;}
+col.whs5 {width: 792px;}
+td.whs6 {width: 44px;}
+p.whs7 {text-align: center;}
+img_whs8 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs9 {width: 792px;}
+col.whs10 {width: 274px;}
+th.whs11 {width: 274px;}
+td.whs12 {width: 274px;}
+col.whs13 {width: 69px;}
+col.whs14 {width: 70px;}
+col.whs15 {width: 79px;}
+col.whs16 {width: 75px;}
+col.whs17 {width: 91px;}
+col.whs18 {width: 99px;}
+th.whs19 {width: 69px;}
+th.whs20 {width: 70px;}
+th.whs21 {width: 79px;}
+th.whs22 {width: 75px;}
+th.whs23 {width: 91px;}
+th.whs24 {width: 99px;}
+td.whs25 {width: 69px;}
+td.whs26 {width: 70px;}
+td.whs27 {width: 79px;}
+td.whs28 {width: 75px;}
+td.whs29 {width: 91px;}
+td.whs30 {width: 99px;}
+col.whs31 {width: 226px;}
+col.whs32 {width: 227px;}
+th.whs33 {width: 226px;}
+th.whs34 {width: 227px;}
+td.whs35 {width: 226px;}
+td.whs36 {width: 227px;}
+col.whs37 {width: 76px;}
+col.whs38 {width: 73px;}
+col.whs39 {width: 80px;}
+th.whs40 {width: 76px;}
+th.whs41 {width: 73px;}
+th.whs42 {width: 80px;}
+td.whs43 {width: 76px;}
+td.whs44 {width: 73px;}
+td.whs45 {width: 80px;}
+col.whs46 {width: 101px;}
+col.whs47 {width: 119px;}
+col.whs48 {width: 121px;}
+col.whs49 {width: 139px;}
+th.whs50 {width: 101px;}
+th.whs51 {width: 119px;}
+th.whs52 {width: 121px;}
+th.whs53 {width: 139px;}
+td.whs54 {width: 101px;}
+td.whs55 {width: 119px;}
+td.whs56 {width: 121px;}
+td.whs57 {width: 139px;}
+col.whs58 {width: 131px;}
+col.whs59 {width: 153px;}
+col.whs60 {width: 177px;}
+col.whs61 {width: 155px;}
+th.whs62 {width: 131px;}
+th.whs63 {width: 153px;}
+th.whs64 {width: 177px;}
+th.whs65 {width: 155px;}
+td.whs66 {width: 131px;}
+td.whs67 {width: 153px;}
+td.whs68 {width: 177px;}
+td.whs69 {width: 155px;}
+col.whs70 {width: 82px;}
+col.whs71 {width: 97px;}
+col.whs72 {width: 113px;}
+col.whs73 {width: 98px;}
+th.whs74 {width: 82px;}
+th.whs75 {width: 97px;}
+th.whs76 {width: 113px;}
+th.whs77 {width: 98px;}
+td.whs78 {width: 82px;}
+td.whs79 {width: 97px;}
+td.whs80 {width: 113px;}
+td.whs81 {width: 98px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_proxy.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_v3admin.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Configuring SNMPv3 Agents");
+addTocInfo("Configuring SNMPv3 Agents\nSecurity Levels in SNMPv3");
+addTocInfo("Configuring SNMPv3 Agents\nDefault Users of SNMPv3 Agents");
+addTocInfo("Configuring SNMPv3 Agents\nDeveloping a Sample V3 Agent");
+addTocInfo("Configuring SNMPv3 Agents\nTesting the SNMPv3 Agent With Default Users");
+addTocInfo("Configuring SNMPv3 Agents\nAdding More Users for v3 Agents (USM)");
+addTocInfo("Configuring SNMPv3 Agents\nStoring Details of V3 Users in Your Own Model");
+addTocInfo("Configuring SNMPv3 Agents\nEnabling Authorization in V3 Using VACM");
+addTocInfo("Configuring SNMPv3 Agents\nUsing USM Without VACM");
+addTocInfo("Configuring SNMPv3 Agents\nAuthenticating Requests From v1/v2c Managers (Coexistence Support)");
+addTocInfo("Configuring SNMPv3 Agents\nMaking the Agent Strictly SNMPv3");
+addTocInfo("Configuring SNMPv3 Agents\nSending Notifications");
+addTocInfo("Configuring SNMPv3 Agents\nMaking the v3Agent Compliant to SNMPv3 Standards");
+addAvenueInfo("Untitled","snmp/j_snmp_proxy.html","snmp/j_snmp_v3admin.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>14.0 Configuring SNMPv3 Agents</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>14.1 <a href="#overview">Overview</a> </p>
+
+<p>14.2 <a href="#seclevels">Security Levels in SNMPv3</a> </p>
+
+<p>14.3 <a href="#defaultuser">Default Users of SNMPv3 Agents</a> </p>
+
+<p>14.4 <a href="#samplev3agent">Developing a Sample V3 Agent</a> </p>
+
+<p>14.5 <a href="#testwithdefuser">Testing the SNMPv3 Agent with Default 
+ Users</a> </p>
+
+<p>14.6 <a href="#moreuserforv3">Adding More Users for v3 Agents (USM)</a> 
+ </p>
+
+<p>14.7 <a href="#stordetailsofv3">Storing Details of V3 Users in Your 
+ Own Model</a> </p>
+
+<p>14.8 <a href="#enab_auth">Enabling Authorization in V3 Using VACM</a> 
+ </p>
+
+<p>14.9 <a href="#usmwithoutvacm">Using USM Without VACM</a> </p>
+
+<p>14.10 <a href="#authreqv1orv2c">Authenticating Requests From v1/v2c 
+ Managers (Coexistence Support).</a> </p>
+
+<p>14.11 <a href="#strictlysnmpv3">Making the Agent Strictly SNMPv3</a> 
+ </p>
+
+<p>14.12 <a href="#sendnotif">Sending Notifications</a> </p>
+
+<p>14.13 <a href="#makev3tosnmpstd">Making the SNMP Agent Compliant to 
+ SNMPv3</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>14.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>The version 3 of Simple Network Management Protocol addresses some of 
+ the long pending issues related to the large scale deployment of SNMP. 
+ Due to lack of security in using SNMP, system and network administrators 
+ were using other means such as telnet, ascii, etc., for configuration, 
+ accounting, and fault management. The <b>primary goal of SNMP version 
+ 3</b>(SNMPv3) is <b>to define a secure version of the SNMP.</b> SNMPv3 
+ also facilitates remote configuration of the SNMP entities, which make 
+ remote administration of SNMP entities a much simpler task.</p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS has implemented SNMPv3 as defined from RFC2570 to RFC2576. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=seclevels></a>14.2 Security Levels in SNMPv3</p>
+
+<p>&nbsp;</p>
+
+<p>As explained earlier, SNMP version 3 (SNMPv3) is used to provide a secured 
+ environment in managing the systems and networks. The SNMPv3 Agent supports 
+ the following set of security levels as defined in the SNMP-FRAMEWORK-MIB 
+ (RFC 2571) : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">noAuthNoPriv</b> 
+ - Communication without authentication and privacy.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">authNoPriv 
+ </b>- Communication with authentication and without privacy. The protocols 
+ used for Authentication are MD5 and SHA (Secure Hash Algorithm).</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">authPriv</b> 
+ - Communication with authentication and privacy. The protocols used for 
+ Authentication are MD5 and SHA and for Privacy, DES (Data Encryption Standard) 
+ protocol is used. For Privacy Support, you have to install some privacy 
+ packages. Please refer the topic &quot;Supported Privacy Packages&quot; 
+ for more details.</p></li>
+</ul>
+
+<p>A framework for definition of different authentication and privacy protocols 
+ is available in V3. Currently, the MD5 and SHA authentication protocols 
+ and the CBC_DES privacy protocol are supported in USM. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><a name=privacypackages></a><b>14.2.1 Supported 
+ Privacy Packages</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For privacy support, the Encryption packages 
+ that can be used are &quot;Cryptix&quot; and &quot;JCE&quot;. </p>
+
+<ul>
+	
+	<p class=Sub-topic2-Content><b style="font-weight: bold;"><a name=jce></a>14.2.1.1 
+ To make use of JCE classes</b> </p>
+	
+	<p>&nbsp;</p>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Download JCE classes 
+ 1.2 or 1.2.1 from the following URL:&nbsp; <a href="http://java.sun.com/products/jce/">http://java.sun.com/products/jce/</a></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>In case JCE 1.2 
+ classes are downloaded, you get the following jar : jce12-rc1-dom.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>In case JCE 1.2.1 
+ classes are downloaded, you get the following four jars : jce1_2_1.jar; 
+ local_policy.jar; sunjce_provider.jar, and US_export_policy.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Make sure the jars 
+ are placed under <b>&lt;Agent Toolkit Home&gt;</b> directory.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Also make sure 
+ the jars are included in the setenv.bat file CLASSPATH (available in<b><i> 
+ &lt;Agent Toolkit Home&gt;/bin directory</i></b>)&nbsp; in the beginning. 
+ Please note that the jars are required to be in the CLASSPATH settings 
+ of run.bat/sh file, that are used for running the Agent.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Edit the <i>java.security</i> 
+ file present in the <b>jre/lib/security </b>folder under the JDK installed 
+ in your machine. And add the following piece of line below : security.provider.1=sun.security.provider.Sun</p></li>
+	</ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>security.provider.2=com.sun.crypto.provider.SunJCE</td></tr>
+	</table>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Save the java.security 
+ file.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The <b>USMUtils.class</b> 
+ required for encrypting v3 requests and responses is available in <b>AdventNetSnmp.jar 
+ </b>(<b><i>&lt;Agent Toolkit Home&gt;/jars</i></b> directory).</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Now, the v3Agent 
+ is ready for supporting Privacy.</p></li>
+	</ul>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs6">
+	<p align="center" class="whs7"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs9">
+	<p><b style="font-weight: bold;">Note</b>: Note : If JDK 1.4 is used, 
+ then JCE privacy jars are not required to be in the class path.</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name=cryptix></a>14.2.1.2 To make use 
+ of Cryptix classes </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Download Cryptix 
+ classes 3.1 or 3.2 from the following URL: <span style="font-style: italic;"><I>http://www.cryptix.org/</I></span> 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Make sure the jars 
+ are included in the <span style="font-weight: bold;"><B>setenv.bat</B></span> 
+ file CLASSPATH (available in <span style="font-style: italic;"><I>&lt;Agent 
+ Toolkit Home&gt;/bin</I></span> directory) in the beginning. Please note that 
+ the jars are required to be in the CLASSPATH settings of run.bat/sh file, 
+ that are used for running the Agent. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The <span style="font-weight: bold;"><B>USMUtils.class</B></span> 
+ required for encrypting v3 requests and responses is available in <span 
+ style="font-weight: bold;"><B>AdventNetSnmp.jar</B></span> (<span style="font-style: italic;"><I>&lt;Agent 
+ Toolkit Home&gt;/jars</I></span> directory). </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Edit the <span 
+ style="font-weight: bold;"><B>java.security</B></span> file present in the <span 
+ style="font-style: italic;"><I>jre/lib/security</I></span> folder under the JDK 
+ installed in your machine. And add the following piece of line below : 
+ security.provider.1=sun.security.provider.Sun </p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>security.provider.3=cryptix.provider.Cryptix </td></tr>
+	</table>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Now, the v3 Agent 
+ is ready for supporting Privacy. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2><a name=exportrestrict></a>14.2.2 Export Restrictions 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Encryption packages are bound by Export restrictions. 
+ </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>If <span style="font-weight: bold;"><B>JCE 
+ 1.2</B></span> or its implementations are used in developing application and 
+ applets, they cannot be used outside US and Canada. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>JCE 
+ 1.2.1</B></span> does not have any export restrictions and it can be used 
+ in applications, which can be distributed throughout the world. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The latest<span 
+ style="font-weight: bold;"><B> JDK version</B></span> ( JDK 1.4 beta ) comes 
+ integrated with the JCE 1.2.1. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Cryptix 
+ package</B></span> does not have any such export restrictions. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name=defaultuser></a>14.3 Default Users of SNMPv3 
+ Agents</p>
+
+<p>&nbsp;</p>
+
+<p>By default, the SNMPv3 Agent provides support for three level of users, 
+ namely: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>noAuthUser</B></span> 
+ - Users with security level noAuthNoPriv </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>authUser</B></span> 
+ - Users with security level authNoPriv </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>privUser</B></span> 
+ - Users with security level authPriv. </p></li>
+</ul>
+
+<p>The details about the users get stored in the XML or Serialized Files 
+ or Runtime Memory depending upon the type of storage option chosen. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=samplev3agent></a>14.4 Developing a Sample 
+ V3 Agent</p>
+
+<p>&nbsp;</p>
+
+<p>Please follow the steps given below to develop a Sample v3 Agent. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Start the MIB Compiler 
+ application from &lt;Agent Toolkit Home&gt;/bin directory. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Create a New Project 
+ with the name say : snmpproject01. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Load any MIB from the 
+ MIBs directory say : AGENT-SAMPLE-MIB </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>By default, the version 
+ of the Agent will be specified as V3 in the Project -&gt; Settings menu. 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The Storage Type option 
+ chosen in the Project-&gt; Settings menu -&gt; SNMPv3 Panel -&gt; USM 
+ and VACM group will be XML. Keep the default settings. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Generate code for the 
+ Agent. XML Files having the details of the v3 users will get generated 
+ under agent/bin/conf directory. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>On successful generation, 
+ compile the generated code. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>On successful compilation, 
+ a Sample V3 Agent is created. </p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=testwithdefuser></a>14.5 Testing the SNMPv3 
+ Agent With Default Users</p>
+
+<p>&nbsp;</p>
+
+<p>Now that a Sample Agent is created, it has to be tested with the Default 
+ Users. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=noauth></a>14.5.1 Testing the V3 Agent for 
+ noAuth Users </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The default entry of noAuthUser in USM Table 
+ will be as follows.</p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	
+	<tr>
+	<th width="274px" class="whs11">Context Name</th>
+	<th width="274px" class="whs11">Security Level</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>User Name</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Auth Protocol</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Priv Protocol</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Auth Password</th>
+	<th width="274px" class="whs11">
+	<p>Priv Password</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuth</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthNoPriv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">-</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">-</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">-</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">-</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>To test the Agent for noAuthUser,</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Make sure the Agent 
+ is started from <span style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/snmpprojects/snmpproject01/agent/bin</I></span> 
+ directory using <span style="font-weight: bold;"><B>run.bat</B></span> or <span 
+ style="font-weight: bold;"><B>.sh</B></span> file. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Start the MIB Browser 
+ application from <span style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/bin</I></span> 
+ directory. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Load AGENT-SAMPLE-MIB. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click MIB Browser 
+ Settings in the toolbar icon. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A wizard opens up 
+ wherein you have to choose the version of the Manager. Choose v3. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click Add in this 
+ wizard. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A Snmp Parameter 
+ Panel appears wherein the following details need to be filled : </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Target Host 
+ : localhost (by default) </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Target Port 
+ : 8001. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>User Name : 
+ noAuthUser </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Security Level 
+ : noAuth,noPriv </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Context Name 
+ : noAuth </p></li>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click OK. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The entry gets listed 
+ in v3 Settings. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select the entry 
+ and click OK to close the MIB Browser Settings wizard. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Move on to the MIB 
+ Browser Main UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now, test the SNMPv3 
+ Agent by sending a query (say GET request) to the scalar variable agentDescr 
+ in the <span style="font-weight: bold;"><B>agentSystem group</B></span> under 
+ the <span style="font-weight: bold;"><B>demo group.</B></span> You will receive 
+ the response as </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic3-content>Sent get request to localhost : 8001 </p>
+
+<p class=Sub-topic3-content>agentDescr.0:--&gt;agentDescr not initialized</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>14.5.2 Testing the V3 Agent for authUsers </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Default entry of authUser in USM Table </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	
+	<tr>
+	<th width="274px" class="whs11">Context Name</th>
+	<th width="274px" class="whs11">Security Level</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>User Name</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Auth Protocol</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Priv Protocol</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Auth Password</th>
+	<th width="274px" class="whs11">
+	<p>Priv Password</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">auth</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authNoPriv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">MD5</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">-</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">-</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>To test the Agent for authUser,</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Follow the steps 
+ given above (in Testing the Agent for noAuthUser) till setting the <span 
+ style="font-weight: bold;"><B>Target Port</B></span> as <span style="font-weight: bold;"><B>8001.</B></span> 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Later, specify the 
+ <span style="font-weight: bold;"><B>User Name</B></span> as <span style="font-weight: bold;"><B>authUser</B></span> 
+ for this case. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select the <span 
+ style="font-weight: bold;"><B>Security Level</B></span> as <span style="font-weight: bold;"><B>Auth,noPriv</B></span> 
+ from the combo box. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Specify the <span 
+ style="font-weight: bold;"><B>Authentication password</B></span> as <span style="font-weight: bold;"><B>authUser.</B></span> 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>You can see the entry 
+ added in the Table. Select the entry and click OK to close the MIB Browser 
+ Settings wizard. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Move on to the MIB 
+ Browser Main UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now, test the SNMPv3 
+ Agent by sending a query (say GET request) to the <span style="font-weight: bold;"><B>agentDisk</B></span> 
+ group under the <span style="font-weight: bold;"><B>demo</B></span> group. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>You will receive 
+ the response. If you try accessing the <span style="font-style: italic;"><I>agentDescr</I></span> 
+ of <span style="font-weight: bold;"><B>agentSystem</B></span> group, you will 
+ not be able to access it as authUsers are not given View Access to that 
+ particular scalar variable. To know more on View-based Access, please 
+ refer to VACM. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2><a name=priv></a>14.5.3 Testing the Agent for Privacy 
+ Users </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Default entry of privUser in USM Table </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	
+	<tr>
+	<th width="274px" class="whs11">Context Name</th>
+	<th width="274px" class="whs11">Security Level</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>User Name</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Auth Protocol</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Priv Protocol</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Auth Password</th>
+	<th width="274px" class="whs11">
+	<p>Priv Password</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">priv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Auth, Priv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">MD5</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">SHA</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privUser</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>To test the Agent for privUser,</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>It is required to 
+ install all the jars necessary for Privacy support. Please follow the 
+ directions specified in Supported Privacy Packages. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Then, follow the 
+ steps given in Testing the v3Agent for noAuthUsers till setting the <span 
+ style="font-weight: bold;"><B>Target Port</B></span> as <span style="font-weight: bold;"><B>8001.</B></span> 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Later, specify the 
+ <span style="font-weight: bold;"><B>User Name</B></span> as <span style="font-weight: bold;"><B>privUser.</B></span> 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select the <span 
+ style="font-weight: bold;"><B>Security Level</B></span> as <span style="font-weight: bold;"><B>Auth,Priv</B></span> 
+ from the combo box. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Specify the <span 
+ style="font-weight: bold;"><B>Authentication password</B></span> as <span style="font-weight: bold;"><B>authUser</B></span> 
+ and <span style="font-weight: bold;"><B>Privacy password</B></span> as <span 
+ style="font-weight: bold;"><B>privUser.</B></span> </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click OK. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>You can see the entry 
+ added in the Table. Select the entry and click OK to close the MIB Browser 
+ Settings wizard. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Move on to the MIB 
+ Browser Main UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now, test the SNMPv3 
+ Agent by sending a query to the <span style="font-weight: bold;"><B>agentDisk</B></span> 
+ group under the demo group. You will receive the response without any 
+ problem. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>There is also an example available in <span 
+ style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/examples/snmp/snmpv3/simpleagent</I></span> 
+ directory which will give you a clear idea of a Simple v3 Agent. Please 
+ refer <span style="font-weight: bold;"><B>readme.html</B></span> for more information. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=moreuserforv3></a>14.6 Adding More Users for 
+ v3 Agents (USM)</p>
+
+<p>&nbsp;</p>
+
+<p>User-based Security Model (USM) is a default security model defined 
+ by SNMPv3. It provides different types of security levels using various 
+ authentication and privacy protocols as explained earlier in this section. 
+ To add more users for accessing v3 Agents, WebNMS provides a table called 
+ the USMTable. User entries can be added to the Table either : (1) Before 
+ Agent Startup or (2) During Run Time. </p>
+
+<p>&nbsp;</p>
+
+<p>Please note that though user entries are added these users will not 
+ be able to access the Agent unless View Access is given to them. Please 
+ refer to &quot;Enabling Authorization in V3 using VACM&quot; section for 
+ more details.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>14.6.1 Before Agent Startup</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Entries can be added to the USMTable before 
+ Agent Startup using any of the following options : (1)Using MIB Compiler 
+ UI or (2) Using XML/Ser Files/Runtime Memory or (3) Using API calls . 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Create a Project 
+ and load a MIB. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select usmUserTable 
+ in the SNMPv3 Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click Add. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A wizard pops up 
+ wherein you can specify the user entries.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click OK. A new USM 
+ User entry gets added. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using XML/Ser File/Runtime Memory</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The entries configured through Mib Compiler 
+ UI get stored in the configuration file <span style="font-weight: bold;"><B>&quot;UsmUserTable.xml&quot;</B></span> 
+ after code generation. They get stored under <span style="font-style: italic;"><I>&lt;Agent 
+ Toolkit Home&gt;/snmpprojects/projectname/agent/bin/conf</I></span> directory, 
+ provided the type of storage is chosen. To choose the Storage Type, </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select usmUserTable 
+ from the SNMPv3 Panel -&gt; USM Group. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose XML or Serialization 
+ or Runtime Memory from the Storage Option. By default XML File is chosen. 
+ &nbsp;</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>This XML file can be edited to add new entries. 
+ Please note that the Agent has to be re-started for the changes to take 
+ effect. The serialized formatted file cannot be edited to add new entries. 
+ They can be updated only by adding entries during runtime. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Run time memory can be used to store the v3 
+ users information in the Agent Memory itself. Using this option will not 
+ store the entries in ser files or xml files. After choosing the Runtime 
+ memory storage option, follow the steps given in adding entries &quot;From 
+ the Manager&quot; given under the heading &quot;Adding Entries During 
+ Runtime&quot;(14.6.2) . Please note that once the Agent is killed, the 
+ entries added are removed from the memory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API Calls</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Add the following piece of code in the Main 
+ file generated in the initializeV3Settings() method in case you want to 
+ add the entries using API calls. The following is a sample entry for adding 
+ a newUser entry. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>usmUserTableListener.createAndAddUSMUserEntry(&quot;newUser&quot;, 
+ new Integer(0), &quot;0.0&quot;, new Integer(com.adventnet.snmp.snmp2.usm.USMUserEntry.NO_AUTH), 
+ new Integer(com.adventnet.snmp.snmp2.usm.USMUserEntry.NO_PRIV), &quot;userPublic&quot;, 
+ &quot; &quot;, &quot; &quot;, new Integer(3), new Integer(1));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-2>14.6.2 During Runtime</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Entries can be added during run time from the 
+ Manager. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>From the Manager</B></span> 
+ - Using a Command line Utility </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add entries from the Manager, it is important 
+ to enable the <span style="font-weight: bold;"><B>Remote Configuration</B></span> 
+ option in <span style="font-weight: bold;"><B>&quot;Project -&gt; Settings 
+ menu -&gt; SNMPv3 panel&quot;.</B></span> Else, it is not possible to access 
+ the Table from remote. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>After enabling 
+ the Remote Configuration option (as said earlier), make use of the command 
+ line tool <span style="font-weight: bold;"><B>&quot;snmpUSMRemoteConfigure.java&quot;</B></span> 
+ available in <span style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/examples/snmp/low_level_udpapps</I></span> 
+ directory.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to <span style="font-weight: bold;"><B>run.bat</B></span> 
+ or <span style="font-weight: bold;"><B>run.sh</B></span> from the command prompt 
+ (available in the above specified directory) and specify the following 
+ options. An user entry will be added to the USM Table using these options. 
+ </p></li>
+	</ul>
+</ul>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code><span style="font-weight: bold;"><B>Usage</B></span> : snmpUSMRemoteConfigure 
+ [-d dumps the messages] [-p agent port] [-r retries] [-t timeout][-a auth_protocol] 
+ [-w auth_password] [-s priv_password] [-n contextName] [-i contextID] 
+ [-y new_auth_password] [-z </p>
+	<p class=Code>new_priv_password] userName newUserName host</td></tr>
+	</table>
+</ol>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For better understanding, 
+ please refer to the sample entry given below : </p></li>
+	</ul>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+		<p class=Code>&lt;WebNMS\JavaAgent&gt;\examples\snmp\low_level_udpapps&gt;run 
+ snmpUSMRemoteConfigure -d -p 8001 -a MD5 -w authUser -n auth -y xxxUser 
+ authUser xxxUser localhost </td></tr>
+	</table>
+</ul>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Here, </p></li>
+	</ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>-d 
+ : dumps the SNMP message. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>-p 
+ 8001 : represents the Agent Port number. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>-a 
+ MD5 : represents the admin user's (template user) and new user's authProtocol. 
+ </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>-w 
+ authUser : represents the admin user's authentication password. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>-n 
+ auth : represents the auth user's context name. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>-y 
+ xxxUser : represents the new user's authentication password. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>authUser 
+ : represents the existing template's user name. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>xxxUser: 
+ represents the new user's name. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>localhost 
+ : represents the host in which the Agent is running. </p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>If the user is 
+ added to the USMTable successfully &quot;User S u c c e s s f u l l y 
+ cloned !!!&quot; can be seen in the command prompt. Else an error will 
+ be displayed. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.6.2.1 Changing the Password of an Existing 
+ User </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Manager can also change the password of 
+ an existing user, using the utility called <span style="font-weight: bold;"><B>&quot;snmpUSMKeyChange.java&quot;</B></span> 
+ available in <span style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/examples/snmp/low_level_udpapps</I></span> 
+ directory. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The usage of this utility is as follows: </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code><span style="font-weight: bold;"><B>Usage:</B></span> snmpUSMKeyChange 
+ [-d] [-p port] [-r retries] [-t time-out] [-a </p>
+	<p class=Code>auth_protocol] [-w auth_password] [-s priv_password] 
+ [-n contextName] [-i </p>
+	<p class=Code>contextID] [-y new_auth_password] [-z new_priv_password] 
+ [ -ou user_name] [ </p>
+	<p class=Code>-ow old_auth_password] [ -oz old_priv_password] userName 
+ host</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>The password can be changed in the following 
+ ways: </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Own AuthKey change. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>AuthKey Change 
+ on behalf of another user. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Own PrivKey change. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>PrivKey Change 
+ on behalf of another user. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The following is an example for Own AuthKey 
+ change. Assuming that View access is given for the user, options are explained. 
+ </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>run snmpUSMKeyChange -d -p 8001 -a MD5 -w authUser -n 
+ auth -y authUserNew authUser localhost</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>Here, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-d</B></span> 
+ : dumps the SNMPmessage. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-p 
+ 8001</B></span> : represents Agent port number. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-a 
+ MD5</B></span> : represents adminUser's authProtocol. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-w 
+ authUser</B></span> : represents the adminUser's authentication password </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-n 
+ auth</B></span> : represents authUser's context name. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>-z 
+ authUserNew</B></span> : represents the new authentication password of the 
+ user authUser. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>authUser</B></span> 
+ - represents the user whose authentication password will be changed. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>localhost</B></span> 
+ - represents the host where the agent is running. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The above inputs will modify the authentication 
+ password of the user &quot;authUser&quot; from &quot;authUser&quot; to 
+ &quot;authUserNew&quot;. The user's authentication protocol is &quot;MD5&quot;.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=stordetailsofv3></a>14.7 Storing Details of 
+ V3 Users in Your Own Model</p>
+
+<p>&nbsp;</p>
+
+<p>SNMP V3 agent, by default, gets started reading the USM and VACM configurations 
+ in the snmpv3.ser file, a serialized file in an unreadable format. In 
+ case you want the USM and VACM details to be stored elsewhere, say for 
+ example in a database format, and if you expect the v3 agent to read the 
+ configurations from that database then you will have to implement certain 
+ interfaces provided by Agent Toolkit. These interfaces will implement 
+ your methods based on your application. On initializing these interfaces, 
+ the V3 details will be read from that method. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>14.7.1 Interfaces Used</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The two interfaces used for this feature are: 
+ </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>V3Initialiser Interface 
+ and </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>RemoteV3Client 
+ Interface </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.7.1.1 V3Initialiser Interface </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>An example class is provided here as a reference. 
+ The following line in the main file registers a V3InitialiserImpl to the 
+ SnmpAgent. </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>super.addV3Initialiser((V3Initialiser)( </p>
+	<p class=Code>new V3InitialiserImpl(this))); </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>This class contains API calls to the various 
+ V3 tables supported by the Agent. When the Agent is started, the initializing 
+ methods in this V3Initialiser class recalled with the respective table 
+ given as the parameter. For example, the initialiseUsmUserTable() is called, 
+ passing down the instance of the USMTable used by the SnmpAgent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>It is your responsibility to fill this table 
+ with the proper values for which the Agent will authenticate the requests. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Say for example, the following code adds an 
+ USMUser with the NO_AUTH_NO_PRIV security level to the USMTable. </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>byte[] engineId = SnmpAgent.getSnmpAPI().getSnmpEngineID(); 
+ </p>
+	<p class=Code>USMUserEntry noAuthUser = new USMUserEntry (new String(&quot;noAuthUser&quot;).getBytes(), 
+ engineId); </p>
+	<p class=Code>noAuthUser.setSecurityLevel(Snmp3Message.NO_AUTH_NO_PRIV); 
+ </p>
+	<p class=Code>USMTable.addEntry(noAuthUser); </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>The above code adds an USM User with the following 
+ parameters. </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>UserName : noAuthUser 
+ </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SecurityLevel : 
+ NO_AUTH_NO_PRIV </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Similarly, VACM Group table, VACM Access Table 
+ and VACM Family Table are populated. The other tables like TargetAddrExtTable, 
+ TargetParamsTable, NotifyTable, NotifyFilterTable, NotifyFilterProfileTable 
+ are also to be initialized when implementing V3 Initializer. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.7.1.2 RemoteV3Client Interface </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Similar to the V3Initialiser Interface, this 
+ interface is implemented and registered to the SNMP Agent through the 
+ method addRemoteV3Client. When any addition, deletion, or modification 
+ of entry needs to be made in the USM / VACM tables, the RemoteV3Client 
+ Interface is used. The methods to add, delete, or modify the entries can 
+ be implemented inside the interfaces based on your application. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, the following method gets called 
+ when there is any addition in the USM table. </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>public void usmUserEntryAdded(USMUserTable </p>
+	<p class=Code>usmTable, USMUserEntry entry){ </p>
+	<p class=Code>usmTable.serialize(outMain); </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>In this example, the Agent is made to apply 
+ the modification in the serialized file itself. But in normal circumstances, 
+ you will be storing the details elsewhere.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>14.7.2 Running the Example </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To know more on v3 user storage model, make 
+ use of the example present in <span style="font-style: italic;"><I>&lt;Agent 
+ Toolkit Home&gt;/examples/snmp/snmpv3/remotev3initialiser</I></span> directory. 
+ Also, refer to the <span style="font-weight: bold;"><B>readme.html</B></span> 
+ which helps in running the example. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=enab_auth></a>14.8 Enabling Authorization 
+ in V3 Using VACM</p>
+
+<p>&nbsp;</p>
+
+<p>View-based Access Control Model (VACM) is a default access control model 
+ defined by SNMPV3 frame work (RFC 2575). It is possible to restrict a 
+ particular group in accessing an OID in the MIB using VACM. SNMPv3 Agent 
+ has implemented the VACM MIB as a default access control model. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=vacmdetails></a>14.8.1 Details for VACM</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The details for View-based Access are to be 
+ specified in the four tables of VACM MIB namely: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>vacmContextTable</B></span> 
+ - This table will have a set of context names supported by the SNMPv3 
+ Agent. The context name received will be checked with this table in the 
+ access validation phase. It is not configurable through SNMP. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>vacmSecurityToGroupTable</B></span> 
+ - This table will have a set of security to group mappings. If the received 
+ context name is valid then the group name is obtained from this table 
+ by giving user (security) name and security model as an input. It is configurable 
+ through SNMP. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>vacmAccessTable</B></span> 
+ - This table will have a set of access supported by the Agent. By giving 
+ group name, context name, security model, and security level, you can 
+ get a view name based on the received request type. It is configurable 
+ through SNMP. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>vacmViewTreeFamilyTable</B></span> 
+ - This table will have a set of views supported by the Agent. By giving 
+ view name and received OID, you can specify whether the received request 
+ has valid view or not. It is configurable through SNMP. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2><a name=addvacmentries></a>14.8.2 Adding Entries to 
+ VACM Tables</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>An user can be given view access to a managed 
+ node by specifying their views in the VACM Tables. Entries can be added 
+ to the VACM Tables either : (1) Before Agent Startup or (2) During Run 
+ Time. Please note that only when all the vacm tables are configured for 
+ an user will the user entry have view access. Lets have a look at the 
+ default entries in VACM Tables and move on to the steps involved in adding 
+ view access to users. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.8.2.1 Default VACM Entries </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">VacmContextTable </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Context Name - noAuth, auth, priv </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Vacm Security to Group Table </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	
+	<tr>
+	<th width="274px" class="whs11">Model</th>
+	<th width="274px" class="whs11">Security Name</th>
+	<th width="274px" class="whs11">
+	<p>Group Name</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">USM (3) </td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthGroup</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">USM (3) </td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authGroup</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">USM (3) </td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privGroup</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">1</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthGroup</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">2</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthGroup</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Vacm Group Access Table </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>GroupName</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Prefix</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Model</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Level</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Match</th>
+	<th width="274px" class="whs11">
+	<p>Read</th>
+	<th width="274px" class="whs11">Notify</th>
+	<th width="274px" class="whs11">
+	<p>Write</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthGroup</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuth</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">USM(3)</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuth,noPriv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Exact</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authGroup</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">auth</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">USM(3)</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Auth,noPriv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Exact</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authView</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privGroup</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">priv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">USM(3)</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Auth,Priv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Exact</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privView</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthGroup</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuth</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">2</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuth,noPriv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Exact</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthGroup</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuth</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">1</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuth,noPriv</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Exact</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Vacm View Tree Family </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>View Name</th>
+	<th width="274px" class="whs11">
+	<p>Mask</th>
+	<th width="274px" class="whs11">Type</th>
+	<th width="274px" class="whs11">
+	<p>Sub Tree</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">ff</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">included</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">1.3.6</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">authView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">ff</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">included</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">1.3.6</td></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">privView</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">ff</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">included</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">1.3.6</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.8.2.2 Adding Entries before Agent Startup 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Entries can be added to the tables before Agent 
+ Startup using (1) MIB Compiler UI option or (2) Using XML/Ser files/Runtime 
+ Memory or (3) Using API calls. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Using MIB Compiler UI</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Create a Project 
+ and load a MIB. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select vacmContextTable 
+ in the SNMPv3-&gt;VACM Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now, Click Add. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A wizard pops up 
+ wherein you can specify the user entries.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click OK. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Similarly other VACM Tables have to be populated.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using XML/Ser File/Runtime Memory</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The entries configured through MibCompiler 
+ UI get stored in the configuration file, <span style="font-weight: bold;"><B>VacmContextTable.xml</B></span> 
+ or <span style="font-weight: bold;"><B>VacmContextTable.ser</B></span> (name 
+ of the table varies according to the table chosen) under <span style="font-style: italic; font-weight: bold;"><I><B>&lt;Agent 
+ Toolkit Home&gt;/snmpprojects/projectname/agent/bin/conf</B></I></span> directory, 
+ provided the storage type is chosen. To choose the type of storage, </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select a table from 
+ the VACM group of SNMPv3 Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose XML File or 
+ Serialization format or Runtime Memory from the Storage Type Options provided. 
+ By default XML File is chosen. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choosing this would 
+ generate files in xml or serialized for each table in the VACM group.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>These XML files can be edited to add new entries. 
+ Please note that the Agent has to be re-started for the changes to take 
+ effect. The serialized formatted file cannot be edited to add new entries. 
+ They can be updated only by adding entries during runtime. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Run time memory can be used to store the v3 
+ users information in the Agent Memory itself. Using this option will not 
+ store the entries in ser files or xml files. After choosing this storage 
+ option, follow the steps given in adding entries &quot;From the Manager&quot; 
+ given under the heading &quot;Adding Entries During Runtime&quot;. Please 
+ note that once the Agent is killed, the entries added are removed from 
+ the memory. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API calls</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>These code snippets have to be added in the 
+ main file generated in the initializeV3Settings() method. Adding the piece 
+ of code will add new entries in the vacm tables. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Adding entries to the vacmContextTable </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>vacmContextTableListener.createAndAddVacmContextEntry(&quot;newNoAuth&quot;);</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Adding entries to the vacmSecurityToGroupTable 
+ </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>vacmSecurityToGroupTableListener.createAndAddVacmGroupEntry(new 
+ Integer(3), &quot;newNoAuthUser&quot;, &quot;newNoAuthGrp&quot;, new Integer(3), 
+ new Integer(1));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Adding entries to the vacmAccessTable</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>vacmAccessTableListener.createAndAddVacmAccessEntry(&quot;authGrp&quot;, 
+ &quot;newNoAuth&quot;, new Integer(3), new Integer(0), new Integer(1), 
+ &quot;newNoAuthView&quot;, &quot;newNoAuthView&quot;, &quot;newNoAuthView&quot;, 
+ new Integer(3), new Integer(1));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Adding entries to the vacmViewTreeFamilyTable</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>vacmviewTreeFamilyTableListener.createAndAddVacmFamilyEntry(&quot;newNoAuthView&quot;, 
+ &quot;.1.3.6&quot;, &quot;ff&quot;, new Integer(1), new Integer(3), new 
+ Integer(1));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.8.2.3 Adding entries during Run Time 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can also add entries to the tables during 
+ run time. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">From the Manager </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To configure the Agent from the Manager, follow 
+ the steps given below: </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enable the <span 
+ style="font-weight: bold;"><B>Remote Configuration</B></span> option in <span 
+ style="font-weight: bold;"><B>Project -&gt; Settings</B></span> menu -&gt; <span 
+ style="font-weight: bold;"><B>SNMPv3 -&gt; VACM</B></span> Panel. If this option 
+ is disabled, then entries cannot be added to the VACM table from remote. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Then, start the 
+ MIB Browser application. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load <span style="font-weight: bold;"><B>SNMP-VIEW-BASED-ACM 
+ MIB</B></span> from <span style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/mibs</I></span> 
+ directory. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>This MIB contains 
+ four tables in which the View-based Access control has to be configured. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Selecting the respective 
+ table and clicking SNMP Table icon in MIB Browser open up a wizard wherein 
+ entries can be added to the required Tables by sending SET requests. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Please note that 
+ <span style="font-weight: bold;"><B>vacm context table</B></span> is not configurable 
+ from the Manager (remotely). </p></li>
+	</ul>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs6">
+	<p align="center" class="whs7"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs9">
+	<p><b style="font-weight: bold;">Note</b>: The User-based Security 
+ Model (USM) and View-based Access Control (VACM) Tables are implemented 
+ by default when the Agent is started as SNMP Version 3 Agent.</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-1><a name=usmwithoutvacm></a>14.9 Using USM Without 
+ VACM</p>
+
+<p>&nbsp;</p>
+
+<p>To make use of USM without VACM, follow the steps given below : </p>
+
+<p>&nbsp;</p>
+
+<p>You have to include the following statement in the generated Main file 
+ after the code for restarting the Agent. The statement actually turns 
+ off the VACM check, that is, the VACM check always returns true. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+
+<tr>
+<td width="851px" class="whs3">
+<p class=Code>super.getSnmpVacm().setAcmUsed(false); </td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=authreqv1orv2c></a>14.10 Authenticating Requests 
+ From v1/v2c Managers (Coexistence Support)</p>
+
+<p>&nbsp;</p>
+
+<p>In a typical deployment scenario, the management applications and applets 
+ will be required to communicate with SNMP Agents of different versions. 
+ They will also be required to communicate with multilingual agents, i.e., 
+ SNMP Agents that support all the three SNMP versions (v1, v2c and v3 ). 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>The multilingual SNMP Agents support multiple SNMP message versions 
+ and coexist with entities which support only a single SNMP message version. 
+ So, management applications with SNMPv1 or v2c support can also communicate 
+ with SNMPv3 agents. </p>
+
+<p>&nbsp;</p>
+
+<p>This is called as coexistence in v3 as defined in <span style="font-weight: bold;"><B>RFC 
+ 2576.</B></span> SNMPv3 Agent entities with coexistence support implement 
+ the <span style="font-weight: bold;"><B>SNMP-COMMUNITY-MIB.</B></span> This MIB 
+ contains objects for mapping between community strings and version-independent 
+ SNMP message parameters. Apart from this , a complete implementation of 
+ Coexistence Support require the implementation of <span style="font-weight: bold;"><B>SNMP-TARGET-MIB.</B></span> 
+ The implementation of this MIB facilitates the source address validation 
+ on the incoming requests. </p>
+
+<p>&nbsp;</p>
+
+<p>In case the Agent is strictly v3, it will drop the requests sent from 
+ v1/v2c Managers. To know how to make an Agent strictly v3, please refer 
+ to Making the Agent Strictly V3&quot; (14.11) topic. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>14.10.1 Enabling Co-existence Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can enable Coexistence Support either through 
+ MIB Compiler UI or through API Calls. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Create a Project 
+ and Load a MIB. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the menu bar of MIB Compiler UI. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>From the General 
+ Panel, check <span style="font-weight: bold;"><B>Target, Community and Notification 
+ MIB Support</B></span> option. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>This will enable 
+ <span style="font-weight: bold;"><B>Coexistence Support and Notification 
+ Filtering Support</B></span> (Notification Support is explained under &quot;Sending 
+ Notifications&quot; topic in this section). </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API calls</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>On enabling the option in MibCompiler UI, the 
+ following code gets generated in the Main file. Without enabling the option 
+ in UI, you can enable Coexistence by adding the following line of code 
+ before the code for restarting SNMP Agent. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>super.getSnmpAPI().setCommunityAuthentication(true); 
+ </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>Once the community Authentication is set as 
+ true, the Agent is ready to authenticate requests from all Managers. Thus 
+ Co-Existence is enabled. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs6">
+	<p align="center" class="whs7"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs9">
+	<p><b style="font-weight: bold;">Note</b>: To enable Coexistence Support 
+ and add a new entry to the Table, the following import statement has to 
+ be included in the Main file. </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-2>14.10.2 Default Users of Coexistence Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Tables of Community MIB and Target MIB 
+ used for Coexistence support include SnmpCommunityTable, SnmpTargetAddrTable, 
+ SnmpTargetParamsTable, and SnmpTargetAddrExtTable. The configurations 
+ present by default in these Community tables are as follows: </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpCommunityTable </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	<col class="whs10">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Snmp Communtiy Index</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Snmp Community Name</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Snmp Community Security Name</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Snmp Community ContextEngine ID</th>
+	<th colspan="1" rowspan="1" width="274px" class="whs11">
+	<p>Snmp Community Context Name</th>
+	<th width="274px" class="whs11">
+	<p>Snmp Community Transport Tag</th>
+	<th width="274px" class="whs11">
+	<p>Snmp Community Storage Type</th>
+	<th width="274px" class="whs11">
+	<p>Snmp Community Status</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">public</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">public</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuthUser</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">127.0.0.18003</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">noAuth </td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">public</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">nonVolatile(3)</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs12">
+	<p align="center" class="whs7">Active(1)</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name=SnmpTargetAddrTable></a>SnmpTargetAddrTable 
+ </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs13">
+	<col class="whs14">
+	<col class="whs15">
+	<col class="whs16">
+	<col class="whs17">
+	<col class="whs13">
+	<col class="whs18">
+	<col class="whs18">
+	<col class="whs13">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="69px" class="whs19">
+	<p>SnmpTarget AddrName</th>
+	<th colspan="1" rowspan="1" width="70px" class="whs20">
+	<p>SnmpTarget AddrDomain</th>
+	<th colspan="1" rowspan="1" width="79px" class="whs21">
+	<p>Snmp Target AddrTAddress</th>
+	<th colspan="1" rowspan="1" width="75px" class="whs22">
+	<p>SnmpTarget AddrTimeOut</th>
+	<th colspan="1" rowspan="1" width="91px" class="whs23">
+	<p>SnmpTarget AddrRetryCount</th>
+	<th width="69px" class="whs19">
+	<p>SnmpTarget AddrTagList</th>
+	<th width="99px" class="whs24">
+	<p>SnmpTargetAddr Params</th>
+	<th colspan="1" rowspan="1" width="99px" class="whs24">
+	<p>SnmpTargetAddr StorageType</th>
+	<th width="69px" class="whs19">
+	<p>SnmpTarget </p>
+	<p>Addr RowStatus</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="69px" class="whs25">
+	<p align="center" class="whs7">localhost</td>
+	<td colspan="1" rowspan="1" width="70px" class="whs26">
+	<p align="center" class="whs7">1.3.6.1.6.1.1</td>
+	<td colspan="1" rowspan="1" width="79px" class="whs27">
+	<p align="center" class="whs7">127.0.0.1#8003</td>
+	<td colspan="1" rowspan="1" width="75px" class="whs28">
+	<p align="center" class="whs7">5</td>
+	<td colspan="1" rowspan="1" width="91px" class="whs29">
+	<p align="center" class="whs7">1</td>
+	<td colspan="1" rowspan="1" width="69px" class="whs25">
+	<p align="center" class="whs7">public</td>
+	<td colspan="1" rowspan="1" width="99px" class="whs30">
+	<p align="center" class="whs7">zohocorp</td>
+	<td colspan="1" rowspan="1" width="99px" class="whs30">
+	<p align="center" class="whs7">nonVolatile(3)</td>
+	<td colspan="1" rowspan="1" width="69px" class="whs25">
+	<p align="center" class="whs7">Active(1)</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpTarget AddrName SnmpTarget </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs31">
+	<col class="whs31">
+	<col class="whs32">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="226px" class="whs33">
+	<p>SnmpTargetAddrMask</th>
+	<th colspan="1" rowspan="1" width="226px" class="whs33">
+	<p>SnmpTargetAddrTMask</th>
+	<th colspan="1" rowspan="1" width="227px" class="whs34">
+	<p>SnmpTargetAddMMS</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="226px" class="whs35">
+	<p align="center" class="whs7">localhost</td>
+	<td colspan="1" rowspan="1" width="226px" class="whs35">
+	<p align="center" class="whs7">ff</td>
+	<td colspan="1" rowspan="1" width="227px" class="whs36">
+	<p align="center" class="whs7">484</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-2>14.10.3 Adding Managers for Supporting Coexistence</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Manager entries can be added to the Community 
+ Tables either : (1) Before Agent Startup or (2) During Run time. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Before Agent Startup </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Entries can be added to the Target and Community 
+ tables either using the option in <span style="font-weight: bold;"><B>MIB 
+ Compiler UI</B></span> or using <span style="font-weight: bold;"><B>API calls</B></span> 
+ or using the <span style="font-weight: bold;"><B>XML files/Serialized file/Runtime</B></span> 
+ memory storage options. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Create a Project 
+ and load a MIB. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select a table under 
+ the Community or Target group in SNMPv3 Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now, Click Add. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A wizard pops up 
+ wherein you can specify the user entries for each table.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click OK. The entries 
+ are added. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Following the same 
+ steps add entries in all the Community and Target Tables.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using XML/Ser File/Runtime Memory</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The entries configured through Mib Compiler 
+ UI get stored in the configuration file, <span style="font-weight: bold;"><B>USMTable.xml</B></span> 
+ under <span style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/snmpprojects/projectname/agent/bin/conf</I></span> 
+ directory, provided the storage type is chosen. For this purpose, </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select Community 
+ Table/ Target Tables from the SNMPv3 Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose XML or Serialized 
+ or Runtime Memory from the Storage Option. By default xml is chosen. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Please note that the Agent has to be re-started 
+ for the changes to take effect. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Run time memory can be used to store the v3 
+ users information in the Agent Memory itself. Using this option will not 
+ store the entries in ser files or xml files. After choosing the storage 
+ option, follow the steps given in adding entries &quot;From the Manager&quot; 
+ given under the heading &quot;Adding Entries During Runtime&quot; . Please 
+ note that once the Agent is killed, the entries added are removed from 
+ the memory. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API Calls</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The code snippet required for configuring the 
+ tables for Coexistence support through API calls is provided below. Add 
+ these sample codes in the main file generated before the code for restarting 
+ the SNMP Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpCommunityTable </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>snmpCommunityTableListener.createAndAddCommunityEntry(&quot;newpublic&quot;, 
+ &quot;newpublic&quot;, &quot;newUser&quot;, &quot;127.0.0.18003&quot;, 
+ &quot;newNoAuth&quot;, &quot;newTag&quot;, new Integer(3), new Integer(1));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpTargetAddrExtTable</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>snmpTargetAddrExtTableListener.createAndAddSnmpTargetAddrExtEntry 
+ (&quot;localHost1&quot;, new Integer(484), &quot;ff&quot;);</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpTargetAddrTable </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>snmpTargetAddrTableListener.createAndAddSnmpTargetAddrEntry(&quot;localHost1&quot;, 
+ &quot;.1.3.6.1.6.1.1&quot;, &quot;127.0.0.1#8003&quot;, new Integer(5), 
+ new Integer(1), &quot;newTag&quot;, &quot;addressParamsName&quot;, new 
+ Integer(3), new Integer(1)); </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">During Run Time - From the Manager </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To Configure the Agent from the Manager, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the MIB Browser 
+ application. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load SNMP-COMMUNITY-MIB 
+ and SNMP-TARGET-MIB from &lt;Agent Toolkit Home&gt;/mibs directory. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>This SNMP-COMMUNITY-MIB 
+ contains the SnmpCommunityTable, and SnmpTargetAddrExtTable while SNMP-TARGET-MIB 
+ contains SnmpTargetAddrTable in which v3 user entries can be added for 
+ Community Authentication. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Selecting the respective 
+ table and clicking SNMP Table icon in MIB Browser will open up a wizard 
+ wherein entries can be added to the required Tables by sending SET requests. 
+ </p></li>
+	</ul>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs6">
+	<p align="center" class="whs7"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs9">
+	<p><b style="font-weight: bold;">Note</b>: By default Co-Existence 
+ and Notification Filtering is not available for a v3 Agent. The option 
+ for enabling this is available in the Project - &gt; Settings menu bar 
+ of MIB Compiler UI. </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-1><a name=strictlysnmpv3></a>14.11 Making the Agent 
+ Strictly SNMPv3</p>
+
+<p>&nbsp;</p>
+
+<p>Please follow the steps given below to make an SNMPv3 Agent strictly 
+ V3 : </p>
+
+<p>&nbsp;</p>
+
+<p>After generating the Agent as V3, override the callback method of SNMP 
+ Agent by adding the following code in the Main File. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+
+<tr>
+<td width="851px" class="whs3">
+<p class=Code>/* User code starts here */ </p>
+<p class=Code
+	style="font-weight: bold;">/** </p>
+<p class=Code
+	style="font-weight: bold;">* Overriding the callback of the SnmpAgent. 
+ </p>
+<p class=Code
+	style="font-weight: bold;">* This method will be called by the SnmpSession 
+ class . We check </p>
+<p class=Code
+	style="font-weight: bold;">* for the Pdu's version and if it is not 
+ V3, drop the PDU. </p>
+<p class=Code
+	style="font-weight: bold;">* else call the SnmpAgent's callback. </p>
+<p class=Code
+	style="font-weight: bold;">* @param sess - the SnmpSession which handles 
+ the request. </p>
+<p class=Code
+	style="font-weight: bold;">* @param pdu - the incoming request PDU 
+ </p>
+<p class=Code
+	style="font-weight: bold;">* @param reqid - the unique identifier for 
+ the request PDU maintained by </p>
+<p class=Code
+	style="font-weight: bold;">* the SnmpSession </p>
+<p class=Code
+	style="font-weight: bold;">* @return boolean indicating if the request 
+ is processed or not. </p>
+<p class=Code
+	style="font-weight: bold;">*/ </p>
+<p class=Code>public boolean callback(SnmpSession sess, SnmpPDU pdu,int 
+ reqid ){ </p>
+<p class=Code>if(pdu.getVersion() &lt;SnmpAPI.SNMP_VERSION_3) </p>
+<p class=Code>{ </p>
+<p class=Code>System.out.println(&quot;Lower Version received ...dropping 
+ the PDU&quot;); </p>
+<p class=Code>return false; </p>
+<p class=Code>} </p>
+<p class=Code>else </p>
+<p class=Code>return super.callback(sess,pdu,reqid); </p>
+<p class=Code>} </p>
+<p class=Code>/* User code ends here */ </td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Adding this method drops the requests from v1 and v2c Managers. Save 
+ the file and compile it. Start the MIB Browser application and test the 
+ V3 agent by sending a v2c request. The request will be dropped. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=sendnotif></a>14.12 Sending Notifications</p>
+
+<p>&nbsp;</p>
+
+<p>SNMPv3 Notification PDU though similar to SNMPv2 Notification PDU, differs 
+ in the message format. It contains SNMPv3 message headers such as message 
+ ID, &nbsp;version, 
+ security level, maximum supported size, security model, etc., and security 
+ parameters depending upon the security model and scoped PDU parameters 
+ such as context name, context engine ID, varbinds, etc. </p>
+
+<p>&nbsp;</p>
+
+<p>Notifications can be sent to both v3 Managers (using the Manager information 
+ in v3Trap ForwardingTable) and v1/v2c Managers (using Notification Filtering 
+ Mechanism). Please go through the following topics for more details. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=notiftov3></a>14.12.1 Notifications To v3 
+ Managers</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SNMPv3 frame work recommends SNMP-TARGET-MIB 
+ to identify the targets for sending Notifications, which is implementation 
+ specific . WebNMS Toolkit has a proprietary table called the V3 Trap Forwarding 
+ Table that contains all the information of the target. For more information 
+ about this table, please refer to Traps section. This section explains 
+ how Traps can be sent from v3 Agents to v3 Managers using v3 Trap Forwarding 
+ Table. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>14.12.2 Notifications to v1/v2c Managers</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Trap Forwarding Table mentioned above is 
+ by default bilingual in nature. Hence can forward Notifications from a 
+ v3 Agent to v1/v2c Managers also. If the proprietary implementation is 
+ not required, then you can go for the Notification Filtering Mechanism 
+ support which is implemented as per RFC 2573. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.12.2.1 Enabling Notification Filtering 
+ Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Notification Filtering support can be enabled 
+ using MIB Compiler UI or using API calls. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Create a Project 
+ and Load a MIB. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the menu bar of MIB Compiler UI. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>From the General 
+ Panel, check <span style="font-weight: bold;"><B>Target, Community and Notification 
+ Support</B></span> option. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>This will enable 
+ Coexistence Support and Notification Filtering Support. (Coexistence is 
+ explained under &quot;Authenticating v1/v2c Requests&quot; topic in this 
+ V3 section). </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API Calls</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Notification Filtering support can also be 
+ availed in WebNMS SnmpV3 Agent by adding the following piece of code in 
+ the main file before the code for restarting the Agent. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>super.getSnmpAPI().setNotificationFiltering(true);</td></tr>
+	</table>
+</ol>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs6">
+	<p align="center" class="whs7"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs9">
+	<p><b style="font-weight: bold;">Note</b>: While enabling Notification 
+ Filtering Support through API calls and adding a new entry to the Tables, 
+ the following import statement has to be included in the Main file (in 
+ the beginning). </p>
+	<p>&nbsp;</p>
+	<p>import com.adventnet.snmp.snmp2.agent.notification.*; </p>
+	<p>&nbsp;</p>
+	<p>Coexistence support should also be enabled to support Notification 
+ Filtering Mechanism. Hence, include the API calls and the imports for 
+ the same. </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.12.2.2 Default Users for Notification 
+ Filtering Support </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Tables of Notification MIB and Target MIB 
+ used for Filtering Mechanism support include SnmpTargetAddrTable, SnmpTargetParamsTable, 
+ SnmpNotifyTable, SnmpNotifyFilterProfileTable, and SnmpNotifyFilterTable. 
+ The default configurations present in these Notification Filtering Tables 
+ are as follows: </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpTargetParamsTable </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs37">
+	<col class="whs38">
+	<col class="whs17">
+	<col class="whs17">
+	<col class="whs17">
+	<col class="whs39">
+	<col class="whs13">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="76px" class="whs40">
+	<p>SnmpTarget ParamsName</th>
+	<th colspan="1" rowspan="1" width="73px" class="whs41">
+	<p>SnmpTarget </p>
+	<p>ParamsMP </p>
+	<p>Model</th>
+	<th colspan="1" rowspan="1" width="91px" class="whs23">
+	<p>SnmpTarget ParamsSecurity </p>
+	<p>Model</th>
+	<th colspan="1" rowspan="1" width="91px" class="whs23">
+	<p>SnmpTarget ParamsSecurity </p>
+	<p>Name</th>
+	<th colspan="1" rowspan="1" width="91px" class="whs23">
+	<p>SnmpTarget ParamsSecurity </p>
+	<p>Level</th>
+	<th width="80px" class="whs42">
+	<p>SnmpTarget </p>
+	<p>Params StorageType</th>
+	<th width="69px" class="whs19">
+	<p>SnmpTarget </p>
+	<p>Params </p>
+	<p>RowStatus</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="76px" class="whs43">
+	<p align="center" class="whs7">zohocorp</td>
+	<td colspan="1" rowspan="1" width="73px" class="whs44">
+	<p align="center" class="whs7">3</td>
+	<td colspan="1" rowspan="1" width="91px" class="whs29">
+	<p align="center" class="whs7">3</td>
+	<td colspan="1" rowspan="1" width="91px" class="whs29">
+	<p align="center" class="whs7">noAuthUser</td>
+	<td colspan="1" rowspan="1" width="91px" class="whs29">
+	<p align="center" class="whs7">0</td>
+	<td colspan="1" rowspan="1" width="80px" class="whs45">
+	<p align="center" class="whs7">NonVolatile (3)</td>
+	<td colspan="1" rowspan="1" width="69px" class="whs25">
+	<p align="center" class="whs7">active</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpNotifyTable</p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs46">
+	<col class="whs47">
+	<col class="whs48">
+	<col class="whs49">
+	<col class="whs48">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="101px" class="whs50">
+	<p>Snmp Notify Name</th>
+	<th colspan="1" rowspan="1" width="119px" class="whs51">
+	<p>Snmp Notify Tag</th>
+	<th colspan="1" rowspan="1" width="121px" class="whs52">
+	<p>Snmp Notify Type</th>
+	<th colspan="1" rowspan="1" width="139px" class="whs53">
+	<p>Snmp Notify Storage Type</th>
+	<th colspan="1" rowspan="1" width="121px" class="whs52">
+	<p>Snmp Notify RowStatus</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="101px" class="whs54">
+	<p align="center" class="whs7">local host</td>
+	<td colspan="1" rowspan="1" width="119px" class="whs55">
+	<p align="center" class="whs7">public</td>
+	<td colspan="1" rowspan="1" width="121px" class="whs56">
+	<p align="center" class="whs7">1(trap)</td>
+	<td colspan="1" rowspan="1" width="139px" class="whs57">
+	<p align="center" class="whs7">Non Volatile (3)</td>
+	<td colspan="1" rowspan="1" width="121px" class="whs56">
+	<p align="center" class="whs7">Active</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpNotify FilterProfileTable </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs58">
+	<col class="whs59">
+	<col class="whs60">
+	<col class="whs61">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="131px" class="whs62">
+	<p>SnmpTarget ParamsName</th>
+	<th colspan="1" rowspan="1" width="153px" class="whs63">
+	<p>Snmp NotifyFilter ProfileName</th>
+	<th colspan="1" rowspan="1" width="177px" class="whs64">
+	<p>Snmp NotifyFilter ProfileStorage Type</th>
+	<th colspan="1" rowspan="1" width="155px" class="whs65">
+	<p>Snmp Notify FilterProfile RowStatus</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="131px" class="whs66">
+	<p align="center" class="whs7">zohocorp</td>
+	<td colspan="1" rowspan="1" width="153px" class="whs67">
+	<p align="center" class="whs7">profile</td>
+	<td colspan="1" rowspan="1" width="177px" class="whs68">
+	<p align="center" class="whs7">Non Volatile (3)</td>
+	<td colspan="1" rowspan="1" width="155px" class="whs69">
+	<p align="center" class="whs7">Active (1)</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpNotify FilterTable </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs70">
+	<col class="whs70">
+	<col class="whs71">
+	<col class="whs72">
+	<col class="whs72">
+	<col class="whs73">
+	
+	<tr>
+	<th colspan="1" rowspan="1" width="82px" class="whs74">
+	<p>SnmpNotify FilterProfile Name</th>
+	<th colspan="1" rowspan="1" width="82px" class="whs74">
+	<p>SnmpNotify Filter SubTree</th>
+	<th colspan="1" rowspan="1" width="97px" class="whs75">
+	<p>Snmp &nbsp;&nbsp;NotifyFilter 
+ Mask</th>
+	<th colspan="1" rowspan="1" width="113px" class="whs76">
+	<p>Snmp NotifyFilter Type</th>
+	<th colspan="1" rowspan="1" width="113px" class="whs76">
+	<p>SnmpNotify FilterStorage Type</th>
+	<th colspan="1" rowspan="1" width="98px" class="whs77">
+	<p>SnmpNotify FilterRow Status</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="82px" class="whs78">
+	<p align="center" class="whs7">profile</td>
+	<td colspan="1" rowspan="1" width="82px" class="whs78">
+	<p align="center" class="whs7">.1.3.6</td>
+	<td colspan="1" rowspan="1" width="97px" class="whs79">
+	<p align="center" class="whs7">ff</td>
+	<td colspan="1" rowspan="1" width="113px" class="whs80">
+	<p align="center" class="whs7">1</td>
+	<td colspan="1" rowspan="1" width="113px" class="whs80">
+	<p align="center" class="whs7">NonVolatile (3)</td>
+	<td colspan="1" rowspan="1" width="98px" class="whs81">
+	<p align="center" class="whs7">Active (1)</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.12.2.3 Adding Managers to the Notification 
+ Tables </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>After enabling Notification Filtering Support, 
+ it is required to specify the v1/v2c Managers to whom these Notifications 
+ should be sent. Manager Entries can be added to the Notification tables 
+ either : (1) Before Agent Startup or (2) During Run Time. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Before Agent Startup - </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Create a Project 
+ and load a MIB. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select a table from 
+ the Notification Group in SNMPv3 Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now, Click Add. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A wizard pops up 
+ wherein you can specify the user entries.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click OK. Thus the 
+ entries get added to the table selected.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Following the same 
+ steps add entries to all the tables in the Notification group.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using XML File/Ser File/Runtime Memory</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The entries configured through Mib Compiler 
+ UI get stored in the configuration file, <span style="font-weight: bold;"><B>NotificationTable.xml</B></span> 
+ under <span style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/snmpprojects/projectname/agent/bin/conf</I></span> 
+ directory, provided the storage type is chosen. For this purpose, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select each table 
+ in the SNMPv3 Panel -&gt; Notification Group. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose XML or Serialized 
+ or Runtime Memory from the Storage Option. By default xml is chosen. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>By choosing either 
+ of the option for each Notification related table, a file gets generated 
+ either in xml or serialized format. By default the storage type chosen 
+ is xml.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>These XML files can be edited to add new entries. 
+ Please note that the Agent has to be re-started for the changes to take 
+ effect. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Run time memory can be used to store the v3 
+ users information in the Agent Memory itself. Using this option will not 
+ store the entries in ser files or xml files. After choosing the storage 
+ option, follow the steps given in adding entries &quot;From the Manager&quot; 
+ given under the heading &quot;Adding Entries During Runtime&quot; . Please 
+ note that once the Agent is killed, the entries added are removed from 
+ the memory. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API calls</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add the entries, follow the links and include 
+ the code (given under respective links) in the generated main file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpTargetAddrTable </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>snmpTargetAddrTableListener.createAndAddSnmpTargetAddrEntry(&quot;localHost1&quot;, 
+ &quot;.1.3.6.1.6.1.1&quot;, &quot;127.0.0.1#8003&quot;, new Integer(5), 
+ new Integer(1), &quot;newTag&quot;, &quot;addressParamsName&quot;, new 
+ Integer(3), new Integer(1));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpTargetParamsTable </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>snmpTargetParamsTableListener.createAndAddSnmpTargetParamsEntry(&quot;zohocorp1&quot;, 
+ new Integer(3), new Integer(3), &quot;newUser&quot;, new Integer(0), new 
+ Integer(3), new Integer(1));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpNotifyTable</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>snmpNotifyTableListener.createAndAddSnmpNotifyEntry(&quot;localhost2&quot;, 
+ &quot;public&quot;, new Integer(1), new Integer(3), new Integer(1)); </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpNotifyFilterTable</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>snmpNotifyFilterTableListener.createAndAddSnmpNotifyFilterEntry(&quot;zohocorp1&quot;, 
+ &quot;.1.3.6&quot;, &quot;ff&quot;, new Integer(1), new Integer(3), new 
+ Integer(1)); </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">SnmpNotifyFilterProfileTable </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>snmpNotifyFilterProfileTableListener.createAndAddSnmpNotifyFilterProfileEntry(&quot;zohocorp1&quot;, 
+ &quot;newProfile&quot;, new Integer(3), new Integer(1));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">During Run Time - From the Manager </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To configure the Agent from the Manager, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enable the <span 
+ style="font-weight: bold;"><B>Remote Configuration</B></span> option in <span 
+ style="font-weight: bold;"><B>Project -&gt; Settings</B></span> menu -&gt; <span 
+ style="font-weight: bold;"><B>SNMPv3 -&gt; Notification Panel.</B></span> If 
+ this option is not enabled, entries cannot be added to the Notification 
+ tables from remote. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Then, start the 
+ MIB Browser Application. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load SNMP-TARGET-MIB 
+ and SNMP-NOTIFICATION-MIB from <span style="font-style: italic;"><I>&lt;Agent 
+ Toolkit Home&gt;/mibs</I></span> directory. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>These MIBs contain 
+ the <span style="font-weight: bold;"><B>SnmpTargetAddrTable, SnmpTargetParamsTable, 
+ SnmpNotifyTable, SnmpNotifyFilterTable,</B></span> and <span style="font-weight: bold;"><B>SnmpNotifyFilterProfileTable</B></span> 
+ in which Notification Filtering Support is to be configured. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>When you select 
+ the respective table and click SNMP Table icon (View SNMP Table Data icon), 
+ MIB browser opens up a wizard wherein entries can be added to the required 
+ Tables. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click OK and you 
+ can see the entries added to the Table. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Check for the same 
+ by sending a GET request to the Table. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">14.12.2.4 Testing Notification Filtering 
+ Support </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Now that you have enabled this feature and 
+ added entries to the Notification Table, the next step is checking whether 
+ the Agent works with this support. To ensure the same, follow these steps: 
+ </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the MIB Browser 
+ application. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load the MIB with 
+ which v3 Agent is developed. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Configure the MIB 
+ Browser settings. The Manager has to be of v1 or v2c type for testing 
+ purpose. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the v3 Agent. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Send a SET Request 
+ to a variable in the MIB for which Notification is defined. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Values should be 
+ set and Notification should be generated. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Notifications can 
+ be viewed in the Trap Viewer of MIB Browser application. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name=makev3tosnmpstd></a>14.13 Making the v3Agent 
+ Compliant to SNMPv3 Standards</p>
+
+<p>&nbsp;</p>
+
+<p>The SNMPv3 Agent can be made compliant to SNMPv3 Standards. This topic 
+ deals with Snmpv3 Compliance support provided by WebNMS Agent Toolkit. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>14.13.1 Enabling SNMPv3 Compliance</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>By default, v3Compliance is enabled in the 
+ Agent. If version v3 is disabled, v3 compliance also gets disabled. Version 
+ v3 can be enabled or disabled in </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code><span style="font-weight: bold;"><B>Project -&gt; Settings</B></span> 
+ menu -&gt; <span style="font-weight: bold;"><B>General</B></span> Panel of MIB 
+ Compiler UI.</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>V3 compliance can also be enabled using API 
+ calls. The following piece of code gets generated in the Main file by 
+ default. By setting the value as true or false, v3 compliance is enabled 
+ or disabled respectively. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs2">
+	
+	<tr>
+	<td width="851px" class="whs3">
+	<p class=Code>super.setSnmpV3Compliance(true);</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>'super' here represents SNMPAgent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>14.13.2 Supported MIBs</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SNMPv3 Compliance supports the following RFCs 
+ along with their implementations. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>RFC 
+ 2571</B></span> - SNMP Framework MIB supporting snmpEngineID, snmpEngineBoots, 
+ snmpEngineTime, andsnmpEngineMaxMessageSize of 'SnmpEngineGroup'. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>RFC 
+ 2572</B></span> - SNMP Message Processing and Dispatching (MPD) MIB supporting 
+ snmpUnknownSecrityModels, snmpInvalidMsgs, andsnmpUnknownPDUHandlers of 
+ 'SnmpMPDStats group'. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>RFC 
+ 2573</B></span> - SNMP Target MIB and SNMP Notification MIB supporting snmpTargetSpinLock, 
+ snmpUnavailableContexts, andsnmpUnknownContexts of 'SnmpTarget Objects 
+ Group'. The 'Snmp Target Tables' and 'Snmp Notify Tables' are implemented 
+ for Notification Filtering and Coexistence support. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>RFC 
+ 2574</B></span> - SNMP User-based Security Model (USM) MIB supporting usmStatsUnsupportedSecLevels, 
+ usmStatsNotInTimeWindows, usmStatsUnknownUserNames, usmStatsUnknownEngineIDs, 
+ usmStatsWrongDigests, usmStatsDecryptionErrors of 'USMStats Group', and 
+ USM User Tables implemented for 'User-based Security Model'. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>RFC 
+ 2575</B></span> - SNMP View-based Access Control Model (VACM) MIB supporting 
+ 'VACM Tables' implemented for View-based Access Control Model. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>RFC 
+ 2576</B></span> - SNMP Coexistence between Version 1, Version 2, and Version 
+ 3 MIB supporting 'Snmp Community Tables' for Coexistence Support. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Please have a look at the standard RFC documents 
+ for more information. </p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_proxy.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_v3admin.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

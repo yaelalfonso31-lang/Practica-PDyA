@@ -1,0 +1,472 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>j_html_dynamic</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="Author" content="agent-ppt">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="3130">
+  <meta name="layout-width" content="790">
+  <meta name="date" content="05 30, 2003 6:08:28 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+p.whs2 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.2.2 Using Java Server Pages (JSP) </h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+<p>9.2.2.1&nbsp; <a href="#jsp">JSP&nbsp; : An Overview</a> </p>
+<p>9.2.2.2&nbsp; <a href="#using%20jsp">Using JSP&nbsp; To View MBean Attributes</a>
+ </p>
+<p>9.2.2.3&nbsp; <a href="#performing">Performing Operations on MBeans</a>
+ </p>
+<p>9.2.2.4&nbsp; <a href="#customizing">Customizing Java Server Pages</a>
+ </p>
+<p>9.2.2.5&nbsp; <a href="#registering">Registering MBeans at Run Time</a>
+ </p>
+<p>9.2.2.6&nbsp; <a href="#deregistering">Deregistering MBeans at Run Time</a>
+ </p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+<p>&nbsp;</p>
+<p class="whs2"><a name="jsp"></a>9.2.2.1 JSP&nbsp; : An Overview</p>
+<p>&nbsp;</p>
+<p>Java Server Pages (JSP) technology enables rapid development of web-based
+ applications that are platform independent. Java Server Pages technology
+ separates the user interface from content generation enabling designers
+ to change the overall page layout without</p>
+<p>altering the underlying dynamic content. </p>
+<p>&nbsp;</p>
+<p>Java Server Pages technology uses XML-like tags that encapsulate the  
+logic that generates the content for the page. The AdventNet HTML Adaptor
+ exposes agent information in the form of HTML pages served by JSP.&nbsp;
+ These pages are generated at run time by the HTML Adaptor. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="using jsp"></a>9.2.2.2 Using JSP  
+To View MBean Attributes</p>
+<p>&nbsp;</p>
+<p>Information regarding all the MBeans registered with the MBean server
+ of the Multi-Protocol agent can be viewed through the Java Server pages.&nbsp;
+Follow   the steps below to view the MBean attributes: </p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Ensure the agent is running   at the required port.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Enter the URL http://&lt;agentHost&gt;:&lt;portnumber&gt;
+ in the HTML browser (use https if SSL is enabled).</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">The HTTP Console Login   page is displayed. Specify
+the User name and password for authentication   and select Login. The default
+User Name is jmx and password is root. </p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">On successful authentication,   the JSP Home page
+is displayed. It has a left side tree view in which   all the MBeans are
+grouped under their respective domains. These are the   domain names with
+which the MBeans are registered in the MBean server.   Clicking a domain,
+the MBeans registered under this domain are listed   in the left side tree.
+When you click a particular MBean, the corresponding   MBean information
+is displayed on the right side frame.</p>
+  </li>
+</ol>
+<p><span style="font-weight: bold;"><B>Note</B></span> : In the URL, agentHost  
+denotes the machine where the agent is running. In case the query is being
+ made from the same machine where the agent is running, localhost can be
+ used as the machine name. Portnumber denotes the port at which the HTML
+ Adaptor is started. A sample URL: http://localhost:8030. If SSL support
+ is enabled for the agent, then the URL to be used is : https://&lt;agentHost&gt;:&lt;portnumber&gt;.
+ </p>
+<p>&nbsp;</p>
+<p>For more information regarding SSL, please refer to the topic "Using  
+SSL for communication through HTML Adaptor" &nbsp;For
+ a scalar MBean, the attributes of the selected MBean are listed in table
+ format with the following information: Attribute Name, Attribute Type,  
+Attribute Access, Attribute Value, and Attribute Description. Values of  
+read-write attributes are presented in editable text field.&nbsp; Inorder
+ to modify these values edit the values and press the Save&nbsp; button.
+ </p>
+<p>&nbsp;</p>
+<p>Attributes of tabular data type are displayed as a table format. New  
+rows can be added using the New Row button at the bottom of the page.   The
+Delete button can be used to delete a row from the table. To delete   a row
+you must first select the row and then press the Delete&nbsp; &nbsp;   Modifications
+can be done by selecting the corresponding row, changing   the values in
+the editable text box and pressing the Save button. </p>
+<p>&nbsp;</p>
+<p>In case the attribute value is of type array, then a link is provided
+ in the attribute value column and on clicking the link the values are  
+listed in a separate page. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="performing"></a>9.2.2.3 Performing
+ Operations on MBeans</p>
+<p>&nbsp;</p>
+<p>In addition to viewing MBean attributes, the Java Server pages also  
+allow you to perform operations on MBeans.&nbsp; If operations can be   performed
+on an MBean,&nbsp; then the Operations button is displayed at   the right-top
+corner of the MBean attribute page. </p>
+<p>&nbsp;</p>
+<p>Pressing this button, presents a page with the list of operations. Selecting
+ an operations hyperlink displays the following information pertaining  
+to the MBean operation:</p>
+<ul>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Operation Name: The   name of the MBean operation.</p>
+  </li>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Return Type: The data   type of the value returned
+after performing the operation.</p>
+  </li>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Description: Short   description about the operation.</p>
+  </li>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Button with the name   of the operation.</p>
+  </li>
+</ul>
+<p>You can perform an operation by pressing this button. Apart from these,
+ SET operations are provided with text fields to specify the attribute  
+values. </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="customizing"></a>9.2.3.4 Customizing
+ Java Server Pages</p>
+<p>&nbsp;</p>
+<p>The Java Server pages can be customized for the following: &nbsp;</p>
+<p>&nbsp;</p>
+<p class="whs2">9.2.3.4.1 Customizing number of rows and  
+session time</p>
+<p class="whs2">&nbsp;</p>
+<p>Follow the steps given below to customize the following :</p>
+<ul>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">The number of rows   to be displayed per page for
+tables . The default number of rows displayed   per page is 10.</p>
+  </li>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">The maximum session   time for the application.
+The default session time is 28800 seconds.&nbsp;</p>
+  </li>
+</ul>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Ensure the agent is running   at the required port.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Enter the URL http://&lt;agentHost&gt;:&lt;portnumber&gt;
+ in the HTML browser.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">The HTTP Console Login   page is displayed. Specify
+the User name and password for authentication   and select Login. The default
+User Name is jmx and password is root.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">On successful authentication,   the JSP Home page
+is displayed. Select Customization Tab from the opening   page displayed.
+This displays the customization screen on the right-frame.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">To customize number of   rows or session time, modify
+the respective Attribute value and press   the Save button.</p>
+  </li>
+</ol>
+<p class="whs2">9.2.3.4.2 Customizing stylesheets</p>
+<p>&nbsp;</p>
+<p>You can customize the font name, size, color, background color etc displayed
+ in the Java Server pages by modifying the Stylesheet.css file available
+ in &lt;Agent Toolkit Home&gt;/jmxprojects/&lt;projectname&gt;/agent/bin/tomcat/webapps/AdventNetAgentWFC/style
+ directory.</p>
+<p>&nbsp;</p>
+<p class="whs2">9.2.3.4.3&nbsp; Editing and Compiling Java
+ Server Pages</p>
+<p>&nbsp;</p>
+<p>The layout of the JavaServlet pages can be modified by editing the corresponding
+ JSP file available in &lt;Agent Toolkit Home&gt;/jmxprojects/&lt;projectname&gt;/agent/bin/tomcat/webapps/AdventNetAgentWFC/jsp
+ directory.&nbsp; For example,&nbsp; to modify the layout of Scalar MBeans,
+ the Scalar.JSP file has to be edited, to modify the layout of Table MBeans,
+ the Table.jsp file has to be edited.</p>
+<p>&nbsp;</p>
+<p>After making the necessary changes, the corresponding JSP file has to
+ be compiled for the changes to get reflected. This can be done by running
+ the CompileJSP.bat/sh file available in &lt;Agent Toolkit Home&gt;/jmxprojects/projectname/agent/bin/tomcat/webapps/AdventNetAgentWFC/bin
+ directory.&nbsp;&nbsp;</p>
+<p>&nbsp;</p>
+<p>In the event of frequent changes to be done to the jsp files it may  
+not be possible to compile the file each and every time the change is   made.
+To overcome this, you can make the necessary changes in the web.xml   file
+available in &lt;AdventNet&gt;\JavaAgent\jmxprojects\&lt;projectname&gt;\agent\bin\tomcat\webapps\AdventNetAgentWCF\WEB-INF
+ directory.&nbsp;&nbsp;</p>
+<p>&nbsp;</p>
+<p>The web.xml file contains the servlet and servlet mapping tags for each
+ jsp file generated.&nbsp; Whenever a request is made, this file is read
+ and based on the mapping the corresponding class file is executed.&nbsp;
+ Hence, you can remove the servlet and servlet mapping tags of the jsp  
+file for which changes are to be made. Now, when a request is made, the  
+tomcat webserver will compile the jsp converted java file and create a  
+new class file.</p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="registering"></a>9.2.3.6 Registering
+ MBeans at Run Time</p>
+<p class="whs2">&nbsp;</p>
+<p>Java Server pages also allows you to create and register MBeans at agent
+ run time.&nbsp; This feature can be used to add new management interfaces
+ to the Multi-Protocol agent without having to restart the agent. Follow
+the steps   given to create and register MBeans:</p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Ensure the agent is running   at the required port.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Enter the URL http://&lt;agentHost&gt;:&lt;portnumber&gt;
+ in the HTML browser (use https if SSL is enabled).</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">The HTTP Console Login   page is displayed. Specify
+the User name and password for authentication   and select Login. The default
+User Name is jmx and password is root.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">On successful authentication,   the JSP Home page
+is displayed. </p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Register MBean   Tab, from the opening page
+displayed.&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Enter the following details:</p>
+  </li>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Domain name</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Keys</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Class name</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">XML file name (required   only for registering
+Model MBeans)</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Class Loader name   (optional)</p>
+    </li>
+	
+  </ul>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Press Submit button at   the bottom of the page.</p>
+  </li>
+</ol>
+<p><span style="font-weight: bold;"><B>Note:</B></span>&nbsp; If authentication
+ is enabled for HTML Adaptor, access to registering MBeans is available  
+only for Admin users. </p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>Domain Name:</B></span> This is the Domain
+ under which the MBean has to be registered. Here, you may specify a Domain
+ under which MBeans are already registered or a new Domain. For example,
+ JMImplementation, Adaptors, and Services are some Domain names. </p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>Keys:</B></span> Each MBean is uniquely  
+identified by its Object name comprised of two parts namely: Domain name
+ and Key/Value pair. &nbsp;Here,
+ the word "Keys" denotes the Key/Value pair of the MBean that   has to be
+registered. Some Examples of Key/Value pairs are:</p>
+<p>type=xxx, table=rooidtable. An example for Object name is MyDomain:table=rooidtable.</p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>Class Name:</B></span> For registering  
+an MBean the corresponding class file name along with its package name  
+has to be specified here. The MBean is registered only if the specified  
+class file is present in the Class path of the Agent. In case you want  
+to register an MBean which is not in the class path of the MBean Server,
+ you have to use the Class Loader option. </p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>XML File Name:</B></span>&nbsp; This is  
+an optional field and is required only to register a Model MBean. The   xml
+file name with the absolute path has to specified in this field. XML   file
+contains the meta data required to initialize the default values   of the
+Model MBean. </p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>Class Loader:</B></span>&nbsp; This field
+ is optional. When this field is empty, the default class loader is used
+ to load the MBean class file. The default class loader searches for the
+ class file only in directories specified in the CLASSPATH environment  
+variable. If the class file is not present in the class path, the MBean  
+is not registered.&nbsp;If you want to register an MBean whose class file
+ is located in some other place, for example from a network, you have to
+ specify the Class Loader which can load the class file from its location.
+ </p>
+<p>&nbsp;</p>
+<p>Now, the MBean is registered with the MBean server of the Multi-Protocol
+agent.   Its attributes and operations are also exposed by the HTML Adaptor
+and   they can be accessed using the HTML Client (Web browser). </p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="deregistering"></a>9.2.3.7 Deregistering
+ an MBean at Run Time</p>
+<p>&nbsp;</p>
+<p>Similar to the Register MBean option explained in the previous section,
+ MBeans that are registered with the MBean server of the Multi-Protocol agent
+can   be deregistered at run time from the HTML client (Web browser). To
+deregister   an MBean&nbsp; that is registered with the MBean server of the
+Multi-Protocol agent,   follow the steps given below: </p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select UnRegister MBean   Tab from the opening page
+displayed.&nbsp;&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Specify the following   details:</p>
+  </li>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Domain name</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Keys</p>
+    </li>
+	
+  </ul>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Press the Submit button.</p>
+  </li>
+</ol>
+<p>Domain Name: This is the Domain under which the MBean is registered  
+in the MBean server of the Multi-Protocol agent. For example, Agent_Sample_Mib,
+Adaptors,   and Services are some Domain names. </p>
+<p>&nbsp;</p>
+<p>Keys: Each MBean is uniquely identified by its Object name comprised  
+of two parts namely: Domain name and Key/Value pair. Here, the word "Keys"
+ denotes the Key/Value pair of the MBean that has to be registered. Some
+ Examples of Key/Value pairs are: type=xxx, table=rooidtable. An example
+ for Object name is MyDomain:table=rooidtable.</p>
+<p>&nbsp;</p>
+<p>This option deregisters the MBean with the Object name specified from
+ the MBean server of the Multi-Protocol agent. </p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>Note:</B></span> The MBeanServerDelegate
+ registered under the domain name JMImplementation cannot be deregistered.
+ </p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

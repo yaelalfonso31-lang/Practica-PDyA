@@ -1,0 +1,628 @@
+
+-- File Name : AGENT-TL1-CONFIG-MIB
+-- Date      : Fri Feb 12 16:29:14 IST 2010
+-- Author    : WebNMS Agent Toolkit Java Edition - MIB Editor 6
+
+
+
+AGENT-TL1-CONFIG-MIB	DEFINITIONS ::= BEGIN
+	IMPORTS
+		DisplayString, RowStatus, TEXTUAL-CONVENTION
+			FROM SNMPv2-TC
+		enterprises, DisplayString
+			FROM RFC1213-MIB
+		enterprises, MODULE-IDENTITY, OBJECT-IDENTITY, OBJECT-TYPE, TimeTicks, IpAddress, Integer32
+			FROM SNMPv2-SMI;
+
+	zoho	MODULE-IDENTITY
+		LAST-UPDATED	"9904241730Z"
+		ORGANIZATION	"ZOHO Corp."
+		CONTACT-INFO	"ZOHO Corp.
+						5645 Gibraltar Drive 
+						Pleasanton, CA 94588 USA 
+
+						Phone: +1-925-924-9500 
+						Fax: +1-925-924-9600
+
+		
+ZOHO Development Center (I) Pvt. Ltd.,
+						VijayaNagar,
+						Velachery,
+						Chennai - 600 042
+						Tamil Nadu
+						INDIA
+
+						Phone: +91 44 243 2414
+
+						Email: agent-support@webnms.com"
+		DESCRIPTION		"This MIB contains management information of AdventNet
+				Agent Toolkit (C Edition) runtime agent. This MIB is
+				used to monitor and manage the C run time agent which
+				supports SNMP, HTTP and TL1 protocols."
+		REVISION		"9912180051Z"
+		DESCRIPTION		""
+		::=  {  enterprises  2162  }
+
+-- TEXTUAL-CONVENTIONS --
+	TL1CommunicationInterface ::= TEXTUAL-CONVENTION 
+		DISPLAY-HINT	""
+		STATUS			current
+		DESCRIPTION
+			"An idenitifier that uniquely identifies the 
+						communication interface  supported by the TL1 agent.
+						The values of TL1CommunicationInterface are:
+
+						- Value 1 denotes TCP/IP protocol.
+
+						- Value 2 denotes UDP/IP protocol.
+
+						- Value 3 denotes Craft Interface.
+
+						- Value 4 denotes X.25 protoocol.
+
+						- Value 5 denotes Others."
+		SYNTAX 			INTEGER  { tcpip ( 1 ) , udpip ( 2 ) , craftinterface ( 3 ) , x25 ( 4 ) , others ( 5 ) } 
+
+	TcpConnectionState ::= TEXTUAL-CONVENTION 
+		DISPLAY-HINT	""
+		STATUS			current
+		DESCRIPTION
+			"The TCP/IP connection stated used in tcpConnTable.
+
+						If its value is Operational that means the particular 
+						connection is active, it will accept new connection 
+						and process requests.
+
+						If it is blocked that means the particular connection 
+						is not operational time being, so it can't accept any 
+						new connection and will not process any requests."
+		SYNTAX 			INTEGER  { operational ( 1 ) , blocked ( 2 ) } 
+
+	ProtocolAdminStatus ::= TEXTUAL-CONVENTION 
+		DISPLAY-HINT	""
+		STATUS			current
+		DESCRIPTION
+			"An identifier that uniquely identifies the	
+						Admiministrative operation performed by the manager 
+						in a protocol adapter (SNMP, TL1 and HTTP). The 
+						values of Administrative Operation status are:
+						
+						- Value 0 denotes that a particular protocol 
+						adapter's operations should be stopped. 
+						
+						- Value 1 denotes a particualar protocol
+						adapter's operations shuould be started or resumed.
+
+						- Value 2 denotes a particualar protocol
+						adapter's operations shuould be stopped first then
+						should be started immediately."
+		SYNTAX 			INTEGER  { stop ( 0 ) , start ( 1 ) , restart ( 2 ) } 
+
+	ProtocolOperStatus ::= TEXTUAL-CONVENTION 
+		DISPLAY-HINT	""
+		STATUS			current
+		DESCRIPTION
+			"An identifier that uniquely identifies the	operational
+						status of each protocol (SNMP, TL1 and HTTP). The values
+						of Operation status are:
+						
+						- Value 0 denotes that a particular protocol 
+						adapter is not running or is not active. 
+						
+						- Value 1 denotes a particualr prtocol
+						is functionaly active and it will accept the 
+						requests from the manager and process them."
+		SYNTAX 			INTEGER  { notrunning ( 0 ) , running ( 1 ) } 
+
+	org	OBJECT IDENTIFIER
+		::=  {  iso  3  }
+
+	dod	OBJECT IDENTIFIER
+		::=  {  org  6  }
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	products	OBJECT IDENTIFIER
+		::=  {  zoho  10  }
+
+	javaagent	OBJECT-IDENTITY
+		STATUS			current
+		DESCRIPTION		"The Agent Toolkit (C Edition) is a rapid prototyping and 
+				development tool for building ANSI C based agents best 
+				suited for device and System Management. The toolkit 
+				supports to provide common instrumentation on the agent 
+				and support multiple protocols for management of the agent. 
+				The protocols that are currently supported in this release 
+				are SNMP, TL1 and HTTP."
+		REFERENCE		"The Agent Toolkit (C Edition) is a rapid prototyping and 
+				development tool for building ANSI C based agents best 
+				suited for device and System Management. The toolkit 
+				supports to provide common instrumentation on the agent 
+				and support multiple protocols for management of the agent. 
+				The protocols that are currently supported in this release 
+				are SNMP, TL1 and HTTP."
+		::=  {  products  1  }
+
+	protocols	OBJECT IDENTIFIER
+		::=  {  javaagent  2  }
+
+	tl1	OBJECT IDENTIFIER
+		::=  {  protocols  3  }
+
+	tl1Version	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"TL1 agent (adapter) version."
+		::=  {  tl1  1  }
+
+	tl1UpTime	OBJECT-TYPE	
+		SYNTAX			TimeTicks
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"TL1 agent(adapter) uptime in hundredths second."
+		::=  {  tl1  2  }
+
+	tl1OperStatus	OBJECT-TYPE	
+		SYNTAX			ProtocolOperStatus
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"TL1 agent (adapter) status, if it is one (1) it means 
+				TL1 agent is running. If it is zero (0) it means TL1 
+				agent is not running."
+		::=  {  tl1  3  }
+
+	tl1CommIfcTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  Tl1CommIfcEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"TL1 agent can support more than one transport
+			protocol support like TCP/IP, Serial port, X.25, etc
+			This table is used to list out the supported
+			transport protocols in the TL1 agent."
+		::=  { tl1  4 }
+
+	tl1CommIfcEntry	OBJECT-TYPE
+		SYNTAX		Tl1CommIfcEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each entry in this table describes about one supported 
+				transport protocol of TL1 agent."
+		INDEX		{  tl1CommIfcIndex  }
+		::=  { tl1CommIfcTable 1 }
+
+	Tl1CommIfcEntry  ::=  SEQUENCE {
+		tl1CommIfcIndex  Integer32,
+		tl1CommIfcType  TL1CommunicationInterface,
+		tl1CommIfcInfo  DisplayString
+		}
+
+
+	tl1CommIfcIndex	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"TL1 communication interface index, it is just a numeric 
+				value which will be assigned during row creation."
+		::=  {  tl1CommIfcEntry  1  }
+
+
+	tl1CommIfcType	OBJECT-TYPE	
+		SYNTAX			TL1CommunicationInterface
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The supported TL1 communication interface type between NE and OSS."
+		::=  {  tl1CommIfcEntry  2  }
+
+
+	tl1CommIfcInfo	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Detailed information about the supported TL1 transport protocol."
+		::=  {  tl1CommIfcEntry  3  }
+
+	tl1TcpTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  Tl1TcpEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Contains information about TCP/IP communication interface
+			supported by the TL1 agent. By default TCP/IP interface is
+			supported in the agent. Also the agent will support more than
+			one connection (port number) to access agent data. This table
+			contains all supported connection information"
+		::=  { tl1  5 }
+
+	tl1TcpEntry	OBJECT-TYPE
+		SYNTAX		Tl1TcpEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each row stores one TCP/IP connection information like port number
+			IP address, Operational status, etc."
+		INDEX		{  tcpConnIpAddress, tcpConnPortNumber  }
+		::=  { tl1TcpTable 1 }
+
+	Tl1TcpEntry  ::=  SEQUENCE {
+		tcpConnIpAddress  IpAddress,
+		tcpConnPortNumber  Integer32,
+		tcpConnStatus  TcpConnectionState
+		}
+
+
+	tcpConnIpAddress	OBJECT-TYPE	
+		SYNTAX			IpAddress
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"IP address used for this connection."
+		::=  {  tl1TcpEntry  1  }
+
+
+	tcpConnPortNumber	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Port number used for this connection."
+		::=  {  tl1TcpEntry  2  }
+
+
+	tcpConnStatus	OBJECT-TYPE	
+		SYNTAX			TcpConnectionState
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The state of this TCP/IP connection. The state will be either
+				Operational or Blocked."
+		::=  {  tl1TcpEntry  3  }
+
+	security	OBJECT IDENTIFIER
+		::=  {  tl1  6  }
+
+	tl1UserSecurityTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  Tl1UserSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"user security view details"
+		::=  { security  1 }
+
+	tl1UserSecurityEntry	OBJECT-TYPE
+		SYNTAX		Tl1UserSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  userID  }
+		::=  { tl1UserSecurityTable 1 }
+
+	Tl1UserSecurityEntry  ::=  SEQUENCE {
+		userID  DisplayString,
+		password  DisplayString,
+		page  Integer32,
+		pcnd  Integer32,
+		pcnn  Integer32,
+		point  Integer32,
+		uout  Integer32,
+		cidlist  DisplayString,
+		uap  DisplayString,
+		lstoilist  DisplayString,
+		userSecurowstatus  RowStatus
+		}
+
+
+	userID	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"user name"
+		::=  {  tl1UserSecurityEntry  1  }
+
+
+	password	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"password  for username"
+		::=  {  tl1UserSecurityEntry  2  }
+
+
+	page	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"password ageing interval"
+		::=  {  tl1UserSecurityEntry  3  }
+
+
+	pcnd	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"no of days after page"
+		::=  {  tl1UserSecurityEntry  4  }
+
+
+	pcnn	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"no of sessions after page"
+		::=  {  tl1UserSecurityEntry  5  }
+
+
+	point	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"password obsolesance interval"
+		::=  {  tl1UserSecurityEntry  6  }
+
+
+	uout	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"user ID ageing due to inactiveness"
+		::=  {  tl1UserSecurityEntry  7  }
+
+
+	cidlist	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"list of channels accessible"
+		::=  {  tl1UserSecurityEntry  8  }
+
+
+	uap	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"user access previlages"
+		::=  {  tl1UserSecurityEntry  9  }
+
+
+	lstoilist	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"lstoi"
+		::=  {  tl1UserSecurityEntry  10  }
+
+
+	userSecurowstatus	OBJECT-TYPE	
+		SYNTAX			RowStatus  { active ( 1 ) , notInService ( 2 ) , notReady ( 3 ) , createAndGo ( 4 ) , createAndWait ( 5 ) , destroy ( 6 ) } 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  tl1UserSecurityEntry  11  }
+
+	tl1ChannelSecurityTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  Tl1ChannelSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"channel view details"
+		::=  { security  2 }
+
+	tl1ChannelSecurityEntry	OBJECT-TYPE
+		SYNTAX		Tl1ChannelSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  channelID  }
+		::=  { tl1ChannelSecurityTable 1 }
+
+	Tl1ChannelSecurityEntry  ::=  SEQUENCE {
+		channelID  DisplayString,
+		maxinv  Integer32,
+		dural  DisplayString,
+		tmout  Integer32,
+		chap  DisplayString,
+		chnlrowStatus  RowStatus
+		}
+
+
+	channelID	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"channel name"
+		::=  {  tl1ChannelSecurityEntry  1  }
+
+
+	maxinv	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"max no. of  intrusions allowed"
+		::=  {  tl1ChannelSecurityEntry  2  }
+
+
+	dural	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"duration of lockout"
+		::=  {  tl1ChannelSecurityEntry  3  }
+
+
+	tmout	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"duration of  session inactiveness allowed"
+		::=  {  tl1ChannelSecurityEntry  4  }
+
+
+	chap	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"channel access previlage"
+		::=  {  tl1ChannelSecurityEntry  5  }
+
+
+	chnlrowStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus  { active ( 1 ) , notInService ( 2 ) , notReady ( 3 ) , createAndGo ( 4 ) , createAndWait ( 5 ) , destroy ( 6 ) } 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  tl1ChannelSecurityEntry  6  }
+
+	tl1CommandSecurityTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  Tl1CommandSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"command security view details"
+		::=  { security  3 }
+
+	tl1CommandSecurityEntry	OBJECT-TYPE
+		SYNTAX		Tl1CommandSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  command  }
+		::=  { tl1CommandSecurityTable 1 }
+
+	Tl1CommandSecurityEntry  ::=  SEQUENCE {
+		command  DisplayString,
+		cap  DisplayString,
+		cmdrowStatus  RowStatus
+		}
+
+
+	command	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"command code"
+		::=  {  tl1CommandSecurityEntry  1  }
+
+
+	cap	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"command access previlages"
+		::=  {  tl1CommandSecurityEntry  2  }
+
+
+	cmdrowStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus  { active ( 1 ) , notInService ( 2 ) , notReady ( 3 ) , createAndGo ( 4 ) , createAndWait ( 5 ) , destroy ( 6 ) } 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  tl1CommandSecurityEntry  3  }
+
+	tl1OperationSecurityTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  Tl1OperationSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"operation security view details"
+		::=  { security  4 }
+
+	tl1OperationSecurityEntry	OBJECT-TYPE
+		SYNTAX		Tl1OperationSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  aid, view  }
+		::=  { tl1OperationSecurityTable 1 }
+
+	Tl1OperationSecurityEntry  ::=  SEQUENCE {
+		view  DisplayString,
+		aid  DisplayString,
+		rciList  DisplayString,
+		fapList  DisplayString,
+		operationRowStatus  RowStatus
+		}
+
+
+	view	OBJECT-TYPE	
+		SYNTAX			DisplayString  ( SIZE ( 0 .. 255  ) ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"view name"
+		::=  {  tl1OperationSecurityEntry  1  }
+
+
+	aid	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"resource name"
+		::=  {  tl1OperationSecurityEntry  2  }
+
+
+	rciList	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"list of channels/users allowed"
+		::=  {  tl1OperationSecurityEntry  3  }
+
+
+	fapList	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"field acces previlage list"
+		::=  {  tl1OperationSecurityEntry  4  }
+
+
+	operationRowStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus  { active ( 1 ) , notInService ( 2 ) , notReady ( 3 ) , createAndGo ( 4 ) , createAndWait ( 5 ) , destroy ( 6 ) } 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  tl1OperationSecurityEntry  5  }
+
+	tl1ResourceSecurityTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  Tl1ResourceSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"resource access security details"
+		::=  { security  5 }
+
+	tl1ResourceSecurityEntry	OBJECT-TYPE
+		SYNTAX		Tl1ResourceSecurityEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  resource  }
+		::=  { tl1ResourceSecurityTable 1 }
+
+	Tl1ResourceSecurityEntry  ::=  SEQUENCE {
+		resource  DisplayString,
+		rapList  DisplayString,
+		resourceRowstatus  RowStatus
+		}
+
+
+	resource	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"resource name"
+		::=  {  tl1ResourceSecurityEntry  1  }
+
+
+	rapList	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"resource access previlage list"
+		::=  {  tl1ResourceSecurityEntry  2  }
+
+
+	resourceRowstatus	OBJECT-TYPE	
+		SYNTAX			RowStatus  { active ( 1 ) , notInService ( 2 ) , notReady ( 3 ) , createAndGo ( 4 ) , createAndWait ( 5 ) , destroy ( 6 ) } 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  tl1ResourceSecurityEntry  3  }
+
+END

@@ -1,0 +1,733 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=date content="05 12, 2003 10:50:45 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=4799>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: alignleft;}
+hr.whs2 {float: aligncenter; color: #000000;}
+p.whs3 {font-weight: bold;}
+table.whs4 {border-spacing: 0px; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate; border-spacing: 0px;}
+col.whs5 {width: 851px;}
+tr.whs6 {height: 17px;}
+td.whs7 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_delayedact.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_selfmon.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Using Build-in-Commands");
+addTocInfo("Using Build-in-Commands\nEnabling Built-in Commands ");
+addTocInfo("Using Build-in-Commands\nBuilt-in Commands in WebNMS TL1 Agent");
+addTocInfo("Using Build-in-Commands\nUsing Delayed Activation Built-in Commands");
+addAvenueInfo("Untitled","tl1/j_tl1_delayedact.html","tl1/j_tl1_selfmon.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>11.0 Using Build-in-Commands</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="left" class="whs1">
+
+
+<p class=Removing-Bullet-Number><a href="#what">11.1&nbsp; What are Built-in 
+ Commands?</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#enable">11.2&nbsp; Enabling Built-in 
+ Commands</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#cmds">11.3&nbsp; Built-in Commands 
+ in WebNMS TL1 Agent</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#general">11.4&nbsp; Using General 
+ Built-in Commands</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#da">11.5&nbsp; Using Delayed 
+ Activation Built-in Commands</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs2">
+
+
+&nbsp; 
+
+<p class=Sub-topic-1><a NAME=what></a>11.1 What are Built-in Commands? 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Built-in Commands are provisioning input commands common to all OS/NE 
+ interfaces. They are commonly used input commands that have already been 
+ implemented in the WebNMS TL1 Agent.</p>
+
+<p>&nbsp;</p>
+
+<p>Some General Built-in Commands as well as Built-in Commands for Delayed 
+ Activation have already been implemented in the TL1 Agent and are available 
+ in the <b>tl1builtincommand.tcs</b> file. This file can be loaded from 
+ the TL1 Browser to query any running agent. Please note that since the 
+ commands in the TCS file has already been implemented, it should not be 
+ loaded in the TL1 Compiler for code generation. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=enable></a>11.2 Enabling Built-in Commands 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Follow the steps below to enable Built-in Commands support in the TL1 
+ Agent. Please note that you have to enable Built-in Commands support before 
+ code generation. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>In the TL1Compiler, choose 
+ <span style="font-weight: bold;"><B>Project&gt;&gt;Settings</B></span> from the 
+ <span style="font-weight: bold;"><B>menu bar</B></span> or using the shortcut 
+ key <span style="font-weight: bold;"><B>CNTRL+SHIFT+S</B></span>.&nbsp;A Dialog 
+ Box appears with Settings tree on the left frame of the box.&nbsp; </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Choose the node <span 
+ style="font-weight: bold;"><B>General</B></span> from the <span style="font-weight: bold;"><B>Settings</B></span> 
+ tree.&nbsp; Here, you can enable or disable <span style="font-weight: bold;"><B>Built-in 
+ Commands</B></span> support.</p></li>
+</ol>
+
+<p class=Sub-topic-1><a NAME=cmds></a>11.3 Built-in Commands in WebNMS 
+ TL1 Agent</p>
+
+<p>&nbsp;</p>
+
+<p>The TL1 Agent supports six general Built-in Commands and three Built-in 
+ Commands for Delayed Activation. You can use these commands to query the 
+ TL1 Agent both from the TL1 Browser and from the Craft or telnet terminal. 
+ </p>
+
+<p>The TL1 Agent supports the following Built-in Commands for Delayed Activation 
+ feature.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Activate Delay Activation</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Cancel Delay Activation</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieve Delay Activation</p></li>
+</ul>
+
+<p>The TL1 Agent supports the following general Built-in Commands. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Inhibiting Autonomous 
+ Messages</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Allowing Autonomous 
+ Messages</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Clearing Autonomous 
+ Messages</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Setting Source Identification.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Getting List Of Built-in 
+ commands</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Getting all registered 
+ Commands</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME=general></a>11.4 Using General Built-in Commands</p>
+
+<p>&nbsp;</p>
+
+<p>Following are the general Built-in commands that are available in the 
+ TL1 Agent. These commands are available in the <b>tl1builtincommands</b>.tcs 
+ file. Before testing the examples for Built-in commands, make sure you 
+ do the following. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Run a <span style="font-weight: bold;"><B>simple 
+ TL1 Agent</B></span> at a specified Port. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Connect to the Agent 
+ using the <span style="font-weight: bold;"><B>TL1Browser.</B></span> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Load the <span style="font-weight: bold;"><B>TCS</B></span> 
+ for which the Agent was created, tl1security.tcs, and tl1builtincommands.tcs 
+ in the TL1Browser. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Expand the <span style="font-weight: bold;"><B>tl1security.tcs</B></span> 
+ tree and select <span style="font-weight: bold;"><B>ACT-USER</B></span> command. 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Authenticate into the 
+ TL1 Agent by sending the Input command <span style="font-weight: bold;"><B>&quot;ACT-USER::root:1::public;&quot;</B></span>. 
+ Here, the user is the &quot;root&quot; ( the administrator) and the password 
+ is &quot;public&quot;.&nbsp;For more information on Authentication, refer 
+ to &quot;Testing the TL1 Agent&quot; (Chapter 7).</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>After executing the above 
+ command successfully, you can start using the general Built-in commands 
+ that are available in the <span style="font-weight: bold;"><B>tl1builtincommands.tcs</B></span> 
+ as explained in the following sections.&nbsp;</p></li>
+</ol>
+
+<p><b style="font-weight: bold;">1. Command To Inhibit Autonomous Message 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this Built-in Command is as follows: </p>
+
+<p><b style="font-weight: bold;">INH-AUTMSG:::&lt;ctag&gt;::; </b></p>
+
+<p>&nbsp;</p>
+
+<p>When this Built in Command is executed, the agent stops sending Autonomous 
+ messages. All the Autonomous Messages generated after executing this command 
+ will be stored in the memory and will not be displayed. </p>
+
+<p><b style="font-weight: bold;">E.g.: INH-AUTMSG:::4::; </b></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">2. Command To Allow Autonomous Messages 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this built-in command is as follows: </p>
+
+<p><b style="font-weight: bold;">ALW-AUTMSG:::&lt;ctag&gt;::; </b></p>
+
+<p>&nbsp;</p>
+
+<p>This Command generally follows Inhibit Autonomous Message Command. After 
+ execution of this command, the agent will start sending Autonomous Messages 
+ that were initially stopped using the Inhibit Autonomous Message Command. 
+ </p>
+
+<p><b style="font-weight: bold;">E.g.: ALW-AUTMSG:::5::; </b></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">3. Command To Clear Autonomous Messages 
+ </b></p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this built-in command is as follows: </p>
+
+<p class="whs3">CLR-ALARM:::&lt;ctag&gt;::; </p>
+
+<p>&nbsp;</p>
+
+<p>This Command is used to clear all the Autonomous messages that are collected 
+ in the memory as a result of execution of Inhibit Autonomous Message Command. 
+ The execution of this command usually follows Inhibit Command. </p>
+
+<p>For example, you&nbsp; may initially want to stop receiving Autonomous 
+ Messages, for which you may execute the Inhibit Autonomous Message Command. 
+ Then after a while, you may want to view only the Autonomous Messages&nbsp; 
+ from a given time, i.e., you may not need the previously generated Autonomous 
+ Messages. Under such circumstances, you can execute the Clear Autonomous 
+ Message command followed by Allow Autonomous Message Command.</p>
+
+<p class="whs3">E.g.: CLR-ALARM:::6::; </p>
+
+<p>&nbsp;</p>
+
+<p class="whs3">4. Command To Set the Source Identification 
+ String </p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this built-in command is as follows: </p>
+
+<p class="whs3">SET-SID:::&lt;ctag&gt;::&lt;INPUT SOURCE 
+ ID STRING&gt;;&gt; </p>
+
+<p>&nbsp;</p>
+
+<p>This Built-in Command is used for setting the source identification 
+ string. The default value &quot;machine name&quot; can be replaced by 
+ a string of your choice using this string. Source identifier resets output 
+ and autonomous message header. It identifies the NE from where output 
+ and autonomous messages are coming. </p>
+
+<p class="whs3">E.g.: SET-SID:::7::System; </p>
+
+<p>&nbsp;</p>
+
+<p>The above example&nbsp; sets &quot;System&quot; as the source identification 
+ string.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs3">5. Command To Get the List of Built-in Commands 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this built-in command is as follows:</p>
+
+<p class="whs3">GET-CMD-BLTIN:::&lt;ctag&gt;::; </p>
+
+<p>&nbsp;</p>
+
+<p>This Command lists all the available Built-in Commands.</p>
+
+<p>Example Request: </p>
+
+<p class="whs3">GET-CMD-BLTIN:::1::; </p>
+
+<p>&nbsp;</p>
+
+<p>Example Response: </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" border="1" bordercolor="#000000" class="whs4">
+<col class="whs5">
+
+<tr class="whs6">
+<td width="851px" class="whs7">
+<p class=Code>Request Sent = GET-CMD-BLTIN:::1::; </p>
+<p class=Code>Response Message Received From :localhost </p>
+<p class=Code>&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; system 02-01-08 19:39:35&lt;CR&gt; 
+ </p>
+<p class=Code>&lt;LF&gt;M&nbsp; 67 COMPLD&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ALW-AUTMSG&quot;&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;CLR-ALARM&quot;&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;INH-AUTMSG&quot;&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;SET-SID&quot;&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;GET-CMD&quot;&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ACT-DA&quot;&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;CANC-DA&quot;&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;RTRV-DA&quot;&lt;CR&gt; </p>
+<p class=Code>&lt;LF&gt;;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class="whs3">6. Command To Get the List of All Registered 
+ Commands. </p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this built-in command is as follows: </p>
+
+<p class="whs3">GET-CMD-REG:::&lt;ctag&gt;::; </p>
+
+<p>&nbsp;</p>
+
+<p>This Command Lists all the Commands that are registered with the agent. 
+ This includes the registered Built-in Commands as well as the Commands 
+ that are specific to the TCS file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=da></a>11.5 Using Delayed Activation Built-in 
+ Commands</p>
+
+<p>&nbsp;</p>
+
+<p>Following the Built-in commands for Delayed Activation feature are available 
+ in the TL1 Agent. These commands are available in the <b>tl1builtincommands.tcs</b> 
+ file. Before testing the examples for Built-in commands, make sure you 
+ do the following. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Run a <span style="font-weight: bold;"><B>simple 
+ TL1 Agent</B></span> at a specified Port.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Connect to the Agent 
+ using the <span style="font-weight: bold;"><B>TL1Browser</B></span>.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Load the <span style="font-weight: bold;"><B>TCS</B></span> 
+ for which the Agent was created, tl1security.tcs, and <span style="font-weight: bold;"><B>tl1builtincommands.tcs</B></span> 
+ in the <span style="font-weight: bold;"><B>TL1Browser.</B></span> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Expand the <span style="font-weight: bold;"><B>tl1security.tcs</B></span> 
+ tree and select <span style="font-weight: bold;"><B>ACT-USER</B></span> command.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Authenticate into the 
+ TL1 Agent by sending the&nbsp; Input command<span style="font-weight: bold;"><B> 
+ &quot;ACT-USER::root:1::public;&quot;.</B></span> Here, the user is the &quot;root&quot; 
+ ( the administrator) and the password is &quot;public&quot;.&nbsp;Please 
+ refer to Chapter 7 on &quot;Testing the TL1 Agent&quot; for more information 
+ on Authentication.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>After executing the above 
+ command successfully, you can start using the Built-in commands that are 
+ available in the <span style="font-weight: bold;"><B>tl1builtincommands.tcs</B></span> 
+ as explained in the following sections.</p></li>
+</ol>
+
+<p>Please note that Delay Activation of messages are session specific. 
+ Retrieving, Activating and Canceling of Delayed Activation of Messages 
+ are also session specific.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs3">1.Command To Activate Delayed Activation 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this command is as follows: </p>
+
+<p class="whs3">ACT-DA::[ALL|ORDNUM]:&lt;ctag&gt;::; </p>
+
+<p>&nbsp;</p>
+
+<p>This command executes the input message, which is stored in a message 
+ pending buffer for manual activation. This can also be called as Delayed 
+ Manual Activation.</p>
+
+<p>&nbsp;</p>
+
+<p>By specifying ALL in the AID part of the command, all the pending messages 
+ in the buffer will be executed and corresponding responses will be sent 
+ immediately. </p>
+
+<p class="whs3">E.g.:ACT-DA::all:26::; </p>
+
+<p>&nbsp;</p>
+
+<p>The above example activates all commands that were delayed activation 
+ and sends the processed response. </p>
+
+<p>When ORDNUM, i.e., order number is specified in the AID part of the 
+ command, the input message for the corresponding order number alone will 
+ be executed and response will be sent. </p>
+
+<p class="whs3">E.g.: ACT-DA::3:26::; </p>
+
+<p>&nbsp;</p>
+
+<p>The above example activates the command with Order Number as 3 that 
+ was delayed activation and sends the processed response. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs3">2. Command To Cancel Delayed Activation </p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this command is as follows: </p>
+
+<p class="whs3">CANC-DA::[ALL|ORDNUM]:&lt;ctag&gt;::; </p>
+
+<p>&nbsp;</p>
+
+<p>Using this Command, the Delayed activation of the input message that 
+ was initially stored in a Message Pending buffer for execution at a later 
+ time can be canceled. This input command deletes the input message from 
+ the message pending buffer. </p>
+
+<p>&nbsp;</p>
+
+<p>By specifying ALL in the AID part of the command, all the pending messages 
+ in the buffer are deleted. </p>
+
+<p class="whs3">E.g.:CANC-DA::all:26::; </p>
+
+<p>&nbsp;</p>
+
+<p>The above example cancels the execution of all commands that were delayed 
+ activation.</p>
+
+<p>&nbsp;</p>
+
+<p>When <b>ORDNUM</b>, i.e., order number is specified in the AID part 
+ of the command,&nbsp; the input message for the corresponding order number 
+ alone will be deleted from the message pending buffer.</p>
+
+<p class="whs3">E.g.:CANC-DA::3:26::; </p>
+
+<p>&nbsp;</p>
+
+<p>The above example cancels the execution of the command with Order Number 
+ as 3 that was delayed activation. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs3">3. Command To Retrieve Delayed Activation 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>The syntax for this command is as follows: </p>
+
+<p>RTRV-DA::[ALL|ORDNUM]:&lt;ctag&gt;::TTYPE=TIME/MANUAL,TTIMEGE=yy-mm-dd-hh-mm, 
+ TTIMELE=yy-mm-dd-hh-mm; </p>
+
+<p>&nbsp;</p>
+
+<p>Execution of this command lists the pending input messages in the buffer 
+ for Delayed Activation.</p>
+
+<p>The AID part of the command is compulsory. </p>
+
+<p>&nbsp;</p>
+
+<p>By specifying ALL in the AID part of the command, all the pending messages 
+ for Delayed Activation in the buffer gets retrieved and listed. The MPB 
+ list is keyword defined. </p>
+
+<p>E.g., Request Sent: </p>
+
+<p class="whs3">RTRV-DA::all:::; </p>
+
+<p>&nbsp;</p>
+
+<p>E.g., Response: </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" border="1" bordercolor="#000000" class="whs4">
+<col class="whs5">
+
+<tr class="whs6">
+<td width="851px" class="whs7">
+<p class=Code>Response Message Received From :localhost&nbsp; </p>
+<p class=Code>&lt;CR&gt;&nbsp; </p>
+<p class=Code>&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-08 17:14:07&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;M&nbsp; 16 COMPLD&lt;CR&gt;&nbsp; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ORDERNUMBER=2:GB=,18-0-0:OR_MESG=RTRV-PM&quot;&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;:GB=2-1-8,18-0-0:OR_MESG=ALW-LPBK&quot;&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ORDERNUMBER=3:GB=2-1-9:OR_MESG=RD-MEM&quot;&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ORDERNUMBER=4:GB=2-1-9,18-30-0:OR_MESG=OPR-SYNCNSW&quot;&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;;&nbsp;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>The above examples retrieves the all the commands that were Delayed 
+ activation.</p>
+
+<p>&nbsp;</p>
+
+<p>When <b>ORDNUM</b>, i.e., order number is specified in the AID part 
+ of the command,&nbsp; the input message for the corresponding order number 
+ alone gets retrieved from the message pending buffer and listed. </p>
+
+<p>E.g., Request Sent </p>
+
+<p class="whs3">RTRV-DA::1:23::; </p>
+
+<p>&nbsp;</p>
+
+<p>E.g., Response </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" border="1" bordercolor="#000000" class="whs4">
+<col class="whs5">
+
+<tr class="whs6">
+<td width="851px" class="whs7">
+<p class=Code>Response Message Received From : localhost&nbsp; </p>
+<p class=Code>&lt;CR&gt;&nbsp; </p>
+<p class=Code>&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-09 22:51:49&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;M&nbsp; 23 COMPLD&lt;CR&gt;&nbsp; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ORDERNUMBER=1:OR_MESG=RD-MEM&quot;&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>The above examples retrieves the Delay activation command with OrderNumber 
+ 1.</p>
+
+<p>&nbsp;</p>
+
+<p>TTYPE, TTIMEGE, and TTIMELE are the Message Payload block parameters 
+ for which values can be passed. These are optional inputs. One, two, or 
+ all the three MPB parameters can be passed as input along with any one 
+ of the AIDs. This helps in retrieving the required Input message quickly.</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>TTYPE</B></span> is the target type, which 
+ can be Manual Delayed Activation input message or Automatic Delayed Activation 
+ input message. TTYPE can be MANUAL, or TIME, or BOTH.</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>TTIMEGE</B></span> is the equal to or greater 
+ than time for which pending input message is to be retrieved and listed. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>TTIMELE</B></span> is the equal to or lesser 
+ than time for which pending input message is to be retrieved and listed.</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">TTIMEGE</b> and TTIMELE are applicable 
+ only when&nbsp; TTYPE is specified as TIME.</p>
+
+<p><b style="font-weight: bold;">E.g., Request </b></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">RTRV-DA::all:25::TTYPE=TIME, TTIMEGE=02-01-08, 
+ TTIMELE=02-01-09; </b></p>
+
+<p><b style="font-weight: bold;">E.g., Response </b></p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" border="1" bordercolor="#000000" class="whs4">
+<col class="whs5">
+
+<tr class="whs6">
+<td width="851px" class="whs7">
+<p class=Code>Response Message Received From :localhost&nbsp; </p>
+<p class=Code>&lt;CR&gt;&nbsp; </p>
+<p class=Code>&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-08 17:21:58&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;M&nbsp; 25 COMPLD&lt;CR&gt;&nbsp; </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ORDERNUMBER=2:GB=,18-0-0:OR_MESG=RTRV-PM&quot;&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ORDERNUMBER=0:GB=2-1-8,18-0-0:OR_MESG=ALW-LPBK&quot;&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;&nbsp;&nbsp; &quot;ORDERNUMBER=3:GB=2-1-9:OR_MESG=RD-MEM&quot;&lt;CR&gt;&nbsp; 
+ </p>
+<p class=Code>&lt;LF&gt;;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_delayedact.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_selfmon.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

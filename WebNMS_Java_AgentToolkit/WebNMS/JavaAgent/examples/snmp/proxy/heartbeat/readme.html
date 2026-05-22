@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="GENERATOR"
+ content="Mozilla/4.78 [en] (X11; U; Linux 2.4.7-10 i686) [Netscape]">
+</head>
+<body vlink="#ff0000" alink="#ff0000" bgcolor="#ffffff" link="#3065ff"
+ text="#000000">
+<center><b><u><font color="#000000"><font size="+1">Heart beat Mechanism</font></font></u></b></center>
+<p><b><u><font color="#000000">Introduction:</font></u></b>
+</p>
+<p><font color="#000000">This application will demonstrate how to
+enable
+heartbeat mechanism in master subagent architecture.&nbsp; Heart beat
+mechanism
+will periodically poll the subagents and update the status of the
+subagents
+in the proxytable of master agent.</font>
+</p>
+<p><b><u><font color="#000000">Overview:</font></u></b>
+</p>
+<p>This example is generated with oidBased proxy option and heart beat
+Mechanism option enabled in the MibCompiler-&gt;Project -&gt;
+Settings-&gt;Proxy-
+panel. (for all type of proxies heartbeat mechanism feature is
+supported)
+</p>
+<p>Subagent entry is added for oid(<font color="#000000">OID -
+.1.3.6.1.2.1.1
+) and the port as 8010 in ProxyTable</font>.
+</p>
+<p>In this case, the Master Agent can be run at any port and the
+subagent
+should be started at 8010. Once the Master Agent is started the Master
+Agent will start polling the Subagent and update the status of the
+Subagent
+in the proxytable. Using the status, the Master Agent will decide
+whether
+further queries can be forwarded to the Subagent or not. If the poller
+updates the status of the Subagent as NOT_IN_SERVICE then the Master
+Agent
+will not forward the queries to the subagent further. The Master Agent
+itself will send an error response to the manager. Only if the status
+of
+the Subagent entry is ACTIVE, the Master Agent will forward the request
+to the Subagent, get the response and send it back to the Manager.
+Whenever
+the poller changes the status (from ACTIVE to NOT_IN_SERVICE or
+from&nbsp;
+NOT_IN_SERVICE to ACTIVE) of the subagent entry, a Trap will be sent to
+all the registered Managers with the Subagent details.
+</p>
+<p><b><u><font color="#000000">Source files:</font></u></b>
+</p>
+<p><font color="#000000">1. <b>Master Agent:</b></font>
+</p>
+<p><font color="#000000">MasterAgent.java</font>
+</p>
+<p>* DynamicRegistration class is instantiated.
+</p>
+<p>* Created instance is registered with PduRequestHandler.
+</p>
+<p>* Heart beat will be enabled by calling the method <b>checkSubAgentHeartBeat()
+</b>of
+DynamicRegistration class .
+</p>
+<p><font color="#000000">2. <b>SubAgent:</b></font>
+</p>
+<p>Subagent is generated for RFC1213-MIB.
+</p>
+<p><b><u><font color="#000000">Compilation:</font></u></b>
+</p>
+<p><font color="#000000">1. Go to </font><b><i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><font color="#000000">examples\snmp\proxy\heartbeat\agent\bin</font></b><font
+ color="#000000">
+directory and compile the source using,</font>
+</p>
+<p><font color="#000000">&nbsp;&nbsp;&nbsp; <b>sh compile.sh</b> (for
+Linux
+users) OR</font>
+<br>
+<font color="#000000">&nbsp;&nbsp;&nbsp; <b>compile</b> (for Windows
+Users)</font>
+</p>
+<p><b><u><font color="#000000">Starting the Agents:</font></u></b>
+</p>
+<p>1. Start the Master Agent from <b><i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><font color="#000000">examples\snmp\proxy\heartbeat\agent\bin
+</font></b>directory using,
+</p>
+<p><font color="#000000">&nbsp;&nbsp;&nbsp; <b>sh run.sh</b> (for
+Linux
+users) OR</font>
+<br>
+<font color="#000000"><b>&nbsp;&nbsp;&nbsp; run</b>(for Windows Users)</font>
+</p>
+<p>2. Start the Subagent from <b><i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><font color="#000000">examples\snmp\proxy\subagent\agent\bin</font></b>
+directory
+</p>
+<p><b><font color="#000000">&nbsp;&nbsp;&nbsp; sh run.sh </font></b><font
+ color="#000000">(for
+Linux users) OR</font>
+<br>
+<b><font color="#000000">&nbsp;&nbsp;&nbsp; run </font></b><font
+ color="#000000">(for
+Windows Users)</font>
+<br>
+&nbsp;
+</p>
+<p><font color="#000000">Now query any oid under .1.3.6.1.2.1.2
+of&nbsp;
+RFC1213-MIB.&nbsp; The Master Agent will proxy the request to
+localhost,
+port 8010 and send back the response. If you have stopped the Subagent
+and then if you tried to query the Master Agent then the Master Agent
+will
+immediately send a general failure response to the Manager as the
+poller
+would have been updated the entry status as NOT_IN_SERVICE.</font>
+<br>
+&nbsp;
+</p>
+<p><img src="../../../../images/logo_small.jpg"
+ alt="AdventNet oval logo" nosave="" width="234" height="72"><br>
+<font color="#000000">Copyright (c) 2009&nbsp; ZOHO Corp.
+All Rights Reserved.</font>
+<br>
+&nbsp;
+</p>
+</body>
+</html>

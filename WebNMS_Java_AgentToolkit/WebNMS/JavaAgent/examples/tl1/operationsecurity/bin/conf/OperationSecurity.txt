@@ -1,0 +1,1 @@
+gne,NE2,IS,TCP,ipaddress=priv1&priv2,portnum=priv1

@@ -1,0 +1,133 @@
+
+-- File Name : ShoppingCartMib.mib
+-- Date      : Fri Feb 12 15:46:14 IST 2010
+-- Author    : WebNMS Agent Toolkit Java Edition - MIB Editor 6
+
+
+
+ShoppingCartMib	DEFINITIONS ::= BEGIN
+	IMPORTS
+		MacAddress, TimeInterval, TruthValue, TestAndIncr, RowStatus, DisplayString, StorageType, DateAndTime
+			FROM SNMPv2-TC
+		DisplayString
+			FROM RFC1213-MIB
+		enterprises, MODULE-IDENTITY, OBJECT-TYPE, TimeTicks, IpAddress, Gauge32, Counter32, Counter64, NOTIFICATION-TYPE, Integer32
+			FROM SNMPv2-SMI;
+
+	zoho	MODULE-IDENTITY
+		LAST-UPDATED	"9502192015Z"
+		ORGANIZATION	"Organization name"
+		CONTACT-INFO	"Contact information"
+		DESCRIPTION		"Description"
+		REVISION		" "
+		DESCRIPTION		"Revision Description"
+		::=  {  enterprises  2162  }
+
+	org	OBJECT IDENTIFIER
+		::=  {  iso  3  }
+
+	dod	OBJECT IDENTIFIER
+		::=  {  org  6  }
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	shoppingCartModule	OBJECT IDENTIFIER
+		::=  {  zoho  571  }
+
+	notifications	OBJECT IDENTIFIER
+		::=  {  shoppingCartModule  1  }
+
+	shoppingCartTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ShoppingCartEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This table contains information about the items purchased in the shopping cart."
+		::=  { shoppingCartModule  2 }
+
+	shoppingCartEntry	OBJECT-TYPE
+		SYNTAX		ShoppingCartEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The entry for shoppingCartTable"
+		INDEX		{  petName  }
+		::=  { shoppingCartTable 1 }
+
+	ShoppingCartEntry  ::=  SEQUENCE {
+		petName  DisplayString,
+		unitCost  Integer32,
+		quantity  Integer32,
+		listPrice  Integer32,
+		rowStatus  RowStatus
+		}
+
+
+	petName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The name of the pet purchased."
+		::=  {  shoppingCartEntry  3  }
+
+
+	unitCost	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The Unit Cost of the pet purchased."
+		::=  {  shoppingCartEntry  4  }
+
+
+	quantity	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The quantity of this item purchased."
+		::=  {  shoppingCartEntry  5  }
+
+
+	listPrice	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The total price for this category."
+		::=  {  shoppingCartEntry  6  }
+
+
+	rowStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  shoppingCartEntry  7  }
+
+	shoppingCartSummary	OBJECT IDENTIFIER
+		::=  {  shoppingCartModule  3  }
+
+	outOfStockNotification	NOTIFICATION-TYPE
+		OBJECTS			{ petName, quantity }
+		STATUS			current
+		DESCRIPTION		"This notification is for identify the threshold codition of item count"
+		::=  {  notifications  1  }
+
+	totalItemCount	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The Total Item Count purchased."
+		::=  {  shoppingCartSummary  1  }
+
+	totalPrice	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total price of the items in the Shopping Cart."
+		::=  {  shoppingCartSummary  2  }
+
+END

@@ -1,0 +1,679 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>jmx_notifications</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 4, 2004 12:13:26 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=5105>
+<meta name=layout-width content=1334>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+col.whs2 {width: 44px;}
+col.whs3 {width: 792px;}
+td.whs4 {width: 44px;}
+p.whs5 {text-align: center;}
+img_whs6 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs7 {width: 792px;}
+col.whs8 {width: 851px;}
+td.whs9 {width: 851px;}
+img_whs10 {border-style: none; width: 629px; height: 308px; float: none;}
+img_whs11 {border-style: none; width: 648px; height: 248px; float: none;}
+img_whs12 {border-style: none; width: 657px; height: 287px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_instru.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_adaptors.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Sending Notifications from MBeans");
+addTocInfo("Sending Notifications from MBeans\nImplementing Notifications");
+addTocInfo("Sending Notifications from MBeans\nNotification Types");
+addTocInfo("Sending Notifications from MBeans\nSending Notifications");
+addTocInfo("Sending Notifications from MBeans\nViewing Notifications");
+addAvenueInfo("Untitled","jmx/j_jmx_instru.html","jmx/j_jmx_adaptors.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>8.0 Sending Notifications from MBeans</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>8.1 <a href="#overview">Overview</a> </p>
+
+<p>8.2 <a href="#implementing%20notifications">Implementing Notifications</a> 
+ </p>
+
+<p>8.3 <a href="#types%20of%20notifications">Notification Types</a> </p>
+
+<p>8.4 <a href="#sending%20notifications">Sending Notifications</a> </p>
+
+<p>8.5 <a href="#viewing%20notification">Viewing Notifications</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>8.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Management applications need to react to a state change or to a specific 
+ condition when it occurs in an underlying resource. XMOJO JMX implementation 
+ supports JMX Notification Model which allows MBeans to broadcast such 
+ management events, which are called Notifications. To receive the broadcasted 
+ Notifications, management applications and other objects register as listeners 
+ with the broadcaster MBean. The MBean notification model of JMX enables 
+ a listener to register only once and still receive all different events 
+ that may occur in the broadcaster. </p>
+
+<p>The JMX notification model relies on the following components: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A generic event type, 
+ <b>Notification</b> which can signal any type of management event. The 
+ notification event may be used directly or subclassed, depending on the 
+ information that needs to be conveyed with the event.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b>NotificationBroadcaster 
+ interface</b>, which needs to be implemented by each MBean wanting to 
+ emit notifications. This listeners to get registered to it to receive 
+ the notifications emitted by an MBean.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b>NotificationListenerInterface</b> 
+ , which needs to be implemented by the objects requesting to receive notifications 
+ sent by MBeans. The notification model allows a listener to receive all 
+ types of events from a broadcaster.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b>NotificationFilter 
+ interface</b>, which needs to be implemented by objects that act as notification 
+ filter. This interface lets the notification listener provide a filter 
+ to be applied to notifications emitted by an MBean&nbsp; to specify only 
+ those events that are needed.&nbsp; Using a filter, a listener only needs 
+ to register once in order to receive all selected events of an MBean.</p></li>
+</ul>
+
+<p>Any type of MBean, standard or dynamic, may be a notification broadcaster, 
+ a notification listener, or both at the same time. Notification filters 
+ are usually implemented as callback methods of the listener itself, but 
+ this is not a requirement. A JMX Notification event is generated for all 
+ the supported protocols namely SNMP, HTML, HTTP, RMI, CORBA, and TL1. 
+ </p>
+
+<p>This may lead to a special case of a Standard MBean, which has an empty 
+ management interface: its role as a manageable resource is to be a broadcaster 
+ of Notifications. It must be a concrete class with a public constructor, 
+ and it must implement an MBean interface, which in this case defines no 
+ methods. The only method in its class is those implementing the NotificationBroadcaster 
+ interface. This MBean may be registered in a Multi-Protocol agent, and 
+ its management interface contains only the list of notifications that 
+ it may send. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="implementing notifications"></a>8.2 Implementing 
+ Notifications</p>
+
+<p>&nbsp;</p>
+
+<p>An MBean wanting to emit notifications must implement the <b>NotificationBroadcaster&nbsp; 
+ Interface</b>. This interface may be implemented by any type of MBean.&nbsp; 
+ This interface specifies three methods,&nbsp; which MBeans acting as notification 
+ broadcasters must implement:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Adding Notification 
+ Listeners</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Getting Notification 
+ Information</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Removing a Notification 
+ Listener</p></li>
+</ul>
+
+<p class=Sub-topic-2>Adding Notification Listeners </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Any notification that is emitted must be received 
+ at the other end.&nbsp; The objects that are configured to receive these 
+ notifications are called Listeners. These Listeners must be registered 
+ with the Notification broadcaster to receive the notification. A listener 
+ is registered when it has been added to the broadcaster’s list of notification 
+ recipients.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The method <b>addNotificationListener() </b>available 
+ in the NotificationBroadcaster Interface is used to add a listener to 
+ to the broadcaster’s list of notification recipients. When the broadcaster 
+ sends a notification, it will send it to all listeners that are currently 
+ registered through this interface.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The addNotificationListener() method takes 
+ the following parameters:</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The NotificationListener 
+ object,&nbsp; which implements&nbsp; the <b>NotificationListener interface</b>.&nbsp; 
+ This object will handle notifications emitted by the registered MBean.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Notification 
+ Listener Interface</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This interface must be implemented by all objects 
+ interested in receiving notifications sent by any broadcaster.&nbsp; This 
+ interface defines a unique callback method, <b>handleNotification()</b>, 
+ which will be invoked by a broadcaster MBean when it emits a notification. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Besides the Notification object, the listener’s 
+ hand-back object is passed as an argument to the 'handleNotification' 
+ method. This is a reference to the same object that the listener provided 
+ upon registration. It is stored by the broadcaster and returned unchanged 
+ with each notification. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Because all notifications are characterized 
+ by their type string, notification listeners implement only one handler 
+ method for receiving all notifications from all potential broadcasters. 
+ This method should then rely on the type string, other fields of the notification 
+ object, and on the hand-back object to determine the broadcaster and the 
+ meaning of the notification.</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The NotificationFilter 
+ object,&nbsp; which implements the <b>Notification Filter Interface</b>.&nbsp;&nbsp; 
+ If&nbsp; filter is defined, it prevents the handler from receiving unwanted 
+ notifications. If not, no filtering will be performed before handling 
+ notifications.</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Notification Filter Interface</b><br>
+			<br>
+			This interface is implemented by objects acting as a notification 
+ filter. It defines a unique method, <b>isNotificationEnabled,</b> which 
+ will be invoked by the broadcaster before it emits a notification. This 
+ method takes the Notification object that the broadcaster intends to emit 
+ and, based on its contents, returns<b> true or false</b>, indicating whether 
+ or not the listener should receive this notification. <br>
+			<br>
+			The filter object is provided by the listener when it registers 
+ for notifications with the broadcaster. Each listener may provide its 
+ own filter. The broadcaster must apply each listener’s filter, if defined, 
+ before calling the handleNotification method of the corresponding listener. 
+ <br>
+			<br>
+			Listeners rely on the filter to screen all possible notifications 
+ and handle only the ones in which they are interested. An object may be 
+ both a listener and a filter by implementing both the NotificationListener 
+ and the NotificationFilter interfaces. In this case, the object reference 
+ will be given for both the listener and the filter object when registering 
+ it with a broadcaster.&nbsp;</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ hand-back object,&nbsp; which is the context to be sent to the listener 
+ when a notification is emitted. The hand-back object is provided by the 
+ listener upon registration and is opaque to the broadcaster MBean. The 
+ implementation of the broadcaster interface must store this object and 
+ return its reference to the listener with each notification. This hand-back 
+ object can allow the listener to retrieve context information for use 
+ while processing the notification. The same listener object may be registered 
+ more than once, each time with a different hand-back object. This means 
+ that the handleNotification method of this listener will be invoked several 
+ times, with different hand-back objects.</p></li>
+		</ul>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>The Notification MBean has to maintain a table 
+ of listener, filter, and hand-back objects. When the MBean emits a&nbsp; 
+ notification, it invokes the handleNotification method of all the registered 
+ NotificationListener objects, with their respective hand-back object.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Getting Notification Information</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The method <b>getNotificationInfo()</b> in 
+ the NotificationBroadcaster&nbsp; Interface gives a potential listener 
+ the description of all notifications this broadcaster may emit. This method 
+ returns an array of MBeanNotificationInfo objects, each of which describes 
+ a notification. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Removing a Notification Listener </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The method <b>removeNotificationListener()</b> 
+ in the NotificationBroadcaster&nbsp; Interface unregisters the listener 
+ from a notification&nbsp; broadcaster. This method takes a reference to 
+ a NotificationListener object, as well as a hand-back object. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the hand-back object is provided, only the 
+ entry corresponding to this listener and hand-back pair will be removed. 
+ The same listener object may still be registered with other hand-back 
+ objects.&nbsp; If the hand-back is not provided, all entries corresponding 
+ to the listener will be removed.</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs4">
+		<p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs7">
+		<p><b style="font-weight: bold;">Note</b>: As an alternative method 
+ of implementing Notifications, an MBean wanting to emit Notification can 
+ extend the Class <b>NotificationBroadcasterSupport</b> which implements 
+ the&nbsp; NotificationBroadcaster Interface</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name="types of notifications"></a>8.3 Notification 
+ Types</p>
+
+<p>&nbsp;</p>
+
+<p>The type of the Notification is assigned by the broadcaster object and 
+ conveys the semantic meaning of a particular notification. The type is 
+ given as a <b>String</b> field of the Notification object. This string 
+ is interpreted as any number of dot-separated components, allowing an 
+ arbitrary, user-defined structure in the naming of notification types.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>All notification types 
+ prefixed by “jmx.” are reserved for the notifications emitted by the components 
+ of the JMX infrastructure defined in the specification, such as:</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>JMX.mbean.registered</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>JMX.mbean.unregistered</p></li>
+	</ul>
+</ul>
+
+<p>Otherwise, notification broadcasters are free to define all types they 
+ wish to use when naming the notifications they emit. Usually, MBeans will 
+ use type strings that reflect the nature of their notifications within 
+ the larger management structure in which they are involved. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="sending notifications"></a>8.4 <b>Sending 
+ Notifications</b></p>
+
+<p>&nbsp;</p>
+
+<p>Notifications are send to all listeners registered with the Notification 
+ Broadcaster on the occurrence of an event. The event may be a change in 
+ state of managed resource or occurrence of a specific condition.&nbsp; 
+ This is implementation specific. </p>
+
+<p>To send Notifications, follow the steps given below: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Define 
+ the Notification</b> : The Notification class represents a notification 
+ emitted by an MBean. It contains the necessary methods to create the notification 
+ object.</p></li>
+</ul>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs8">
+		
+		<tr>
+		<td width="851px" class="whs9">
+		<p class=Code>public Notification(java.lang.String type, java.lang.Object 
+ source, long sequenceNumber, long timeStamp, java.lang.String message)</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<ol>
+	
+	<p><b style="font-weight: bold;">A Notification message format contains 
+ the following details:</b> </p>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Notification Type;- 
+ The Type specified in the notification.&nbsp; It may be a standard notification 
+ type or user defined.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Notification Source 
+ Object - The source from where the notification is emitted.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Notification Sequence 
+ Number;- The notification sequence number within the source object.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Notification Time 
+ Stamp&nbsp;- The date when the&nbsp; notification was emitted.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Notification Message 
+ - A detailed message about the notification.</p></li>
+	</ol>
+</ol>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Call 
+ the sendNotification()</b> method of the registered listeners, passing 
+ the defined notification. This method can be called from anywhere from 
+ the MBean which is a Notification Broadcaster. For example, if you want 
+ to send a Notification when a get method is invoked on Attribute xxx,&nbsp; 
+ you have to define the Notification and call the sendNotification() method 
+ in the get method generated for xxx.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name="viewing notification"></a>8.5 Viewing Notifications</p>
+
+<p>&nbsp;</p>
+
+<p>The Notification mechanism is designed to forward only notifications 
+ from registered MBeans on the agent side to proper listeners on the manager 
+ side. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Viewing Notifications Through RMI/CORBA/HTTP Adaptors</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the Multi-Protocol 
+ agent . The agent gets started with Corba service at default port 1050, 
+ RMI server at port 1099 and HTTP Server at port&nbsp; 8050.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the MBean 
+ browser using the <b>MBeanBrowser.bat/MBeanBrowser.sh</b> file in the 
+ &lt;Agent Toolkit Home&gt;<i>&lt;bin&gt;</i> directory.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select &quot;RMI 
+ client&quot; in the remote browser and click &quot;connect&quot; button; 
+ it gets connected to the Multi-Protocol agent using the RMI protocol.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b><i>View 
+ -&gt; Notification</i></b> option to view the notification details generated 
+ by the agent.</p></li>
+	</ul>
+</ul>
+
+<p>Similarly, you can connect to the CORBA client/HTTP client and view 
+ the generated notifications. </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs5"><img src="images/view_notification_rob.jpg" width="629px" height="308px" border="0" class="img_whs10">. </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic-2>Viewing Notifications Through SNMP Adaptor </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the Multi-Protocol 
+ agent . The agent gets started with SNMP service at default port 8001.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the MIB Browser 
+ using the MibBrowser.bat/MibBrowser.sh file in the <b>&lt;Agent Toolkit 
+ Home&gt;<i>/bin</i></b> directory.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b><i>View 
+ -&gt; Trap Viewer</i></b>option or Trap Viewer icon Set the port to 8003 
+ in Trap Viewer. ClickStart button.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The traps emitted 
+ will be listed in the trap viewer as shown below.</p></li>
+	</ul>
+</ul>
+
+<p align="center" class="whs5"><img src="images/view_trap_mibbrowser.jpg" width="648px" height="248px" border="0" class="img_whs11"> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Viewing Notifications Through TL1 Adaptor </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the Multi-Protocol 
+ agent . The agent gets started with TL1 service at default port 9099.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the TL1 Browser 
+ using the <b>TL1Browser.bat/TL1Browser.sh</b> file in the &lt;Agent Toolkit 
+ Home&gt;/<i>bin </i>directory.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load&nbsp; command 
+ set file and corresponding data set file, which is under ./&lt;projectName&gt;/tcs&nbsp; 
+ directory&nbsp; by selecting File -&gt; Load option or icon. Click O.K 
+ to add it to the TL1 tree.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load tl1security.tcs 
+ file&nbsp; to login to the TL1 Agent.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Choose <i>Operations 
+ -&gt; Connect</i> option in the menu bar. Enter the Host Name and Port 
+ Number where the agent is running. Click OK. Now, you will be connected 
+ to the Agent.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Authenticate into 
+ the TL1 Agent using the command ACT-USER in the TL1 Security tree. The 
+ default user name and the password for the Administrator are &quot;root&quot; 
+ and &quot;public&quot; respectively. Hence, select ACT-USER command and 
+ specify the user name as root in the AID block and the password (PID) 
+ public in the MPB block.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>After entering 
+ the user name and the password values, send the input message by selecting 
+ <i>Operations -&gt; Send&nbsp;</i> from the menu bar.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The autonomous 
+ message will be displayed as shown below:</p></li>
+	</ul>
+</ul>
+
+<p align="center" class="whs5"><img src="images/view_autonomous_tl1.jpg" width="657px" height="287px" border="0" class="img_whs12"> </p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<br>&nbsp; 
+ 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_instru.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_adaptors.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

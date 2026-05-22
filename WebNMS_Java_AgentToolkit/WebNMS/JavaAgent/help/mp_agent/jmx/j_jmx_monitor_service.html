@@ -1,0 +1,882 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>monitor_service</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 2, 2004 6:28:38 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=5879>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+ul.whs9 {list-style: decimal;}
+col.whs10 {width: 851px;}
+td.whs11 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_discovery_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_query_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Monitoring the MBean Attributes");
+addTocInfo("Monitoring the MBean Attributes\nCounter Monitor");
+addTocInfo("Monitoring the MBean Attributes\nGauge Monitor");
+addTocInfo("Monitoring the MBean Attributes\nString Monitor");
+addTocInfo("Monitoring the MBean Attributes\nTable Monitor");
+addTocInfo("Monitoring the MBean Attributes\nMonitor Notification");
+addTocInfo("Monitoring the MBean Attributes\nRunning the Example");
+addAvenueInfo("Untitled","jmx/j_jmx_discovery_service.html","jmx/j_jmx_query_service.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>18.0 Monitoring the MBean Attributes</h1>
+
+<p>&nbsp; </p>
+
+<p>Attributes in the MBean can be monitored using the WebNMS Monitor Service.</p>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>18.1 <a href="#overview">Monitor Service : An Overview</a> </p>
+
+<p>18.2 <a href="#counter">Counter monitor</a> </p>
+
+<p>18.3 <a href="#gauge">Gauge monitor</a> </p>
+
+<p>18.4 <a href="#string">String Monitor</a> </p>
+
+<p>18.5 <a href="#table">Table Monitor</a> </p>
+
+<p>18.6 <a href="#monitor notification">Monitor Notification</a> </p>
+
+<p>18.7 <a href="#running the example">Running the Example</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>18.1 Monitor Service : An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>The Monitoring service allows you to observe the variation over time 
+ of attribute values in&nbsp; MBeans and emit notifications at <b>threshold 
+ events.&nbsp;&nbsp;</b> All monitors have a configurable granularity period 
+ that determines how often the attribute is polled. There are three monitor 
+ MBeans, one for counter attributes, another for gauge-like attributes, 
+ and the third for strings. </p>
+
+<p>These monitors send notifications when the observed attribute meets 
+ certain&nbsp; conditions, mainly equalling or exceeding a threshold. The 
+ conditions are specified when the monitor is initialized. Monitors may 
+ also send notifications when certain error cases are encountered during 
+ the observation. </p>
+
+<p>&nbsp;</p>
+
+<p>The monitor derives a value from the observation, called the <b>derived 
+ gauge</b>. This derived gauge is either the exact value of the observed 
+ attribute, or the difference between two consecutive observed values of 
+ a numeric attribute. </p>
+
+<p>&nbsp;</p>
+
+<p>The time interval during which the attribute is monitored is called 
+ the <b>Granularity period</b>. It is specified in milliseconds. For example, 
+ if the granularity period is 5000, the attribute is monitored every&nbsp; 
+ 5 seconds. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b>Note</b>: Counter Monitor, String Monitor, and Gauge Monitor are 
+ not supported for Tabular Data. In this release, WebNMS provides a new 
+ feature called &quot;Table Monitor&quot; to monitor MBean attribute values 
+ represented in Tabular format.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=counter></a>18.2 Counter Monitor</p>
+
+<p>&nbsp;</p>
+
+<p>The Counter Monitor observes an attribute of type byte, short, int and 
+ long that is monotonically increasing. That means, </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Their value is always 
+ positive or null</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>They can only be incremented</p></li>
+</ul>
+
+<p>The counter monitor has a threshold value and an offset value to detect 
+ counting intervals. The counter monitor resets the threshold if the counter 
+ rolls over.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="creating counter monitor mbean"></a>Creating 
+ a Counter Monitor MBean</p>
+
+<p>&nbsp;</p>
+
+<p>You can create a Counter Monitor using the JMX Compiler UI or using 
+ API.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add a Counter Monitor entry using JMX Compiler, 
+ please follow the steps given below: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project&nbsp; 
+ -&gt; Settings</b> option.&nbsp; In the Settings Tree Structure, select 
+ <b>JMX Standard Services -&gt; Monitors -&gt; Counter. </b>This<b> </b>displays 
+ the dialog for the Counter Monitor on the right side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Add</b> 
+ option. This displays the Entry Parameters for the Counter Monitor and 
+ Counter Attributes available in the loaded MIB.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the following 
+ details:</p></li>
+	</ul>
+	
+	<ul type="1" class="whs9">
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Attribute</b> : Select the Attribute that has 
+ to be monitored from the attributes listed in the attribute tree.&nbsp; 
+ Only those attributes in the MIB that are of &quot;Integer, Timeticks, 
+ Integer32, Counter, Counter32, Counter64, TruthValue, TimeInterval, Storage 
+ Type, TestAndIncr&quot;&nbsp;types will be displayed in the tree.</p></li>
+		</ul>
+	</ul>
+	
+	<ol>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Threshold</b> : Specify the comparison value 
+ with derived gauge to send notification.</p></li>
+		</ul>
+	</ol>
+	
+	<ol>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Offset </b>:&nbsp; Specify the value to increment 
+ in threshold after derived gauge reaches or exceeds threshold.&nbsp; If 
+ the offset value is not&nbsp;zero, whenever the threshold is triggered 
+ by the counter value reaching a comparison level, that comparison level 
+ is incremented by the offset value.</p></li>
+		</ul>
+	</ol>
+	
+	<ol>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Enable Notification</b> : The Counter Monitor 
+ Service sends a notification when the value of the counter reaches or 
+ exceeds a threshold known as the comparison level.</p></li>
+		</ul>
+	</ol>
+	
+	<ol>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Difference Mode</b> : Specify, derived gauge 
+ value calculation type, i.e., difference between two observations or not.</p></li>
+		</ul>
+	</ol>
+	
+	<ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Granularity Period</b> :&nbsp; Specify the 
+ time interval taken for monitoring the attribute, in milliseconds.</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click <b>OK</b> 
+ to add the entry to the table.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Example</b> : 
+ Let us assume we want to monitor an MBean attribute &quot;asmtimeTicksScalar&quot; 
+ defined in MIB with default value of 0.&nbsp; The comparison level (threshold) 
+ is 10 and the offset value is 5. The attribute is monitored every five 
+ seconds as specified in the Granularity Period.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In this example, the Observed Attribute is 
+ <i>asmtimeTicksScalar</i>, the default attribute value is 0,&nbsp; the 
+ threshold value is 10, the time interval (granularity period) for monitoring 
+ the attribute is 5 seconds.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If <i>Enable Notification</i> option is selected, 
+ the Monitor service sends a notification , when the &quot;asmTimeTicksScalar&quot;&nbsp; 
+ value reaches the threshold value 10.&nbsp; Because the offset value is 
+ specified as 5, the comparison value&nbsp; (10) is incremented by 5,&nbsp; 
+ when the comparison level is reached. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using API</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>A Counter Monitor can also be created by adding 
+ the relevant code directly in the generated main file inside <b>registerJMXServices 
+ </b>method. The following code snippet creates a Counter Monitor with 
+ the values as specified in the above example.&nbsp; The&nbsp;<i> start() 
+ </i>method is used to start the counter monitor service. </p>
+
+<p>&nbsp;</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>import javax.management.monitor.CounterMonitor;<br>
+		CounterMonitor cm_0 = new CounterMonitor();<br>
+		name = &quot;Services:type=CounterMonitor,name=CounterMonitor_0&quot;;<br>
+		cm_0.setObservedObject(new ObjectName&quot;WebNMSJMXAgent:type=GroupV2NodeInstrument&quot;));<br>
+		cm_0.setObservedAttribute(&quot;Integerv22&quot;);<br>
+		cm_0.setGranularityPeriod(5000);<br>
+		cm_0.setDifferenceMode(false);<br>
+		cm_0.setThreshold(new Integer (10));<br>
+		cm_0.setOffset(new Integer (5));<br>
+		server.registerMBean(cm_0, new ObjectName(name));<br>
+		server.addNotificationListener(new ObjectName(name),notifImpl,notifImpl,(new 
+ Object()));<br>
+		cm_0.start();</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a NAME=gauge></a>18.3Gauge Monitor</p>
+
+<p>&nbsp;</p>
+
+<p>The Gauge Monitor observes an attribute of integer or floating point 
+ types that fluctuates within a given range. The gauge monitor has both 
+ a high and low&nbsp; threshold, each of which can trigger a distinct notification. 
+ The two thresholds can also be used to avoid repeated triggering when 
+ an attribute oscillates around a threshold. Notification for a particular 
+ threshold would be sent again only after the value crosses the other threshold.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="creating gauge minitor mbean"></a>Creating 
+ a Gauge Monitor MBean</p>
+
+<p>&nbsp;</p>
+
+<p>You can create a Gauge Monitor using the JMX Compiler UI or using API.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add a Gauge Monitor entry using JMX Compiler, 
+ please follow the steps given below:</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project&nbsp; 
+ -&gt; Settings</b> option.&nbsp; In the Settings Tree Structure, select 
+ <b>JMX Standard Services -&gt; Monitors -&gt; Gauge. </b>This<b> </b>displays 
+ the dialog for the Gauge Monitor on the right side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Add</b> 
+ option. This displays the Entry Parameters for the Gauge Monitor. The 
+ Gauge Attributes defined in the MIB is listed in the Gauge Attributes 
+ Tree on the left side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the following 
+ details:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;"><b style="font-weight: bold;">Attribute</b> 
+ </i>: Select the Attribute that has to be monitored from the attributes 
+ listed in the attribute tree. Only those attributes in the MIB that are 
+ of type &quot;Gauge32 and Unsigned32&quot;&nbsp;will be displayed in the 
+ tree.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;"><b style="font-weight: bold;">High threshold 
+ value</b></i> : Specify the high comparison value with derived gauge to 
+ send notification.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;"><b style="font-weight: bold;">Low threshold 
+ value</b></i> : Specify the low comparison value with derived gauge to 
+ send notification.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;"><b style="font-weight: bold;">High Notification</b></i> 
+ : Select this option to send notification, if the attribute value crosses 
+ the Maximum value specified.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;"><b style="font-weight: bold;">Low Notification</b></i> 
+ : Select this option to send notification, if the low threshold is crossed.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;"><b style="font-weight: bold;">Difference Mode</b></i> 
+ : Select this option to specify derived gauge value calculation type, 
+ i.e., difference between two observations or not.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><i 
+ style="font-style: italic;"><b style="font-weight: bold;">Granularity 
+ Period (milliseconds)</b></i> : Specify the time interval taken for monitoring 
+ the attribute.&nbsp; The default time interval is 1000 milliseconds.</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><i style="font-style: italic;">Click 
+ <b>OK</b></i> to add the entry to the table.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Example</b>:&nbsp; 
+ Let us assume we want to monitor an MBean attribute &quot;adiskUsed&quot; 
+ defined in a sample MIB&nbsp; with default value of 2500.&nbsp; The maximum 
+ used capacity of the disk should not exceed 4000 and the minimum capacity 
+ used must not fall less than 500.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In this example, the <i>Observed Attribute</i> 
+ is adiskUsed,&nbsp; the attribute value is 2500,&nbsp; the maximum value 
+ is 4000 and the minimum value is 500, the granularity period is 5&nbsp; 
+ seconds. The attribute is monitored every five seconds. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the option <i>High Notification</i> is selected, 
+ the Monitor service sends a notification , when the adiskUsed value exceeds 
+ 4000. If the option <i>Low Notification</i> is selected, the Monitor service 
+ sends a notification, when the adiskUsed value falls below 500.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using API</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>A Gauge Monitor can also be created by adding 
+ the relevant code directly in the generated main file inside <b>registerJMXServices</b> 
+ method. The following code snippet&nbsp; creates a Gauge Monitor with 
+ the values as specified in the above example.&nbsp; The&nbsp;<i> start() 
+ </i>method is used to start the gauge monitor service.</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>import javax.management.monitor.GaugeMonitor; </p>
+		<p class=Code>GaugeMonitor gm_0 = new GaugeMonitor();<br>
+		name = &quot;Services:type=GaugeMonitor_0&quot;;<br>
+		gm_0.setObservedObject(new ObjectName(&quot;SAMPLE_MIB:type=allscalars&quot;));<br>
+		gm_0.setObservedAttribute(adiskused);<br>
+		gm_0.setGranularityPeriod(5000);<br>
+		gm_0.setDifferenceMode(true);<br>
+		gm_0.setNotifyHigh(true);<br>
+		gm_0.setNotifyLow(true);<br>
+		gm_0.setThresholds (new Integer(4000), new Integer(500));<br>
+		server.registerMBean(gm_0, new ObjectName(name)); </p>
+		<p class=Code>server.addNotificationListener(new ObjectName(name),notifImpl,notifImpl,(new 
+ Object())<br>
+		gm_0.start();</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a NAME=string></a>18.4 String Monitor</p>
+
+<p>&nbsp;</p>
+
+<p>The String Monitor observes an attribute of type String. The string 
+ monitor performs a full string comparison between the observed attribute 
+ and its match string. A string monitor sends notifications both when the 
+ string matches and when it differs at the observation time. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: Notification will be sent to 
+ all registered Notification listeners , when the monitors observed attribute&nbsp; 
+ value matches or differs with the given &quot;string to compare&quot; 
+ value. The Notification Listeners for the&nbsp;notification must be specified.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="creating string monitor mbean"></a>Creating 
+ a String Monitor MBean</p>
+
+<p>&nbsp;</p>
+
+<p>You can create a String&nbsp; Monitor using the JMX Compiler UI or using 
+ API.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add a String Monitor entry using JMX Compiler,&nbsp; 
+ please follow the steps given below:</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project&nbsp; 
+ -&gt; Settings</b> option.&nbsp; In the Settings Tree Structure, select 
+ <b>JMX Standard Services -&gt; Monitors -&gt; String. </b>This<b> </b>displays 
+ the dialog for the String Monitor on the right side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Add</b> 
+ option. This displays the Entry Parameters for the String Monitor. The 
+ String Attributes defined in the MIB are listed in the String Attributes 
+ Tree on the left side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the following 
+ details:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Attribute</b> : Select the Attribute that has 
+ to be monitored from the attributes listed in the attribute tree. Only 
+ those attributes in the MIB that are of type &quot;String&quot;, will 
+ be displayed in the tree.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">String to Compare</b> : The String Monitor 
+ Service is configured with a value for the string called string-to-compare. 
+ Specify the String whose value is to be compared with the Attribute value.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Notification difference</b> : Selecting this 
+ option sends a notification,&nbsp; whenever there is a difference between 
+ the Attribute value and the String that is being compared by the String 
+ Monitor.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Notification Matching</b> : Selecting this 
+ option sends a notification, if the Attribute value matches with the&nbsp; 
+ String to compare.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Granularity period </b>: Specify the Time interval 
+ for observing the attribute value.&nbsp; The default time interval is 
+ 1000 milliseconds.</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click <b>OK </b>to 
+ add the entry to the table.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Example</b>: 
+ Let us assume, that we want to monitor the scalar attribute <i>agentDescr</i> 
+ of <i>AGENT-SAMPLE-MIB</i>, which has a default value <i>AgentDescr</i>.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In this example, the Observed Attribute is 
+ <i>agentDescr</i>, the attribute value is <i>snmp-agent</i>, the String 
+ to Compare is&nbsp; <i>jmx-agent</i>, the granularity period is 5 seconds. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the option Notification difference is selected, 
+ the Monitor service sends a notification , when the attribute value differs 
+ from the comparable string jmx-agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the option Notification Matching is selected, 
+ the Monitor service sends a notification, when the attribute value is 
+ the same as the compared value jmx-agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The attribute is monitored every five seconds. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using API</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>A String Monitor can also be created by adding 
+ the relevant code directly in the generated main file inside <b><i>registerJMXServices</i></b> 
+ method. The following code snippet&nbsp; creates a String Monitor with 
+ the values as specified in the above example. The <i><b>start()</b> </i>method 
+ is used to start the string monitor service. </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>import javax.management.monitor.StringMonitor;&nbsp;</p>
+		<p class=Code>StringMonitor sm_0 = new StringMonitor();<br>
+		name = &quot;Services:type=StringMonitor,name=StringMonitor_0&quot;;<br>
+		sm_0.setObservedObject(new ObjectName(&quot;WebNMSJMXAgent:type=GroupV2NodeInstrument&quot;));<br>
+		sm_0.setObservedAttribute(&quot;OctetString&quot;);<br>
+		sm_0.setGranularityPeriod(5000);<br>
+		sm_0.setStringToCompare(&quot;jmx-agent&quot;);<br>
+		sm_0.setNotifyDiffer(true);<br>
+		sm_0.setNotifyMatch(false);<br>
+		server.registerMBean(sm_0, new ObjectName(name));<br>
+		server.addNotificationListener(new ObjectName(name),notifImpl,notifImpl,(new 
+ Object()));</p>
+		<p class=Code>sm_0.start();</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-1><a NAME=table></a>18.5 Table Monitor</p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS provides a new feature called &quot;Table Monitor&quot; to monitor 
+ table column values at intervals specified by the granularity period. 
+ The Table Monitor observes an attribute of type Integer or floating point 
+ types. The Monitoring can be done only&nbsp; for the column level and 
+ not the row level.&nbsp; Notifications will be emitted, if there is a 
+ change in any of the rows of the column, for which monitor is set. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="creating table monitor mbean"></a> Creating 
+ Table Monitor MBean</p>
+
+<p>&nbsp;</p>
+
+<p>You can create a Table Monitor MBean using the JMX Compiler UI or using 
+ API. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add a Table Monitor entry using JMX Compiler, 
+ please follow the steps given below:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project&nbsp; 
+ -&gt; Settings</b> option.&nbsp; In the Settings Tree Structure, select 
+ <b>JMX Standard Services -&gt; Monitors -&gt; Table. </b>This<b> </b>displays 
+ the dialog for the Table Monitor on the right side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Add</b> 
+ option. This displays the Entry Parameters for the Table Monitor. All 
+ the Table Nodes defined in the MIB are listed on the left side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the following 
+ details:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Attribute</B></span> : Select the Attribute that 
+ has to be monitored from the Table Nodes listed in the tree.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>High Threshold</B></span>: Specify the high comparison 
+ value with derived gauge to send notification.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Low Threshold </b>: Specify the low comparison 
+ value with derived gauge to send notification.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Granularity period </b>: Specify the Time interval 
+ for observing the attribute value.&nbsp; The default time interval is 
+ 1000 milliseconds.</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click <b>OK </b>to 
+ add the entry to the table.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2>Using API </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>A Table Monitor can also be created by adding 
+ the relevant code directly in the generated main file inside <b><i>registerJMXServices</i></b> 
+ method.&nbsp; The following code snippet&nbsp; creates a Table Monitor 
+ for monitoring the table column &quot;ADiskCapacity&quot; of the AdiskTable. 
+ The attribute is monitored every 5 seconds. The&nbsp;<i><b>start()</b> 
+ </i>method is used to start the Table monitor service.</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>import com.adventnet.services.monitor.TableMonitor; 
+ </p>
+		<p class=Code>TableMonitor tm_0 = new TableMonitor();&nbsp;<br>
+		name = &quot;Services:type=TableMonitor,name=TableMonitor_0&quot;;<br>
+		tm_0.setObservedObject(new ObjectName(&quot;WebNMSJMXAgent:type=AdiskTableExt&quot;));&nbsp;<br>
+		tm_0.setObservedAttribute(&quot;AdiskCapacity&quot;);&nbsp;<br>
+		tm_0.setObservedColumn(&quot;AdiskEntry&quot;,&quot;Integer &quot;);&nbsp;<br>
+		tm_0.setGranularityPeriod(5000);&nbsp;<br>
+		tm_0.setThresholds(new Integer (10),new Integer (0));&nbsp;<br>
+		server.registerMBean(tm_0, new ObjectName(name));&nbsp;<br>
+		server.addNotificationListener(new ObjectName(name),notifImpl,notifImpl,(new 
+ Object()));<br>
+		tm_0.start();&nbsp; </td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a NAME="monitor notification"></a>18.6 Monitor Notification</p>
+
+<p>&nbsp;</p>
+
+<p>Monitor notifications contain the following,</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>notification Type</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>name of the observed 
+ MBean</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>name of the observed 
+ attribute</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>notification time-stamp</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>notification message</p></li>
+</ul>
+
+<p>Using this information, listeners know which MBean triggered an event, 
+ and they do not need to access the MBean before taking the appropriate 
+ action. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="running the example"></a>18.7 Running the 
+ Example</p>
+
+<p>&nbsp;</p>
+
+<p>Please refer to the Monitor Example present in the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/</B></span><b><i>example/jmx/monitor </i></b>directory. This 
+ is a simple example to illustrate the usage of illustrate the usage of 
+ Monitor MBeans.&nbsp; It uses the String Monitor MBean for monitoring 
+ the attribute of a Standard MBean.</p>
+
+<p>&nbsp;</p>
+
+<p>The <b><a href="../../../examples/jmx/monitor/readme.html">Readme.html</a></b> 
+ file&nbsp;explains the usage of the example and the steps involved in 
+ running the example .</p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_discovery_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_query_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

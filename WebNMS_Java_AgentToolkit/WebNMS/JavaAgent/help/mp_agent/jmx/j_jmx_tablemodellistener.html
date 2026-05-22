@@ -1,0 +1,522 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>jmxtablemodellistener</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 2, 2003 7:11:08 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2493>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 851px;}
+td.whs4 {width: 851px;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+td.whs7 {width: 44px;}
+p.whs8 {text-align: center;}
+img_whs9 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+td.whs10 {width: 792px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_storage_types.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_mlet_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("External Storage of Data for Tables ");
+addAvenueInfo("Untitled","jmx/j_jmx_storage_types.html","jmx/j_jmx_mlet_service.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>13.0 External Storage of Data for Tables</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>13.1 <a href="#jmxtablemodellistener - overview">JMXTableModelListener 
+ : An Overview</a> </p>
+
+<p>13.2 <a href="#methods present">Methods Present in JMXTableModelListener 
+ Interface</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p>The WebNMS Multi-Protocol agent supports storage of tabular data in 
+ text files, XML files, databases, and RAM. In some cases, tabular data 
+ may be held in some other form or stored externally in a different place. 
+ The JmxTableModelListener Interface is implemented to handle this type 
+ of user storage models. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="jmxtablemodellistener - overview"></a>13.1 
+ JMXTableModelListener : An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>To use the JmxTableModelListener, the XXXTable.java has to implement 
+ the com.adventnet.utils.jmx.JmxTableModelListener interface. This interface 
+ is used for handling tables in JMX when user needs the choice of handling 
+ the table entries rather than the Multi-Protocol agent holding them in 
+ memory. </p>
+
+<p>&nbsp;</p>
+
+<p>To implement this interface, follow the steps given below : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project -&gt; 
+ Settings</b> option. In the Settings tree structure, select <b>Source 
+ Code Generation -&gt; Storage Model</b>. This displays the dialog for 
+ the Storage Model on the right side.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select the storage 
+ option for the all or any of the table as <b>User Defined</b></p></li>
+</ul>
+
+<p>For example, if Storage option is specified as User Defined for the 
+ adiskTable of the AGENT-SAMPLE-MIB, the following code is generated in 
+ the AdiskTable.java file. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>public class AdiskTable implements JmxTableModelListener</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>With this, the Agent gets initialized with User Storage Model and thus 
+ any request from the manager for that particular table is forwarded to 
+ the Interface implemented for this purpose. Data is retrieved from the 
+ table only when the request reaches the Agent. The interface, when initialized, 
+ calls the respective methods present in the interface. These methods will 
+ be exposed to the MBeanServer through the xxxTable.xml file. Users have 
+ to instrument these methods according to their requirement, so that it 
+ returns the required information. The xml files are generated in <b><i>./jmxprojects/&lt;projectname&gt;/agent/bin/conf/xml/mbeans 
+ </i></b>directory. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="methods present"></a>13.2 Methods Present 
+ in JMXTableModelListener Interface</p>
+
+<p>&nbsp;</p>
+
+<p>The interface has the following methods defined in it. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To Get the Entry for 
+ the Given Row (Identified by the Instance) <br>
+	The <b>getEntry()</b> method is used to get the entry for the given 
+ row, identified by the instance.&nbsp; This method will be called when 
+ a GET is done on a Table specifying the instance.<br>
+	<br>
+	It takes an Object array with index objects, which identify the row 
+ , as the parameter. It returns the CompositeData object of that instance. 
+ Each row in the table is a CompositeData object. </p></li>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public CompositeData getEntry(Object[] indexObjects)<br>
+		{<br>
+		return null; <i><br>
+		}</i></td></tr>
+		</table>
+	</ul>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To Get the Next Entry 
+ for the Given Row (Identified by the Instance)<br>
+	<br>
+	The <b>getNextEntry() </b>method is used to get the next entry of the 
+ given row, identified by the instance.&nbsp; This method will be called 
+ while doing a walk on the Table, after calling the getFirstEntry(). It 
+ takes an Object array with index objects, which identify the row as the 
+ parameter. It returns the CompositeData object of that instance. </p></li>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public CompositeData getNextEntry(Object[] indexObjects);<br>
+		{<br>
+		return null;<br>
+		}</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">To 
+ Get the First Entry in the Table</b><br>
+	<br>
+	The <b>getFirstEntry()</b> method is used to get the first entry in 
+ the table.&nbsp; This method will be called when a walk is done on a table. 
+ After calling the getFirstEntry(), the getNextEntry() will be called while 
+ doing a walk on a Table. <br>
+	<br>
+	The return type of this method is a CompositeData entry object. </p></li>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public CompositeData getFirstEntry();<br>
+		{<br>
+		return null;<br>
+		}</td></tr>
+		</table>
+		
+		<p>&nbsp;</p>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs5">
+		<col class="whs6">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs7">
+		<p align="center" class="whs8"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs9"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs10">
+		<p><b style="font-weight: bold;">Note</b>: The methods getEntry(), 
+ getNextEntry(), and getFirstEntry() will be called only through SnmpAdaptor</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">To 
+ Add a Row to the Table</b><br>
+	<br>
+	The <b>addRow() </b>method is used to add a row to the table. This 
+ method will be called when the manager is trying to add a row in the table. 
+ This method takes the following parameters: The Object array with index 
+ objects, which identify the row, and the Composite data entry.</p></li>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public void addRow(Object[] indexObjects, CompositeData 
+ entry)<br>
+		throws Exception;</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To Delete a Row from 
+ the Table<br>
+	<br>
+	The <b>deleteRow()</b> method is used a delete a row from the table. 
+ This method will be called when the manager is trying to delete a row 
+ from the table. <br>
+	<br>
+	This method takes the object array with index objects, which identifies 
+ the row, as its parameter.</p></li>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public void deleteRow(Object[] indexObjects) throws 
+ Exception;</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To Modify an Existing 
+ Row in the Table<br>
+	<br>
+	The <b>modifyRow()</b> method is used to modify the values of a row 
+ in the table.&nbsp; This metod will be called when the manager is trying 
+ to modify&nbsp; a row in the table. <br>
+	<br>
+	This method takes the following parameters : The Object array with 
+ index objects, which identify the row,&nbsp; and the Composite data entry. 
+ </p></li>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public void modifyRow(Object[] indexObjects, CompositeData 
+ entry)<br>
+		throws Exception;</td></tr>
+		</table>
+		
+		<p>&nbsp;</p>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs5">
+		<col class="whs6">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs7">
+		<p align="center" class="whs8"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs9"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs10">
+		<p><b style="font-weight: bold;">Note</b>: The methods addRow(), 
+ deleteRow(), and modifyRow() will be called from all the threeadaptors 
+ - SNMP, HTML, and TL1. </td></tr>
+		</table>
+	</ul>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To Return the Total 
+ Number of Rows in the Table<br>
+	<br>
+	The<b> totalRows()</b> method is used to give the total number of rows 
+ in the table as an integer.</p></li>
+</ul>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public int totalRows();</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To Get All the Entries 
+ in the Table<br>
+	<br>
+	The <b>getEntries()</b> method is used to get all the entries in the 
+ table . It takes the startIndex and endIndex (both as int datatype) as 
+ the parameters and returns a List of CompositeData instances in the table. 
+ <br>
+	<br>
+	The HTML adaptor calls this method while viewing the entries in the 
+ table. The TL1Adaptor calls this method while doing a GETALL on the Table. 
+ </p></li>
+</ul>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>public java.util.List getEntries(int startIndex,int 
+ endIndex)</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>For example, if the first five rows need to 
+ be retrieved from the table, the adaptors will invoke this method by passing 
+ 1, 5 as the parameters to this method. For getting the first row alone, 
+ the parameters passed would be 1, 1. Because this returns an ArrayList 
+ of CompositeData instances, the getEntry() method will be invoked after 
+ this to get the actual entries. </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs5">
+		<col class="whs6">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs7">
+		<p align="center" class="whs8"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs9"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs10">
+		<p><b style="font-weight: bold;">Note</b>: While using JmxTableModelListener 
+ interface, during SnmpBulk, when the index part is given incomplete then 
+ methods totalRows() and getEntries() are called in getNext. These are 
+ called to decide the remaining index part. </td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_storage_types.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_mlet_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

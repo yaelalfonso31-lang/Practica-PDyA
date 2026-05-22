@@ -1,0 +1,963 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Multi-Protocol agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="07 10, 2003 9:30:38 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=7149>
+<meta name=layout-width content=626>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+p.whs1 {font-weight: bold;}
+p.whs2 {text-align: right;}
+p.whs3 {font-weight: normal;}
+col.whs4 {width: 51px;}
+col.whs5 {width: 166px;}
+col.whs6 {width: 146px;}
+col.whs7 {width: 142px;}
+col.whs8 {width: 222px;}
+th.whs9 {width: 51px;}
+th.whs10 {width: 166px;}
+th.whs11 {width: 146px;}
+th.whs12 {width: 142px;}
+th.whs13 {width: 222px;}
+td.whs14 {width: 51px;}
+p.whs15 {text-align: center;}
+td.whs16 {width: 166px;}
+td.whs17 {width: 146px;}
+td.whs18 {width: 142px;}
+td.whs19 {width: 222px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("FAQ\nMulti-Protocol Agent");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<p class=Sub-topic-1>24.2 Multi-Protocol Agent</p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent questions"></a>Questions </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%201">What 
+ are the development and test tools used in the development and testing 
+ of the WebNMS Multi-Protocol agent ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%202">What 
+ are MBeans?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%203">What 
+ are Attributes and Operations?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%204">Is 
+ there any kind of authentication system in a Multi-Protocol agent? Can 
+ you authenticate with user name and password?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%205">Do 
+ the adaptors handle the whole authentication process, or are some steps 
+ handled by the MBean Server?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%206">Does 
+ WebNMS Multi-Protocol agent deal with restricting/limiting access to MBeans 
+ based on an authentication/authorization?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%207">Does 
+ WebNMS have a master subagent architecture ? If so, can a subagent be 
+ a normal SNMP agent from any company ? Can a subagent be an MBean ?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%208">Is 
+ it possible to register an MBean from a remote URL? Is it possible to 
+ monitor its attributes and perform GET and SET operations on this Mbean? 
+ </a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%209">How 
+ can I configure Monitor service using JMX Compiler ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2010">Can 
+ I define one MIB file, but implement the MIB variables in different MBeans 
+ ? How do I do that ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2011">Can 
+ an MBean handle both SNMP and non-SNMP attributes? For example, I have 
+ an MBean with 10 attributes. I want to expose 3 of them to SNMP, at the 
+ same time expose all 10 of them to other protocol.</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2012">Does 
+ WebNMS have a discussion forum for this product ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2013">Currently, 
+ I'm implementing the User Storage Model as provided by the JmxTableModelListener 
+ interface. I noticed that this interface is meant for representing MIB 
+ tables. Is there also a way (another interface for example) to represent 
+ simple scalar fields in the MIB? How can I do that?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2014">I'm 
+ using only the implementation of the RMI from SUN, and not the JMX. So, 
+ I would like to make a client (on the agent side) based on MBeans connect 
+ to a Sun RMI server (at the managed application side). And also the opposite, 
+ make a Sun RMI client connect to an MBean Server. Is it possible, or do 
+ I have any restrictions on it ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2015">I've 
+ a question about the DiscoveryService.&nbsp; It is not clear to me to 
+ what value can I set the multicast group.&nbsp; Default is 225.225.225.225, 
+ I suppose this is to all hosts on the network . To what value should I 
+ change this if I want to discover agents only on the&nbsp; localhost ?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2016">How 
+ do I link two Mbeans in two different machines? Do I need an Mbean Server 
+ for each machine?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2017">Could 
+ you please clarify the implementation of Monitor and Timer in JMX ?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2018">What 
+ is SSL and can it be configured in JMX Compiler ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2019">Can 
+ I write my own Protocol Adaptor and add it to the MBean Server ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2020">Why 
+ is it that the SNMP Data types are mapped to Java data types in&nbsp; 
+ the generated XML files ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2021">Are 
+ adaptors and connectors refer to the same or stand for their own meanings 
+ ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2022">Can 
+ multi-protocol agent server instrument an application on a different JVM 
+ or machine, including registering/deregistering and starting/stopping 
+ that remote application ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2023">When 
+ multi-protocol agent server crashes, does the restart of the server require 
+ to restart all the other applications that were being managed earlier 
+ ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent%2025">Does 
+ WebNMS support a true SNMP adaptor that allows the monitoring of existing 
+ MBeans via SNMP ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#agent26">We 
+ have a distributed system with one master agent and several subagents 
+ located at different CPUs. This system isto handle many resources and 
+ listeners to these resources, and it is important that the notifications 
+ (which will be many every second) are filtered out at the subagents.&nbsp; 
+ Please let me know&nbsp; what WebNMS can do for me ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#stop/start%20subagent">If 
+ I stop and start the subAgent should I need to restart the Cascading Service 
+ ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#faq-comparision">The 
+ WebNMS Multi-Protocol agent supports Cascader, JMX-SNMP Proxy and SNMP 
+ Proxy. Can you provide comparison between these?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#user%20storage%20model">I 
+ would like to implement an agent that does not keep the data to monitor 
+ in memory, but gets it from different locations whenever it receives an 
+ SNMP Get request .&nbsp; Is there a way to support tables without having 
+ them created in the agent's memory ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="http://agent/javaagent/AdventNet/JavaAgent/help/mp_agent/jmx/j_jmx_jmxagent.html#agent29">Which 
+ version of JMX specification does XMOJO support?</a></p></li>
+	
+	<li style="/*begin!kadov{{*/ font-weight: normal; /*}}end!kadov*/ "
+		class=kadov-p-CNumbered><p class=Numbered
+									style="font-weight: normal;"><a href="http://agent/javaagent/AdventNet/JavaAgent/help/mp_agent/jmx/j_jmx_jmxagent.html#agent30"
+	style="font-weight: normal;">What are the services that are provided 
+ by WebNMS using XMOJO JMX implementation?</a></p></li>
+</ol>
+
+<p class="whs1"><a name="agent 1"></a>1. What are the development 
+ and test tools used in the development and testing of the Multi-protocol 
+ Agent ?</p>
+
+<p>&nbsp;</p>
+
+<p>The <b>JMX Compiler</b> tool provides an integrated environment to generate 
+ java source code for developing a Multi-Protocol agent. It takes the MIB 
+ file as input and based on the MIB, it generates the necessary Java files. 
+ The generated code will be based on the Model MBeans specified by JMX 
+ specification. The generated code can be compiled and tested without any 
+ modifications. The user gets the default values for the parameters of 
+ the Multi-Protocol agent.</p>
+
+<p>&nbsp;</p>
+
+<p>The generated code can be instrumented with the help of built-in editor 
+ of the JMX Compiler and can make the Agent respond as required by the 
+ user.&nbsp; Code generation provides a way to use common instrumentation 
+ on the agent and supports multiple protocols such as SNMP, HTTP, RMI, 
+ CORBA, HTML, and TL1 for management. </p>
+
+<p>&nbsp;</p>
+
+<p>The <b>MBean Browser</b> is a tool provided by the Agent Toolkit in 
+ order to test the Multi-Protocol agent for various RPC&nbsp; protocols. 
+ The user can view and operate on the data&nbsp; about the managed device 
+ available through the Multi-Protocol agent. For&nbsp; accessing the data, 
+ the Multi-Protocol agent has to be queried and this is done with the help 
+ of MBean browser. Currently,&nbsp; the protocols supported by Bean Browser 
+ are &nbsp;RMI, IIOP, and HTTP. </p>
+
+<p>&nbsp;</p>
+
+<p>The mbean browser uses the client-side API provided for accessing the 
+ MBeans through the connectors (RMI, HTTP, or Corba Connectors) at the 
+ server side. </p>
+
+<p>&nbsp;</p>
+
+<p>The<b> MIB Browser </b>can be used to test the Multi-Protocol agent 
+ using SNMP.</p>
+
+<p>&nbsp;</p>
+
+<p>The <b>TL1 Browser</b> can be used to test the TL1 agent using TL1. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 2"></a><b>2. What&nbsp; are MBeans?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>A Managed Bean or MBean in short&nbsp; is a Java object that implements 
+ specific interfaces and conforms to certain design patterns. MBeans encapsulate 
+ manageable objects as attributes and operations through their public methods 
+ and follow the design patterns for exposing them to management applications. 
+ The different types of MBeans supported by the WebNMS Multi-Protocol agent 
+ are, </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Standard MBeans</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Dynamic MBeans</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Model MBeans</p></li>
+</ul>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 3"></a><b>3.&nbsp; What are Attributes and Operations?</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Attributes are fields or properties of the MBean which are in its management 
+ interface. Attributes are always accessed via method calls on the object 
+ that owns them. For readable attributes, there is a getter method to read 
+ the attributes value. For writeable attributes, there is a setter method 
+ to allow the attribute value to be updated. information about the description 
+ and the values of the MBean.&nbsp; An attribute which has a read-write 
+ access can be modified by the user.</p>
+
+<p>Operations are the actions that a JMX manageable resource makes available 
+ to management applications. These actions can be any computation which 
+ the resource wishes to expose, and they can also return a value.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 4"></a><b>4. Is there any kind of authentication system 
+ in a Multi-Protocol agent? Can you authenticate with user name and password?</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Yes, the WebNMS Multi-Protocol agent provides the option to authenticate 
+ the users before allowing them to access the agent information. The authentication 
+ is based on user names and password. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 5"></a><b>5. Do the adaptors handle the whole authentication 
+ process, or are some steps handled by the MBean Server?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The Authentication process is handled by the adaptors themselves.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 6"></a><b>6.&nbsp; Does WebNMS Multi-Protocol agent deal 
+ with restricting/limiting access to MBeans based on an authentication 
+ /authorization ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS Multi-Protocol agent has implemented the View-Based Authorization 
+ Service that will help you&nbsp; restrict /limit access to MBeans based 
+ on user Authentication. </p>
+
+<p>&nbsp;</p>
+
+<p>The implementation of this service is based on a user Authentication.&nbsp; 
+ The user authentication is not common across all the adaptors but depends 
+ on the adaptor implementation. A configuration is made available based 
+ on the user and an associated context is attached with each user. </p>
+
+<p>&nbsp;</p>
+
+<p>Each user is configured for a particular view that is allowed for him 
+ and this view determines the access for that particular User.&nbsp; The 
+ granularity level for this configuration can be extended till the methods 
+ that are accessible by the User on a particular MBean. This configuration 
+ is basically XML based and supports wild card pattern matching. </p>
+
+<p>&nbsp;</p>
+
+<p>Apart from the above, this service in itself is implemented as an MBean, 
+ so that remote management of the configuration can be effected without 
+ restarting the Agent. This gives the flexibility to add , delete, and 
+ modify users and their configuration at run time.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 7"></a><b>7. Does WebNMS have a master subagent architecture 
+ ? If so, can a subagent be a normal SNMP agent from any company ? Can 
+ a subagent be an MBean ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes, WebNMS Supports Master - SubAgent architecture.</p>
+
+<p>&nbsp;</p>
+
+<p>Case I : If you have a pure legacy SNMPAgent , a JMX Proxy agent can 
+ be created to expose this agent&nbsp; through multiple protocols. For 
+ this, you just have to select an option in the Code generation and the 
+ instrumentation will also be generated. The proxying will be done purely 
+ through SNMP.&nbsp;&nbsp; Please refer to the topic &quot;Accessing existing 
+ SNMP Agents through multiple protocols using JMX &quot; for more information.</p>
+
+<p>&nbsp;</p>
+
+<p>Case II :&nbsp; In case if you want to have the SubAgent as an MBean 
+ registered in a different MBeanServer, then&nbsp; you can make use of 
+ the Cascader Service to achieve Master - SubAgent architecture. Using 
+ the Cascader Service, you can avail a SubAgent MBean at the Master Agent. 
+ The cascader service supports three protocols RMI/CORBA/HTTP. Please refer 
+ to the topic &quot;Master Subagent architecture in JMX&quot; , to know 
+ more about adding subagent entries to the Cascader Table. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 8"></a><b>8. Is it possible to register an MBean from 
+ a remote URL? Is it possible to monitor its attributes and perform GET 
+ and SET operations on this Mbean?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes,it is possible to register an MBean from a remote URL. This can 
+ be done using the MLet service. The Management Applet (MLet) service allows 
+ you to instantiate and register an MBean from a remote URL with the MBean 
+ server.&nbsp; Please refer to the topic, &quot;Loading MBeans dynamically 
+ using MLet service&quot; for more information. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 9"></a><b>9.&nbsp; How can I configure Monitor service 
+ using JMX Compiler ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The JMX Compiler provides UI to create Counter Monitor, String Monitor, 
+ and Gauge Monitor. Please refer tothe topic, &quot;Monitoring the MBean 
+ Attributes&quot;&nbsp; to configure the same in JMX Compiler. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 10"></a><b>10.&nbsp; Can I define one MIB file, but implement 
+ the MIB variables in different MBeans ? How do I do that ?</b> </p>
+
+<p>Yes , it is possible. You just have to define a MIB File , give it as 
+ input to the JMX Compiler .&nbsp; It&nbsp; generates MBeans for each group 
+ in the MIB. As an example, you can try generating an agent for a Sample 
+ MIB provided with the toolkit. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 11"></a><b>11. Can an MBean handle both SNMP and non-SNMP 
+ attributes ? For example, I have an MBean with 10 attributes. I want to 
+ expose 3 of them to SNMP, at the same time expose all 10 of them to other 
+ protocol.</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes, it is possible. An MBean can have both SNMP and non-SNMP attributes.&nbsp; 
+ The SNMP details of the attribute are specified in the XML&nbsp; file 
+ for Model MBeans. If the XML does not have SNMP details for a particular 
+ attribute, it will not be exposed via SNMP but will still be available 
+ through other Protocols. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 12"></a><b>12. Does WebNMS have a discussion forum for 
+ this product ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>You can contact agent-support@webnms.com. Our developers will be eager 
+ to answer all your questions.&nbsp;&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 13"></a><b>13.&nbsp; Currently, I'm implementing the 
+ User Storage Model as provided by the JmxTableModelListener interface. 
+ I noticed that this interface is meant for representing MIB tables. Is 
+ there also a way (another interface for example) to represent simple scalar 
+ fields in the MIB? How can I do that?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The JmxTableModelListener interface is given to overcome a shortcoming 
+ in JMX Model.&nbsp; The JMX model captures the entire rows of a table 
+ inside a Tabular Data, which is a potential memory issue with tables having 
+ a huge number of rows. Also, the data would be redundant in the memory 
+ as well as the persistent storage( for example, database).</p>
+
+<p>&nbsp;</p>
+
+<p>By using this interface, the GET on the server will actually be transferred 
+ to the interface methods on the underlying Java object implementing this 
+ interface through Reflection, thereby not bringing up the data to memory. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>But for Scalars,&nbsp; which is going to have a single state value at 
+ any point of time, this might not be needed as there will not be huge 
+ chunks of data causing memory problems.&nbsp; Even if we provide an interface, 
+ additional reflection method calls will be done than those done by the 
+ server directly.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 14"></a><b>14. I'm using only the implementation of the 
+ RMI from SUN, and not the JMX. So, I would like to make a client (on the 
+ agent side) based on MBeans connect to a Sun RMI server (at the managed 
+ application side). And also the opposite, make a Sun RMI client connect 
+ to an MBean Server. Is it possible, or do I have any restrictions on it?</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>If you use Sun RMI instead of JMX RMI, you will not have any issues 
+ using a Sun RMI client. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 15"></a><b>15.&nbsp; I've a question about the Discovery 
+ Service.&nbsp; It is not clear to me to what value can&nbsp; I set the 
+ multicast group.&nbsp; Default is 225.225.225.0, I suppose this is to 
+ all hosts on the network.&nbsp; To what value should I change this if 
+ I want to discover agents only on the&nbsp; localhost?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>You need not have to modify the multicast Group value at all. If you 
+ want to discover agent only on localhost, then you have to do a slight 
+ change in your code of the discovery client.</p>
+
+<p>&nbsp;</p>
+
+<p>Modify the below line</p>
+
+<p><i style="font-style: italic;">DiscoveryEvent event = client.discoverJMXAgents(); 
+ </i>to<i><br>
+DiscoveryEvent event = client.discoverJMXAgents(&quot;localhost&quot;);</i> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>You can use the machine name also,&nbsp; if you want to discover the 
+ Multi-Protocol agents running on any particular machine. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 16"></a><b>16.&nbsp; How do I link two MBeans in two 
+ different machines? Do I need an MBean Server for each machine ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>MBeanServer needs to be deployed on both the machines and the MBeans 
+ registered respectively. But in this case, Cascader service helps you 
+ to attain the Master - Sub Agent architecture&nbsp; in the Multi-Protocol 
+ agent. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 17"></a><b>17.&nbsp; Could you please clarify the implementation 
+ of Monitor and Timer in JMX ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Monitors are service MBeans specified by the JMX specification to monitor 
+ attribute values of&nbsp; MBeans over a period of time. JMX spec specifies 
+ different monitors based on the data type of the attribute of MBean that 
+ is being monitored. Monitors work based on Threshold comparison and sends 
+ out Notifications to the interested Managers about the crossing of Thresholds. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Timers are service MBeans that allow the Multi-Protocol agent to send 
+ Notifications at specified interval. Timer can be configured with a list 
+ of notifications with the time of emission of these notifications. At 
+ the specified time, these notifications are emitted. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 18"></a><b>18. What is SSL and can it be configured in 
+ JMX Compiler ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>SSL refers to the Secured Socket Layer protocol,&nbsp; which provides 
+ authenticated and encrypted communication between clients and servers.&nbsp; 
+ To configure SSL support for the HTTP Agent, please refer to SSL Parameters. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 19"></a><b>19.&nbsp; Can I write my own Protocol Adaptor 
+ and add it to the MBean Server ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Following the WebNMS framework for adaptors, you can write your own 
+ Adaptor MBean, which can be registered with the MBeanServer like all the 
+ other Adaptors<b>.&nbsp; </b>Please refer to the topic &quot;Writing custom 
+ protocol Adaptors for the Multi-Protocol agent&quot; for more information. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 20"></a><b>20. Why is it that the SNMP Data types are 
+ mapped to Java data types in&nbsp; the generated XML files ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The wrapper classes SnmpString, SnmpInt, and SnmpCounter64 are specific 
+ to SNMP.&nbsp; The generated XML file is common to all the adaptors.&nbsp; 
+ Only if the data types are of Java types, there not be any problem while 
+ exposing through other adaptor.</p>
+
+<p>That is why Data types are mapped to Java data types in the generated 
+ XML files.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 21"></a><b>21. Do adaptors and connectors refer to the 
+ same or do they stand for their own meanings ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>There is a difference between adaptors and connectors. </p>
+
+<p>&nbsp;</p>
+
+<p>A connector consists of two parts , one part on the server side and 
+ one on the client side.&nbsp; The transport of data occurs through a given 
+ protocol between the two sides . WebNMS provides connectors for RMI , 
+ CORBA, and the HTTP. It provides client-side APIs for the above connectors. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>An Adaptor exists only on the server side . It acts as&nbsp; the interface 
+ for the MBeanServer to receive the messages from any client in any protocol 
+ that can be understood by the respective adaptor. For example, SNMP adaptor 
+ is&nbsp; one such adaptor provided by WebNMS. It can be accessed through 
+ any of the SNMP Managers and does not require any specific client-side 
+ implementations. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 22"></a><b>22. Can multi-protocol agent server instrument&nbsp; 
+ an application on a different JVM or machine, including registering/deregistering 
+ and starting /stopping that remote application ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>This is absolutely possible in JMX.&nbsp; RMI will be used in passing 
+ down the MBeans of the&nbsp; remote application in&nbsp; a different JVM 
+ to the MBean Server of the Multi-Protocol agent. The management interface 
+ of the remote application should be exposed through RMI.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 23"></a><b>23. When multi-protocol agent server crashes, 
+ does the restart of the server require to restart all the other applications 
+ that were being managed earlier ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>This is not mandatory . Once the JMX server restarts , it has to connect 
+ to the applications managed and get the management interface ( MBeans) 
+ for the applications.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a name="agent 25"></a><b>24. Does WebNMS support a true SNMP adaptor 
+ that allows the monitoring of existing MBeans via SNMP?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Agent Toolkit supports SNMP Adaptor&nbsp; for the management of existing 
+ MBeans via SNMP. The&nbsp; generated model MBeans are only to facilitate 
+ the user who develops MBeans from scratch and needs SNMP support. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><a name=agent26></a>25.&nbsp; We have a distributed 
+ system with one master agent and several subagents located at different 
+ CPUs. This system is to handle many resources and listeners to these resources, 
+ and it is important that the notifications (which will be many every second) 
+ are filtered out at the subagents.&nbsp; Please let me know what WebNMS 
+ can do for me ?</p>
+
+<p>&nbsp;</p>
+
+<p>The Cascading Service acts as a listener for Notifications from the 
+ SubAgent server with the help of the Connector clients . When an MBean 
+ registers, the Cascader receives this notification and registers the mirror 
+ with the Cascading agent's MBeanServer. WebNMS&nbsp; Agent Toolkit provides 
+ you with a reliable Cascading Service . Notifications can be filtered 
+ by specifying the Notification Filter to the Cascading service.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><a name="stop/start subagent"></a>26. 
+ If I stop and start the subAgent should I need to restart the Cascading 
+ Service ?&nbsp;</b></p>
+
+<p>&nbsp;</p>
+
+<p class="whs3"><b><span style="font-weight: normal;">Yes, 
+ the cascading service should be restarted. </span></b></p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><a name=faq-comparision></a>27. The WebNMS 
+ Multi-Protocol agent supports Cascader, JMX-SNMP Proxy and SNMP Proxy. 
+ Can you provide comparison between these?</b></p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs4">
+<col class="whs5">
+<col class="whs6">
+<col class="whs7">
+<col class="whs8">
+
+<tr>
+<th colspan="1" rowspan="1" width="51px" class="whs9">S.No.</th>
+<th colspan="1" rowspan="1" width="166px" class="whs10">Type</th>
+<th width="146px" class="whs11">Communication protocol between Master Agent &amp; Subagent</th>
+<th width="142px" class="whs12">Communication protocol between Manager&amp; Master Agent</th>
+<th width="222px" class="whs13">Protocol supported in Subagent</th></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="51px" class="whs14">
+<p align="center" class="whs15">1</td>
+<td colspan="1" rowspan="1" width="166px" class="whs16">Cascader Service</td>
+<td colspan="1" rowspan="1" width="146px" class="whs17">RMI , CORBA or HTTP</td>
+<td colspan="1" rowspan="1" width="142px" class="whs18">All protocols (SNMP, RMI, CORBA, HTTP, HTML, TL1)</td>
+<td colspan="1" rowspan="1" width="222px" class="whs19">The subagent must be a Multi-Protocol agent and must have 
+ the protocol which is specified in Cascader service.&nbsp;Other protocols 
+ are optional.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="51px" class="whs14">
+<p align="center" class="whs15">2</td>
+<td colspan="1" rowspan="1" width="166px" class="whs16">JMX-SNMP Proxy</td>
+<td colspan="1" rowspan="1" width="146px" class="whs17">SNMP</td>
+<td colspan="1" rowspan="1" width="142px" class="whs18">All protocols (SNMP, RMI, CORBA, HTTP, HTML, TL1)</td>
+<td colspan="1" rowspan="1" width="222px" class="whs19">The subagent must be a SNMP standalone agent or Multi-Protocol 
+ agent with SNMP support.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="51px" class="whs14">
+<p align="center" class="whs15">3</td>
+<td colspan="1" rowspan="1" width="166px" class="whs16">SNMP Proxy</td>
+<td colspan="1" rowspan="1" width="146px" class="whs17">SNMP</td>
+<td colspan="1" rowspan="1" width="142px" class="whs18">Only SNMP</td>
+<td colspan="1" rowspan="1" width="222px" class="whs19">The subagent must be a SNMP standalone agent or Multi-Protocol 
+ agent with SNMP support.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a name="user storage model"></a><b>28.&nbsp; I would like to implement 
+ an agent that does not keep the data to monitor in memory, but gets it 
+ from different locations whenever it receives an SNMP Get request .&nbsp; 
+ Is there a way to support tables without having them created in the agent's 
+ memory ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The JmxTableModelListener Interface is implemented to handle this type 
+ of&nbsp; user storage models . This interface is used for handling tables 
+ in JMX when you need the choice of handling the table entries rather than 
+ the Multi-Protocol agent holding them in memory. Please refer to the topic 
+ &quot; <i>5.10</i>&nbsp; <i>External storage of data for Tables&quot;</i>&nbsp; 
+ to know more about the implementation. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p align="right" class="whs2">&nbsp;</p>
+
+<p class="whs1">&nbsp;</p>
+
+<p class=whs1><a name=agent29></a>29. Which version of JMX specification 
+ does XMOJO support?</p>
+
+<p>&nbsp;</p>
+
+<p>XMOJO supports 1.0 version of JMX specification.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p align="right" class="whs2">&nbsp;</p>
+
+<p align="right" class="whs2">&nbsp;</p>
+
+<p class=whs1>30. What are the services that are provided by WebNMS using 
+ XMOJO JMX implementation?</p>
+
+<p class=whs1>&nbsp;</p>
+
+<p class=whs3>WebNMS provides the following services:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Discovery Service</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Cascader Service</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Table Monitor Service</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Authentication Service</p></li>
+</ul>
+
+&nbsp; 
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#agent%20questions">Questions</a></p>
+
+<p align="right" class="whs2">&nbsp;</p>
+
+<p align="right" class="whs2">&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

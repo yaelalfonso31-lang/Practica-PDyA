@@ -1,0 +1,434 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_atk_experience</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="05 24, 2004 6:54:20 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2646>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+h1.whs1 {margin-left: 40px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/agent_features.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/j_atk_workwith_editor.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Quick Tour\nAgent Toolkit Java Edition Overview");
+addAvenueInfo("Untitled","quick_tour/agent_features.html","quick_tour/j_atk_workwith_editor.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1 class="whs1">Agent Toolkit Java &nbsp;Edition 
+ - Overview </h1>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS Agent Toolkit offers a comprehensive set of development and 
+ testing tools to cater the needs of Agent developers. The tools packaged 
+ with the product serves the agent developers right from defining the input 
+ (or) management information&nbsp; for the agent (a MIB or TL1 command 
+ set file) till the packaging and testing of the developed Agent . The 
+ Agents that can be developed using&nbsp; the tools provided in Agent Toolkit 
+ are the Multi-Protocol Agents, Standalone SNMP Agents and Standalone TL1 
+ Agents.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=JMX></a>Multi-Protocol Agents</p>
+
+<p>&nbsp;</p>
+
+<p>Using Agent Toolkit the developers can enjoy a cradle to grave support&nbsp; 
+ in developing Multi-Protocol Agents for their applications.&nbsp; The 
+ steps performed in the development process of a Multi-Protocol Agent are 
+ :</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Defining the Input 
+ (management information) for an Agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generating code for 
+ the input.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrumenting the code 
+ for a desired function.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Compiling the generated 
+ Java files.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Incremental code generation</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Packaging and Deploying 
+ the Agent and</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Testing the Agent developed.</p></li>
+</ul>
+
+<p class=Sub-topic-2>Defining the Input </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The first step towards agent development is 
+ the definition of the input. This input is framed based on the variables 
+ present in the application. Hence for defining the input, it is required 
+ to identify the variables that need to be managed. The input can be in 
+ the form of MBean interface definition, or could be a MIB definition. 
+ The MIB or Management Information Base, has a lot of syntaxes and for 
+ defining a MIB, prior knowledge about the syntaxes and ASN.1 notations 
+ is required. To learn in and out of the syntaxes in MIBs, is a tedious 
+ journey towards Agent development. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To achieve this, the WebNMS Toolkit provides 
+ an intuitive tool namely, the MIB Editor. Advanced knowledge on MIB is 
+ not required to run the tool. With some basic knowledge on the concepts 
+ used, it would be easy to get on with the MIB development.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please go through the topic &quot;<a href="../../snmp_agent/snmp/j_snmp_definemib.html">Defining 
+ a MIB</a>&quot;&nbsp; available in Building SNMP agents section to know 
+ how to utilize MIB Editor for MIB creation. Note that MIB is one of the 
+ input or meta-data used for developing Multi-Protocol Agents. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Generating Code for the Input</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>JMX Compiler is a tool which converts MIB to 
+ a Java code (Model MBeans).&nbsp; In the generated code you can see getter 
+ and setter methods generated. For each ModelMBean, an XML file will be 
+ generated. This XML file has the descriptor for each Model MBeans (used 
+ to create ModelMBeanInfo objects) when any GET/SET requests comes from 
+ adaptor/connector client (for e.g. SNMP manager, HTML Browser,etc.,), 
+ it reaches the respective adaptor/connector which in turn will call the 
+ relevant MBean's getter/setter methods. Similarly when any notification 
+ is emitted by the MBean, it will be propagated to all the adaptors/connectors 
+ and they will convert them to their protocol specific (for examples, SNMPAdaptor 
+ converts notifications from MBeans to SNMP traps and sends to all the 
+ SNMP managers).</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Instrumenting Code for a desired function </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Instrumentation or editing of the generated 
+ code for a desired result is the major step that should be done in the 
+ agent developed. To explain the concept of instrumentation, let us consider 
+ that a System Administrator is remotely managing a mail-server. For this 
+ requirement (keeping track of the mails), if he had defined a MIB variable 
+ as &quot;noOfMailsInQ&quot;, then the getNoOfMailsInQ() and setNoOfMailsInQ() 
+ methods get generated for that MIB. He just have to fill in the code for 
+ getting the number of mails in the queue, so that whenever a request is 
+ made from the manager to the agent, the agent will execute this method 
+ to return the value. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Compiling the source code </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The code generated using the JMX Compiler should 
+ be compiled with the classes used by instrumentation&nbsp;in the classpath 
+ environment. The JMX Compiler allows to compile the generated agent by 
+ providing extensive environment/compiler options. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Incremental code generation</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>User may not wish to develop the complete agent 
+ at a single stretch and may go in for a&nbsp; phase by phase approach. 
+ In each phase they may wish to instrument/develop agent for portion of 
+ their MIB. This is supported in the JMX Compiler, where the user can generate 
+ agent and later regenerate for extra variables, in which case the newly 
+ generated code gets automatically merged with the already generated code, 
+ providing comprehensive code merging support. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Packaging and Deploying the Agent </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The final step would be packaging and deploying 
+ the agent. The JMX Compiler provides option for deployment purpose (&quot;Package 
+ Agent&quot; option). </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic &quot;<a href="../../mp_agent/jmx/j_jmx_agent_configure.html">5.0 
+ Configuring the Multi-Protocol Agent</a>&quot; available in Building Multi-Protocol 
+ Agents section, to know more about the options available in the JMX Compiler. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Testing the Agent </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The generated Agent can be started in the JMX 
+ Compiler tool itself.&nbsp; The tool provides start/stop Agent options, 
+ thus providing the testing environment in the same tool. From the JMX 
+ Compiler tool, you can launch the manager/client applications (from right 
+ side bottom of the tool). These manager applications (browsers) namely: 
+ MBean Browser (RMI, CORBA, and HTTP client), MIB Browser (SNMP manager), 
+ TL1 Browser (TL1 manager) and HTML Browser (HTML client) can be used to 
+ test the various protocol adaptors/connectors of the Multi-Protocol Agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer the topic,&nbsp; &quot;<a href="../../mp_agent/jmx/j_jmx_test_agent.html">6.0 
+ Testing the Multi-Protocol Agent</a>&quot; available in Building Multi-Protocol 
+ Agents section, to learn more about the test tools.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=Standalone></a>Standalone SNMP Agents</p>
+
+<p>&nbsp;</p>
+
+<p>Using Agent Toolkit, a developer can develop standalone SNMP Agent very 
+ easily. The standalone SNMP Agent supports SNMPv1/ SNMPv2c/ SNMPv3 versions 
+ completely along with proxy feature.&nbsp; </p>
+
+<p>&nbsp;</p>
+
+<p>Now, let us walk through the steps involved in the development of the 
+ Standalone SNMP Agent: </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Define a MIB using MIB Editor </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The development of the SNMP Agent starts with 
+ defining a MIB.&nbsp; Before defining a MIB it is necessary to identify 
+ the objects/variables that has to be managed remotely. After identifying 
+ the objects to be managed, you can define a custom MIB for your application 
+ by using the MIB Editor tool which is used to create and modify SNMP MIB 
+ definitions.&nbsp; The output from the MIB Editor will be your MIB File. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Generate code for the MIB using MIB Compiler </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Once you have the MIB file ready or if you 
+ already have a predefined MIB, the MIB Compiler will be the next tool 
+ to start with. The MIB Compiler takes your MIB as input and generates 
+ the necessary Java stub files based on the options you have provided. 
+ You can add your own code to the generated Java files to get the desired 
+ output from your application/device. This process is called instrumentation 
+ of the Agent. The generated and instrumented&nbsp;Java files are then 
+ compiled from the MIB Compiler to create the runtime Java SNMP Agent. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Test the Agent using MIB Browser </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Standalone SNMP Agent can be tested using 
+ the MIB Browser tool. This tool is used as the SNMP Manager to test the 
+ SNMP Agent. It takes the MIB as input, based on which a request is sent 
+ to the Standalone SNMP Agent running on a specified port.&nbsp; The Agent 
+ sends a response message to the manager based on the request received.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=StandaloneTL1></a>Standalone TL1 Agents</p>
+
+<p>&nbsp;</p>
+
+<p>Using Agent Toolkit, a developer can develop standalone TL1 Agent conforming 
+ to Bellcore standards.&nbsp;Please refer to the topic <a href="../../tl1_agent/index.html"
+															target=_blank>Building 
+ TL1 agents</a> to know more about Standalone TL1 Agents. </p>
+
+<p>&nbsp;</p>
+
+<p>Now, let us walk through the steps involved in the development of&nbsp; 
+ the TL1 Agent:. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Define the TCS (TL1 Command Set) file using TL1 Message 
+ Builder</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The development of the STA starts with defining 
+ the TL1 Commands&nbsp; for your application. Before defining the TL1 commands,&nbsp; 
+ it is necessary to identify the objects/variables that have to be managed 
+ remotely. On identifying the objects, use the TL1MessageBuilder to create&nbsp;TL1 
+ commands for each of the objects to be managed. These commands are&nbsp; 
+ stored in TL1 Message Syntax (TCS) file in the XML format. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Generate code for the TCS file using TL1 Compiler 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The TL1 Compiler takes the TCS file as input 
+ and generates the necessary Java files,&nbsp;based on the options you 
+ have provided.&nbsp;You can add your own code to the generated Java files 
+ to get the desired output from your device/application. This process is 
+ called instrumentation of the Agent. The generated Java files are then 
+ compiled in the TL1 Compiler&nbsp; to create the runtime Java TL1 Agent. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Testing&nbsp;the Agent using TL1 Browser</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The TL1 Browser, bundled with the Toolkit is 
+ used as the TL1 Manager to test the TL1 Agent.&nbsp;It takes the TCS file 
+ as input based on which a request is sent to the TL1 Agent. The TL1 Agent 
+ sends a response to the manager based on the request received. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/agent_features.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/j_atk_workwith_editor.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

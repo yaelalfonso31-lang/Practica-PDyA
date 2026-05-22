@@ -1,0 +1,180 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=514>
+<meta name=layout-width content=737>
+<meta name=date content="05 10, 2003 1:35:18 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_craft.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_transport.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Security in TL1 Agent");
+addTocInfo("Security in TL1 Agent\nOverview of Security in TL1 Agent");
+addAvenueInfo("Untitled","tl1/j_tl1_craft.html","tl1/j_tl1_transport.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>17.0 Security in TL1 Agent</h1>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>17.1 Overview of Security in 
+ TL1 Agent</p>
+
+<p>&nbsp;</p>
+
+<p>To prevent the possibility of&nbsp; deliberate or accidental attack 
+ (intrusion) on a TL1 NE, Security is provided in the TL1 Agent. Security 
+ in the TL1 Agent has been implemented as per the specifications in GR 
+ 815 &amp; TR 835. </p>
+
+<p>&nbsp;</p>
+
+<p>Security enables authentication, that helps an administrator to prevent 
+ unauthorized access to a particular resource. Without authentication on 
+ the users accessing a particular resource or using any particular command 
+ etc., the NE/NS is at risk of intrusion. Any manager application can access 
+ the TL1 NE/NS and perform any operation on any resource which is not desirable. 
+ Confidential data may be accessed by anyone and the NE/NS can be easily 
+ misused.</p>
+
+<p>&nbsp;</p>
+
+<p>The following sections explains in depth about all the Security features 
+ in TL1 Agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="feature overview"></a>17.2 TL1 Security Features 
+ Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Following are the Security related features available in the TL1 Agent. 
+ </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">System 
+ access control</b>: It<b> </b>authorizes the establishment of a session 
+ (i.e., login) and its continuation until logoff. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Resource 
+ access control</b>: This feature provides the capability of denying access 
+ to the NE/NS resources in the absence of proper authorization (e.g., user 
+ privilege, channel privilege, etc.) </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Security 
+ log</b>:<b> </b>It provides tools to establish an audit trail.&nbsp; If 
+ a security breach is suspected, an audit trail may be used to investigate 
+ whether/how the breach has occurred. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Autonomous 
+ Message</b>:<b> </b>The&nbsp; TL1 Agent supports to generate Autonomous 
+ messages when some Security related Events takes place in the TL1 Agent. 
+ </p></li>
+</ol>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_craft.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_transport.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body></html>

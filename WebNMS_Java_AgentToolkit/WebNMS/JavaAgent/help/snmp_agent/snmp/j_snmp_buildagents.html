@@ -1,0 +1,186 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_buildagents</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=776>
+<meta name=layout-width content=786>
+<meta name=date content="05 6, 2003 2:52:04 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script><!--(Body)==========================================================-->
+
+
+<h1>1.0 Overview </h1>
+
+<p>&nbsp;</p>
+
+<p>The Simple Network Management Protocol (SNMP) is by 
+ far, the dominant protocol in Network Management. This Protocol (SNMP) 
+ was designed to be an easily implemented tool that could be used to meet 
+ network management needs. </p>
+
+<p>&nbsp;</p>
+
+<p>Basic knowledge on MIBs, SNMP, Agent, Manager etc., can be acquired from the explanation given in &quot;SNMP Protocol Overview&quot; topic in the Technologies Used section. Please traverse through the sections listed below for more knowledge on Building SNMP Agents using AdventNet Agent Toolkit. </p>
+
+<p>&nbsp;</p>
+
+<p>This section of <b>Building SNMP Agents</b> covers the following topics : -.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>SNMP Agent Architecture</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Standards Supported</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Defining a MIB</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Creating a Simple Agent using MIB Compiler</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Configuring Agent Settings</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Testing the Agent</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrumenting the Generated Code</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>SNMP Table Handling in Generated Code</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Authenticating SNMPv1/v2c Requests</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Enabling Authorization in v1/v2c using VACM</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Sending Traps &amp; Informs</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Implementing SNMP Proxy</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Configuring SNMPv3 Agents</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Making the SNMP Agent SNMP v2c/ SNMP V3 Standard Compliant</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Supported Storage Types for Scalars and Tables</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Provision for getting the API Table Info</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Adding Logging for SNMP Agent</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Running Multiple Agents in a Single JVM</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Plugging in other Transport Protocol</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Working with JBuilder</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Embedded JVM Support</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Packaging an Agent</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Building Multi-Protocol SNMP Agents</p></li>
+</ul>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body></html>

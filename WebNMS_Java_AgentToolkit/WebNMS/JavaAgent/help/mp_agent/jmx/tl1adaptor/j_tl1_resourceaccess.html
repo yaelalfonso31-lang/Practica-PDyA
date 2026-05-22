@@ -1,0 +1,909 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Building TL1 Agent</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="7671">
+  <meta name="layout-width" content="684">
+  <meta name="date" content="07 10, 2003 12:10:40 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><b style="font-weight: bold;"><font style="color: rgb(0,0,0);"
+ color="#000000"><font style="font-family: Arial,Helvetica;"
+ face="arial">9.3.3.4.4&nbsp;   Resource Access Control </font></font></b></h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+<p>9.3.3.4.4.1 <a href="#rac">What is Resource Access Control</a> </p>
+<p>9.3.3.4.4.2 <a href="#crsv">Command-Related Security View</a> </p>
+<p>9.3.3.4.4.3 <a href="#osv">Operation-Related Security View</a> </p>
+<p>9.3.3.4.4.4 <a href="#rsv">Resource-Related Security View</a> </p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+<p>&nbsp;</p>
+<p class="Sub-topic-1">&nbsp;<a
+ name="rac"></a>9.3.3.4.4.1 What&nbsp; Resource Access Control </p>
+<p>&nbsp;</p>
+<p>Resource Access Control provides the capability of denying access to  
+the NE/NS resources</p>
+<p>in the absence of proper authorization (e.g., user privilege, channel
+ privilege,</p>
+<p>etc.) </p>
+<p>The resource access control feature deals with restricting the usage  
+of the NE/NS</p>
+<p>resources such as processes, commands, database, etc. on a "minimum  
+privilege principle."</p>
+<p>Various levels of privileges (i.e., levels of access permissions) may
+ be assigned</p>
+<p>to users, data entry devices, and NE/NS ports for restricting the usage
+ of NE/NS</p>
+<p>resources. These levels may have to be determined on the basis of the
+ type of process</p>
+<p>to be executed, the type of resource to be accessed, and the type of  
+function such</p>
+<p>as Create, Retrieve, Update, or Delete&nbsp; to be performed. The NE/NS&nbsp;&nbsp;
+ provides features</p>
+<p>such that these privileges can be assigned in a way that limits access
+ to only those</p>
+<p>levels that are needed to perform the job function. Following are such
+ features.</p>
+<p>1. Command Control: This is accomplished by assigning command execution
+ privileges</p>
+<p>to user-IDs, data entry devices, input ports, etc.(Command Related Security
+ View)</p>
+<p>These privileges determine the respective command sets that are authorized
+ for them.</p>
+<p>For a given session, the NE/NS determines&nbsp; the intersection of  
+the authorized commands</p>
+<p>and allows execution of only those commands for the respective users  
+during that</p>
+<p>session. </p>
+<p>2. Object Control: This deals with privileges which, for an object (e.g.,
+ a data</p>
+<p>file/table), specify the user-IDs, data entry devices, input ports,etc.
+ that are</p>
+<p>authorized to access the said object. Object Control is achieved by  
+using the Resource</p>
+<p>related Security View. </p>
+<p>3. Record Control: Record in a data table can be conceived of as a row
+ in that table.</p>
+<p>Hence record control has a finer granularity than object control. Record
+ control</p>
+<p>is especially relevant when there is control in services and networks.
+ e.g.&nbsp; accessing</p>
+<p>the same data tables (but different records) in the NE/NS. Record Control
+ is achieved</p>
+<p>by using Operation Related security View </p>
+<p>4. Field Control: Since a field within a certain record is an attribute
+ of that record,</p>
+<p>a field can be conceived of as a column of a data table (i.e.,part of
+ an object)</p>
+<p>that the said record belongs to. As such, field control requires a finer
+ granularity</p>
+<p>than object control. Field control is achieved by using Operation Related
+ security</p>
+<p>View </p>
+<p>Commands that are available for Resource Access Control are explained
+ in the following</p>
+<p>Security Views.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="crsv"></a>9.3.3.4.4.2 Command Related Security
+ View </p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">The command-related security view contains
+ the security-related parameters associated</p>
+<p class="Sub-topic2-Content">with all operations-related commands. </p>
+<p class="Sub-topic2-Content">Using the Command related Security View Resource
+ Access control is possible. Using</p>
+<p class="Sub-topic2-Content">this view the administrator can restrict certain
+ commands to be available only to</p>
+<p class="Sub-topic2-Content">certain specific resource. </p>
+<p class="Sub-topic2-Content">When the Command Security view is selected,
+ JMX Compiler will create command view</p>
+<p class="Sub-topic2-Content">entries for all the commands in the loaded
+ TCS file and also for all the built-in</p>
+<p class="Sub-topic2-Content">commands.</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content"><span style="font-weight: bold;"><B>9.3.3.4.4.2.1
+ Enabling Command Security View</B></span> </p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">Follow the steps given below to enable Command
+ Security View in JMX-TL1 Agent &nbsp; </p>
+<p class="Sub-topic2-Content">&nbsp; </p>
+<p class="Sub-topic2-Content">1. In the JMX Compiler, choose Project&gt;&gt;Settings
+ from the MenuBar or using the shortcut</p>
+<p class="Sub-topic2-Content">key CNTRL+SHIFT+S.&nbsp; A Dialog Box will
+ appear with Settings tree on the left frame</p>
+<p class="Sub-topic2-Content">of the box.&nbsp; </p>
+<p class="Sub-topic2-Content">2. Choose the node Security under the TL1 Adaptor
+ node from the Settings tree.&nbsp; </p>
+<p class="Sub-topic2-Content">3. Here enable the Security Option. Now you
+ can choose any of the security views</p>
+<p class="Sub-topic2-Content">available. User Security is enabled by default&nbsp;
+ </p>
+<p class="Sub-topic2-Content">4. Enable the Command Security Option </p>
+<p class="Sub-topic2-Content">Now you will find the Command Security listed
+ in the Security View Table. You can</p>
+<p class="Sub-topic2-Content">modify the values of the Command Security View
+ parameters from this table</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">&nbsp;<span
+ style="font-weight: bold;"><B>9.3.3.4.4.2.2  
+Command Security Related Parameters</B></span></p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">1.Command&nbsp; (CMD): This parameter is the
+ 'key' for each record in this view. Command</p>
+<p class="Sub-topic2-Content">Verb together with verb modifiers.&nbsp; </p>
+<p class="Sub-topic2-Content">2.Command Status (STATE): This is the State
+ of the Security Mechanism. The state</p>
+<p class="Sub-topic2-Content">whether the command is functioning/InService
+ (IS) or not functioning/OutOfService</p>
+<p class="Sub-topic2-Content">(OOS). </p>
+<p class="Sub-topic2-Content">3.Command Access Privilege (CAP): This parameter
+ contains the set of privileges that</p>
+<p class="Sub-topic2-Content">the users have for various commands. Before
+ executing a command, the NE/NS checks</p>
+<p class="Sub-topic2-Content">if at least one of these access privileges
+ is contained within the intersection of</p>
+<p class="Sub-topic2-Content">UAP and&nbsp; CHAP. If not, the NE/NS refuses
+ to execute the command. CAP will have be</p>
+<p class="Sub-topic2-Content">specified in levels of 1, 2 etc. Default privilege
+ is priv1. </p>
+<p class="Sub-topic2-Content">If only User security and Command security
+ are enabled then the access of the command</p>
+<p class="Sub-topic2-Content">is possible with the matching of UAP and CAP.
+ If User, Channel and Command securities</p>
+<p class="Sub-topic2-Content">are enabled then&nbsp; privileges of&nbsp;
+ UAP,CHAP and CAP should match for&nbsp; the user to access</p>
+<p class="Sub-topic2-Content">a command.</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">&nbsp;<span
+ style="font-weight: bold;"><B>9.3.3.4.4.2.3  
+Command Related Security View Commands</B></span> </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">Following are the Command related Security
+ view&nbsp; commands that have been implemented</p>
+<p class="Sub-topic2-Content">in the JMX-TL1 Agent. These commands facilitate
+ in Resource Access Control.</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">1.Command for Entering Command Security Details
+ </p>
+<p class="Sub-topic2-Content">This command is used by the Administrator to
+ enter the Security Parameters associated</p>
+<p class="Sub-topic2-Content">with commands that are available in the TL1
+ Agent. Following is the Input format</p>
+<p class="Sub-topic2-Content">for the Command. </p>
+<p class="Sub-topic2-Content">ENT-CMD-SECU:&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:
+ &lt;GB&gt; :CAP; </p>
+<p class="Sub-topic2-Content">The command verb along with verb modifier(s)
+ are entered in the AID block. It may</p>
+<p class="Sub-topic2-Content">be a single command or a block of commands,
+ where the block may include all commands.</p>
+<p class="Sub-topic2-Content">e.g.:-ENT-CMD-SECU::get-sm-msgda:11::1&amp;2;
+ </p>
+<p class="Sub-topic2-Content">The above input command example is used to
+ enter the Security parameters&nbsp; for the</p>
+<p class="Sub-topic2-Content">command get-sm-msgda </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">2. Command for Editing Command Security Details
+ </p>
+<p class="Sub-topic2-Content">This command is used by the administrator to
+ Edit the Security Parameters associated</p>
+<p class="Sub-topic2-Content">with commands that are available in the JMX-TL1
+ Agent. Following is the Input format</p>
+<p class="Sub-topic2-Content">for the Command. </p>
+<p class="Sub-topic2-Content">ED-CMD-SECU:&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:&lt;GB&gt;:CAP;
+ </p>
+<p class="Sub-topic2-Content">The command verb along with verb-modifier(s)
+ whose Security Parameters are to be</p>
+<p class="Sub-topic2-Content">modified are entered in the AID block. It may
+ be a single command or a block of commands,</p>
+<p class="Sub-topic2-Content">where the block may include all commands. </p>
+<p class="Sub-topic2-Content">e.g. ED-CMD-SECU::get-sm-msgda:15::1&amp;2&amp;3;
+ </p>
+<p class="Sub-topic2-Content">The above input command example is used to
+ edit the Security parameters&nbsp; for the</p>
+<p class="Sub-topic2-Content">command get-sm-msgda. </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">3. Command for Retrieving Command Security
+ Details </p>
+<p class="Sub-topic2-Content">This command is used by the administrator to
+ retrieve the Security Parameters associated</p>
+<p class="Sub-topic2-Content">with any command. The Input format of the Command
+ is as follows. </p>
+<p class="Sub-topic2-Content">RTRV-CMD-SECU:&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:
+ &lt;GB&gt; :; </p>
+<p class="Sub-topic2-Content">The command whose Command Security details
+ are required is entered in the AID block.</p>
+<p class="Sub-topic2-Content">It may be a single command or a block of commands,
+ where the block may include all</p>
+<p class="Sub-topic2-Content">commands. </p>
+<p class="Sub-topic2-Content">e.g. RTRV-CMD-SECU::get-sm-msgda:15::; </p>
+<p class="Sub-topic2-Content">The above input command example is used to
+ retrieve the Command Security details</p>
+<p class="Sub-topic2-Content">of the command get-sm-msgda in the Command
+ Security View.</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">4. Command for Deleting Command Security Details
+ </p>
+<p class="Sub-topic2-Content">This command is used by the administrator to
+ delete the Security Parameters associated</p>
+<p class="Sub-topic2-Content">with any command. The Input format of the Command
+ is as follows. </p>
+<p class="Sub-topic2-Content">DLT-CMD-SECU:&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:
+ &lt;GB&gt; :; </p>
+<p class="Sub-topic2-Content">The command verb along with verb modifier(s)
+ which is to be deleted is entered in</p>
+<p class="Sub-topic2-Content">the AID block. It may be a single command or
+ a block of commands, where the block</p>
+<p class="Sub-topic2-Content">may include all commands. </p>
+<p class="Sub-topic2-Content">All the above commands are Administrator commands.
+ Only the root User can use the</p>
+<p class="Sub-topic2-Content">following commands. The default user name and
+ Password for the administrator are</p>
+<p class="Sub-topic2-Content">"root" and "public" respectively.   </p>
+<p class="Sub-topic2-Content">e.g. DLT-CMD-SECU::get-sm-msgda:15::; </p>
+<p class="Sub-topic2-Content">The above input command example is used to
+ delete the command get-sm-msgda the from</p>
+<p class="Sub-topic2-Content">the Command Security View. </p>
+<p class="Sub-topic2-Content">All the above commands are Administrator commands.
+ Only the root User can use the</p>
+<p class="Sub-topic2-Content">following commands. The default user name and
+ Password for the administrator are</p>
+<p class="Sub-topic2-Content">"root" and "public" respectively.   </p>
+<p class="Sub-topic2-Content">Note : After adding, editing or deleting an
+ entry in the security view, the respective</p>
+<p class="Sub-topic2-Content">security entry will be updated in the corresponding
+ text file available under the</p>
+<p class="Sub-topic2-Content">&lt;Your Project&gt;/agent/bin/conf directory.</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">&nbsp;<span
+ style="font-weight: bold;"><B>9.3.3.4.4.2.4  
+Using Command Security View</B></span> </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">Adding Command-Related Security Parameter Values
+ </p>
+<p class="Sub-topic2-Content">New command and the values of its parameters
+ can be added to the Command-Related</p>
+<p class="Sub-topic2-Content">Security View in the following ways. </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">1. From the JMX Compiler Security Settings
+ before code generation </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">2. From the TL1 Browser using the commands
+ related to Command Security View. This</p>
+<p class="Sub-topic2-Content">can be done only during runtime. </p>
+<p class="Sub-topic2-Content">In this chapter we will be taking an example
+ of adding a new command GET-SM-MSG&nbsp;</p>
+<p class="Sub-topic2-Content">to the Command Security View along with the
+ values for the Command Security parameters.</p>
+<p class="Sub-topic2-Content">1. From the JMX Compiler</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">Follow the steps given below to add the values
+ for Command Security View parameters.</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">1. In the JMX Compiler, choose Project&gt;&gt;Settings
+ from the MenuBar or using the shortcut</p>
+<p class="Sub-topic2-Content">key CNTRL+SHIFT+S.&nbsp; </p>
+<p class="Sub-topic2-Content">A Dialog Box will appear with Settings tree
+ on the left frame of the box.&nbsp; </p>
+<p class="Sub-topic2-Content">2. Choose the node Security under the TL1 Adaptor,
+ from the Settings tree.&nbsp; </p>
+<p class="Sub-topic2-Content">3. Here enable Security Option. Now you can
+ choose any of the five security views</p>
+<p class="Sub-topic2-Content">available. User Security is enabled by default
+ </p>
+<p class="Sub-topic2-Content">4. Choose Command Security from the Security
+ View option </p>
+<p class="Sub-topic2-Content">Now the new Command Security entries and values
+ can be added or modified from the</p>
+<p class="Sub-topic2-Content">table below the "Security View" option   </p>
+<p class="Sub-topic2-Content">5. Click the Add button below the table to
+ add a new entry to the Command Security</p>
+<p class="Sub-topic2-Content">View. A "Security Settings" dialog   box will
+appear, where you will have to enter</p>
+<p class="Sub-topic2-Content">the new Command details as shown below. </p>
+<p class="Sub-topic2-Content">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ &nbsp;</p>
+<p class="Sub-topic2-Content">6. After addin the new entry details as shown
+ above click the OK button. The new</p>
+<p class="Sub-topic2-Content">entry for the Command Security View will be
+ added to the table as shown below. </p>
+<p class="Sub-topic2-Content">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ &nbsp;</p>
+<p class="Sub-topic2-Content">7. Now Generate and Compile the code for the
+ loaded MIB and Start the JMX-TL1 Agent</p>
+<p class="Sub-topic2-Content">8. Now the new Command "GET-SM-MSG"   will
+be added to the Command Security view.&nbsp;</p>
+<p class="Sub-topic2-Content">Note:The values of the Command Access privilege
+ and operating status of an existing</p>
+<p class="Sub-topic2-Content">Command can also be modified from this configuration
+ table. </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">2. From the TL1 Browser </p>
+<p class="Sub-topic2-Content">New Command and its details can also be added
+ or the values of the parameters of</p>
+<p class="Sub-topic2-Content">the existing Command can be modified from the
+ TL1 Browser. This can be done using</p>
+<p class="Sub-topic2-Content">the Commands related to Command Security View
+ available in the tl1security.tcs file</p>
+<p class="Sub-topic2-Content">following the steps be below.</p>
+<p class="Sub-topic2-Content">&nbsp; </p>
+<p class="Sub-topic2-Content">1. Start a Multi-Protocol TL1 Agent at a specified
+ port and connect to the Agent</p>
+<p class="Sub-topic2-Content">from the&nbsp; </p>
+<p class="Sub-topic2-Content">TL1 Browser. </p>
+<p class="Sub-topic2-Content">2. Login as the administrator as explained
+ in the Logging in and Logging out section.</p>
+<p class="Sub-topic2-Content">Only the Administrator has the authority to
+ add a new Command or modify the existing</p>
+<p class="Sub-topic2-Content">values of the channel parameters. </p>
+<p class="Sub-topic2-Content">3. To Add a new Command "GET-SM-MSG"   and
+its details to the Command Security View,</p>
+<p class="Sub-topic2-Content">type the following input message in the input
+ message block&nbsp; </p>
+<p class="Sub-topic2-Content">ENT-CMD-SECU ::GET-SM-MSG:2::priv2; </p>
+<p class="Sub-topic2-Content">ENT-CMD-SECU can also be selected from the
+ tl1security.tcs file tree.&nbsp; </p>
+<p class="Sub-topic2-Content">4. Now send the input message&nbsp; by selecting
+ Operations &gt;&gt; Send&nbsp; from the Menu Bar</p>
+<p class="Sub-topic2-Content">or pressing the shortcut key CTRL+N. </p>
+<p class="Sub-topic2-Content">5.You will find the following message in the
+ Response&nbsp; Message block in the TL1 browser.</p>
+<p class="Sub-topic2-Content">ENT-CMD-SECU ::GET-SM-MSG:2::priv2; </p>
+<p class="Sub-topic2-Content">Response Message Received From :localhost </p>
+<p class="Sub-topic2-Content">&lt;CR&gt; </p>
+<p class="Sub-topic2-Content">&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-11
+ 11:49:29&lt;CR&gt; </p>
+<p class="Sub-topic2-Content">&lt;LF&gt;M&nbsp; 2 COMPLD&lt;CR&gt;&nbsp;
+ </p>
+<p class="Sub-topic2-Content">&lt;LF&gt;;&nbsp; </p>
+<p class="Sub-topic2-Content">The above response message means that You have
+ successfully added a new Command to</p>
+<p class="Sub-topic2-Content">the Command Security View. </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">Similarly all the other Command Security Related
+ commands such as ED-CMD-SECU and&nbsp;</p>
+<p class="Sub-topic2-Content">DLT-CMD-SECU can be used from the TL1 Browser.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1">&nbsp;<a
+ name="osv"></a>9.3.3.4.4.3&nbsp; Operation Security View </p>
+<p class="Sub-topic-2">&nbsp;</p>
+<p class="Sub-topic2-Content">The Operation-Related Security View specifies
+ restrictions on the accessibility of records and fields of an operations-related
+ database. For each Operation-Related</p>
+<p class="Sub-topic2-Content">View, there is a corresponding Security View.
+ The object identifiers and the field</p>
+<p class="Sub-topic2-Content">headings of a Security View are the same as
+ those of the corresponding Operation-Related</p>
+<p class="Sub-topic2-Content">View. </p>
+<p class="Sub-topic2-Content">Operations-Related Security View will have
+ to be implemented by the user. For each</p>
+<p class="Sub-topic2-Content">restricted fields of the user implemented table
+ a separate view will be created by</p>
+<p class="Sub-topic2-Content">the JMX-TL1 Agent. </p>
+<p class="Sub-topic2-Content" style="font-weight: bold;">&nbsp;</p>
+<p class="Sub-topic2-Content" style="font-weight: bold;">&nbsp;9.3.3.4.4.3.1
+ Enabling Operation Security View</p>
+<p class="Sub-topic2-Content">Follow the steps given below to enable Operation
+ Security View in JMX-TL1 Agent </p>
+<p class="Sub-topic2-Content">&nbsp; &nbsp; </p>
+<p class="Sub-topic2-Content">1. In the JMXCompiler, choose Project&gt;&gt;Settings
+ from the MenuBar or using the shortcut</p>
+<p class="Sub-topic2-Content">key CNTRL+SHIFT+S.&nbsp; </p>
+<p class="Sub-topic2-Content">A Dialog Box will appear with Settings tree
+ on the left frame of the box.&nbsp; </p>
+<p class="Sub-topic2-Content">2. Choose the node Security under the TL1 Adaptor,
+ from the Settings tree.&nbsp; </p>
+<p class="Sub-topic2-Content">3. Here enable the Security Option. </p>
+<p class="Sub-topic2-Content">Now you can choose any of the security views
+ available. User Security is enabled</p>
+<p class="Sub-topic2-Content">by default&nbsp; </p>
+<p class="Sub-topic2-Content">4. Enable the Operation Security Option </p>
+<p class="Sub-topic2-Content">Now you will find the Operation Security listed
+ in the Security View Table. You can</p>
+<p class="Sub-topic2-Content">modify the values of the Command Security View
+ parameters from this table</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">&nbsp;<span
+ style="font-weight: bold;"><B>9.3.3.4.4.3.2  
+Operation Security Parameters</B></span> </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">1.Address Identifier (AID): Address Identifier
+ is identical to the AID of the Operations</p>
+<p class="Sub-topic2-Content">View that this Security View corresponds to.
+ This parameter is the key for each record</p>
+<p class="Sub-topic2-Content">in this view. </p>
+<p class="Sub-topic2-Content">2.Operation Status (STATE): This parameter
+ determines whether&nbsp; the particular Operation</p>
+<p class="Sub-topic2-Content">is functioning (inservice) or not functioning
+ (outofservice) </p>
+<p class="Sub-topic2-Content">3.Field Access Privilege (FAP): This parameter
+ contains the set of privileges that</p>
+<p class="Sub-topic2-Content">the user has for a particular field . This
+ is a position defined parameter. There</p>
+<p class="Sub-topic2-Content">are as many FAP entries as there are fields
+ in the Operations View that this Security</p>
+<p class="Sub-topic2-Content">View corresponds to. Each FAP entry can have
+ up to 25 access privileges. FAP will</p>
+<p class="Sub-topic2-Content">have to be specified in levels of 1, 2 etc.
+ </p>
+<p class="Sub-topic2-Content">4.Record Control Identifiers(RCI): Record Control
+ Identifiers are application dependent.</p>
+<p class="Sub-topic2-Content">They may be CIDS that specify the user interface
+ ports, channels etc&nbsp; that are authorized</p>
+<p class="Sub-topic2-Content">to access the AID in question. Alternatively,
+ they could be UIDS, or a flag indicating</p>
+<p class="Sub-topic2-Content">some form of access restriction</p>
+<p class="Sub-topic2-Content">.<span style="font-weight: bold;"> <B></B></span></p>
+<p class="Sub-topic2-Content" style="font-weight: bold;">&nbsp;9.3.3.4.4.3.3
+ Commands for Operation- Related Security View</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">Following are the Operation-Related Security
+ View commands that have been implemented</p>
+<p class="Sub-topic2-Content">in the TL1 Agent. These commands facilitates
+ in Resource Access Control. </p>
+<p class="Sub-topic2-Content">Administrator Commands </p>
+<p class="Sub-topic2-Content">The following commands are administrator commands
+ in Operation Security View. Only</p>
+<p class="Sub-topic2-Content">the root user can use the following commands.
+ The default user name and password</p>
+<p class="Sub-topic2-Content">for the administrator are "root"   and "public"
+respectively.</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">1. Command for Entering Operation Related Security
+ details </p>
+<p class="Sub-topic2-Content">This command can be used by the administrator
+ to enter the Security Parameters associated</p>
+<p class="Sub-topic2-Content">with the fields of a records in a user implemented
+ view (like for e.g., Line View,</p>
+<p class="Sub-topic2-Content">Trunk View). The view to be called upon is
+ specified by a position-defined parameter</p>
+<p class="Sub-topic2-Content">designated as &#8220;a&#8221;&nbsp; explained below. </p>
+<p class="Sub-topic2-Content">The Format of the Input Command is as follows
+ </p>
+<p class="Sub-topic2-Content">ENT-SECU:&lt;TID&gt;:&lt;AID&gt;: &lt;CTag&gt;:&lt;GB&gt;:a,RCI:FAP
+ ; </p>
+<p class="Sub-topic2-Content">For a given View, Access Identifier (AID) is
+ the object identifier of the record</p>
+<p class="Sub-topic2-Content">(or a block of records, where the block may
+ include all records) in that view for</p>
+<p class="Sub-topic2-Content">which security-related data are being entered
+ on a field-by-field basis. </p>
+<p class="Sub-topic2-Content">"a" is the position-defined parameter   that
+specifies the view. </p>
+<p class="Sub-topic2-Content">RCI&nbsp; is a position-defined list of Record
+ Control Identifier(s) authorized to access</p>
+<p class="Sub-topic2-Content">the AID. </p>
+<p class="Sub-topic2-Content">FAP&nbsp; is a keyword-defined parameter block
+ that may contain any keyword that specifies</p>
+<p class="Sub-topic2-Content">any field (i.e., column) of the view specified
+ by the parameter "a". The corresponding</p>
+<p class="Sub-topic2-Content">field access privilege is expressed as follows:
+ </p>
+<p class="Sub-topic2-Content">&lt;Keyword&gt;=&lt;field access privilege&gt;
+ where &lt;field access privilege&gt; is a list consisting</p>
+<p class="Sub-topic2-Content">of one or more field access -privileges assigned
+ to the &lt;keyword&gt;. </p>
+<p class="Sub-topic2-Content">e.g. Request: ENT-SECU::AID1:6::adiskTable,TCP:adiskCapacity=2;
+ </p>
+<p class="Sub-topic2-Content">It should be noted that while using the Tree
+ View of the TL1 Browser for this command,</p>
+<p class="Sub-topic2-Content">only one field can be specified in the FAP.
+ If you wish to enter&nbsp; more than one field</p>
+<p class="Sub-topic2-Content">please&nbsp; choose the List View option and
+ enter the command.&nbsp;</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">2. Command for Editing Operations Related Security
+ Details. </p>
+<p class="Sub-topic2-Content">This command can be used by the administrator
+ to edit the Security Parameters associated</p>
+<p class="Sub-topic2-Content">with the fields of a record(s) in a user implemented
+ view (e.g., Line View, Trunk</p>
+<p class="Sub-topic2-Content">View). The view to be called upon is specified
+ by a position-defined parameter designated</p>
+<p class="Sub-topic2-Content">as 'a' in the syntax below. </p>
+<p class="Sub-topic2-Content">The Format of the Input Command is as follows
+ </p>
+<p class="Sub-topic2-Content">ED-SECU:&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:&lt;GB&gt;:a,RCI:FAP;
+ </p>
+<p class="Sub-topic2-Content">For a given View, Access Identifier (AID) is
+ the object identifier of the record</p>
+<p class="Sub-topic2-Content">(or a block of records, where the block may
+ include all records) in that view for</p>
+<p class="Sub-topic2-Content">which security-related data are being entered
+ on a field-by-field basis. </p>
+<p class="Sub-topic2-Content">"a" is the position-defined parameter   that
+specifies the view. </p>
+<p class="Sub-topic2-Content">RCI&nbsp; is a position-defined list of Record
+ Control Identifier(s) authorized to access</p>
+<p class="Sub-topic2-Content">the AID. </p>
+<p class="Sub-topic2-Content">FAP&nbsp; is a keyword-defined parameter block
+ that may contain any keyword that specifies</p>
+<p class="Sub-topic2-Content">any field (i.e., column) of the view specified
+ by the parameter "a". The corresponding</p>
+<p class="Sub-topic2-Content">field access privilege is expressed as follows:
+ </p>
+<p class="Sub-topic2-Content">&lt;Keyword&gt;=&lt;field access privilege&gt;
+ where &lt;field access privilege&gt; is a list consisting</p>
+<p class="Sub-topic2-Content">of one or more field access -privileges assigned
+ to the &lt;keyword&gt;. </p>
+<p class="Sub-topic2-Content">e.g. Request: ED-SECU::AID1:7::adiskTable,TCP&amp;Craft:adiskCapacity=1,adiskUsed=1&amp;2;</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">3. Command for Deleting Operations Related
+ Security Parameters. </p>
+<p class="Sub-topic2-Content">This command can be used by the administrator
+ to delete any Security Parameters associated</p>
+<p class="Sub-topic2-Content">with the fields of a record(s) in a user implemented
+ view (e.g., Line View, Trunk</p>
+<p class="Sub-topic2-Content">View). The view to be called upon is specified
+ by a position-defined parameter designated</p>
+<p class="Sub-topic2-Content">as 'a'&nbsp; in the syntax below. </p>
+<p class="Sub-topic2-Content">The Format of the Input Command is as follows
+ </p>
+<p class="Sub-topic2-Content">DLT-SECU :&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:&lt;GB&gt;:a;
+ </p>
+<p class="Sub-topic2-Content">For a given View, Access Identifier (AID) is
+ the object identifier of the record</p>
+<p class="Sub-topic2-Content">(or a block of records, where the block may
+ include all records) in that view for</p>
+<p class="Sub-topic2-Content">which security-related data are being entered
+ on a field-by-field basis. </p>
+<p class="Sub-topic2-Content">"a" is the position-defined parameter   that
+specifies the view. </p>
+<p class="Sub-topic2-Content">e.g. Request: DLT-SECU::AID1:10:adiskTable:;
+ </p>
+<p class="Sub-topic2-Content">User Commands </p>
+<p class="Sub-topic2-Content">Following command can be used by all users
+ and not just the administrator. </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">4. Command for Retrieving Operations Related
+ Security Parameters. </p>
+<p class="Sub-topic2-Content">This command can be used by any user to retrieve
+ the Security Parameters details</p>
+<p class="Sub-topic2-Content">associated with the fields of a record(s) in
+ a user implemented view (e.g., Line</p>
+<p class="Sub-topic2-Content">View, Trunk View). The view to be called upon
+ is specified by a position-defined</p>
+<p class="Sub-topic2-Content">parameter designated as 'a' in the syntax given
+ below. </p>
+<p class="Sub-topic2-Content">The Format of the Input Command is as follows
+ </p>
+<p class="Sub-topic2-Content">RTRV-SECU :&lt;TID&gt;:&lt;CID&gt;:&lt;CTag&gt;:a;
+ </p>
+<p class="Sub-topic2-Content">For a given View, Access Identifier (AID) is
+ the object identifier of the record</p>
+<p class="Sub-topic2-Content">(or a block of records, where the block may
+ include all records) in that view for</p>
+<p class="Sub-topic2-Content">which security-related data are being entered
+ on a field-by-field basis. </p>
+<p class="Sub-topic2-Content">"a" is the position-defined parameter   that
+specifies the view. </p>
+<p class="Sub-topic2-Content">e.g. Request: RTRV-SECU::AID1:9:adiskTable:;
+ </p>
+<p class="Sub-topic2-Content">Note : </p>
+<p class="Sub-topic2-Content">After adding, editing or deleting an entry
+ in the security view, the respective security</p>
+<p class="Sub-topic2-Content">entry will be updated in the corresponding
+ text file available under the &lt;Your Project&gt;/agent/bin/conf</p>
+<p class="Sub-topic2-Content">directory. </p>
+<p class="Sub-topic2-Content">RTRV-RSC-SECU and RTRV-SECU can be accessed
+ by the user only if the</p>
+<p class="Sub-topic2-Content">command security view is not enabled. When
+ the command security view is</p>
+<p class="Sub-topic2-Content">enabled, the accessing of any command by the
+ user will be with respect</p>
+<p class="Sub-topic2-Content">to the privilege of the command and the user</p>
+<p class="Sub-topic2-Content" style="font-weight: bold;">&nbsp;</p>
+<p class="Sub-topic2-Content"><span style="font-weight: bold;"><B>&nbsp;9.3.3.4.4.3.4
+ Using Operation Related Security View</B></span> </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">An example is available in the &lt;Agent Toolkit
+Home&gt;/examples/tl1/resourcesecurity&nbsp;</p>
+<p class="Sub-topic2-Content">directory, which explains&nbsp; how the operations
+ parameter- related security can be</p>
+<p class="Sub-topic2-Content">used in the application. The following Readme.html
+ file explains the steps involved</p>
+<p class="Sub-topic2-Content">in using the Resource Related Security View.
+ </p>
+<p class="Sub-topic2-Content">Readme.html </p>
+<p class="Sub-topic2-Content">The instrumented handler files and the src
+ are available in the &lt;Agent Toolkit Home&gt;/example/tl1/operationsecurity/handler</p>
+<p class="Sub-topic2-Content">and &lt;Agent Toolkit Home&gt;/example/tl1/operationsecurity/src/com/mycompany/mypackage&nbsp;</p>
+<p class="Sub-topic2-Content">directories respectively. Details about running
+ the example are available in the</p>
+<p class="Sub-topic2-Content">Readme.html file mentioned above.&nbsp;</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1">&nbsp;<a
+ name="rsv"></a>9.3.3.4.4.4&nbsp; Resource-Related Security View </p>
+<p class="Sub-topic-1">&nbsp;</p>
+<p>The Resource-Related Security View contains the Security-Related parameters
+ associated</p>
+<p>with all operations-related resources, such as executable programs etc..
+ For each</p>
+<p>of these commands, the AID is the Resource whose attributes are the  
+State and the</p>
+<p>RAP. </p>
+<p>Using the Resource related Security View a particular NE/NS (resource)
+ can be set</p>
+<p>with restrictions like allowing particular user/channel/command/ from
+ accessing the</p>
+<p>Resource. Also the operations that can be performed on a particular  
+resource can</p>
+<p>be restricted using the Resource-Related Security View. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-2">&nbsp;<span
+ style="font-size: 10pt;"><font size=2 style="font-size:10pt;">9.3.3.4.4.4.1   Enabling
+Resource Security View</font></span> </p>
+<p class="Sub-topic2-Content">Follow the steps given below to enable Resource
+ Security View in TL1 Agent </p>
+<p class="Sub-topic2-Content">&nbsp; &nbsp; </p>
+<p class="Sub-topic2-Content">1. In the JMX Compiler, choose Project&gt;&gt;Settings
+ from the MenuBar or using the shortcut</p>
+<p class="Sub-topic2-Content">key CNTRL+SHIFT+S.&nbsp; </p>
+<p class="Sub-topic2-Content">A Dialog Box will appear with Settings tree
+ on the left frame of the box.&nbsp; </p>
+<p class="Sub-topic2-Content">2. Choose the node Security under the TL1 Adaptor,
+ from the Settings tree.&nbsp; </p>
+<p class="Sub-topic2-Content">3. Here enable the Enable Security Option.
+ </p>
+<p class="Sub-topic2-Content">Now you can choose any of the security views
+ available. User Security is enabled</p>
+<p class="Sub-topic2-Content">by default&nbsp; </p>
+<p class="Sub-topic2-Content">4. Enable the Resource Security Option </p>
+<p class="Sub-topic2-Content">Now you will find the Resource Security listed
+ in the Security View Table. You can</p>
+<p class="Sub-topic2-Content">modify the values of the Command Security View
+ parameters from this table</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content"><span style="font-weight: bold;"><B>&nbsp;9.3.3.4.4.4.2
+ Resource Security Parameters</B></span> </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">1.Access Identifier (AID): This is the Resource
+ that&nbsp; is to be fetched from the respective</p>
+<p class="Sub-topic2-Content">Network Element. </p>
+<p class="Sub-topic2-Content">2.Resource Status (STATE): This parameter determines
+ if the particular Resource is</p>
+<p class="Sub-topic2-Content">available (inservice) or not available (outofservice)
+ </p>
+<p class="Sub-topic2-Content">3.Resource Access Privilege (RAP): This parameter
+ contains the set of privileges</p>
+<p class="Sub-topic2-Content">that the user of a particular channel has.
+ The privileges include list of commands,</p>
+<p class="Sub-topic2-Content">ports etc. </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content"><span style="font-weight: bold;"><B>&nbsp;9.3.3.4.4.4.3
+ Resource-Related Security View Commands</B></span> </p>
+<p class="Sub-topic2-Content">The Resource-Related Security View contains
+ the Security-Related parameters associated</p>
+<p class="Sub-topic2-Content">with all 0perations-related resources, such
+ as executable programs etc. For each</p>
+<p class="Sub-topic2-Content">of these commands, the AID is the Resource
+ whose attributes are the State and the</p>
+<p class="Sub-topic2-Content">RAP. </p>
+<p class="Sub-topic2-Content">Following are Resource Security View related
+ commands that have been implemented</p>
+<p class="Sub-topic2-Content">in the JMX-TL1 Agent. These commands facilitate
+ in Resource Access Control. </p>
+<p class="Sub-topic2-Content">Administrator Commands </p>
+<p class="Sub-topic2-Content">The following commands are administrator commands
+ in Resource Security View. Only</p>
+<p class="Sub-topic2-Content">the root user can use the following commands.
+ The default user name and password</p>
+<p class="Sub-topic2-Content">for the administrator are "root"   and "public"
+respectively. </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">1. Command for Entering New Security Parameters
+ </p>
+<p class="Sub-topic2-Content">The following command can be used by the administrator&nbsp;
+ to enter the Security Parameters</p>
+<p class="Sub-topic2-Content">associated with resources, such as executable
+ programs. </p>
+<p class="Sub-topic2-Content">The Format of the Input Command is as follows
+ </p>
+<p class="Sub-topic2-Content">ENT-RSC-SECU:&lt;TID&gt;:&lt;AID&gt;: &lt;CTag&gt;:&lt;GB&gt;:RAP;
+ </p>
+<p class="Sub-topic2-Content">AID is the resource concerned. It maybe a single
+ resource or a block of resources,</p>
+<p class="Sub-topic2-Content">where the block may include all resources.
+ Resource Access Privilege (RAP) is entered</p>
+<p class="Sub-topic2-Content">in the MPB. </p>
+<p class="Sub-topic2-Content">e.g. Request: ENT-RSC-SECU::device1:23::2;
+ </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">2. Command for Editing Resource Related Security
+ Details. </p>
+<p class="Sub-topic2-Content">The following command can be used by the administrator&nbsp;
+ to edit the Security Parameters</p>
+<p class="Sub-topic2-Content">associated with resources, such as executable
+ programs. </p>
+<p class="Sub-topic2-Content">The Format of the Input Command is as follows
+ </p>
+<p class="Sub-topic2-Content">ED-RSC-SECU:&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:&lt;GB&gt;:RAP;
+ </p>
+<p class="Sub-topic2-Content">AID is the resource concerned. It maybe a single
+ resource or a block of resources,</p>
+<p class="Sub-topic2-Content">where the block may include all resources.
+ Resource Access Privilege (RAP) is entered</p>
+<p class="Sub-topic2-Content">in the MPB. </p>
+<p class="Sub-topic2-Content">e.g. Request: ED-RSC-SECU::device1:23::1&amp;2;
+ </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">3. Command for Deleting Resource Related Security
+ Parameters </p>
+<p class="Sub-topic2-Content">Using the following command, the administrator
+ can delete the Security Parameters</p>
+<p class="Sub-topic2-Content">associated with NE/NS resources (such as executable
+ programs) that affect the NE/NS</p>
+<p class="Sub-topic2-Content">operations. </p>
+<p class="Sub-topic2-Content">DLT-RSC-SECU :&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:&lt;GB&gt;:;
+ </p>
+<p class="Sub-topic2-Content">AID is the resource concerned. It maybe a single
+ resource or a block of resources,</p>
+<p class="Sub-topic2-Content">where the block may include all resources.
+ </p>
+<p class="Sub-topic2-Content">e.g. Request: DLT-RSC-SECU::device1:23::; </p>
+<p class="Sub-topic2-Content">The above example will delete the resource
+ device1 from the Resource Security View.</p>
+<p class="Sub-topic2-Content">User Commands </p>
+<p class="Sub-topic2-Content">Following command can be used by all users
+ and not just the administrator. </p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content">4. Command for Retrieving Resource Related
+ Security Parameters </p>
+<p class="Sub-topic2-Content">Using the following command, the user can retrieve
+ the Security Parameters associated</p>
+<p class="Sub-topic2-Content">with NE/NS resources (such as executable programs)
+ that affect the NE/NS operations.</p>
+<p class="Sub-topic2-Content">RTRV-RSC-SECU :&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;::;
+ </p>
+<p class="Sub-topic2-Content">AID is the resource concerned. It maybe a single
+ resource or a block of resources,</p>
+<p class="Sub-topic2-Content">where the block may include all resources.
+ </p>
+<p class="Sub-topic2-Content">e.g. Request: RTRV-RSC-SECU::device1:3::; </p>
+<p class="Sub-topic2-Content">The above example will retrieve all the details
+ of the resource device1 from the</p>
+<p class="Sub-topic2-Content">resource related security view as shown in
+ the response message below.&nbsp;</p>
+<p class="Sub-topic2-Content">&nbsp; </p>
+<p class="Sub-topic2-Content">Request Sent = RTRV-RSC-SECU::device1:3::;&nbsp;</p>
+<p class="Sub-topic2-Content">Response Message Received From :localhost&nbsp;</p>
+<p class="Sub-topic2-Content">&lt;CR&gt;&nbsp;</p>
+<p class="Sub-topic2-Content">&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14
+ 14:28:16&lt;CR&gt;&nbsp;</p>
+<p class="Sub-topic2-Content">&lt;LF&gt;M&nbsp; 2 RTRV&lt;CR&gt;&nbsp;</p>
+<p class="Sub-topic2-Content">&lt;LF&gt;&nbsp;&nbsp; "device1:2"&lt;CR&gt;&nbsp;</p>
+<p class="Sub-topic2-Content">&lt;LF&gt;;&nbsp;</p>
+<p class="Sub-topic2-Content">Note: </p>
+<p class="Sub-topic2-Content">After adding, editing or deleting an entry
+ in the security view, the respective security</p>
+<p class="Sub-topic2-Content">entry will be updated in the corresponding
+ text file available under the &lt;Your Project&gt;/agent/bin/conf</p>
+<p class="Sub-topic2-Content">directory. </p>
+<p class="Sub-topic2-Content">RTRV-RSC-SECU and RTRV-SECU can be accessed
+ by the user only if the</p>
+<p class="Sub-topic2-Content">command security view is not enabled. When
+ the command security view is</p>
+<p class="Sub-topic2-Content">enabled, the accessing of any command by the
+ user will be with respect</p>
+<p class="Sub-topic2-Content">to the privilege of the command and the user</p>
+<p class="Sub-topic2-Content">&nbsp;</p>
+<p class="Sub-topic2-Content" style="font-weight: bold;">&nbsp;9.3.3.4.4.4.4
+ Using Resource Related Security View</p>
+<p class="Sub-topic2-Content" style="font-weight: bold;">&nbsp;</p>
+<p class="Sub-topic2-Content">An example is available in the &lt;Agent Toolkit
+Home&gt;/examples/tl1/resourcesecurity</p>
+<p class="Sub-topic2-Content">directory, which explains&nbsp; how the resource
+ security can be used in the application.</p>
+<p class="Sub-topic2-Content">The following Readme.html file explains the
+ steps involved in using the Resource</p>
+<p class="Sub-topic2-Content">Related Security View. </p>
+<p class="Sub-topic2-Content">Readme.html </p>
+<p class="Sub-topic2-Content">The instrumented handler files and the src
+ are available in the &lt;Agent Toolkit Home&gt;/example/tl1/resourcesecurity/handler</p>
+<p class="Sub-topic2-Content">and &lt;Agent Toolkit Home&gt;/example/tl1/resourcesecurity/src/com/mycompany/mypackage</p>
+<p class="Sub-topic2-Content">directories respectively. Details about running
+ the example are available in the</p>
+<p class="Sub-topic2-Content">Readme.html file mentioned above.&nbsp;</p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

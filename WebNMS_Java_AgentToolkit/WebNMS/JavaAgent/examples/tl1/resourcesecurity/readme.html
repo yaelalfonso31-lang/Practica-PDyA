@@ -1,0 +1,121 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+    
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+    
+  <meta name="GENERATOR"
+ content="Mozilla/4.51 [en] (X11; I; Linux 2.0.36 i686) [Netscape]">
+  <title>Resource Security - README</title>
+</head>
+  <body>
+  
+<center><b><font color="#000000"><font size="+1">Example For Resource Security</font></font></b></center>
+  
+<p><b><font color="#000000">Aim:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This simple
+example is to explain how the resource security can be used in the application.
+The implementation for the handler files will facilitate the user&nbsp; about
+the instrumentation of it for his application. </p>
+<p><b><font color="#000000">TCS File:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TCS file
+used for the code generation is "resourcetest.tcs" which is in examples/tl1/resorcesecurity/tcs
+directory. </p>
+<p><b><font color="#000000">Code Generation&nbsp; :</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TL1 Compiler
+is used to generate the source. Here the resource security is enabled and
+the entries for the resource "device1" with privilege "priv2"&nbsp; and device2
+with privilege "priv1"&nbsp; are entered. The user security has one entry
+as "rajesh " (other name can be given)&nbsp;&nbsp;&nbsp; in addition to "root"
+and the privilege for it is "priv2". </p>
+<p><b><font color="#000000">Generated Files:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The files
+will be generated under the following subdirectory. They are src,handler
+and bin . Here the source files will be under src directory and the files
+will be generated for the commands whose command code is&nbsp;&nbsp;&nbsp;&nbsp; 
+made "YES". These files can be instrumented as how the user wants to have 
+his response. The handler directory has a file called "ResourceSecurityHandler.java". 
+<br>
+The method "checkPostForResourceSecuirty" will be called at run time ,so
+the user has to instrument this code as how he wants to <br>
+accomplish the resource security. This file also has the getter methods with
+the details of other selected securities. These methods can be used for instrumentation. 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The bin
+directory has&nbsp; run.bat/run.sh . The&nbsp;&nbsp;&nbsp;&nbsp; bin/conf
+directory has the txt files having security related informations for the
+selected types of security and also has the&nbsp; txt file for security log. 
+</p>
+<p><b><font color="#000000">Instrumentation:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><font
+ color="#000000">Handler file:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+In this application the Resource handler file is instrumented such that whoever
+has the access for this NE can view the <br>
+total memory of the resource "system"&nbsp; using "GET-MEM-TOTAL" but&nbsp; 
+for viewing the free memory&nbsp; using <br>
+"GET-MEM-FREE " ,only the users matching the privilege with the resource are
+allowed. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b><font
+ color="#000000"> Src Files:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+The files GET_MEM_FREE.java and GET_MEM_TOTAL.java are instrumented such that
+they send the free and total <br>
+memory of the local machine. </p>
+<p><b>Compilation&nbsp; :</b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Goto&nbsp; examples/tl1/resourcesecurity/src 
+directory&nbsp; and run compile.sh[bat] to compile the source files. <br>
+&nbsp; </p>
+<p><b><font color="#000000">Running the Example :</font></b> </p>
+<p>&nbsp;&nbsp;&nbsp; 1.&nbsp; Start the agent using run.bat/run.sh under 
+bin directory. </p>
+<p>&nbsp;&nbsp;&nbsp; 2. Then connect the agent using telnet or TL1Browser(In 
+this case load the tcs resourcetest.tcs). </p>
+<p>&nbsp;&nbsp;&nbsp; 3. Then login as "rajesh" and password is rajesh. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ACT-USER::rajesh:1::rajesh; 
+</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; 4.&nbsp; Get free memory of the device1. As user
+'rajesh' has privilege to access " device1", proper response will be received. 
+</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Input Message&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+: <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GET-MEM-FREE::device1:4::; 
+</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Response Message&nbsp; 
+: <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;CR&gt; 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp;
+localhost 2002-04-26 17:11:38&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;M&nbsp;
+4 COMPLD&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;&nbsp;&nbsp;
+"Free_memory=1000M"&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;; 
+<br>
+&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp; 5.&nbsp;&nbsp; Get free memory of the device2 . As user
+"rajesh"&nbsp; does not have privilege to access device 2, error reponse will
+be received. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Input Message : 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GET-MEM-FREE::device2:3::; 
+</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ouput Message : <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; 
+localhost 2002-04-26 17:13:01&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;M&nbsp; 3 DENY&lt;CR&gt; 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;; </p>
+<p> </p>
+<hr width="100%"> <br>
+<img src="../../../images/logo_small.jpg" height="72" width="234">
+ <br>
+ <font size="-1">Copyright &copy; 2009, ZOHO Corp. All Rights Reserved.</font> 
+<br>
+&nbsp; <br>
+&nbsp; <br>
+</body>
+</html>

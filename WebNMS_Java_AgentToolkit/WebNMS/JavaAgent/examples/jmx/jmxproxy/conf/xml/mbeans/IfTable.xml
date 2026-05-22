@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: IfTable.xml,v 1.2 2009/08/26 04:29:02 babji Exp $ -->
+<ModelMBean>
+    <ModelMBeanDescriptor name="com.adventnet.services.proxy.JMXSnmpProxyModelMBean"  descriptorType="mbean"  displayName="IfTable"  log="T"  logfile="jmxagent.log"  currencyTimeLimit="10"  export="null"  visibility="1"  persistPolicy="Never"  persistLocation="jmxstore"  persistName="IfTable"  description="&quot;A list of interface entries.  The number of
+                      entries is given by the value of ifNumber.&quot;"  presentationString="notValid" ></ModelMBeanDescriptor>
+    <attributeDescriptors>
+        <attribute name="com.adventnet.services.proxy.JMXSnmpProxyModelMBean"  descriptorType="attribute"  type="javax.jmx.openmbean.TabularData"  description="description"  isReadable="T"  isWritable="T"  isIs="F"  displayName="IfTable"  getMethod="getIfTable"  setMethod="setIfTable"  iterable="F" >
+            <protocolMap name="SNMP"  type="table"  value=".1.3.6.1.2.1.2.2.1" ></protocolMap>
+            <columnAttribute name="IfIndex"  descriptorType="attribute"  type="java.lang.Integer"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="INTEGER"  value=".1.3.6.1.2.1.2.2.1.1" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfDescr"  descriptorType="attribute"  type="java.lang.String"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.2.1.2.2.1.2" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfType"  descriptorType="attribute"  type="java.lang.Integer"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="INTEGER"  value=".1.3.6.1.2.1.2.2.1.3" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfMtu"  descriptorType="attribute"  type="java.lang.Integer"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="INTEGER"  value=".1.3.6.1.2.1.2.2.1.4" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfSpeed"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Gauge"  value=".1.3.6.1.2.1.2.2.1.5" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfPhysAddress"  descriptorType="attribute"  type="java.lang.String"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="PhysAddress"  value=".1.3.6.1.2.1.2.2.1.6" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfAdminStatus"  descriptorType="attribute"  type="java.lang.Integer"  isReadable="T"  isWritable="T"  isIs="F" >
+                <protocolMap name="SNMP"  type="INTEGER"  value=".1.3.6.1.2.1.2.2.1.7" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfOperStatus"  descriptorType="attribute"  type="java.lang.Integer"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="INTEGER"  value=".1.3.6.1.2.1.2.2.1.8" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfLastChange"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="TimeTicks"  value=".1.3.6.1.2.1.2.2.1.9" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfInOctets"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.10" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfInUcastPkts"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.11" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfInNUcastPkts"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.12" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfInDiscards"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.13" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfInErrors"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.14" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfInUnknownProtos"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.15" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfOutOctets"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.16" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfOutUcastPkts"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.17" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfOutNUcastPkts"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.18" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfOutDiscards"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.19" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfOutErrors"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Counter"  value=".1.3.6.1.2.1.2.2.1.20" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfOutQLen"  descriptorType="attribute"  type="java.lang.Long"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="Gauge"  value=".1.3.6.1.2.1.2.2.1.21" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="IfSpecific"  descriptorType="attribute"  type="java.lang.String"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="OBJECT IDENTIFIER"  value=".1.3.6.1.2.1.2.2.1.22" ></protocolMap>
+            </columnAttribute>
+        </attribute>
+    </attributeDescriptors>
+    <operationDescriptors>
+        <operation name="getFirstEntry"  descriptorType="operation"  displayName="getFirstEntry"  description="gets the first entry of the table"  role="operation"  impact="INFO"  operResponseType="javax.jmx.openmbean.CompositeData;" >
+            <params></params>
+        </operation>
+        <operation name="getEntry"  descriptorType="operation"  displayName="getEntry"  description="gets the entry for the given instance"  role="operation"  impact="INFO"  operResponseType="javax.jmx.openmbean.CompositeData" >
+            <params>
+                <param name="indexObjects"  type="[Ljava.lang.Object;" ></param>
+            </params>
+        </operation>
+        <operation name="getNextEntry"  descriptorType="operation"  displayName="getNextEntry"  description="gets the table next entry for the given instance"  role="operation"  impact="INFO"  operResponseType="javax.jmx.openmbean.CompositeData" >
+            <params>
+                <param name="indexObjects"  type="[Ljava.lang.Object;" ></param>
+            </params>
+        </operation>
+        <operation name="totalRows"  descriptorType="operation"  displayName="totalRows"  description="gets the no of rows in the table"  role="operation"  impact="INFO"  operResponseType="int" >
+            <params></params>
+        </operation>
+        <operation name="getEntries"  descriptorType="operation"  displayName="getEntries"  description="gets all the entries in the table"  role="operation"  impact="INFO"  operResponseType="java.util.ArrayList" >
+            <params>
+                <param name="startIndex"  type="int" ></param>
+                <param name="endIndex"  type="int" ></param>
+            </params>
+        </operation>
+        <operation name="addRow"  descriptorType="operation"  displayName="addRow"  description="adds the row to the table"  role="operation"  impact="INFO"  operResponseType="void" >
+            <params>
+                <param name="indexObjects"  type="[Ljava.lang.Object;" ></param>
+                <param name="entry"  type="javax.jmx.openmbean.CompositeData" ></param>
+            </params>
+        </operation>
+        <operation name="modifyRow"  descriptorType="operation"  displayName="modifyRow"  description="modifies the row to the table"  role="operation"  impact="INFO"  operResponseType="void" >
+            <params>
+                <param name="indexObjects"  type="[Ljava.lang.Object;" ></param>
+                <param name="entry"  type="javax.jmx.openmbean.CompositeData" ></param>
+            </params>
+        </operation>
+        <operation name="deleteRow"  descriptorType="operation"  displayName="deleteRow"  description="deletes the row to the table"  role="operation"  impact="INFO"  operResponseType="void" >
+            <params>
+                <param name="indexObjects"  type="[Ljava.lang.Object;" ></param>
+            </params>
+        </operation>
+    </operationDescriptors>
+    <notificationDescriptors></notificationDescriptors>
+</ModelMBean>

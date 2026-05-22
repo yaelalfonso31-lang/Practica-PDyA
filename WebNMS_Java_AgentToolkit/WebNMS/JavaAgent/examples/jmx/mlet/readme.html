@@ -1,0 +1,125 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="GENERATOR"
+ content="Mozilla/4.78 [en] (X11; U; Linux 2.4.7-10 i686) [Netscape]">
+  <title>Examples : JMX : MLet</title>
+</head>
+<body>
+<center><b><font size="+1">Example on MLet</font></b></center>
+<p><b>Contents:</b></p>
+<ul>
+  <li><a href="#Introduction">Introduction</a></li>
+  <li><a href="#Overview">Overview</a></li>
+  <li><a href="#Getting%20Started%20:">Getting Started</a></li>
+  <ul>
+    <li><a href="#Compilation">Compilation</a></li>
+    <li><a href="#Running%20the%20Agent">Running</a></li>
+    <li><a href="#Testing">Testing</a></li>
+  </ul>
+</ul>
+<a name="Introduction"></a><b>Introduction</b>
+<p>This is a simple example to illustrate the use of dynamic loading of
+management
+applet (MLet).<br>
+__________________________________________________________________________________________________________________________</p>
+<p><a name="Overview"></a><b>Overview</b></p>
+<p>Let us say MBeans present at a remote place wants to get
+registered/managed
+with the local Multi-Protocol (JMX) server. The
+javax.management.loading.MLet
+mbean allows us to achieve this.<br>
+__________________________________________________________________________________________________________________________</p>
+<p><a name="Getting Started :"></a><b>Getting Started :</b></p>
+<p><b><u>Source files</u></b></p>
+<p>The main source file is,</p>
+<ul>
+  <li>MLetAgent.java</li>
+</ul>
+In the folder "<i>test</i>" we have the source for the sample mbeans
+namely,
+<ul>
+  <li>MySample1.java</li>
+  <li>MySample1MBean.java</li>
+  <li>MySample2.java</li>
+  <li>MySample2MBean.java</li>
+</ul>
+The main file MLetAgent.java has 3 adaptors (HTTP/RMI/CORBA) along with
+MLet
+MBean, registered with the MBeanServer.
+<p>Consider, MBeans in local Multi-Protocol MBeanServer as,</p>
+<ul>
+  <ul>
+    <li>com.adventnet.adaptors.http.HttpAdaptor</li>
+    <li>com.adventnet.adaptors.rmi.RMIAdaptor</li>
+    <li>com.adventnet.adaptors.corba.CorbaAdaptor</li>
+    <li>javax.management.loading.MLet</li>
+  </ul>
+</ul>
+Suppose, at remote host the following MBean is present
+<ul>
+  <ul>
+    <li>myPackage.MySample in a jar file(lets say MySample.jar)</li>
+  </ul>
+</ul>
+To get these MBeans registered &amp; managed by the local
+Multi-Protocol
+server, then we have to define a mlet text file accordingly. For
+instance,
+in this example the <b>sample-mlet.txt</b> file describes to download
+the
+<b>MySample.jar </b>which has the mbeans from <b>host="localhost"
+&amp; port="8080".</b>
+<p><a name="Compilation"></a><b><u>Compilation</u></b></p>
+<p>To compile the source files go to <b><i>WebNMS/JavaAgent/examples/jmx/mlet</i></b>
+directory in the command prompt and type,</p>
+<p>compile *.java [Windows]<br>
+sh compile sh *.java [Linux/Solaris]</p>
+<p>This will compile the source files in the respective directory.</p>
+<p><a name="Running the Agent"></a><b><u>Running the Agent</u></b></p>
+<p>To start the agent go to <b><i>WebNMS/JavaAgent/examples/jmx/mlet</i></b>
+directory in the command prompt and,</p>
+<p>1. Run the <b>startServer.bat/sh</b> to start the remote web-server
+for
+downloading the mlet.(starts at port 8080, as specified in&nbsp; <b><i>WebNMS/JavaAgent/etc/MletServer.xml</i></b>
+file.)</p>
+<p>2. Also run the <b>run.bat or run.sh.</b></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; By default,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(a) RMI registry service will be started at port 1099<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(b) HTML Adaptor will be started at port 8030.</p>
+<p><a name="Testing"></a><b><u>Testing</u></b></p>
+<p>1. Use any webbrowser to connect to the Multi-Protocol (JMX) server
+(through
+HTML adaptor) by specifying the URL as <b>http://localhost:8030</b></p>
+<p>2. Use MBean browser to access the data through RMI/CORBA/HTTP (
+start
+MBean browser using MBeanBrowser.bat/MBeanBrowser.sh in <b><i>WebNMS/JavaAgent/bin</i></b>
+directoy)</p>
+<p>3. Now to register the remote mbeans, select the MLet mbean in
+MBean/WebBrowser
+</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(a) invoke the method "void getMBeansFromURL(java.lang.String)" with
+parameter
+as&nbsp; "<b>http://localhost:8080/sample-mlet.txt"</b><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(b) now the mbean <b>MLetGroup:description=myPackage.MySample</b> gets
+registered
+and updated in the main mbeans list view of the browser as specified in
+the
+mlet file.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(c) Now the remote mbeans are configurable through the adaptors<br>
+__________________________________________________________________________________________________________________________</p>
+<p><img src="../../../images/logo_small.jpg" nosave="" width="234"
+ height="72"><br>
+Copyright (c) 2009 ZOHO Corp. All Rights Reserved.</p>
+<br>
+<br>
+<br>
+</body>
+</html>

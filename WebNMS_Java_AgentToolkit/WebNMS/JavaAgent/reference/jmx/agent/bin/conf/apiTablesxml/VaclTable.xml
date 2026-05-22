@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: VaclTable.xml,v 1.2 2009/08/26 06:15:39 babji Exp $ -->
+<ModelMBean>
+    <ModelMBeanDescriptor name="com.adventnet.adaptors.snmp.VaclTableMBean"  descriptorType="mbean"  displayName="VaclTable"  log="T"  logfile="jmxagent.log"  currencyTimeLimit="10"  export="null"  visibility="1"  persistPolicy="Never"  persistLocation="jmxstore"  persistName="VaclTable"  description="the trapVaclTable"  presentationString="notValid" ></ModelMBeanDescriptor>
+    <attributeDescriptors>
+        <attribute name="com.adventnet.adaptors.snmp.VaclTableMBean"  descriptorType="attribute"  type="javax.jmx.openmbean.TabularData"  description="This table furnishes the View Based Access Control Entries for the SNMP Version 1 and Version 2 Agents(V1/V2C Agents)."  isReadable="T"  isWritable="T"  isIs="F"  displayName="VaclTable"  getMethod="getVaclTable"  setMethod="setVaclTable"  iterable="F" >
+            <protocolMap name="SNMP"  type="table"  value=".1.3.6.1.4.1.2162.10.3.1.2.1.2.1" ></protocolMap>
+            <columnAttribute name="AclCommunity"  descriptorType="attribute"  type="java.lang.String"  isReadable="T"  isWritable="F"  isIs="F" >
+                <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.4.1.2162.10.3.1.2.1.1.1.1" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="MibViews"  descriptorType="attribute"  type="java.lang.String"  isReadable="T"  isWritable="T"  isIs="F" >
+                <protocolMap name="SNMP"  type="OCTET STRING"  value=".1.3.6.1.4.1.2162.10.3.1.2.1.2.1.1" ></protocolMap>
+            </columnAttribute>
+            <columnAttribute name="ViewStatus"  descriptorType="attribute"  type="java.lang.Integer"  isReadable="T"  isWritable="T"  isIs="F" >
+                <protocolMap name="SNMP"  type="RowStatus"  value=".1.3.6.1.4.1.2162.10.3.1.2.1.2.1.2" ></protocolMap>
+            </columnAttribute>
+        </attribute>
+    </attributeDescriptors>
+    <operationDescriptors>
+        <operation name="com.adventnet.adaptors.snmp.VaclTableMBean"  descriptorType="operation"  displayName="VaclTableDefaultConstructor"  description="default constructor"  role="constructor" >
+            <params></params>
+        </operation>
+        <operation name="getVaclTable"  descriptorType="operation"  displayName="getVaclTable"  description="gets the VaclTablevalues"  role="getter"  impact="INFO"  operResponseType="javax.jmx.openmbean.TabularData" >
+            <params></params>
+        </operation>
+        <operation name="setVaclTable"  descriptorType="operation"  displayName="setVaclTable"  description="sets  the VaclTablevalues"  role="setter"  impact="ACTION" >
+            <params>
+                <param name="vaclTable"  type="javax.jmx.openmbean.TabularData" ></param>
+            </params>
+        </operation>
+        <operation name="getIndexNames"  descriptorType="operation"  displayName="getIndexNames"  description="gets the index column names of the table"  role="operation"  impact="INFO"  operResponseType="[Ljava.lang.String;" >
+            <params></params>
+        </operation>
+    </operationDescriptors>
+    <notificationDescriptors></notificationDescriptors>
+</ModelMBean>

@@ -1,0 +1,107 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="GENERATOR"
+ content="Mozilla/4.78 [en] (X11; U; Linux 2.4.7-10 i686) [Netscape]">
+  <title></title>
+</head>
+<body>
+<center><b><font size="+1">Example on Standard MBean</font></b></center>
+<p><b>Contents:</b></p>
+<ul>
+  <li><a href="#Introduction">Introduction</a></li>
+  <li><a href="#Overview">Overview</a></li>
+  <li><a href="#Getting%20Started%20:">Getting Started</a></li>
+  <ul>
+    <li><a href="#Compilation">Compilation</a></li>
+    <li><a href="#Running%20the%20Agent">Running</a></li>
+    <li><a href="#Testing">Testing</a></li>
+  </ul>
+</ul>
+<a name="Introduction"></a><b>Introduction</b>
+<p>This is a simple example to illustrate the usage of StandardMBean
+registered with the Multi-Protocol agent.<br>
+__________________________________________________________________________________________________________________________
+</p>
+<p><a name="Overview"></a><b>Overview</b></p>
+<p>This example is a simple Multi-Protocol Agent with two adaptors
+registered to provide remote access to the Multi-Protocol Agent. The
+two protocols supported are RMI/CORBA. It illustrates the creation of a
+StandardMBean by creating and registering a sample StandardMBean
+(SimpleClass MBean) with the MBeanServer.<br>
+__________________________________________________________________________________________________________________________
+</p>
+<p><a name="Getting Started :"></a><b>Getting Started :</b></p>
+<p><b><u>Source files</u></b></p>
+<p>The source files present in the example directory are,</p>
+<ul>
+  <li>SimpleClassMBean.java</li>
+  <ul>
+    <li>This file defines the Management interface for the MBean. The
+methods present in this interface will be exposed as the Attributes and
+operations of the MBeans.</li>
+  </ul>
+  <li>SimpleClass.java</li>
+  <ul>
+    <li>This file implements the SimpleClassMBean interface thereby
+following the StandardMBean Design Patterns and thus is a valid
+StandardMBean.</li>
+  </ul>
+  <li>StandardJMXAgent.java</li>
+  <ul>
+    <li>This file is the main Multi-Protocol Agent application. It
+creates the MBeanServer repository and the adaptor interfaces for
+remote Management of the MBeans. It also creates and registers the
+SimpleClass MBean with the Server.</li>
+  </ul>
+</ul>
+<a name="Compilation"></a><b><u>Compilation</u></b>
+<p>To compile the source files go to <b><i>WebNMS/JavaAgent/examples/jmx/standardMBean</i></b>
+directory in the command prompt and type,<br>
+compile *.java [Windows]<br>
+sh compile sh *.java [Linux/Solaris]</p>
+<p>This will compile the source files in the respective directory.</p>
+<p><a name="Running the Agent"></a><b><u>Running the Agent</u></b></p>
+<p>To start the agent go to <b><i>WebNMS/JavaAgent/examples/jmx/standardMBean</i></b>
+directory in the command prompt and</p>
+<p>1. Use the <b>run.bat or run.sh</b></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+By default,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(a) the RMI registry service will be started at port 1099<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(b) the Corba registry service will be running on 1050</p>
+<p>2. Use MBean browser to access the data through RMI ( You can start
+the MBean Browser using <b>MBeanBrowser.bat/MBeanBrowser.sh</b> in <b><i>WebNMS/JavaAgent/bin
+</i></b>directory)</p>
+<p><a name="Testing"></a><b><u>Testing</u></b></p>
+<ul>
+  <li>The SimpleClass MBean&nbsp; when gets registered with the
+MBeanServer, is introspected by the MBeanServer to form the MBeanInfo(
+Attributes and operations).
+This introspection is done by checking if the MBean implements a
+interface
+named after the Class (in this case, it is the SimpleClassMBean
+interface).</li>
+  <li>The getter methods and setter methods of this interface is
+introspected and attributes are formed.The two attributes formed in
+this example are</li>
+  <ul>
+    <li>ServiceName</li>
+    <li>State</li>
+  </ul>
+The presence of both getter and setters gives a Read/Write access to
+the Attribute.
+  <li>Any of the rest of the methods with a public Access specifier is
+formed as an Operation on the MBean. In this example, it is the
+changeValues().</li>
+</ul>
+__________________________________________________________________________________________________________________________
+<p><img src="../../../images/logo_small.jpg" width="234" height="72"></p>
+<p>Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.</p>
+<br>
+<br>
+</body>
+</html>

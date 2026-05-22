@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: httpconnector.xml,v 1.2 2009/08/26 06:15:40 babji Exp $ -->
+<Server>
+    <Logger path="../logs/agent.log"  verbosityLevel="INFORMATION"  name="tc_log" ></Logger>
+    <Logger path="../logs/agent.log"  name="servlet_log" ></Logger>
+    <Logger path="../logs/agent.log"  verbosityLevel="INFORMATION"  name="JASPER_LOG" ></Logger>
+    <ContextManager debug="0"  workDir="work"  showDebugInfo="true" >
+        <ContextInterceptor className="org.apache.tomcat.context.AutoSetup" ></ContextInterceptor>
+        <ContextInterceptor className="org.apache.tomcat.context.WebXmlReader" ></ContextInterceptor>
+        <ContextInterceptor className="org.apache.tomcat.context.LoaderInterceptor" ></ContextInterceptor>
+        <ContextInterceptor className="org.apache.tomcat.context.DefaultCMSetter" ></ContextInterceptor>
+        <ContextInterceptor className="org.apache.tomcat.context.WorkDirInterceptor" ></ContextInterceptor>
+        <RequestInterceptor noCookies="false"  className="org.apache.tomcat.request.SessionInterceptor" ></RequestInterceptor>
+        <RequestInterceptor debug="0"  className="org.apache.tomcat.request.SimpleMapper1" ></RequestInterceptor>
+        <RequestInterceptor prefix="/servlet/"  debug="0"  className="org.apache.tomcat.request.InvokerInterceptor" ></RequestInterceptor>
+        <RequestInterceptor debug="0"  suppress="false"  className="org.apache.tomcat.request.StaticInterceptor" ></RequestInterceptor>
+        <RequestInterceptor className="org.apache.tomcat.session.StandardSessionInterceptor" ></RequestInterceptor>
+        <RequestInterceptor debug="0"  className="org.apache.tomcat.request.AccessInterceptor" ></RequestInterceptor>
+        <ContextInterceptor className="org.apache.tomcat.context.LoadOnStartupInterceptor" ></ContextInterceptor>
+        <Connector className="org.apache.tomcat.service.PoolTcpConnector" >
+            <Parameter name="handler"  value="org.apache.tomcat.service.http.HttpConnectionHandler" ></Parameter>
+            <Parameter name="port"  value="8050" ></Parameter>
+        </Connector>
+        <Context docBase="webapps/Jmx_connector/"  reloadable="true"  debug="0"  path=""  crossContext="false" ></Context>
+    </ContextManager>
+</Server>

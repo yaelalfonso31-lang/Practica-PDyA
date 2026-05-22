@@ -1,0 +1,475 @@
+
+-- File Name : WebServerMIB.mib
+-- Date      : Fri Feb 12 16:20:10 IST 2010
+-- Author    : WebNMS Agent Toolkit Java Edition - MIB Editor 6
+
+
+
+WebServerMib	DEFINITIONS ::= BEGIN
+	IMPORTS
+		DisplayString, RowStatus
+			FROM SNMPv2-TC
+		DisplayString
+			FROM RFC1213-MIB
+		enterprises, MODULE-IDENTITY, OBJECT-TYPE, IpAddress, TimeTicks, NOTIFICATION-TYPE, Integer32
+			FROM SNMPv2-SMI;
+
+	referenceImpl	MODULE-IDENTITY
+		LAST-UPDATED	"200102281839Z"
+		ORGANIZATION	"AdventNet Inc.,"
+		CONTACT-INFO	"agent-support@adventnet.com"
+		DESCRIPTION		"Reference Implementation of Web-Server"
+		REVISION		"200102281839Z"
+		DESCRIPTION		""
+		::=  {  zoho  200  }
+
+	org	OBJECT IDENTIFIER
+		::=  {  iso  3  }
+
+	dod	OBJECT IDENTIFIER
+		::=  {  org  6  }
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	zoho	OBJECT IDENTIFIER
+		::=  {  enterprises  2162  }
+
+	webserver	OBJECT IDENTIFIER
+		::=  {  referenceImpl  1  }
+
+	entity	OBJECT IDENTIFIER
+		::=  {  webserver  1  }
+
+	conf	OBJECT IDENTIFIER
+		::=  {  webserver  2  }
+
+	logTables	OBJECT IDENTIFIER
+		::=  {  webserver  3  }
+
+	summary	OBJECT IDENTIFIER
+		::=  {  webserver  4  }
+
+	notifications	OBJECT IDENTIFIER
+		::=  {  webserver  5  }
+
+	entityGeneric	OBJECT IDENTIFIER
+		::=  {  entity  1  }
+
+	entitySpecific	OBJECT IDENTIFIER
+		::=  {  entity  2  }
+
+	authentication	OBJECT IDENTIFIER
+		::=  {  conf  5  }
+
+	requestTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  RequestEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The details about the Requests received by the web-server."
+		::=  { logTables  1 }
+
+	requestEntry	OBJECT-TYPE
+		SYNTAX		RequestEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each Row contains details about requests processed from each userAddress."
+		INDEX		{  serverName, remoteEntity, remotePort  }
+		::=  { requestTable 1 }
+
+	RequestEntry  ::=  SEQUENCE {
+		remoteEntity  IpAddress,
+		remotePort  Integer32,
+		requests  Integer32,
+		requestTimedOut  Integer32,
+		lastRequest  DisplayString,
+		requestErrors  Integer32
+		}
+
+
+	remoteEntity	OBJECT-TYPE	
+		SYNTAX			IpAddress
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The remote Entity Address"
+		DEFVAL			{ "0.0.0.0" }
+		::=  {  requestEntry  1  }
+
+
+	remotePort	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The remote Entity Port"
+		DEFVAL			{ 0 }
+		::=  {  requestEntry  2  }
+
+
+	requests	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The number of requests from the remote Entity."
+		::=  {  requestEntry  3  }
+
+
+	requestTimedOut	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The number of request Timed Out."
+		::=  {  requestEntry  4  }
+
+
+	lastRequest	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The details of the last request error."
+		::=  {  requestEntry  5  }
+
+
+	requestErrors	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The number of request errors."
+		::=  {  requestEntry  6  }
+
+	responseTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ResponseEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Description"
+		::=  { logTables  2 }
+
+	responseEntry	OBJECT-TYPE
+		SYNTAX		ResponseEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  serverName, remoteEntity, remotePort  }
+		::=  { responseTable 1 }
+
+	ResponseEntry  ::=  SEQUENCE {
+		responses  Integer32,
+		responseDiscards  Integer32,
+		errorResponse  Integer32,
+		lastResponse  DisplayString
+		}
+
+
+	responses	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of responses."
+		DEFVAL			{ 0 }
+		::=  {  responseEntry  1  }
+
+
+	responseDiscards	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Description"
+		DEFVAL			{ 0 }
+		::=  {  responseEntry  2  }
+
+
+	errorResponse	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of errors reported."
+		DEFVAL			{ 0 }
+		::=  {  responseEntry  3  }
+
+
+	lastResponse	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The last error reported."
+		::=  {  responseEntry  4  }
+
+	errorLevel200s	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number error level 200-299 responses."
+		::=  {  summary  1  }
+
+	errorLevel300s	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of error 300-399 responses."
+		::=  {  summary  2  }
+
+	errorLevel400s	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of error 400-499 responses."
+		::=  {  summary  3  }
+
+	errorLevel500s	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of error 500-599 responses."
+		::=  {  summary  4  }
+
+	numRequests	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of requests."
+		::=  {  summary  5  }
+
+	numResponses	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of responses."
+		::=  {  summary  6  }
+
+	serverStatusNotification	NOTIFICATION-TYPE
+		OBJECTS			{ serverStatus }
+		STATUS			current
+		DESCRIPTION		"This notification is triggered whenever there is change in Server Status."
+		::=  {  notifications  1  }
+
+	authNotification	NOTIFICATION-TYPE
+		OBJECTS			{ userName }
+		STATUS			current
+		DESCRIPTION		"This notification is triggered when Authorization fails for a particular User and when a Particular User is added."
+		::=  {  notifications  2  }
+
+	entityOID	OBJECT-TYPE	
+		SYNTAX			OBJECT IDENTIFIER
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The OID of web-server"
+		::=  {  entityGeneric  2  }
+
+	entityContact	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The contact of the web-server maintenance."
+		DEFVAL			{ "agent-support@adventnet.com" }
+		::=  {  entityGeneric  3  }
+
+	serverTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ServerEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The details about the Servers running in the web-server."
+		::=  { entitySpecific  1 }
+
+	serverEntry	OBJECT-TYPE
+		SYNTAX		ServerEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each Row contains details about Server running in the WebServer."
+		INDEX		{  serverName  }
+		::=  { serverTable 1 }
+
+	ServerEntry  ::=  SEQUENCE {
+		serverName  DisplayString,
+		serverEntity  IpAddress,
+		serverPort  Integer32,
+		serverType  INTEGER,
+		serverDescr  DisplayString,
+		serverProtocol  DisplayString,
+		serverProtocolVersion  DisplayString,
+		minThreads  Integer32,
+		maxThreads  Integer32,
+		serverUpTime  TimeTicks,
+		totalRequests  Integer32,
+		totalResponses  Integer32,
+		serverStatus  INTEGER,
+		authStatus  INTEGER
+		}
+
+
+	serverName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The name of the web-server."
+		DEFVAL			{ "www.adventnet.com" }
+		::=  {  serverEntry  1  }
+
+
+	serverEntity	OBJECT-TYPE	
+		SYNTAX			IpAddress
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The IpAddress where the web-server is running."
+		DEFVAL			{ "0.0.0.0" }
+		::=  {  serverEntry  2  }
+
+
+	serverPort	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The port in which the web-server is running."
+		DEFVAL			{ 8080 }
+		::=  {  serverEntry  3  }
+
+
+	serverType	OBJECT-TYPE	
+		SYNTAX			INTEGER  { normalHTTPServer ( 1 ) , proxyServer ( 2 ) , cachingServer ( 3 ) } 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The server type."
+		DEFVAL			{ normalHTTPServer }
+		::=  {  serverEntry  4  }
+
+
+	serverDescr	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Identifies the server installation and platform."
+		DEFVAL			{ "web-server@Linux6.2" }
+		::=  {  serverEntry  5  }
+
+
+	serverProtocol	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The protocol supported by web-server."
+		DEFVAL			{ "HTTP" }
+		::=  {  serverEntry  6  }
+
+
+	serverProtocolVersion	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The protocol version supported by the web-server."
+		DEFVAL			{ "HTTP/1.0" }
+		::=  {  serverEntry  7  }
+
+
+	minThreads	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The minimum number of threads that should be running in the web-server."
+		DEFVAL			{ 1 }
+		::=  {  serverEntry  8  }
+
+
+	maxThreads	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The maximum number of threads supported by the web-server."
+		DEFVAL			{ 0 }
+		::=  {  serverEntry  9  }
+
+
+	serverUpTime	OBJECT-TYPE	
+		SYNTAX			TimeTicks
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The upTime of the web-server."
+		DEFVAL			{ 0 }
+		::=  {  serverEntry  10  }
+
+
+	totalRequests	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of requests."
+		DEFVAL			{ 0 }
+		::=  {  serverEntry  11  }
+
+
+	totalResponses	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The total number of errors."
+		DEFVAL			{ 0 }
+		::=  {  serverEntry  12  }
+
+
+	serverStatus	OBJECT-TYPE	
+		SYNTAX			INTEGER  { up ( 1 ) , down ( 2 ) } 
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The status of the web-server."
+		DEFVAL			{ up }
+		::=  {  serverEntry  13  }
+
+
+	authStatus	OBJECT-TYPE	
+		SYNTAX			INTEGER  { disabled ( 1 ) , enabled ( 2 ) } 
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The status of Authentication of server."
+		::=  {  serverEntry  14  }
+
+	authTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  AuthEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This details the Authentication based on the userID and Password."
+		::=  { authentication  2 }
+
+	authEntry	OBJECT-TYPE
+		SYNTAX		AuthEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Contains each Unique User ID and Password and status of the user."
+		INDEX		{  serverName, userName  }
+		::=  { authTable 1 }
+
+	AuthEntry  ::=  SEQUENCE {
+		userName  DisplayString,
+		password  DisplayString,
+		userStatus  RowStatus
+		}
+
+
+	userName	OBJECT-TYPE	
+		SYNTAX			DisplayString  ( SIZE ( 0 .. 255  ) ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The user's unique ID."
+		DEFVAL			{ "public" }
+		::=  {  authEntry  1  }
+
+
+	password	OBJECT-TYPE	
+		SYNTAX			DisplayString  ( SIZE ( 0 .. 255  ) ) 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The Password for the corresponding User."
+		DEFVAL			{ "public" }
+		::=  {  authEntry  2  }
+
+
+	userStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The users status in authentication"
+		::=  {  authEntry  3  }
+
+END

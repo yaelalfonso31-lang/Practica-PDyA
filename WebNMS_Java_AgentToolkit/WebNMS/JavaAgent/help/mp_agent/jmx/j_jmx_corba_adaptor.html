@@ -1,0 +1,808 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_jmx_corba_adaptor</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content="Karen Emma Mercy">
+<meta name=date content="07 1, 2003 5:21:58 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=5102>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 851px;}
+td.whs4 {width: 851px;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+td.whs7 {width: 44px;}
+p.whs8 {text-align: center;}
+img_whs9 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs10 {width: 792px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Protocol Adaptors Supported in Multi-Protocol Agent \nCorba Adaptor");
+addTocInfo("Protocol Adaptors Supported in Multi-Protocol Agent \nCorba Adaptor\nRegistering CORBA Adaptor");
+addTocInfo("Protocol Adaptors Supported in Multi-Protocol Agent \nCorba Adaptor\nAuthenticating the User While Accessing the Agent Through CORBA Adaptor");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.5 CORBA Adaptor</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>9.5.1 <a href="#overview">Overview</a> </p>
+
+<p>9.5.2 <a href="#registering%20corba%20adaptor">Registering CORBA Adaptor</a> 
+ </p>
+
+<p>9.5.3 <a href="#authenticating%20the%20user">Authenticating the User 
+ While Accessing the Agent Through CORBA Adaptor</a> </p>
+
+<p>9.5.4 <a href="#testing%20the%20jmx%20agent">Testing the Multi-Protocol 
+ agent Through the CORBA Client</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>9.5.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>CORBA</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>CORBA (Common Object Request Broker Architecture) 
+ is a distributed object architecture that allows objects to interoperate 
+ across networks regardless of the language in which they were written 
+ or the platform on which they are deployed. Its design is based on OMG 
+ Object Model. The OMG Object Model defines common object semantics for 
+ specifying the externally visible characteristics of objects in a standard 
+ and implementation-independent way. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In this model clients request services from 
+ objects (which will also be called servers) through a well-defined interface. 
+ This interface is specified in OMG IDL (Interface Definition Language). 
+ A client accesses an object by issuing a request to the object. The request 
+ is an event, and it carries information including an operation, the object 
+ reference of the service provider, and actual parameters (if any).</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>CORBA Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Multi-Protocol agent has common instrumentation 
+ that can be accessed through various protocols such as HTML, HTTP, RMI, 
+ CORBA, SNMP, and TL1. WebNMS Agent Toolkit supports CORBA Adaptor. The 
+ CORBA Adaptor provides a mechanism for interacting with a management system 
+ using CORBA. This adaptor exposes the Multi-Protocol agent information 
+ to the management system. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This topic discusses adding the CORBA Adaptor 
+ to the Multi-Protocol agent and testing the agent through CORBA Adaptor.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="registering corba adaptor"></a>9.5.2 Registering 
+ CORBA Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p>To access the MBeans registered with the&nbsp; MBean server of the JMX 
+ Agent using CORBA, the agent has to be created with a CORBA Adaptor. For 
+ this, you have to register the CORBA Adaptor with the MBean server of 
+ the Multi-Protocol agent. The <b><i>com.adventnet.adaptors.corba.CorbaAdaptor</i></b> 
+ class acts as the CORBA Adaptor. It extends the c<b><i>om.adventnet.adaptors.AbstractAdaptor</i></b>.</p>
+
+<p>&nbsp;</p>
+
+<p>This CORBA Adaptor itself is registered with the MBean server as an 
+ MBean. Therefore, its configuration parameters can also be viewed and 
+ changed through other protocol adaptors. The various methods of registering 
+ the CORBA Adaptor are explained in the following sections. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="using jmx compiler ui"></a>9.5.2.1 Using 
+ JMX Compiler UI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The CORBA Adaptor can be added to the Multi-Protocol 
+ agent from the JMX Compiler user interface before generating code for 
+ the agent. Follow the steps given below to register the CORBA Adaptor 
+ from UI:</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select Project -&gt; 
+ Settings menu option. Settings dialog appears.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select Adaptors -&gt; 
+ CORBA option from the tree in the dialog.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Configure the following 
+ in the panel that appears on the right side:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Enable 
+ CORBA Connector option.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Enter 
+ the Port Number (Port at which the CORBA Adaptor is to be started).</p></li>
+		</ul>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Now, when code is generated for&nbsp; the agent, 
+ code required for registering the CORBA Adaptor is also generated in the 
+ agent's main file. For more information on creating a Multi-Protocol agent, 
+ please refer to the topic &quot;<i>Creating a Simple Agent using JMX Compiler&quot;</i> 
+ in the &quot;<i>Buliding Multi-Protocol agent&quot;</i> section.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When this code is compiled and the agent is 
+ started, the CORBA Adaptor is started at the specified port. The default 
+ port is 1050. The agent can be started directly from the JMX Compiler 
+ UI or from the command line using the run.bat (for windows)/ run.sh (for 
+ Unix) file (present in the <b><i>&lt;projectdir&gt;/agent/bin</i></b>).</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Starting the agent from the command line offers 
+ additional flexibility of configuring the port number and enabling authentication 
+ using the command line options. The command line option <b><i>[-cp corba_port] 
+ </i></b>allows you to configure the port number before starting the agent. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For more information on command line options, 
+ please refer to the section &quot;<i>Starting the Agent&quot; </i>in the 
+ topic &quot;<i>Testing the Agent&quot;</i>.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="#registering corba adaptor using api"></a>9.5.2.2 
+ Using API</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The CORBA Adaptor can also be registered using 
+ API calls. For this, the following code has to be added to the <b><i>registerAdventNetAdaptors() 
+ </i></b>method of the Agent's main file: </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>corbaadaptor = new CorbaAdaptor(); <br>
+		name = &quot;Adaptors:type=CorbaAdaptor&quot;;<br>
+		corbaadaptor.setPort(corbaPort); <br>
+		server.registerMBean(corbaadaptor, new ObjectName(name));</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>The package <b><i>com.adventnet.adaptors.corba.CorbaAdaptor 
+ </i></b>must also be imported into the agent's main file. In order to 
+ stop the adaptor when the agent is shut down, the following code (shown 
+ in bold) has to be added to the <b><i>shutDownJmxAgent()&nbsp;</i></b> 
+ method of the agent's main file:</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>corbaadaptor.stopService();<br>
+		httpconnector.stopService();&nbsp; <br>
+		MBeanServerFactory.releaseMBeanServer(server); </td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>When this code is compiled and the agent is 
+ started, the CORBA Adaptor is started at the specified port. The default 
+ port is 1050. The <i>setPort(corbaPort)</i> method can be used to change 
+ the port at which the adaptor is started. </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs5">
+		<col class="whs6">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs7">
+		<p align="center" class="whs8"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs9"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs10">
+		<p><b style="font-weight: bold;">Note</b>: In case the port number 
+ specified for starting the agent is already occupied, the server creation 
+ fails.</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-1><a name="authenticating the user"></a>9.5.3 Authenticating 
+ the User While Accessing the Agent Through CORBA Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p>The CORBA adaptor exposes the attributes and operations of all the MBeans 
+ registered with the MBean server of the Multi-Protocol agent. You may 
+ restrict the access to the MBean information. This can be done using the 
+ Authentication feature. Here, the user is authenticated based on the user 
+ name and password. </p>
+
+<p>&nbsp;</p>
+
+<p>The Authentication feature of CORBA Adaptor is exposed as a Service 
+ MBean. It may be enabled either from the JMX Compiler user interface or 
+ by using API calls. Both the methods are explained in <a href="j_jmx_authorization.html#enabling authentication" style="x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">Enabling 
+ Authentication Support in Multi-Protocol agent</a>. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="authenticating using ui"></a>9.5.3.1 Using 
+ UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Authentication feature can be enabled and 
+ user entries can also be added from the JMX Compiler user interface. Follow 
+ the steps given below to enable Authentication for CORBA Adaptor: </p>
+
+<ul>
+	
+	<ul>
+		
+		<ol>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Select <span 
+ style="font-weight: bold;"><B>Project -&gt; Settings</B></span> menu option. 
+ The Settings dialog appears.</p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Select <span 
+ style="font-weight: bold;"><B>Adaptors -&gt; CORBA</B></span> option from the 
+ tree in the settings dialog.</p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Enable <span 
+ style="font-weight: bold;"><B>Authentication</B></span> from the panel that appears 
+ on the right side frame.</p></li>
+		</ol>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>User entries can also be added from the JMX 
+ Compiler user interface. The user name and password entries are persisted 
+ in a text file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="adding user entries using ui"></a>9.5.3.2 
+ Adding User Entries from UI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>User entries can be added from the JMX Compiler 
+ user interface before code generation. If user entries are added after 
+ code generation, the code has to be regenerated after adding the new entries. 
+ Follow the steps given below to add user entries from the UI:</p>
+
+<ul>
+	
+	<ul>
+		
+		<ol>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Select Project 
+ -&gt; Settings menu option. The Settings dialog is displayed.</p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Select Adaptor 
+ -&gt; CORBA option from the tree in the Settings dialog.</p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Ensure Authentication 
+ is enabled in the panel that appears on the right side frame.</p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Click the Add 
+ button at the bottom of the table.</p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Enter the following 
+ values in the pop-up dialog that appears:</p></li>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>User 
+ Name</p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Password</p></li>
+			</ul>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Click OK button. 
+ The user entry gets added to the table.</p></li>
+		</ol>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Any number of user entries can be added using 
+ this method. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="authenticating using apis"></a>9.5.3.3 Using 
+ APIs</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Authentication feature can also be enabled 
+ by using API calls. For this, the following code (shown in bold) has to 
+ be added to the agent's main file:</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code><i style="font-style: italic;">corbaadaptor= new 
+ CorbaAdaptor(); <br>
+		name = &quot;Adaptors:type=CORBAAdaptor&quot;;&nbsp; <br>
+		corbaadaptor.setPort(corbaPort); <br>
+		server.registerMBean(corbaadaptor, new ObjectName(name)); <b><br>
+		corbaadaptor.enableAuthentication(true);</b></i></td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The <b><i>enableAuthentication(boolean authenticate) 
+ </i></b>method enables authentication feature when the boolean parameter 
+ &quot;<i>authenticate</i>&quot; takes the value &quot;true&quot;.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="testing the jmx agent"></a>9.5.4 Testing 
+ the Multi-Protocol agent Through the CORBA Client</p>
+
+<p>&nbsp;</p>
+
+<p>The CORBA Adaptor acts as a server and exposes the Multi-Protocol agent 
+ information. Therefore, the CORBA Client can be used to test the Multi-Protocol 
+ agent. For this, either of the following can be used: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MBean Browser, a GUI 
+ test tool.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CORBA Client APIs.</p></li>
+</ul>
+
+<p class=Sub-topic-2><a name="testing using rob"></a>9.5.4.1 Using MBean 
+ Browser</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The MBean Browser is a UI tool that allows 
+ you to test the Multi-Protocol agent using RMI, CORBA, or HTTP protocol. 
+ To test the agent using CORBA Adaptor, you have to connect to the agent 
+ through the CORBA Adaptor. Once you connect to the agent through the CORBA 
+ Adaptor, all MBeans registered with the MBean server of the Multi-Protocol 
+ agent are listed.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Now,&nbsp; you can use the MBean Browser to 
+ do the following:</p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>View the MBean's 
+ attributes.</p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Perform operations 
+ on the MBeans</p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>View the notifications 
+ sent by the agent</p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Create and 
+ register new MBeans with the MBean server</p></li>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Follow the steps given below to connect to 
+ the agent through CORBA Adaptor: </p>
+
+<ul>
+	
+	<ul>
+		
+		<ol>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Start MBean Browser 
+ from the Launcher or by executing the <span style="font-weight: bold;"><B>MBeanBrowser.bat/MBeanBrowser.sh</B></span> 
+ from the&nbsp;<b><i>&lt;Agent Toolkit Home&gt;</i><span style="font-style: italic;"><I>/bin</I></span> 
+ </b>directory.</p></li>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Select <span 
+ style="font-weight: bold;"><B>Settings -&gt; Client Settings</B></span> menu 
+ option. Enter the following details in the dialog that appears:</p></li>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Client</B></span>: Select the client through which 
+ you would like to connect to the server (select CORBA Client).</p></li>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Host Name</B></span>: Specify the machine name 
+ where the agent is running. If the agent is running in the same machine, 
+ specify Host Name as localhost.</p></li>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Port Number</B></span>: Specify the port in which 
+ the HTTP connector is running (default port is 1050).</p></li>
+			</ul>
+			
+			<li class=kadov-p-CNumbered><p class=Numbered>Now select <span 
+ style="font-weight: bold;"><B>Operations -&gt; Connect</B></span> menu option.</p></li>
+		</ol>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>In case Authentication is enabled, a dialog 
+ is displayed where you have to enter the user name and password. Now, 
+ connection is established with the agent through the CORBA Adaptor and 
+ all MBeans registered with the MBean server are listed in the left side 
+ tree.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Viewing MBean 
+ Attributes</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The MBeans registered with the Multi-Protocol 
+ agent are grouped according to the Domains and listed under the root domain 
+ in the tree. The attributes and the operations of an MBean are listed 
+ as nodes. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Click the <i>Attributes</i> node. The attributes 
+ of the MBean are displayed on the right frame. If the MBean is a scalar, 
+ the attributes and their corresponding values are listed on the right 
+ frame. In case the MBean is of tabular data type, the table is displayed 
+ on the right frame. The index columns are highlighted.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Values of attributes having Read-Write access 
+ are displayed in editable format. Their values can be changed directly. 
+ Enter the new value for the attribute and click <i><b>Submit&nbsp; </b></i>button.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>New rows can be added to table MBeans using 
+ the <b><i>Add Row </i></b>button. Select a row in the table and click 
+ the <b><i>Modify Row</i> </b>button or<b> <i>Delete Row</i> </b>button 
+ to modify or delete the row. If an attribute's value is of type array, 
+ a button is displayed and on clicking the button, all the values are listed 
+ in a separate pop-up dialog.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In order to view only a few MBeans from the 
+ list displayed in the tree, you can use the Filter MBean option. Here, 
+ you can filter the MBeans based on the Object name of the MBeans.&nbsp; 
+ Follow the steps given below to filter the MBeans:</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the Filter 
+ condition at the top of the MBean tree. (The filter condition must resemble 
+ the format of the MBean's object name <span style="font-weight: bold;"><B>Domain: 
+ key=value.</B></span>)</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the <span style="font-weight: bold;"><B>Requery</B></span> 
+ button at the bottom of the tree.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>All MBeans with object names satisfying the 
+ filter condition specified are listed in the tree. To view all the MBeans, 
+ enter the filter condition as *:* </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Performing Operations on MBeans</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To view the operations available for an MBean, 
+ click the <i>Operations </i>node for the MBean from the tree. All operations 
+ associated with the MBean are displayed as buttons in the right frame. 
+ Click the button to perform the operation. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If the operation is a <i>GET operation,</i> 
+ the value retrieved is displayed in a pop-up dialog. If the operation 
+ is a <i>SET operation, </i>the dialog appears with a text field to enter 
+ the new value. Specify the value and click OK. This&nbsp; performs the 
+ SET operation. Other operations such as Start service, Stop service, etc.,&nbsp; 
+ are performed when the operation button is clicked.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>Viewing Notifications 
+ Sent by the Agent</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Notifications are unsolicited messages sent 
+ by the agent to the managers when it encounters some critical events. 
+ Some of the critical events that trigger&nbsp; notifications are registering/ 
+ de-registering an MBean, performing SET on some MBean attribute (only 
+ when the Generate trap on SET option is enabled in the JMX Compiler UI), 
+ etc. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Some services such as timer service (used to 
+ send predefined notifications at specified date and time) and monitor 
+ service (used to send notifications when the monitored attribute reaches 
+ a threshold value) also trigger notifications depending upon their configurations. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Notifications sent by the Multi-Protocol agent 
+ can be viewed through the CORBA Adaptor. Follow the steps given below 
+ to view notifications using MBean Browser.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>View 
+ -&gt; Notifications</B></span> menu option.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A dialog is displayed 
+ with the list of notifications.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>All the notifications sent by the agent are 
+ displayed in table format containing the following information: Sequence 
+ number, Type of Notification, Source from which the notification was received, 
+ Time stamp, Notification Message, and additional User data, if any. The 
+ <b><i>Remarks</i></b> button at the bottom of the table can be used to 
+ view detailed information pertaining to a notification. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="testing using client apis"></a>9.5.4.2 Using 
+ Client APIs</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The CORBA Adaptor acts as a server and exposes 
+ the agent information. In order to access and manipulate this information, 
+ WebNMS Agent Toolkit provides client-side APIs. The CORBA Client APIs 
+ can be used by Java Managers to connect to the agent and access its information 
+ through the CORBA Adaptor.&nbsp; These APIs make the task of MBean management 
+ easier. They also support remote notifications allowing you to view the 
+ notifications sent by the agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The <b><i>CorbaClient </i></b>API is present 
+ in the <b><i>com.adventnet.adaptors.clients.corba </i></b>package. This 
+ class extends the <b><i>com.adventnet.adaptors.clients.AbstractClient 
+ </i></b>and implements the <b><i>com.adventnet.adaptors.clients </i></b>interface. 
+ This interface is a common interface to be implemented by all connector 
+ clients. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This <b><i>CorbaClient </i></b>API has methods 
+ that allow you to do the following: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Connect to the 
+ agent using the CORBA Adaptor</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Query MBeans registered 
+ with the MBean server</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Get MBean attributes</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Set MBean attributes</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Listen to remote 
+ notifications</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Please refer to the javadocs for more information 
+ on each method of <i>CorbaClient</i> API. WebNMS MBean Browser is also 
+ built using these APIs. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The remote notifications can be viewed through 
+ the client-side APIs by implementing the <i>NotificationListenerInterface</i>. 
+ A client-side application&nbsp; which implements NotificationListener 
+ can register to the MBeans in the MBean Server of the Multi-Protocol agent 
+ using the addNotificationListener. This hides the complexity involved 
+ in handling remote notifications and allows you to view the notifications.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+&nbsp;
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

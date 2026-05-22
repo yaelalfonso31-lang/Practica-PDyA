@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<!--File Name	 	: WebServerModule-->
+<!--Date			: Wed Aug 08 12:57:26 GMT+05:30 2001-->
+<!--Author			: WebNMS Agent Toolkit (Java/JMX Edition) - TL1 Message Builder 4.2 -->
+
+<TL1MESSAGE-COMMANDSET VERSION="1.0">
+	<INPUT-MESSAGE CMD-VERB="GET">
+
+		<CMD-MODIFIER VALUE="SCALAR" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-group-scalar"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="group" TYPE="STRING"/>
+				<PARAM NAME="scalar" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="scalar" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting scalar value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="SERVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="userName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="REQUESTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="remoteEntity" TYPE="STRING" />
+				<PARAM NAME="remotePort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="RESPONSETABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="remoteEntity" TYPE="STRING" />
+				<PARAM NAME="remotePort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="SET">
+
+		<CMD-MODIFIER VALUE="SCALAR" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-group-scalar"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="group" TYPE="STRING"/>
+				<PARAM NAME="scalar" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="scalarValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="scalar" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting scalar value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="SERVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="userName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="REQUESTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="remoteEntity" TYPE="STRING" />
+				<PARAM NAME="remotePort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="RESPONSETABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="remoteEntity" TYPE="STRING" />
+				<PARAM NAME="remotePort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="GETALL">
+
+		<CMD-MODIFIER VALUE="SERVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="serverName" TYPE="STRING"  />
+				<PARAM NAME="serverEntity" TYPE="STRING"  />
+				<PARAM NAME="serverPort" TYPE="STRING"  />
+				<PARAM NAME="serverType" TYPE="STRING"  />
+				<PARAM NAME="serverDescr" TYPE="STRING"  />
+				<PARAM NAME="serverProtocol" TYPE="STRING"  />
+				<PARAM NAME="serverProtocolVersion" TYPE="STRING"  />
+				<PARAM NAME="minThreads" TYPE="STRING"  />
+				<PARAM NAME="maxThreads" TYPE="STRING"  />
+				<PARAM NAME="serverUpTime" TYPE="STRING"  />
+				<PARAM NAME="totalRequests" TYPE="STRING"  />
+				<PARAM NAME="totalResponses" TYPE="STRING"  />
+				<PARAM NAME="serverStatus" TYPE="STRING"  />
+				<PARAM NAME="authStatus" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="userName" TYPE="STRING"  />
+				<PARAM NAME="password" TYPE="STRING"  />
+				<PARAM NAME="userStatus" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="REQUESTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="remoteEntity" TYPE="STRING"  />
+				<PARAM NAME="remotePort" TYPE="STRING"  />
+				<PARAM NAME="requests" TYPE="STRING"  />
+				<PARAM NAME="requestTimedOut" TYPE="STRING"  />
+				<PARAM NAME="lastRequest" TYPE="STRING"  />
+				<PARAM NAME="requestErrors" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="RESPONSETABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="responses" TYPE="STRING"  />
+				<PARAM NAME="responseDiscards" TYPE="STRING"  />
+				<PARAM NAME="errorResponse" TYPE="STRING"  />
+				<PARAM NAME="lastResponse" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="CREATE">
+
+		<CMD-MODIFIER VALUE="SERVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="serverName" TYPE="STRING"  />
+				<PARAM NAME="serverEntity" TYPE="STRING"  />
+				<PARAM NAME="serverPort" TYPE="STRING"  />
+				<PARAM NAME="serverType" TYPE="STRING"  />
+				<PARAM NAME="serverDescr" TYPE="STRING"  />
+				<PARAM NAME="serverProtocol" TYPE="STRING"  />
+				<PARAM NAME="serverProtocolVersion" TYPE="STRING"  />
+				<PARAM NAME="minThreads" TYPE="STRING"  />
+				<PARAM NAME="maxThreads" TYPE="STRING"  />
+				<PARAM NAME="serverUpTime" TYPE="STRING"  />
+				<PARAM NAME="totalRequests" TYPE="STRING"  />
+				<PARAM NAME="totalResponses" TYPE="STRING"  />
+				<PARAM NAME="serverStatus" TYPE="STRING"  />
+				<PARAM NAME="authStatus" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="serverName" TYPE="STRING"  />
+				<PARAM NAME="userName" TYPE="STRING"  />
+				<PARAM NAME="password" TYPE="STRING"  />
+				<PARAM NAME="userStatus" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="REQUESTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="serverName" TYPE="STRING"  />
+				<PARAM NAME="remoteEntity" TYPE="STRING"  />
+				<PARAM NAME="remotePort" TYPE="STRING"  />
+				<PARAM NAME="requests" TYPE="STRING"  />
+				<PARAM NAME="requestTimedOut" TYPE="STRING"  />
+				<PARAM NAME="lastRequest" TYPE="STRING"  />
+				<PARAM NAME="requestErrors" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="RESPONSETABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="serverName" TYPE="STRING"  />
+				<PARAM NAME="remoteEntity" TYPE="STRING"  />
+				<PARAM NAME="remotePort" TYPE="STRING"  />
+				<PARAM NAME="responses" TYPE="STRING"  />
+				<PARAM NAME="responseDiscards" TYPE="STRING"  />
+				<PARAM NAME="errorResponse" TYPE="STRING"  />
+				<PARAM NAME="lastResponse" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="DELETE">
+
+		<CMD-MODIFIER VALUE="SERVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="userName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="REQUESTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="remoteEntity" TYPE="STRING" />
+				<PARAM NAME="remotePort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="RESPONSETABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="serverName" TYPE="STRING" />
+				<PARAM NAME="remoteEntity" TYPE="STRING" />
+				<PARAM NAME="remotePort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+
+
+<AUTONOMOUS-MESSAGE CMD-VERB="REPT">
+	<CMD-MODIFIER VALUE="serverStatusNotification" TYPE="CRITICAL">
+		<DESCIPTION>
+		This notification is triggered whenever there is change in Server Status.
+		</DESCIPTION>
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="authNotification" TYPE="CRITICAL">
+		<DESCIPTION>
+		This notification is triggered when Authorization fails for a particular User and when a Particular User is added.
+		</DESCIPTION>
+	</CMD-MODIFIER>
+
+	<RESPONSE-BLOCK TYPE="QUOTE">
+	<PARAM NAME="objName" TYPE="STRING" NAME_EQ_VAL="true" />
+	</RESPONSE-BLOCK>
+
+</AUTONOMOUS-MESSAGE>
+</TL1MESSAGE-COMMANDSET>

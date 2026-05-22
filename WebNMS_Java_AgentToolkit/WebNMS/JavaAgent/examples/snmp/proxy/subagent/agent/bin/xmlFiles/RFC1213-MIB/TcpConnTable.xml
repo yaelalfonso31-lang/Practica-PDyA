@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: TcpConnTable.xml,v 1.2 2009/08/26 04:29:09 babji Exp $ -->
+<table>
+    <row>
+        <column name="tcpConnState"  value="1" ></column>
+        <column name="tcpConnLocalAddress"  value="192.168.1.158" ></column>
+        <column name="tcpConnLocalPort"  value="1" ></column>
+        <column name="tcpConnRemAddress"  value="192.168.1.158" ></column>
+        <column name="tcpConnRemPort"  value="1" ></column>
+    </row>
+</table>

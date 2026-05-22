@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<tocdata>
+<item name="Jars required for Packaging an SNMP Agent" url="snmp/j_snmp_packagent.html#jarsreqd" />
+<item name="Running the Agent in Any Environment" url="snmp/j_snmp_packagent.html#copyagentlib" />
+<book name="Packaging the Agent as a Service" url="snmp/j_snmp_packagent.html#ntservice" >
+  <item name="Installing the Service" url="snmp/j_snmp_packagent.html#install" />
+  <item name="Starting the Agent as a Windows Service" url="snmp/j_snmp_packagent.html#start_service" />
+  <item name="Uninstalling the Service" url="snmp/j_snmp_packagent.html#uninstall" />
+  <item name="Testing the Agent Started as a  Service" url="snmp/j_snmp_packagent.html#testing" />
+  <item name="Event Logging" url="snmp/j_snmp_packagent.html#event_logging" />
+</book>
+
+</tocdata>

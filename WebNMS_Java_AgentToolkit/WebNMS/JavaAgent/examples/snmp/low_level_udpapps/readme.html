@@ -1,0 +1,749 @@
+<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;
+      charset=windows-1252">
+    <meta name="GENERATOR" content="Mozilla/4.76 [en] (WinNT; U)
+      [Netscape]">
+    <title>readme.html</title>
+  </head>
+  <body alink="#ff0000" bgcolor="#ffffff" link="#9a0000" text="#000000"
+    vlink="#300030">
+    <center><br>
+      <table style="page-break-before: always;" bgcolor="#33ccff"
+        border="0" cellpadding="5" cellspacing="0" width="100%">
+        <tbody>
+          <tr>
+            <td bgcolor="#808080" width="50%">
+              <p align="left"><font color="#ffffff"><font face="Arial"><font
+                      size="4"><b>README</b></font></font></font></p>
+            </td>
+            <td bgcolor="#808080" width="50%">
+              <p align="right"><font color="#ffffff"><font face="Arial"><font
+                      size="4"><b>Agent ToolKit Java Edition 6 <br>
+                      </b></font></font></font></p>
+            </td>
+          </tr>
+          <tr>
+            <td bgcolor="#c0c0c0" width="50%">
+              <p><font face="Arial"><font size="2"><b>&lt;<font size="2">WebNMS/JavaAgent/examples/snmp/low_level_udpapps</font>&gt;</b></font></font></p>
+            </td>
+            <td bgcolor="#c0c0c0" width="50%">
+              <p align="right"><font face="Arial"><font size="1"><b>Release
+
+
+
+
+
+
+                      <font size="1">6.0.4</font><br>
+                    </b></font></font></p>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" bgcolor="#ffffff" width="100%">
+              <p><font face="Arial"><font size="2">This directory
+                    contains examples of using the low-level APIs. Refer
+                    the setenv.bat or setenv.sh file for help on setting
+                    up your environment to run the examples.Command line
+                    examples are given below.&nbsp;</font></font> </p>
+              <p><font face="Arial"><font size="2">For using v3
+                    features, the values for the command-line parameters
+                    are as follows.</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>-u</b> :
+                    The principal or user name on whose behalf the
+                    request is to be sent.&nbsp;<br>
+                    <b>-a</b> : This is the authentication method to be
+                    used. The values are MD5 for the HMAC-MD5
+                    authentication SHA for the HMAC-SHA
+                    authentication&nbsp;<br>
+                    <b>-pp</b> :
+                    privProtocol(DES/AES-128/AES-192/AES-256/3DES)<b><br>
+                      -w</b> : The password used for authentication.
+                    This is non-localized password.&nbsp;<br>
+                    <b>-s</b> : The password used for encryption or
+                    privacy. </font></font><font face="Arial"><font
+                    size="2"><font face="Arial"><font size="2">This is
+                        non-localized password</font></font>.&nbsp;<br>
+                    <b>-i </b>: The context Name to be used for the
+                    pdu.&nbsp;</font></font></blockquote>
+              <p><font face="Arial"><font size="2">Note : The requests
+                    may fail, if the usmsecurity parameters have values
+                    apart from the one configured on the agent. The
+                    authentication scheme (-a) must be provided when the
+                    auth password option (-w) is specified. Examples
+                    given below illustrates the username as 'initial2'
+                    using MD5 authentication, and an authentication
+                    passphrase of 'initial2Pass'.&nbsp;</font></font> </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table border="0" cellpadding="5" cellspacing="0" width="100%">
+        <tbody>
+          <tr>
+            <td bgcolor="#c0c0c0" width="100%">
+              <p><font face="Arial"><font size="2"><b>Examples</b></font></font></p>
+            </td>
+          </tr>
+          <tr>
+            <td width="100%">
+              <p><font face="Courier New"><font size="2"><b>1. snmpget</b></font></font><font
+                  face="Arial"><font size="2">.</font></font><font
+                  face="Courier New"><font size="2"><b>java</b></font></font>
+                <font face="Arial"><font size="2">- Do "Get" Operation
+                    on one or more SNMP variables.</font></font> </p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    snmpget [-d] [-v version(v1,v2,v3)] [-c community]
+                    [-p port] [-r retries] [-t timeout] [-u user] [-a
+                    auth_protocol] [-w auth_password] </font></font><font
+                  face="Arial"><font size="2"><span style="font-style:
+                      normal;">[-pp
+                      privProtocol(DES/AES-128/AES-192/AES-256/3DES)]</span></font></font>
+                <font face="Arial"><font size="2">[-s priv_password] [-i
+                    context_id] host OID [OID] ... <br>
+                    <br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    java snmpget 10.3.2.120 1.2.0&nbsp;<br>
+                    java snmpget -v v3 -u initial2 -w initial2Pass -a
+                    MD5 10.3.2.120 1.2.0&nbsp;</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>2.
+                      snmpgetnext</b></font></font><font face="Arial"><font
+                    size="2">.</font></font><font face="Courier New"><font
+                    size="2"><b>java</b></font></font> <font
+                  face="Arial"><font size="2">- Do "GetNext" operation
+                    to Perform a getnext on one or more SNMP variables.</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    snmpgetnext [-d] [-v version(v1,v2,v3)] [-c
+                    community] [-p port] [-r retries] [-t timeout] [-u
+                    user] [-a auth_protocol] [-w auth_password] </font></font><font
+                  face="Arial"><font size="2"><span style="font-style:
+                      normal;">[-pp
+                      privProtocol(DES/AES-128/AES-192/AES-256/3DES)]</span></font></font>
+                <font face="Arial"><font size="2">[-s priv_password] [-i
+                    context_id] host OID [OID] ... <br>
+                    <br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    java snmpgetnext 10.3.2.120 1.2.0&nbsp;<br>
+                    java snmpgetnext -v v3 -u initial2 -w initial2Pass
+                    -a MD5 10.3.2.120 1.2.0&nbsp;</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>3. snmpset</b></font></font><font
+                  face="Arial"><font size="2">.</font></font><font
+                  face="Courier New"><font size="2"><b>java</b></font></font>
+                <font face="Courier New"><font size="2"><b>- </b></font></font><font
+                  face="Arial"><font size="2">Do "Set" operation on one
+                    or more SNMP variables.</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    snmpset [-d] [-v version(v1,v2,v3)] [-c community]
+                    [-p port] [-r retries] [-t timeout] [-u user] [-a
+                    auth_protocol] [-w auth_password] </font></font><font
+                  face="Arial"><font size="2"><span style="font-style:
+                      normal;">[-pp
+                      privProtocol(DES/AES-128/AES-192/AES-256/3DES)]</span></font></font>
+                <font face="Arial"><font size="2">[-s priv_password] [-i
+                    context_id] host [OID {INTEGER | STRING | GAUGE |
+                    TIMETICKS | OPAQUE | IPADDRESS | COUNTER | OID }
+                    value] ... <br>
+                    <br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    java snmpset 10.3.2.120 1.5.0 STRING whatever&nbsp;<br>
+                    java snmpset -v v3 -u initial2 -w initial2Pass -a
+                    MD5 10.3.2.120 1.5.0 STRING whatever&nbsp;</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>4. snmpbulk</b></font></font><font
+                  face="Arial"><font size="2">.</font></font><font
+                  face="Courier New"><font size="2"><b>java</b></font></font>
+                <font face="Arial"><font size="2">- Do "getBulk"
+                    operation. The agent must support atleast v2c
+                    .&nbsp;</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    snmpbulk [-d] [-v version(v2,v3)] [-c community] [-p
+                    port] [-r retries] [-t timeout] [-u user] [-a
+                    auth_protocol] [-w auth_password] </font></font><font
+                  face="Arial"><font size="2"><span style="font-style:
+                      normal;">[-pp
+                      privProtocol(DES/AES-128/AES-192/AES-256/3DES)]</span></font></font>
+                <font face="Arial"><font size="2">[-s priv_password] [-i
+                    context_id] host OID [OID] ... nonRepeaters
+                    maxRepetions&nbsp;<br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    java snmpbulk 10.3.2.120 1.1.0 0 20&nbsp;<br>
+                    java snmpbulk -v v3 -u initial2 -w initial2Pass -a
+                    MD5 10.3.2.120 1.1.0 0 20</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>5. snmpwalk</b></font></font><font
+                  face="Arial"><font size="2">.</font></font><font
+                  face="Courier New"><font size="2"><b>java</b></font></font>
+                <font face="Arial"><font size="2">- Do "snmpwalk" with
+                    one or more OIDs.</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    snmpwalk [-d] [-v version(v1,v2,v3)] [-c community]
+                    [-p port] [-r retries] [-t timeout] [-u user] [-a
+                    auth_protocol] [-w auth_password] </font></font><font
+                  face="Arial"><font size="2"><span style="font-style:
+                      normal;">[-pp
+                      privProtocol(DES/AES-128/AES-192/AES-256/3DES)]</span></font></font>
+                <font face="Arial"><font size="2">[-s priv_password] [-i
+                    context_id] host OID&nbsp;<br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    java snmpwalk 10.3.2.120 .1.3&nbsp;<br>
+                    java snmpwalk -v v3 -u initial2 -w initial2Pass -a
+                    MD5 10.3.2.120 .1.3&nbsp;</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>6.
+                      snmpv1trap.java</b></font></font> <font
+                  face="Arial"><font size="2">- To Send an SNMPv1 trap.</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b>:&nbsp;<br>
+                    snmpv1trap [-d] [-c community] [-p port] host
+                    enterprise agent-addr generic-trap specific-trap
+                    timeticks [OID {INTEGER | STRING | GAUGE | TIMETICKS
+                    | OPAQUE | IPADDRESS | COUNTER} value] ...&nbsp;<br>
+                    <b>Example</b>:&nbsp;<br>
+                    java snmpv1trap 10.3.2.120 .1.3.6.1.4.1.2162.1000.2
+                    10.3.2.118 6 12 16352 .1.3.6.1.4.1.2162.1001.21.0
+                    STRING TrapTest&nbsp;</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>7.
+                      snmpv2ctrap</b></font></font><font face="Arial"><font
+                    size="2">.</font></font><font face="Courier New"><font
+                    size="2"><b>java</b></font></font> <font
+                  face="Arial"><font size="2">- To Send an SNMPV2c
+                    notification.</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b>:&nbsp;<br>
+                    snmpv2ctrap [-d] [-c community] [-p port] host
+                    TimeTicksvalue OIDvalue [OID {INTEGER | STRING |
+                    GAUGE | TIMETICKS | OPAQUE | IPADDRESS | COUNTER |
+                    COUNTER64 | UNSIGNED32} value] ...&nbsp;<br>
+                    <b>Example</b>:&nbsp;<br>
+                    java snmpv2ctrap 10.3.2.120 16352
+                    .1.3.6.1.4.1.2162.1000.2 .1.3.6.1.4.1.2162.1001.21.0
+                    STRING TrapTest&nbsp;</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>8.
+                      snmpv3trap</b></font></font><font face="Arial"><font
+                    size="2">.</font></font><font face="Courier New"><font
+                    size="2"><b>java</b></font></font> <font
+                  face="Arial"><font size="2">- Send an SNMPv2c trap
+                    notification PDU using the SNMPV3 protocol.</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    snmpv3trap [-d] [-p port] [-e engineID(0x....)] [-u
+                    user] [-a auth_protocol] [-w auth_password] </font></font><font
+                  face="Arial"><font size="2"><span style="font-style:
+                      normal;">[-pp
+                      privProtocol(DES/AES-128/AES-192/AES-256/3DES)]</span></font></font>
+                <font face="Arial"><font size="2">[-s priv_password] [-i
+                    context_id] host TimeTicksvalue OIDvalue [OID
+                    {INTEGER | STRING | GAUGE | TIMETICKS | OPAQUE |
+                    IPADDRESS | COUNTER | COUNTER64 | UNSIGNED32} value]
+                    ... <br>
+                    <br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    java snmpv3trap -e 0x000012141516171819202121 -u
+                    intial2 -a MD5 -w initial2Pass -i initial 10.3.2.120
+                    16352 .1.3.6.1.4.1.2162.1000.2
+                    .1.3.6.1.4.1.2162.1001.21.0 STRING TrapTest&nbsp;</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>9. snmptrapd</b></font></font><font
+                  face="Arial"><font size="2">.</font></font><font
+                  face="Courier New"><font size="2"><b>java</b></font></font>
+                <font face="Arial"><font size="2">- To Start the trap
+                    daemon&nbsp;</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b>:&nbsp;<br>
+                    snmptrapd [-d] [-p port][-c community] <br>
+                    <br>
+                    <b>Example</b>:&nbsp;<br>
+                    java snmptrapd&nbsp;</font></font></blockquote>
+              <p><font face="Courier New"><font size="2"><b>10.
+                      snmpv3trapd</b></font></font><font face="Arial"><font
+                    size="2">.</font></font><font face="Courier New"><font
+                    size="2"><b>java - </b></font></font><font
+                  face="Arial"><font size="2">To Start the trap daemon
+                    for v3.&nbsp;</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                    snmpv3trapd [-d][-p port][-c community] [-u user]
+                    [-e engineID] [-a authProtocol] [-w auth_password] </font></font><font
+                  face="Arial"><font size="2"><span style="font-style:
+                      normal;">[-pp
+                      privProtocol(DES/AES-128/AES-192/AES-256/3DES)]</span></font></font>
+                <font face="Arial"><font size="2">[-s priv_password] <br>
+                    <br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">:&nbsp;<br>
+                    java snmpv3trapd -u initial2 -e
+                    0x000012141516171819202121 -a MD5 -w initial2Pass<br>
+                    &nbsp;</font></font> </blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">1</font>. snmpv<font size="2"><font
+                          face="Arial">2cinformreq.</font></font></b></font></font><font
+                  face="Courier New"><font size="2"><b>java - </b></font></font><font
+                  face="Arial" size="2">To Send the <font size="2">v2<font
+                      size="2">C </font>INFORM-REQUEST pdu</font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2">snmpv2cinformreq
+                            [-d]&nbsp;</font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2"> [-c community] [-p
+                              port] host TimeTicksvalue OIDvalue [OID
+                              {INTEGER | STRING | GAUGE | TIMETICKS |
+                              OPAQUE | IPADDRESS | COUNTER | COUNTER64 |
+                              UNSIGNED32} value] ... </font></font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">: </font></font><br>
+                <font face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2">java
+                              snmpv2c<font size="2">informreq -d -p 8010
+                                localhost 111</font> .1.3.6.1.<font
+                                size="2">2.1.1.1.0 .1.3.6</font> STRING
+                              <font size="2">Inform</font>Test</font></font></font></font></font></font></font>
+                <br>
+                &nbsp; </blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">2</font>. snmpv<font size="2"><font
+                          face="Arial"><font size="2">2c</font>informreqd.</font></font></b></font></font><font
+                  face="Courier New"><font size="2"><b>java - </b></font></font><font
+                  face="Arial" size="2">To receive the v2C
+                  INFORM_REQUEST.<br>
+                </font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2">java snmpv2cinformreqd
+                            [-d] [-p<font size="2"> port] [-c community]</font></font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2"><br>
+                            </font></font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">: </font></font><br>
+                <font face="Arial" size="2"><font size="2"><font
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font size="2"><font size="2"><font
+                                  size="2"><font size="2"> java
+                                    snmpv2cinformreqd -p 8010</font></font></font></font></font></font></font></font></font></font><br>
+                &nbsp;&nbsp; </blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">3</font>. </b></font></font><font
+                  face="Courier New"><font size="2"><b>snmpv<font
+                        size="2"><font face="Arial"><font size="2">3</font>informreq.</font></font></b></font></font><font
+                  face="Courier New"><font size="2"><b>java</b></font></font><font
+                  face="Courier New"><font size="2"><b> - </b></font></font><font
+                  face="Arial" size="2">To send the <font size="2">v<font
+                      size="2">3 </font>INFORM-REQUEST. <br>
+                  </font></font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2">snmpv<font size="2">3</font>informreq
+[-d]
+
+
+
+
+                          </font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2">[-p port] [-u user]
+                              [<font size="2">-a auth_protocl]&nbsp;</font></font></font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2"><font face="Arial"><font
+                                  size="2">[-w auth_password] </font></font><font
+                                face="Arial"><font size="2"><span
+                                    style="font-style: normal;">[-pp
+                                    privProtocol(DES/AES-128/AES-192/AES-256/3DES)]</span></font></font>
+                              <font face="Arial"><font size="2">[-s
+                                  priv_password] </font></font><font
+                                size="2">[-n contextName] [-i contextID]
+                              </font>host TimeTicksvalue OIDvalue [OID
+                              {INTEGER | STRING | GAUGE | TIMETICKS |
+                              OPAQUE | IPADDRESS | COUNTER | COUNTER64 |
+                              UNSIGNED32} value] ...</font></font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2"> </font></font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">:</font></font><br>
+                <font face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font size="2"><font size="2"><font
+                                  size="2"><font size="2"><font size="2"><font
+                                        size="2">java snmpv3<font
+                                          size="2">informreq -u initial2
+                                          -a M<font size="2">D5 -w
+                                            initial2Pass -pp DES 10.<font
+                                              size="2">3.2.12016352 .1.<font
+                                                size="2">3.6.1.4.1.2162.1000.2
+
+
+                                                .1.3.6.1.4.1.2162.1001.21.0
+
+
+                                                STRING InformReqTest<br>
+                                              </font></font></font></font></font></font></font></font></font></font></font></font></font></font></font></font>&nbsp;</blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">4</font>.</b></font></font><font
+                  face="Courier New"><font size="2"><b> snmpv<font
+                        size="2"><font face="Arial"><font size="2">3</font>informreqd.</font></font></b></font></font><font
+                  face="Courier New"><font size="2"><b>java - </b></font></font><font
+                  face="Arial" size="2"><font size="2">To receives</font>
+                  the v3 <font size="2">INFORM-REQUEST.</font></font> </p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:</font></font><font
+                  face="Arial"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2"><br>
+                              <font size="2">snmpv3informreqd [-d] [-p
+                                port] [-c community] [-u user] [-e
+                                engineId] [-a authProtocol] [-w
+                                auth_password] [-pp
+                                privProtocol(DES/AES-128/AES-192/AES-256/3DES)]
+                                [-s priv_password]</font>&nbsp; </font></font></font></font></font></font></font><b><br>
+                  Example</b><font face="Arial"><font size="2">: </font></font><br>
+                <font face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2">java
+                              snmpv3informreqd -p 2000 -u inform_test -e
+                              1234&nbsp; -pp DES<br>
+                            </font></font></font></font></font></font></font>&nbsp;&nbsp;
+
+
+              </blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">5</font>. <font size="2">s</font>nsnmpasyncget.java</b></font></font><font
+                  face="Courier New"><font size="2"><b> - </b></font></font><font
+                  face="Arial" size="2">To do an asynchronous SNMP-GET
+                  operation.</font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2">snmpasyncget [-d] [-v
+                            version(v1,v2,v3)] [-c community] [-p port]
+                            [-r retries] [-t timeout] [-u user] [-a
+                            auth_protocol] [-w auth_password] [-s
+                            priv_password] [-n contextName] [-i
+                            contextID] host OID [OID] ... <br>
+                          </font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">: </font></font><br>
+                <font face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2">java
+                              snmpasyncget -d -v v1 -c public -p 161
+                              localhost .1.3.6.1.2.1.1.1.0 <br>
+                              java snmpasyncget -p 161 -c public
+                              zohocorp 1.1.0 1.2.0 <br>
+                            </font></font></font></font></font></font></font>&nbsp;&nbsp;
+
+
+              </blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">6</font>. </b></font></font><font
+                  face="Courier New"><font size="2"><b><b>snmptrapforwarder.java</b></b></font></font><font
+                  face="Courier New"><font size="2"><b> - </b></font></font><font
+                  face="Arial" size="2">It acts as an interface to
+                  forward the trap to other trap receiver. This trap
+                  forwarder receives traps at port 162 . The trap
+                  receiver wait at the port which is passed to the
+                  constructor of this class. Trap forwarder will pass
+                  the the traps which was received at 162&nbsp; to trap
+                  receiver.&nbsp;</font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2">snmptrapforwarder
+                            portnumber&nbsp;</font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2"> </font></font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">: </font></font><br>
+                <font face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2">java
+                              snmptrapforwarder 8001<br>
+                            </font></font></font></font></font></font></font>&nbsp;&nbsp;
+
+
+              </blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">7</font>. </b></font></font><font
+                  face="Courier New"><font size="2"><b><b>snmpUSMRemoteConfigure.java</b></b></font></font><font
+                  face="Courier New"><font size="2"><b> - </b></font></font><font
+                  face="Arial" size="2">This is an example program to
+                  explain how to remotely configure users on the agent.</font><font
+                  face="Arial" size="2"><br>
+                </font></p>
+              <p><font face="Arial" size="2">The procedure followed is a
+                  five step procedure</font><font face="Arial" size="2">.<br>
+                  Step 1. GET(usmUserSpinLock.0) Value </font><font
+                  face="Arial" size="2"><br>
+                  Step 2. SET(usmUserSpinLock.0=spinlockValue <br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                  usmUserCloneFrom=templateUser, <br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                  usmUserStatus=createAndWait) <br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                  GET(usmUserSpinLock.0) value <br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                  SET(usmUserSpinLock.0=spinLockValue, <br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                  usmUserKeyChange=keyChangeValue <br>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                  usmUserPublic=randomValue)</font><font face="Arial"
+                  size="2"><br>
+                  St<font size="2">e</font>p <font size="2">3</font>.
+                  GET(usmUserPulic) and check it has randomValue&nbsp; </font><font
+                  face="Arial" size="2"><br>
+                  Step <font size="2">4</font>. Activate the new user
+                  by setting the usmUserStatus=activ</font><font
+                  face="Arial" size="2">e<br>
+                  The application sends request with version v3. </font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2"><font face="Arial"
+                              size="2">snmpUSMRemoteConfigure [-d] [-p
+                              port] [-r retries] [-t timeout] [-a
+                              auth_protocol] [-w auth_password] [-s
+                              priv_password] [-n contextName] [-i
+                              contextID] [-y new_auth_password] [-z
+                              new_priv_password] userName newUserName
+                              host </font></font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">: </font></font><br>
+                <font face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2">java
+                              snmpUSMRemoteConfigure -a MD5 -w
+                              initial2Pass -y initial2NewPass initial2
+                              newInitial 10.3.2.120<br>
+                              &nbsp; </font></font></font></font></font></font></font><br>
+              </blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">8</font>. </b></font></font><font
+                  face="Courier New"><font size="2"><b><b>snmpUSMKeyChange.java</b></b></font></font><font
+                  face="Courier New"><font size="2"><b>- </b></font></font><font
+                  face="Arial" size="2">An example program to perform
+                  key change on the users configured on a agent</font><font
+                  face="Arial" size="2"><font size="2"><font
+                      face="Arial" size="2">.<br>
+                    </font><br>
+                    The procedure followed is a five step procedure.</font></font><font
+                  face="Arial" size="2"><font size="2"><br>
+                    &nbsp;Step 1. GET(usmUserSpinLock.0) Value.<br>
+                    &nbsp;</font></font><font face="Arial" size="2"><font
+                    size="2">Step 2. generate the keyChange value based
+                    on the secret privKey of the clone-from user and the
+                    secret key to be used for the new user. Let us call
+                    this keyChangeValue.<br>
+                    &nbsp;</font></font><font face="Arial" size="2"><font
+                    size="2">Step 3. GET(usmUserSpinLock.0) value <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                    SET(usmUserSpinLock.0=spinLockValue, <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                    usmUserKeyChange=keyChangeValue <br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                    usmUserPublic=randomValue) </font></font><font
+                  face="Arial" size="2"><font size="2"><br>
+                    <font size="2">&nbsp;</font>Step 4.
+                    GET(usmUserPulic) and check it has randomValue.<br>
+                    &nbsp;</font></font><font face="Arial" size="2"><font
+                    size="2">Step 5. Activate the new user by setting
+                    the usmUserStatus=active. </font></font><font
+                  face="Arial" size="2"><font size="2"><br>
+                  </font></font></p>
+              <p><font face="Arial" size="2"><font size="2">The
+                    application sends request with version v3.
+                    &nbsp;&nbsp; ..</font></font> </p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2"><font face="Arial"
+                              size="2">snmpUSMKeyChange [-d] [-p port]
+                              [-r retries] [-t timeout] [-a
+                              auth_protocol] [-w auth_password] [-s
+                              priv_password] [-n contextName] [-i
+                              contextID] [-x new_user] [-q
+                              new_auth_protocol] [-y new_auth_password]
+                              [-z new_change_password] userName host </font></font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">: </font></font><br>
+                <font face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2"></font></font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2">java
+                              snmpUSMKeyChange -a MD5 -w initial2Pass -n
+                              context -z initial2NewPass initial2
+                              10.3.2.120 <br>
+                              &nbsp;</font></font></font></font></font></font></font><br>
+              </blockquote>
+              <p><font face="Courier New"><font size="2"><b>1<font
+                        size="2">9</font>. </b></font></font><font
+                  face="Courier New"><font size="2"><b><b>count_async_gets.java<font
+                          size="2"> </font></b></b></font></font><font
+                  face="Courier New"><font size="2"><b>- </b></font></font><font
+                  face="Arial" size="2">An example program to explain
+                  how to write an application to do the basic SNMP
+                  operation GET.</font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2"><font face="Arial"
+                              size="2"></font></font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2">count_async_gets
+                              [-d] [-v version(v1,v2,v3)] [-c community]
+                              [-p port] [-u user] [-a auth_protocol] [-w
+                              auth_password] [-s priv_password] [-n
+                              contextName]&nbsp; [-i contextID] host OID
+                              [OID] ..</font></font></font></font></font></font></font><font
+                  face="Arial"><font size="2"><br>
+                  </font></font><font face="Arial"><font size="2"><b>Example</b></font></font><font
+                  face="Arial"><font size="2">: </font></font><br>
+                <font face="Arial"><font size="2"><font face="Arial"
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2">java
+                              count_async_gets -p 161 -c public zohocorp
+                              1.1.0 1.2.0 <br>
+                              java count_async_gets -p 161 -v v2 -c
+                              public zohocorp 1.1.0 1.2.0<br>
+                              &nbsp;</font></font></font></font></font></font></font><br>
+              </blockquote>
+              <p><font face="Courier New"><font size="2"><b><font
+                        size="2">20</font>. </b></font></font><font
+                  face="Courier New"><font size="2"><b><b>snmpgw.java</b></b></font></font><font
+                  face="Courier New"><font size="2"><b> - </b></font></font><font
+                  face="Arial" size="2">snmpgw acts as a gateway between
+                  a SNMPv3 management application and SNMP v1/v2c agent
+                  system.When you start the snmpgw application, you can
+                  specify the remote v1 agent address and port number to
+                  which requests from the SNMPv3 management applications
+                  need to be forwarded. You can also specify the
+                  community string to be used while forwarding requests
+                  and other session parameters that are appropriate. </font><font
+                  face="Arial" size="2"><br>
+                  <font size="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; </font>The
+                  snmpgw application also requires the port number on
+                  which to listen&nbsp; for SNMPv3 requests, the USM
+                  security parameters like the user name on&nbsp; whose
+                  behalf the requests will be accepted, the
+                  authentication and privacy parameters for the
+                  specified user etc. need to be specified. </font></p>
+              <blockquote><font face="Arial"><font size="2"><b>Usage</b></font></font><font
+                  face="Arial"><font size="2">:<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"><font size="2"><font size="2"><font
+                          size="2"><font size="2"><font face="Arial"
+                              size="2">snmpgw [-d] [-v
+                              agent_version(v1,v2)] [-c agent_community]
+                              [-wc agent_writeCommunity] [-h agent_host]
+                              [-p agent_port] [-t timeout] [-r retries]
+                              [-a auth_protocol] [-w auth_password] [-s
+                              priv_password] ] port engineID user </font></font></font></font></font></font></font>&nbsp;
+
+              </blockquote>
+              <p><font face="Courier New"><font size="2"><b><b><u>Compilation:
+
+
+                        </u></b></b></font></font><br>
+                <font face="Arial" size="2"><font size="2"><font
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2"><br>
+                              To compile the snmp java source files of
+                              this directory use the&nbsp; following
+                              scripts <font size="2">:</font></font></font></font></font></font></font></font></p>
+              <p><font face="Arial" size="2"><font size="2"><font
+                      size="2"><font size="2"><font size="2"><font
+                            size="2"><font face="Arial" size="2"><font
+                                size="2"> </font></font></font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2"><font size="2">1. sh
+                                compile.sh &lt;SnmpSourceFileName &gt; <br>
+                                &nbsp;&nbsp;&nbsp; eg: sh compile.sh
+                                snmpget.java.<br>
+                              </font></font></font></font></font></font></font></font><font
+                  face="Arial" size="2"><font size="2"><font size="2"><font
+                        size="2"><font size="2"><font size="2"><font
+                              face="Arial" size="2"><font size="2">2.
+                                compile.bat &lt;SnmpSourceFileName &gt;
+                                <br>
+                                &nbsp;&nbsp;&nbsp; eg: compile.bat
+                                snmpget.java .</font></font></font></font></font></font></font></font></p>
+              <p><font face="Courier New"><font size="2"><b><b><u>Running
+
+
+                          a class:</u></b><br>
+                    </b></font></font></p>
+              <p><font face="Arial" size="2"><font size="2">To execute a
+                    class files of this directory use the following
+                    scripts :<br>
+                    <br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2"> 1. sh run.sh&nbsp; &lt;SnmpClassFileName
+                    &gt; <br>
+                    &nbsp;&nbsp;&nbsp; eg: sh run.sh snmpget -d 1 -v v1
+                    -c public -p 161 -t 100 -r 5 linux-server .1.3.<br>
+                  </font></font><font face="Arial" size="2"><font
+                    size="2">2. run.bat&nbsp; &lt;SnmpClassFileName &gt;
+                    <br>
+                    &nbsp;&nbsp;&nbsp; eg: run.bat snmpget -d 1 -v v1 -c
+                    public -p 161 -t 100 -r 5 linux-server .1.3. ....</font></font></p>
+              <p> </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <b></b><br>
+    </center>
+    <img src="../../../images/logo_small.jpg" height="55" width="179">
+    <p><small>Copyright (c) 2016&nbsp; ZOHO Corp. All Rights Reserved.</small>
+    </p>
+  </body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+ <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="agent-support">
+   <meta name="GENERATOR" content="Mozilla/4.76 [en] (Windows NT 5.0; U) [Netscape]">
+   <title>generatecode</title>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<center>
+<h2>
+<font face="Arial,Helvetica">Generating Code for the MIB</font></h2></center>
+
+<center>
+<hr WIDTH="100%"></center>
+
+<p><font face="Arial,Helvetica">In the chapter given earlier you saw how
+to define a MIB for the Shopping Cart application. In this chapter you
+will see how to generate stub/instrumentation files for the defined ShoppingCartMIB.
+For the given MIB, the Java stub files will be generated using the tool
+provided by Agent Toolkit called "JMX Compiler".</font>
+<p><font face="Arial,Helvetica">For more information on the tool, have
+a look at the Agent Toolkit, 5.0 BETA Product documentation .</font>
+<h3>
+<font face="Arial,Helvetica">Generating Stub Files</font></h3>
+<font face="Arial,Helvetica">Follow the steps given below for generating
+the stub/instrumentation files :</font>
+<p><b><font face="Arial,Helvetica">1. Creating a New Project</font></b>
+<ul>
+<li>
+<font face="Arial,Helvetica">Start the JMX Compiler application from Agent
+Toolkit launcher or from <b><i>&lt;AdventNet/JavaAgent>/bin </i></b>directory
+using <b>JmxCompiler.sh or JmxCompiler.bat</b> file.</font></li>
+
+<li>
+<font face="Arial,Helvetica">The application opens up with the <i>New Project
+tab</i>.</font></li>
+
+<li>
+<font face="Arial,Helvetica">Specify a workspace for your Project. By default
+it starts with workspace1. Lets take it to be the same.</font></li>
+
+<li>
+<font face="Arial,Helvetica">Now, fill in the following details :</font></li>
+
+<ul>
+<li>
+<font face="Arial,Helvetica">Name the Project : <b>ShoppingCartAgent.</b></font></li>
+
+<li>
+<font face="Arial,Helvetica">Location for the Project : As per our tutorial,
+it is &lt;<b>AdventNet>\JavaAgent\jmxprojects\ShoppingCartAgent.</b></font></li>
+</ul>
+
+<li>
+<font face="Arial,Helvetica">And Click OK.</font></li>
+
+<li>
+<font face="Arial,Helvetica">This creates a New Project. You can see <b>ShoppingCartAgent.prj</b>
+listed in the File View Tab.</font></li>
+</ul>
+<b><font face="Arial,Helvetica">2. Loading ShoppingCart MIB</font></b>
+<p><font face="Arial,Helvetica">The next step is to load the ShoppingCart
+MIB that was developed using MIB Editor application.</font>
+<ul>
+<li>
+<font face="Arial,Helvetica">Load the ShoppingCartMib.mib that we defined,
+from <b><i>&lt;AdventNet/JavaAgent>/mibs </i></b>directory by selecting
+the <b>File&nbsp; --> Load Mib menu </b>from the menu bar or clicking the
+<b>Load
+MIB module from file</b> toolbar icon .</font></li>
+
+<li>
+<font face="Arial,Helvetica">The <b>ShoppingCartMib</b> gets automatically
+loaded in the MIB View tab and gets listed under Loaded MibModules.</font></li>
+</ul>
+<b><font face="Arial,Helvetica">3. Configuring Agent Settings</font></b>
+<p><font face="Arial,Helvetica">Now you have to configure all the necessary
+settings for the Agent using the menus available.</font>
+<ul>
+<li>
+<font face="Arial,Helvetica">Go to <b>Project -> Settings</b> menu from
+the menu bar of JMX Compiler application.</font></li>
+
+<li>
+<font face="Arial,Helvetica">You get the settings tree listed on the right
+side frame.</font></li>
+
+<li>
+<font face="Arial,Helvetica">Do the following changes leaving others to
+be as default :</font></li>
+
+<ul>
+<li>
+<font face="Arial,Helvetica">Select&nbsp;<i> Source Code Generation ->
+Storage Model. </i>On the right-side frame, you will find the storage options
+displayed.&nbsp; Here, expand the MIB and select shoppingCartMeanTable
+and specify the storage type as <i>User defined</i>.</font></li>
+
+<li>
+<font face="Arial,Helvetica">Select <i>Source Code Generation -> General
+</i>and specify the<i> Package Name as <b>refimpl.shoppingcart.jmx</b>
+</i><b>
+</b>and <i>Agent Name as <b>ShoppingCartAgent</b></i></font></li>
+</ul>
+<b><i><font face="Arial,Helvetica"></font></i></b></ul>
+<b><font face="Arial,Helvetica"><i>4.&nbsp; </i>Generating Code</font></b><b><font face="Arial,Helvetica"></font></b>
+<p><font face="Arial,Helvetica">To generate code for the ShoppingCartMib,</font>
+<ul>
+<li>
+<font face="Arial,Helvetica">Select the <i>Build->Generate Source</i> option
+or the&nbsp; generate icon on the toolbar, which generates source files
+corresponding to the ShoppingCartMib</font></li>
+</ul>
+
+<ul>
+<li>
+<font face="Arial,Helvetica">The Debug window opens&nbsp; and displays
+information about the generated source files under the projects directory.
+After the code generation, it says Code generation succeeded for project
+: ShoppingCartAgent</font></li>
+</ul>
+
+<ul>
+<li>
+<font face="Arial,Helvetica">The files are generated in &lt;AdventNet>/JavaAgent/jmxprojects/ShoppingCartAgent/agent/src
+directory.</font></li>
+</ul>
+
+<ul>
+<li>
+<font face="Arial,Helvetica">You&nbsp; can&nbsp; also view the files generated
+for the ShoppingCartproject in the Fileview Tab of the WorkSpace dialog.&nbsp;
+The main file will be generated in the name ShoppingCartAgent.java</font></li>
+</ul>
+
+<ul>
+<li>
+<font face="Arial,Helvetica">The output and source directory are</font></li>
+
+<br><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&lt;AdventNet/JavaAgent>/reference/jmx/ShoppingCartAgent/agent/bin and</font>
+<br><font face="Arial,Helvetica">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&lt;AdventNet/JavaAgent>/reference/jmx/ShoppingCartAgent/agent/src respectively.</font></ul>
+
+<h3>
+<font face="Arial,Helvetica">Compiling the Stub Files</font></h3>
+<font face="Arial,Helvetica">The next step is to compile the stub files
+to form a complete Agent. Selecting <i>Build -> Compile Source</i> menu
+from the menu bar will compile all the source files and form the Agent.
+On successful compilation a confirmation message saying that the code has
+been compiled successfully can be seen.</font><font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">The majority of work gets over here and
+now you can run the tutorial to test the Agent with default values. To
+run and test the Agent please referto <b>Running and Testing the Application</b>.
+To know how the Shopping Cart application has been instrumented to return
+specific values on querying, please refer to the following sections : Implementing
+Scalars, Implementing Tables and Implementing Traps.</font>
+<br>
+<hr WIDTH="100%">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

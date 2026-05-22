@@ -1,0 +1,758 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Authentication and Authorization</title>
+<!--(Meta)==========================================================-->
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="4825">
+  <meta name="layout-width" content="741">
+  <meta name="date" content="06 2, 2003 11:51:55 AM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+h1.whs1 {text-align: center;}
+p.whs2 {text-decoration: none;}
+ul.whs3 {list-style-type: disc; list-style-position: outside; list-style-image: none;}
+hr.whs4 {color: rgb(0,0,0);}
+p.whs5 {font-size: 12pt; font-weight: bold;}
+p.whs6 {font-size: 11pt;}
+p.whs7 {font-weight: bold;}
+table.whs8 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs9 {width: 851px;}
+col.whs10 {width: 44px;}
+col.whs11 {width: 792px;}
+p.whs12 {text-align: center;}
+img_whs13 {border: medium none ; width: 42px; height: 42px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1 align="center" class="whs1">Authentication and Authorization
+</h1>
+<p>&nbsp;</p>
+<p class="whs2"><a href="#Overview"
+ style="text-decoration: none;"><span style="text-decoration: none;">Overview</span></a>
+ </p>
+<p class="whs2"><a href="#Community%20details"
+ style="text-decoration: none;"><span style="text-decoration: none;">Community
+ Details for Authentication</span></a> </p>
+<p><a href="#Adding%20comm%20to%20mangrs" style="text-decoration: none;">Adding
+ Communities for Managers</a> </p>
+<p><a href="#If%20auth%20fails" style="text-decoration: none;">If   Authentication
+Fails</a> </p>
+<p class="whs2"><a href="#Enabauth%20_vacm"
+ style="text-decoration: none;">Authorization   using VACM </a></p>
+<ul type="disc" class="whs3">
+	 	<li class="kadov-p">
+    <p><a href="#Details" style="text-decoration: none;">Details   of MIB
+Views to Managers</a> </p>
+  </li>
+	 	<li class="kadov-p">
+    <p><a href="#Addmib" style="text-decoration: none;">Adding   Mib View
+Access to Managers</a> </p>
+  </li>
+</ul>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs4">
+<p class="Sub-topic-1"><a name="Overview"></a>Overview</p>
+<p>&nbsp;</p>
+<p>An SNMP Agent exposes critical information about the device or application
+ being managed through its management interface. To ensure some security
+ to the system, a check has to be kept on the people trying to access such
+ information and capable of performing operations on it. This Authentication
+ mechanism aids us in &nbsp;restricting
+ the user and the kind of information he can avail, thus ensuring security
+ from trespassers who are denied admission.</p>
+<p>&nbsp;</p>
+<p>The AdventNet Java Agent supports Community-based Authentication for  
+SNMPv1 and SNMPv2c requests. On receiving a SNMPv1 or SNMPv2c request   from
+the Manager, the Agent will check for Authentication with the received  
+Community string and the received SNMP Request type (GET,GET-NEXT, SET  
+etc.). Later processes the request. </p>
+<p>&nbsp;</p>
+<p>Apart from Authenticating v1/v2c requests, Multi-Protocol agent also supports
+View-based   access. This facility is provided only when vacl is enabled.
+Please refer   to Enabling Authorization using VACM for more details. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="Community details"></a>Community Details
+ for Authentication</p>
+<p>&nbsp;</p>
+<p>An Agent authenticates a request based on the Community. Hence it is  
+required to store the community details and the details of the Manager  
+given access for that particular Community in the Agent side. To store  
+these details you can make use of the aclTable present under AGENT-SNMP-CONFIG-MIB
+ -&gt; agentConfiguration group -&gt; v1v2AthenticationTables. This aclTable
+ (.1.3.6.1.4.1.2162.10.3.1.2.1) maintains the set of authentication parameters
+ given below:</p>
+<ul type="disc" class="whs3">
+	 	<li class="kadov-p">
+    <p><span style="font-weight: bold;"><B>aclCommunity</B></span>   &nbsp;-
+the Community   used by the Manager to communicate with the Agent.</p>
+  </li>
+	 	<li class="kadov-p">
+    <p><span style="font-weight: bold;"><B>aclAccess</B></span>   - the maximum
+access for the Community being either of these : No Access   (0), Read_Only
+(1), Write_Only (2), Read_Write(3) </p>
+  </li>
+	 	<li class="kadov-p">
+    <p><span style="font-weight: bold;"><B>aclManager</B></span>   - IP address
+of the Managers who are allowed specified access for the   specified community.
+The default value is '0:0:0:0' which states access   is provided to all Managers
+for the corresponding community.</p>
+  </li>
+	 	<li class="kadov-p">
+    <p><span style="font-weight: bold;"><B>aclStatus</B></span>   - the Row Status
+column. </p>
+  </li>
+</ul>
+<p class="whs5"><a
+ name="Adding comm to mangrs"></a>Adding   Communities to Managers </p>
+<p>&nbsp;</p>
+<p>You can also include new communities and specify the Managers to be  
+given access for the community. There are two ways to add communities   to
+the Managers in the Authentication Table. It can be done either : (1)   Before
+Agent start-up or (2) During Run time.</p>
+<p>&nbsp;</p>
+<p class="whs6">&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-weight: bold;"><B>Before Agent Start-Up</B></span></p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;Entries
+ can be added to the Authentication Table before Agent start-up either  
+using JMX Compiler UI or using Text/XML <br>
+ &nbsp;&nbsp;file
+ or using API Calls. To specify the entries before Agent start-up, </p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>&nbsp;&nbsp;&nbsp;&nbsp;Using
+ JMX Compiler UI</B></span> </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.
+ Create a Project and Load a MIB. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.
+ Select <span style="font-weight: bold;"><B>Project -&gt; Settings</B></span>  
+from the menubar of JMX Compiler UI. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.
+ From the <span style="font-weight: bold;"><B>Adaptors -&gt; SNMP</B></span> panel
+ , select the v1v2Authentication node. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.
+ Select<span style="font-weight: bold;"><B> aclTable.</B></span> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.
+ <span style="font-weight: bold;"><B>Add</B></span> entries to the Table and </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6.
+ Click <span style="font-weight: bold;"><B>OK.</B></span> </p>
+<p>&nbsp;</p>
+<p class="whs7">&nbsp;&nbsp;&nbsp;&nbsp;Text
+ File / XML File</p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;The
+ entries configured through JMX Compiler UI get stored in the configuration
+ file, AccessControlTable.xml or &nbsp;&nbsp;&nbsp;&nbsp;<br>
+ &nbsp;&nbsp;AccessControlTable.txt
+ under <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/jmxprojects/projectname/agent/bin/conf</B></span>
+ directory, provided <br>
+ &nbsp;&nbsp;the
+ storage type is chosen. For this purpose,</p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.
+ Create a Project and Load a MIB. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.
+ Select <span style="font-weight: bold;"><B>Project -&gt; Settings</B></span>  
+from the menubar of JMX Compiler UI. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.
+ From the <span style="font-weight: bold;"><B>Adaptors -&gt; SNMP</B></span> panel
+ , select the <span style="font-weight: bold;"><B>v1v2Authentication</B></span>
+ node. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.
+ Select <span style="font-weight: bold;"><B>aclTable</B></span> from the<span
+ style="font-weight: bold;"><B> v1v2Authentication</B></span> Panel. &nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.
+ Choose <span style="font-weight: bold;"><B>XML or Text</B></span> from the Storage
+ Option. By default XML is chosen. &nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;This
+ file has to be edited for adding Manager Entries. The AccessControlTable.xml
+ given below has been edited for &nbsp;&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;adding
+ a New Manager with Community "xxx" ; IP Address and "1.192.68.200".   </p>
+<p>&nbsp;</p>
+<ul>
+	 	<!--(Table)=====================================================-->	
+  <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+	<col class="whs9">	 	<tbody>
+      <tr>
+	<td width="851">	
+        <p class="Code">&lt;?xml version="1.0" encoding="UTF-8"?&gt;   </p>
+	
+        <p class="Code">&lt;Table&gt; </p>
+	
+        <p class="Code">&lt;row&gt; &nbsp;</p>
+	
+        <p class="Code">&lt;column name="aclCommunity" &nbsp;value="public"
+ &gt;&lt;/column&gt; </p>
+	
+        <p class="Code">&lt;column name="aclAccess" &nbsp;value="3"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code">&lt;column name="aclManager" &nbsp;value="0:0:0:0"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code">&lt;column name="aclStatus" &nbsp;value="1"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code">&lt;/row&gt; </p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;row&gt; &nbsp;</p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;column name="aclCommunity"
+ &nbsp;value="xxx"
+ &gt;&lt;/column&gt; </p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;column name="aclAccess"
+ &nbsp;value="3"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;column name="aclManager"
+ &nbsp;value="1.192.68.200"
+ &gt;&lt;/column&gt; </p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;column name="aclStatus"
+ &nbsp;value="1"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code"><span style="font-weight: bold;"><B>&lt;/row&gt;</B></span>
+ </p>
+	
+        <p class="Code">&lt;/Table&gt;</p>
+        </td>
+      </tr>
+	
+    </tbody>
+  </table>
+</ul>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Please
+ note that the Agent has to be re-started for the changes to take effect.
+ </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-weight: bold;"><B>Using   API calls</B></span>
+</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;By
+ default, the code would be generated in the Main file as given below after
+ the aclTable instantiation. Adding the <br>
+ &nbsp;&nbsp;&nbsp;example
+ code highlighted would authenticate the requests sent from community "xxx"
+ and Manager IP Address : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+ &nbsp;&nbsp;&nbsp;"127.0.0.1"
+ and also provides READ_WRITE Access to the same. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<ul>
+	 	<!--(Table)=====================================================-->	
+  <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+	<col class="whs9">	 	<tbody>
+      <tr>
+	<td width="851">	
+        <p class="Code">AclTable aclTable = new AclTable(snmpadaptor.getSnmpAgent());
+ &nbsp;</p>
+	
+        <p class="Code">aclTable.storeData("xml"); &nbsp;</p>
+	
+        <p class="Code">AclTableMBean aclMbean = new com.adventnet.adaptors.snmp.AclTableMBean(aclTable);
+ &nbsp;</p>
+	
+        <p class="Code">xmlLocation ="conf" + File.separator + "apiTablesxml"
+ + File.separator + "AclTable.xml"; &nbsp;</p>
+	
+        <p class="Code">rmm = new RequiredModelMBean(com.adventnet.utils.jmx.Utilities.convertXmlToModelMBeanInfo
+ </p>
+	
+        <p class="Code">(xmlLocation)); &nbsp;</p>
+	
+        <p class="Code">rmm.setManagedResource(aclMbean, "objectReference");
+ &nbsp;</p>
+	
+        <p class="Code">String nameAcl = "Adaptors:type=SNMPAdaptor,name=AclTable";
+ &nbsp;</p>
+	
+        <p class="Code">server.registerMBean(rmm, new ObjectName(nameAcl));
+        </p>
+        </td>
+      </tr>
+	
+    </tbody>
+  </table>
+</ul>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-size: 11pt;"><font size=3 style="font-size:11pt;">&nbsp;</font></span><span
+ style="font-weight: bold; font-size: 11pt;"><font size=3 style="font-size:11pt;"><B>During
+ Run Time</B></font></span> </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To
+ add Communities dynamically during run time to the aclTable,</p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;From
+ the Manager</B></span> </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To
+ add an entry to the aclTable from the Manager, </p>
+<ul type="disc" class="whs3">
+	 	<li class="kadov-p">
+    <p>Load the AGENT-SNMP-CONFIG-MIB in MIB Browser.   </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>Select aclTable from the v1v2AuthenticationTables   module of agentConfiguration
+group. </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>By selecting the respective table and clicking   <span
+ style="font-weight: bold;"><B>SNMP Table</B></span> icon in MIB Browser   will
+open up a wizard wherein entries can be added to the aclTable. </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>The entries added from remote get updated in the   text/xml file.
+    </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>Please note that it is possible to access the   table from remote
+only if "Remote Configuration" option is enabled   in the aclTable in <span
+ style="font-weight: bold;"><B>v1v2Authentication</B></span>   Panel of<span
+ style="font-weight: bold;"><B> Project -&gt; Settings</B></span>   menu in JMX
+Compiler UI. </p>
+  </li>
+</ul>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-weight: bold;"><B>Using Run Time  
+&nbsp;Memory</B></span>
+ </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run
+ time memory can be used to store the Manager information in the Agent  
+Memory . Using this option will not store &nbsp;&nbsp;&nbsp;<br>
+the entries in text files or in xml files. To use the run time memory for
+ adding Manager entries dynamically, </p>
+<ul type="disc" class="whs3">
+	 	<li class="kadov-p">
+    <p>Create a Project and Load a MIB. </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>Select <span style="font-weight: bold;"><B>Project   -&gt; Settings</B></span>
+from the menubar of JMX Compiler UI. </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>From the <span style="font-weight: bold;"><B>Adaptors   -&gt; SNMP</B></span>
+panel , select the v1v2Authentication node. </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>Select aclTable from the <span style="font-weight: bold;"><B>v1v2Authentication</B></span>
+ Panel. &nbsp;</p>
+  </li>
+	 	<li class="kadov-p">
+    <p>Select<span style="font-weight: bold;"><B> Runtime   Memory</B></span> from
+Storage Type combo box. &nbsp;</p>
+  </li>
+</ul>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;After
+ this, &nbsp;follow
+ the steps given in adding entries <span style="font-weight: bold;"><B>From
+ the Manager</B></span> (previous section). Please note that once the &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Agent
+ is killed, the entries added are removed from the memory.</p>
+<p>&nbsp;</p>
+<p class="whs5"><a name="If auth fails"></a>If
+ Authentication Fails</p>
+<p>&nbsp;</p>
+<p>You have seen how a Request is authenticated and how to add a community
+ to the Agent. &nbsp;Let
+ us see the consequences of a community not being authenticated. </p>
+<p>&nbsp;</p>
+<p>If the received Community does not exist then the received message will
+ be dropped and also an "AuthenticationFailure" Trap will be   generated
+by the Agent and sent across to all the registered Managers   provided the
+"snmpEnableAuthenTraps" flag of the RFC1213 snmpGroupCounters   is set. By
+default the Failure Traps will be generated on a community   not being authenticated.
+</p>
+<p>&nbsp;</p>
+<p>You can also disable the facility of receiving Authentication Failure
+ Traps. To do the same, load RFC1213 MIB in the MIB Browser and change  
+the value of snmpEnableAuthenTraps scalar variable in the snmp module   to
+2(false) from 1(true). Now the Agent will not generate any Traps for   this
+purpose. </p>
+<p>&nbsp;</p>
+<p>In case the Community exists but does not match with the aclAccess and
+ Request Type, then a noAccess Error or noSuchName error is thrown depending
+ on the version of the Agent. </p>
+<p>&nbsp;</p>
+<p class="whs5"><a name="Enabauth _vacm"></a>Enabling
+ Authorization using VACM</p>
+<p>&nbsp;</p>
+<p>For security reasons, it is valuable to restrict the access rights of
+ some groups to only a subset of the Management information in the Management
+ domain. To provide this capability, access to a community is via a "MIB
+ view" which details a specific set of managed object types within   that
+community. </p>
+<p>&nbsp;</p>
+<p>For example, for a given community, &nbsp;there
+ will be one MIB view which provides access to all management information
+ in that community, and often there will be other MIB views each of which
+ contains some subset of the information. </p>
+<p>&nbsp;</p>
+<p>So, the access allowed for a group can be restricted in the desired  
+manner by specifying its rights, in terms of the particular (subset) MIB
+ view it can access. </p>
+<p>&nbsp;</p>
+<p>By implementing the <span style="font-weight: bold;"><B>View-based access
+ </B></span>feature, this requirement can be achieved</p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+  <col class="whs10"><col class="whs11"><tbody>
+    <tr>
+      <td colspan="1" rowspan="1" width="44">
+      <p align="center" class="whs12"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs13"></p>
+      </td>
+      <td colspan="1" rowspan="1" width="792">
+      <p><b style="font-weight: bold;">Note</b>: View-based access Control
+for   v1/v2c Agents is given based on the Community specified in the aclTable.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p class="whs5"><a name="Details"></a>Details
+ of MIB Views to Managers</p>
+<p>&nbsp;</p>
+<p>AdventNet Java Agent provides vaclTable &nbsp;(.1.3.6.1.4.1.2162.10.3.1.2.1.2)
+ to store the information of Mib views and Community in the Agent side.  
+The vaclTable present under AGENT-SNMP-CONFIG-MIB -&gt; agentConfigurationGroup
+ -&gt; v1v2Authentication module has the following columns defined in it
+ : </p>
+<ul type="disc" class="whs3">
+	 	<li class="kadov-p">
+    <p><span style="font-weight: bold;"><B>aclCommunity   (external index)</B></span>
+- This column present in the aclTable acts as   an external index column
+for the vaclTable. Any Manager entry is given   MIB &nbsp;View
+ Access,based on the community specified in the aclTable. </p>
+  </li>
+	 	<li class="kadov-p">
+    <p><span style="font-weight: bold;"><B>vaclmibViews</B></span>   - The scalar
+or table OID for which the particular community (specified   earlier) is
+given view access . </p>
+  </li>
+	 	<li class="kadov-p">
+    <p><span style="font-weight: bold;"><B>vaclviewStatus</B></span>   - The Row
+Status column with which rows or columns are added to the table.   </p>
+  </li>
+</ul>
+<p class="whs5"><a name="Addmib"></a>Adding
+ Mib Views for Communities</p>
+<p>&nbsp;</p>
+<p>Mib Views for a specified community can be specified in the vaclTable
+ either : (1) Before Agent Start-Up or (2) During Run time.</p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-size: 11pt; font-weight: bold;"><font size=3 style="font-size:11pt;"><B>Before
+ Agent Start-Up</B></font></span></p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To
+ add MibViews to a Community before Agent start-up, </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-weight: bold;"><B>Using JMX Compiler
+ UI</B></span> </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.
+ Create a Project and Load a MIB. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.
+ Select <span style="font-weight: bold;"><B>Project-&gt; Settings</B></span> menu
+ from the JMX Compiler UI. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.
+ Select <span style="font-weight: bold;"><B>V1V2Authentication</B></span> Panel.
+ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.
+ Select <span style="font-weight: bold;"><B>vaclTable.</B></span> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.
+ Click <span style="font-weight: bold;"><B>Add</B></span> to add entries to the
+ wizard. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6.
+ Please note that the aclCommunity column in aclTable should have some  
+entries before adding entries in &nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vaclTable.
+ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p class="whs7">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Using
+ Text/XML File </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The
+ entries configured using JMX Compiler UI gets stored in the configuration
+ file, ViewAccessControlTable.xml or &nbsp;&nbsp;<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ViewAccessControlTable.txt
+ gets under <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home&gt;/jmxprojects/projectname/agent/bin/conf</B></span> &nbsp;&nbsp;<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;directory.
+ To choose the type of storage, </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.Create
+ a Project and Load a MIB. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.
+ Select <span style="font-weight: bold;"><B>Project-&gt;Settings</B></span> menu
+ from the JMX Compiler UI. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.
+ Select <span style="font-weight: bold;"><B>V1V2Authentication</B></span> Panel.
+ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.
+ Choose <span style="font-weight: bold;"><B>vaclTable</B></span>. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.
+ From the <span style="font-weight: bold;"><B>Storage Type</B></span> combo box,
+ select <span style="font-weight: bold;"><B>XML or Text</B></span> as you prefer.
+ By default XML is chosen. &nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This
+ file has to be edited for adding View Access to communities. The <span
+ style="font-weight: bold;"><B>ViewAccessControlTable.xml</B></span> given below
+ &nbsp;&nbsp;<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;has
+ been edited for adding a new entry with Community "private"   and &nbsp;mibViews
+ ".1.3.6.1.4.1". </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<ul>
+	 	<!--(Table)=====================================================-->	
+  <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+	<col class="whs9">	 	<tbody>
+      <tr>
+	<td width="851">	
+        <p class="Code">&lt;?xml version="1.0" encoding="UTF-8"?&gt;   </p>
+	
+        <p class="Code">&lt;Table&gt; &nbsp;</p>
+	
+        <p class="Code">&lt;row&gt; </p>
+	
+        <p class="Code">&lt;column name="aclCommunity" &nbsp;value="public"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code">&lt;column name="vaclmibViews" &nbsp;value=".1.3.6"
+ &gt;&lt;/column&gt; </p>
+	
+        <p class="Code">&lt;column name="vaclviewStatus" &nbsp;value="1"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code">&lt;/row&gt; </p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;row&gt; </p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;column name="aclCommunity"
+ &nbsp;value="private"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;column name="vaclmibViews"
+ &nbsp;value=".1.3.6.1.4.1"
+ &gt;&lt;/column&gt; </p>
+	
+        <p class="Code" style="font-weight: bold;">&lt;column name="vaclviewStatus"
+ &nbsp;value="1"
+ &gt;&lt;/column&gt; &nbsp;</p>
+	
+        <p class="Code"><span style="font-weight: bold;"><B>&lt;/row&gt;</B></span>
+ </p>
+	
+        <p class="Code">&lt;/Table&gt;</p>
+        </td>
+      </tr>
+	
+    </tbody>
+  </table>
+</ul>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Please
+ note that the Agent has to be re-started for the changes to take effect.
+ </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-weight: bold;"><B>Using API Calls</B></span>
+ </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Adding
+ the code highlighted below in the Main file generated provides view access
+ to the community xxx from the OID &nbsp;<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;.1.3.6.1.4.1.
+ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<ul>
+	 	<!--(Table)=====================================================-->	
+  <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+	<col class="whs9">	 	<tbody>
+      <tr>
+	<td width="851">	
+        <p class="Code">VaclTable vaclTable = new VaclTable(snmpadaptor.getSnmpAgent());
+ &nbsp;</p>
+	
+        <p class="Code">vaclTable.storeData("xml"); &nbsp;</p>
+	
+        <p class="Code">VaclTableMBean vaclMbean = new com.adventnet.adaptors.snmp.VaclTableMBean(vaclTable);
+ </p>
+	
+        <p class="Code">xmlLocation ="conf" + File.separator + "apiTablesxml"
+ + File.separator + "VaclTable.xml"; &nbsp;</p>
+	
+        <p class="Code">rmm = new RequiredModelMBean(com.adventnet.utils.jmx.Utilities.convertXmlToModelMBeanInfo
+ </p>
+	
+        <p class="Code">(xmlLocation)); &nbsp;</p>
+	
+        <p class="Code">rmm.setManagedResource(vaclMbean, "objectReference");
+ &nbsp;</p>
+	
+        <p class="Code">String nameVacl = "Adaptors:type=SNMPAdaptor,name=VaclTable";
+ &nbsp;</p>
+	
+        <p class="Code">server.registerMBean(rmm, new ObjectName(nameVacl));
+ </p>
+        </td>
+      </tr>
+	
+    </tbody>
+  </table>
+</ul>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-size: 11pt; font-weight: bold;"><font size=3 style="font-size:11pt;"><B>&nbsp;During
+ Run Time</B></font></span></p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-weight: bold;"><B>&nbsp;&nbsp;&nbsp;From
+ the Manager</B></span> </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To
+ add an entry to the vaclTable from the Manager, </p>
+<ul type="disc" class="whs3">
+	 	<li class="kadov-p">
+    <p>Load the AGENT-SNMP-CONFIG-MIB in MIB Browser.   </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>Select vaclTable from the v1v2AuthenticationTables   module of agentConfiguration
+group. </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>By selecting the respective table and clicking   SNMP Table icon in
+MIB Browser will open up a wizard wherein entries can   be added to the vaclTable.
+    </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>The entries added from remote getupdated in the   text/xml file. </p>
+  </li>
+	 	<li class="kadov-p">
+    <p>Please note that it is possible to access the   table from remote
+only if "<span style="font-weight: bold;"><B>Remote   Configuration</B></span>"
+is enabled in the v1v2Authentication Panel   of Project -&gt; Settings menu
+in JMX Compiler UI. </p>
+  </li>
+</ul>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+ style="font-weight: bold;"><B>Using Run Time  
+Memory</B></span> </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run
+ time &nbsp;memory
+ can be used to store the Manager information in the Agent Memory . Using
+ this option will not store <br>
+ &nbsp;&nbsp;&nbsp;&nbsp;the
+ entries in text files or in xml files. To use the run time memory for  
+adding Manager entries dynamically, </p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.
+ Create a Project and Load a MIB. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.
+ Choose <span style="font-weight: bold;"><B>Project -&gt; Settings</B></span>  
+menu of JMX Compiler UI. &nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.
+ Select <span style="font-weight: bold;"><B>V1V2Authentication</B></span> Panel.
+ &nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.
+ Select <span style="font-weight: bold;"><B>vaclTable</B></span>. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.
+ Select <span style="font-weight: bold;"><B>RAM</B></span> from <span
+ style="font-weight: bold;"><B>Storage   Type</B></span> combo box. &nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;After
+ this, &nbsp;follow
+ the steps given in adding entries From the Manager (previous section).  
+Please note that once &nbsp;the
+ <br>
+ &nbsp;&nbsp;&nbsp;&nbsp;Agent
+ is killed, the entries added are removed from the memory.</p>
+<p>&nbsp;</p>
+<p>&nbsp;&nbsp;</p>
+<p>&nbsp;&nbsp;</p>
+<p>&nbsp;&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

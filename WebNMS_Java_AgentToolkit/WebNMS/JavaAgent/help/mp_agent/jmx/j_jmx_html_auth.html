@@ -1,0 +1,428 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Auth_feature</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="Author" content="agent-ppt">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="3083">
+  <meta name="layout-width" content="786">
+  <meta name="date" content="05 30, 2003 6:46:49 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+p.whs1 {text-align: center;}
+hr.whs2 {color: rgb(0,0,0);}
+p.whs3 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.2.4 Authentication in HTML Adaptor </h1>
+<p align="center" class="whs1">&nbsp;</p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs2">
+<p>9.2.4.1 Enabling Authentication </p>
+<p>9.2.4.2 Adding User Name and Password </p>
+<p>9.2.4.3 Deleting user name and password </p>
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs2">
+<p>&nbsp;</p>
+<p>HTML Adaptor of AdventNet Agent Toolkit supports authentication feature.
+ A simple challenge-response authentication mechanism is adopted, where  
+the server may challenge the client and the client responds with the authentication
+ information. When a user connects to the agent through the HTML Adaptor,
+ authentication is done based on user name and password. </p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.1 Enabling Authentication</p>
+<p>&nbsp;</p>
+<p>Authentication of users will be done only when the Authentication feature
+ is enabled. This feature can be enabled either from the JMX Compiler user
+ interface or&nbsp; using API calls. </p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.1.1 Using JMX Compiler UI </p>
+<p class="whs3">&nbsp;</p>
+<p>Follow the steps given below to enable the authentication feature from
+ the JMX Compiler UI.&nbsp;</p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Project-&gt;Settings   menu option, the Settings
+dialog appears.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Adaptors-&gt;HTML-&gt;Authentication   option
+from the tree in the Settings dialog.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Enable the Authentication   option in the HTML Authentication
+panel that appears on the right hand   side.</p>
+  </li>
+</ol>
+<p>Now, on generating code for the agent, code is generated to authenticate
+ the users when they connect to the agent using HTML Adaptor. The user  
+entries that have been added are stored in a text file, HtmlAuthTable.txt.
+ This file is created under the &lt;projectdir&gt;/agent/bin/etc directory
+ with the default entry. &nbsp;</p>
+<p>&nbsp;</p>
+<p>If user entries are not added from the UI before generating the code  
+, the file is created with a default user entry, where user name and password
+ are&nbsp; jmx and root respectively. The users may be of two types: Administrator(1)
+ or Normal(2). The default user has access type as Administrator. </p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.1.2&nbsp; Using API </p>
+<p class="whs3">&nbsp;</p>
+<p>The authentication feature can be enabled by adding the following code
+ (shown in bold) to the registerAdventNetAdaptors() method in the agent's
+ main file: </p>
+<p>&nbsp; </p>
+<p>htmladaptor= new HtmlAdaptor();</p>
+<p>htmladaptor.setParentDir(agentDir);</p>
+<p>htmladaptor.registerAuthentication();</p>
+<p>htmladaptor.addHttpServerInterface(new HtmlAdaptorServerImpl());</p>
+<p>name = "Adaptors:type=HTMLAdaptor";</p>
+<p>server.registerMBean(htmladaptor, new ObjectName(name));</p>
+<p>htmladaptor.setLogFile("agentDir/jmxprojects/&lt;projectname&gt;/agent/bin/HtmlNotif.ser");</p>
+<p>&nbsp;</p>
+<p>The line of code ( shown in bold in the above code snippet) when added
+ to the agent's main file, enables Authentication support. When you enable
+ authentication using APIs, the HtmlAuthTable.xml file present in the&nbsp;<b><i>&lt;Agent
+Toolkit Home&gt;</i>/etc</b>   directory has to</p>
+<p>be copied to the &lt;projectdir&gt;/agent/bin/etc directory. </p>
+<p>&nbsp;</p>
+<p>In addition to this check if the, the text file HtmlAuthTable.txt is  
+present in the &lt;projectdir&gt;/agent/bin/etc&nbsp; directory. If it  
+is not present then it has to be copied from&nbsp;<b><i>&lt;Agent Toolkit
+Home&gt;</i>/etc</b> directory   and placed here. For a user&nbsp; entry
+having User name, Password and   Access type values of jmx, root and Admin(1)
+respectively, the contents   of the file are as shown below: </p>
+<p>&nbsp; </p>
+<p>&lt;?xml version="1.0" encoding="UTF-8"?&gt; </p>
+<p>&lt;Table&gt; </p>
+<p>&lt;row&gt; </p>
+<p>&lt;column name="user" value="jmx" &gt;&lt;/column&gt;   </p>
+<p>&lt;column name="password" value="root" &gt;&lt;/column&gt;   </p>
+<p>&lt;column name="accessType" value="1" &gt;&lt;/column&gt;   </p>
+<p>&lt;/row&gt; </p>
+<p>&lt;/Table&gt;</p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.2 Adding User Name and Password</p>
+<p class="whs3">&nbsp;</p>
+<p>In case user entries were added from the JMX compiler user interface,
+ the HtmlAuthTable.txt file is created with these entries. Otherwise the
+ text file is created with the default user name and password entries of
+ jmx and root respectively. New user entries&nbsp; can</p>
+<p>be added by any one of the following ways: &nbsp;</p>
+<ul>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Using the JmxCompiler   UI (requires re-generation
+of code)</p>
+  </li>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Modifying the HtmlAuthTable.txt&nbsp;   ( requires
+the agent to be restarted)</p>
+  </li>
+	 	<li class="kadov-P-CBulletted">
+    <p class="Bulletted">Admin user can add   other users dynamically during
+run time from the HTML console (Web browser).</p>
+  </li>
+</ul>
+<p class="whs3">9.2.4.2.1 Using JMX Compiler UI </p>
+<p class="whs3">&nbsp;</p>
+<p>User entries may be added from the JMX compiler user interface before
+ generating code for the agent. If entries are added after code generation,
+ the code has to be re-generated. Follow the steps given below to add user
+ name and password from the JMX Compiler user interface:&nbsp;</p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Project-&gt;Settings   menu option. The Settings
+dialog appears.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Adaptors-&gt;HTML-&gt;Authentication   option
+from the tree in the Settings dialog.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Ensure Authentication   option is enabled.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Click the Add button   at the bottom of the table.&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Enter the following values   in the dialog that appears:</p>
+  </li>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">User Name</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Password</p>
+    </li>
+		 		<li class="kadov-P-CBulletted">
+      <p class="Bulletted">Type of User (   Administrator(1) or Normal(2))</p>
+    </li>
+	
+  </ul>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Press OK button.</p>
+  </li>
+</ol>
+<p>Any number of users can be added for authentication using the above  
+option. All the user entries made from the UI are persisted in the HtmlAuthTable.txt
+ file during code generation. </p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.2.2 Editing HtmlAuthTable.txt </p>
+<p>&nbsp;</p>
+<p>The HtmlAuthTable.txt file is present in the &lt;projectdir&gt;/agent/bin/etc
+ directory. User name,&nbsp; password, and access type entries can also  
+be added directly to the HtmlAuthTable.txt file. There are two types of  
+users having access type Normal or Administrator. </p>
+<p>&nbsp;</p>
+<p>To add a sample entry with the following values, user name: xyz, password:
+ mypass, and access type: normal (2), the following lines should be added
+ to the HtmlAuthTable.txt file: </p>
+<p>&nbsp; </p>
+<p>&lt;row&gt; </p>
+<p>&lt;column name="user"&nbsp; value="xyz" &gt;&lt;/column&gt;   </p>
+<p>&lt;column name="password"&nbsp; value="mypass"   &gt;&lt;/column&gt;
+</p>
+<p>&lt;column name="accessType"&nbsp; value="2" &gt;&lt;/column&gt;   </p>
+<p>&lt;/row&gt;</p>
+<p>&nbsp;</p>
+<p>As the HtmlAuthTable.txt file is read by the agent only while starting
+ the agent, the user entries added to the file while the agent is running
+ are reflected only when the agent is restarted. </p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.2.3 From HTML Client (Web server) </p>
+<p class="whs3">&nbsp;</p>
+<p>The user name and password entries can also be added from the HTML client
+ (Web server). This is possible only if the user has logged in as an administrator,
+ i.e., with Admin(1) access. Follow the steps given below to add user name
+ and password entries. </p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Connect to the agent   through the HTML Adaptor from
+a Web browser by specifying the URL: http://&lt;agentHost&gt;:&lt;portnumber&gt;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Login as Admin user (Default   user name: jmx and
+password:root have access as Administrator)</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select User Operations   link from the Admin&nbsp;
+section in the Main Page. A page is displayed   with links: HtmlAuthTable
+and HttpAuthTable (only if agent has a HTTP   connector with authentication
+enabled).&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select the HtmlAuthTable   link. The user entries
+are presented in table format.&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Use the New Row button   at the bottom of the page
+to add new entries.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Enter the User name,   Password and Access type.&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Press Add Row button.&nbsp;</p>
+  </li>
+</ol>
+<p>The new user entry is added now and this entry will be persisted in  
+the HtmlAuthTable.txt file.</p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.3 Deleting user Name and Password</p>
+<p>&nbsp;</p>
+<p>The user entries can be deleted by any one of the following methods:  
+</p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.3.1 From JMX Compiler UI</p>
+<p>&nbsp;</p>
+<p>The JMX Compiler user interface allows you to view the HtmlAuthTable.
+ All the user entries are listed in the table. Follow the steps given below
+ to delete an entry:&nbsp; </p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Project-&gt;Settings   menu option. The Settings
+dialog appears.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Adaptors-&gt;HTML-&gt;Authentication   option
+from the tree in the Settings dialog.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Ensure Authentication   is enabled, the HtmlAuthTable
+is displayed.&nbsp;</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select the rows to be   deleted.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Press the Delete button   at the bottom of the table.
+The selected entries are deleted.</p>
+  </li>
+</ol>
+<p class="whs3">9.2.4.3.2 Editing the HtmlAuthTable.txt file
+ </p>
+<p>&nbsp;</p>
+<p>The user entry can also be deleted by editing the HtmlAuthTable.txt  
+file present in the &lt;projectdir&gt;/agent/bin/etc directory. This can
+ be done by deleting the rows corresponding to the user entry in the text
+ file. But these changes will be reflected only when the agent is restarted.
+ </p>
+<p>&nbsp;</p>
+<p>A sample entry was given in the section Adding User name and passwords.
+ In order to delete this entry from the text file, the following lines  
+(that were inserted while adding the entry) must be deleted from the file.
+ </p>
+<p>&nbsp; </p>
+<p>&lt;row&gt; </p>
+<p>&lt;column name="user"&nbsp; value="xyz" &gt;&lt;/column&gt;   </p>
+<p>&lt;column name="password"&nbsp; value="mypass"   &gt;&lt;/column&gt;
+</p>
+<p>&lt;column name="accessType"&nbsp; value="2" &gt;&lt;/column&gt;   </p>
+<p>&lt;/row&gt;</p>
+<p>&nbsp;</p>
+<p class="whs3">9.2.4.3.3 From HTML Client (Web browser)  
+</p>
+<p>&nbsp;</p>
+<p>User entries can be deleted at agent run time using the HTML Client  
+(Web browser). This can be done only if you have logged in as an administrator.
+ Follow the steps given below to delete a User entry from the HTML Client:
+ </p>
+<ol>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Connect to the agent   through the HTML Adaptor from
+a Web browser by specifying the URL: http://&lt;agentHost&gt;:&lt;portnumber&gt;
+ </p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Login as Admin user (Default   user name: jmx and
+password:root have access as Administrator).</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">Select Auth Operations   link from the Admin&nbsp;
+section in the Main Page.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">A page is displayed with   links: HtmlAuthTable and
+HttpAuthTable (only if agent has a HTTP connector   with authentication enabled.)
+Select the HtmlAuthTable link.</p>
+  </li>
+	 	<li class="kadov-P-CNumbered">
+    <p class="Numbered">The user entries are   displayed in table format.
+Select the check box for the user entries to   be deleted and press Delete
+Row button.</p>
+  </li>
+</ol>
+<p>If the user logged and deleted his logged user entry, then his session
+ will be closed and the main page is no longer displayed. Also, if you  
+try to log in with the deleted user name, a login failure message is displayed.
+ &nbsp;</p>
+<p>&nbsp;</p>
+<p>All user entries should not be deleted at a time. If this is done you
+ will not be able to log in to view the agent information through the Web
+ browser. </p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><B>Note:</B></span>&nbsp; All the entries  
+must not be deleted from the HtmlAuthTable.txt file.&nbsp; At least one  
+entry must be retained in the table. </p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

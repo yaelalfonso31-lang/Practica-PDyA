@@ -1,0 +1,134 @@
+<html>
+<head>
+<title>HttpConnector</title>
+<style>
+	a
+{ text-decoration:none;
+}
+</style>
+</head>
+<body bgcolor="#FFFFFF" marginheight=0 topmargin=0 marginwidth=5 leftmargin=5>
+<form method="Post" action="Jmx_static?fname=httpadaptor.shtml">
+<br><br>
+<input type="hidden" name="attrbName" value="Adaptors:type=HTTPAdaptor">
+<table width="100%" border=0 cellspacing=0 cellpadding=0>
+ <tr>
+  <td valign=TOP>
+      <table cellspacing="2" bgcolor="#FFFFFF" border=0 width="100%" height="20">
+        <tr>
+          <td background="images/bline1.jpg" align=Left><font size=+1 color="#0000FF" face="Arial">
+<b>HttpConnector</b></font>
+          </td>
+       </tr>
+      </table>
+  </td>
+ </tr>
+ <tr>
+  <td>&nbsp;
+  </td>
+ </tr>
+ <tr>
+  <td>
+ <table BORDER=0 width="85%" >
+ <tr BGCOLOR="#C0C0C0">
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Name
+</font>
+</b>
+  </td>
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Type
+</font>
+</b>
+  </td>
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Access
+</font>
+</b>
+  </td>
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Value
+</font>
+</b>
+  </td>
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Description
+</font>
+</b>
+  </td>
+ </tr>
+ <tr BGCOLOR="#EAEAEA">
+  <td>
+<font face="arial" color="#000000" size=-1>Port</font>
+  </td>
+<td>
+<font face="arial" color="#000000" size=-1>Integer</font>
+</td>
+<td>
+<font face="arial" color="#000000" size=-1>Read Only</font>
+</td>
+<td align=center>
+ <!--# GET val=Adaptors:type=HTTPAdaptor:Port --> </td><td><font face="arial" color="#000000" size=-1>Specifies the port number of the HTTP server.</font></td></tr>
+
+ <tr BGCOLOR="#EAEAEA">
+  <td>
+<font face="arial" color="#000000" size=-1>State</font>
+  </td>
+<td>
+<font face="arial" color="#000000" size=-1>Integer</font>
+</td>
+<td>
+<font face="arial" color="#000000" size=-1>Read Only</font>
+</td>
+<td align=center>
+ <!--# GET val=Adaptors:type=HTTPAdaptor:State --> </td><td><font face="arial" color="#000000" size=-1>OFF_STATE(0), ON_STATE(1)</font></td></tr>
+
+ <tr BGCOLOR="#EAEAEA">
+  <td>
+<font face="arial" color="#000000" size=-1>Active</font>
+  </td>
+<td>
+<font face="arial" color="#000000" size=-1>Boolean</font>
+</td>
+<td>
+<font face="arial" color="#000000" size=-1>Read Only</font>
+</td>
+<td align=center>
+ <!--# GET val=Adaptors:type=HTTPAdaptor:Active --> </td><td><font face="arial" color="#000000" size=-1>active(true), inactive(false)</font></td></tr>
+
+ <tr BGCOLOR="#EAEAEA">
+  <td>
+<font face="arial" color="#000000" size=-1>ObjectName</font>
+  </td>
+<td>
+<font face="arial" color="#000000" size=-1>String</font>
+</td>
+<td>
+<font face="arial" color="#000000" size=-1>Read Only</font>
+</td>
+<td align=center>
+ <!--# GET val=Adaptors:type=HTTPAdaptor:ObjectName --> </td><td><font face="arial" color="#000000" size=-1>The ObjectName with which the Http Adaptor is regiustered with the server.</font></td></tr><tr><td COLSPAN=5>&nbsp;</td></tr>
+
+<tr><td COLSPAN=5 ALIGN=RIGHT><input type="submit" name="refreshButton" value="Refresh">&nbsp;&nbsp;</td></tr>
+</table>
+</td></tr><tr><td><table BORDER=0 CELLSPACING=5 CELLPADDING=0 ALIGN=RIGHT><tr><td></td></tr></table></td></tr> <tr>
+  <td valign=TOP>
+   <br>
+      <table cellspacing="2" bgcolor="#FFFFFF" border=0 width="100%" height="20">
+        <tr>
+         <td background="images/bline1.jpg" align=RIGHT><font size=+1 color="#0000FF" face="Arial"> &nbsp;
+          </td>
+       </tr>
+      </table>
+  </td>
+ </tr>
+</table><br><br>
+<div align=left> <font face="Arial,helvetica" color="#000000" size=-1>
+Copyright &copy; 2009  ZOHO Corp. All Rights Reserved. </div>
+</form>
+</body></html>

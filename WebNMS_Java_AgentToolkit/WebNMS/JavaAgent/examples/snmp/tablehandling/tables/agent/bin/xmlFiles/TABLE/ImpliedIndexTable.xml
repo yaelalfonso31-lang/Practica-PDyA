@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: ImpliedIndexTable.xml,v 1.2 2009/08/26 04:29:15 babji Exp $ -->
+<table>
+    <row>
+        <column name="impliedIndex"  value="AdventNet" ></column>
+        <column name="impliedcolumn"  value="impliedcolumn not initialized" ></column>
+        <column name="impliedstatus"  value="1" ></column>
+    </row>
+</table>

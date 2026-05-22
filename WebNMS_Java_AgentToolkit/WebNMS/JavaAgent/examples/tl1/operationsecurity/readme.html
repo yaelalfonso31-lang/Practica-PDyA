@@ -1,0 +1,157 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+    
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+    
+  <meta name="GENERATOR"
+ content="Mozilla/4.51 [en] (X11; I; Linux 2.0.36 i686) [Netscape]">
+  <title>Operation Security - README</title>
+</head>
+  <body text="#000000" bgcolor="#ffffff" link="#0000ff" vlink="#9a0065"
+ alink="#ff0000">
+  
+<center><b><font color="#000000"><font size="+1">Example For Operation&nbsp; 
+Parameter-Related&nbsp; Security</font></font></b></center>
+  
+<p><b><font color="#000000">Aim&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This simple
+example is to explain how the operations parameter- related secuirty can
+be used in the application. The implemenation for the handler files will
+facilitate the user&nbsp; about the instrumentation of it for his application. 
+<br>
+&nbsp; </p>
+<p><b><font color="#000000">TCS File:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TCS file
+used for the code generation is "gatewaytable.tcs" which is in examples/tl1/operationsecurity/tcs
+directory. </p>
+<p><b><font color="#000000">Code Generation :</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TL1 Compiler
+is used to generate the source. Here the operation security is enabled and
+the entry&nbsp; for the operations parameter-related security view is created
+: VIEW=gne&nbsp; , AID=NE2, STATE=IS, RCI=TCP, FAP= ipaddress=priv1&amp;priv2,portnum=priv1 
+are entered. The user security has one entry as "rajesh "(other user name 
+can be given)&nbsp; in addition to "root" and the privilege for it is "priv2". 
+</p>
+<p><b><font color="#000000">Generated Files:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The files
+will be generated under the following subdirectory. They are src,handler
+and bin . Here the source files will be under src directory and the files
+will be generated for the commands whose command code is&nbsp;&nbsp;&nbsp; 
+made "YES". These files can be instrumented as how the user wants to have 
+his response. The handler directory has a file called "OperationSecurityHandler.java". 
+<br>
+The method "checkPostForOperationSecuirty" will be called at run time ,so
+the user has to instrument this code as how he wants to <br>
+accomplish the resource security. This file also has the getter methods with
+the details of other selected securities. These methods can be used for instrumentation. 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The bin
+directory has&nbsp; run.bat/run.sh . The&nbsp;&nbsp;&nbsp;&nbsp; bin/conf
+directory has the text files having security related informations for the
+selected types of security and also has the&nbsp; text file for security
+log. </p>
+<p><b><font color="#000000">Instrumentation :</font></b> </p>
+<p><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+Application&nbsp; :</font></b> <br>
+<font color="#000000"><b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b>&nbsp; 
+Gateway table&nbsp; is taken as example&nbsp; for demonstrating the operation 
+parameter - related&nbsp; security. This table has three columns : TID, IP
+Address and Port Number. By default this table will have two row with following
+entries :</font> </p>
+<p><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+TID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ip Address&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+Port</font></b> <br>
+<b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+-------------------------</font></b> <br>
+<b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+NE2&nbsp;&nbsp;&nbsp;&nbsp; 192.168.1.1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+9090</font></b> <br>
+<b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+NE3&nbsp;&nbsp;&nbsp;&nbsp; 192.168.1.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+9091</font></b> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><font
+ color="#000000">Handler file:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; In this application
+the Operation handler file is instrumented such that whoever has the access
+for this NE&nbsp; and has privilege1 can retrieve ipddress and portnumber&nbsp;
+and whoever has privilege&nbsp; priv2 can retieve only&nbsp; ipaddress. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><font
+ color="#000000">Src Files:</font></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The files RTRV_GNETABLE.java
+and&nbsp; ED_GNETABLE.java are instrumented such that they&nbsp; will retrieve
+column values&nbsp; from&nbsp; Gateway table and modify the column value
+in&nbsp; Gateway&nbsp; table. </p>
+<p><b>Compilation&nbsp; :</b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Goto&nbsp; examples/tl1/operationsecurity/src 
+directory&nbsp; and run compile.sh[bat] to compile the source files. </p>
+<p><b><font color="#000000">Running the Example&nbsp; :</font></b> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.&nbsp; Start the agent using run.bat/run.sh
+under bin directory. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2. Then connect the agent using
+telnet or TL1Browser(In this case load the tcs&nbsp;gatewaytable.tcs). </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3. Then&nbsp; login as&nbsp; 
+"rajesh". For&nbsp; rajesh password is rajesh.&nbsp;&nbsp; As user "rajesh"&nbsp; 
+has privilege "priv2" , he can&nbsp; only retrieve ipaddress column. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If&nbsp;
+he tries to access&nbsp; portnum column , he will get error response . </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Input 
+Message for Authentication : <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ACT-USER::rajesh:1::rajesh; 
+<br>
+&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4. Retrieve&nbsp; ipaddress 
+column from Gateway table. As user 'rajesh' has privilege to access ipaddress 
+column, response with ipaddress value <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; will
+be received. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+Input Message : </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+RTRV-GNETABLE::NE2:5::ipaddress; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+Response Message <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;CR&gt; 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp;
+localhost 2002-04-25 13:26:55&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;M&nbsp;
+5 COMPLD&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;&nbsp;&nbsp;
+"192.168.1.1"&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;; 
+<br>
+&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5. Retrieve
+portnum column from the Gateway table .As user 'rajesh' does not have privilege
+to access portnum column, agent will send <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+error response to the manager. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+Input Message&nbsp; : </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+RTRV-GNETABLE::NE2:4::portnum; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+Response Message&nbsp; : <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;CR&gt; 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp;
+localhost 2002-04-25 13:28:52&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;M&nbsp;
+4 DENY&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;&nbsp;&nbsp;
+ENRI&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;&nbsp;&nbsp;
+"NOT EQUIPPED FOR RETRIEVING SPECIFIED INFORMATION"&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;LF&gt;; 
+</p>
+<p> </p>
+<hr width="100%"> <br>
+<img src="../../../images/logo_small.jpg" height="72" width="234">
+ <br>
+ <font size="-1">Copyright &copy; 2009, ZOHO Corp. All Rights Reserved.</font> 
+<br>
+</body>
+</html>

@@ -1,0 +1,221 @@
+
+-- File Name : TABLE
+-- Date      : Wed Apr 24 22:14:16 GMT+05:30 2002
+-- Author    : AdventNet Agent Toolkit Java/JMX Edition - MibEditor 5.0 (Beta)
+
+
+
+TABLE	DEFINITIONS ::= BEGIN
+	IMPORTS
+		RowStatus, DisplayString
+			FROM SNMPv2-TC
+		DisplayString
+			FROM RFC1213-MIB
+		enterprises, MODULE-IDENTITY, OBJECT-TYPE, Integer32
+			FROM SNMPv2-SMI;
+
+	example	MODULE-IDENTITY
+		LAST-UPDATED	"200204241730Z"
+		ORGANIZATION	"Organization"
+		CONTACT-INFO	"Contact-Info"
+		DESCRIPTION		"Description"
+		REVISION		"200204241730Z"
+		DESCRIPTION		""
+		::=  {  enterprises  1  }
+
+	org	OBJECT IDENTIFIER
+		::=  {  iso  3  }
+
+	dod	OBJECT IDENTIFIER
+		::=  {  org  6  }
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	integerIndexTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  IntegerIndexEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Description"
+		::=  { example  1 }
+
+	integerIndexEntry	OBJECT-TYPE
+		SYNTAX		IntegerIndexEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  intindex  }
+		::=  { integerIndexTable 1 }
+
+	IntegerIndexEntry  ::=  SEQUENCE {
+		intindex  Integer32,
+		intcolumn  Integer32,
+		intstatus  RowStatus
+		}
+
+
+	intindex	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  integerIndexEntry  1  }
+
+
+	intcolumn	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  integerIndexEntry  2  }
+
+
+	intstatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  integerIndexEntry  3  }
+
+	multipleIndexTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  MultipleIndexEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Description"
+		::=  { example  2 }
+
+	multipleIndexEntry	OBJECT-TYPE
+		SYNTAX		MultipleIndexEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  mulintIndex, mulstrIndex  }
+		::=  { multipleIndexTable 1 }
+
+	MultipleIndexEntry  ::=  SEQUENCE {
+		mulintIndex  Integer32,
+		mulstrIndex  DisplayString,
+		mulstrcolumn  DisplayString,
+		mulstatus  RowStatus
+		}
+
+
+	mulintIndex	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  multipleIndexEntry  1  }
+
+
+	mulstrIndex	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  multipleIndexEntry  2  }
+
+
+	mulstrcolumn	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  multipleIndexEntry  3  }
+
+
+	mulstatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  multipleIndexEntry  4  }
+
+	impliedIndexTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ImpliedIndexEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Description"
+		::=  { example  3 }
+
+	impliedIndexEntry	OBJECT-TYPE
+		SYNTAX		ImpliedIndexEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{   IMPLIED impliedIndex  }
+		::=  { impliedIndexTable 1 }
+
+	ImpliedIndexEntry  ::=  SEQUENCE {
+		impliedIndex  OCTET STRING,
+		impliedcolumn  DisplayString,
+		impliedstatus  RowStatus
+		}
+
+
+	impliedIndex	OBJECT-TYPE	
+		SYNTAX			OCTET STRING
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  impliedIndexEntry  1  }
+
+
+	impliedcolumn	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  impliedIndexEntry  2  }
+
+
+	impliedstatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  impliedIndexEntry  3  }
+
+	externalIndexTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ExternalIndexEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Description"
+		::=  { example  4 }
+
+	externalIndexEntry	OBJECT-TYPE
+		SYNTAX		ExternalIndexEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  intindex  }
+		::=  { externalIndexTable 1 }
+
+	ExternalIndexEntry  ::=  SEQUENCE {
+		externalcolumn  DisplayString,
+		externalstatus  RowStatus
+		}
+
+
+	externalcolumn	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  externalIndexEntry  1  }
+
+
+	externalstatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  externalIndexEntry  2  }
+
+END

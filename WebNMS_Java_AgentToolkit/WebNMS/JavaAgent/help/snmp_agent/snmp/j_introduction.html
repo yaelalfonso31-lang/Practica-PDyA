@@ -1,0 +1,203 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Introduction</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="10 19, 2004 6:29:01 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=562>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+table.whs1 {-x-border-x-spacing: 0pt; -x-border-y-spacing: 0pt;}
+col.whs2 {width: 100%;}
+td.whs3 {width: 100%; border: 1px solid #000000; padding-right: 10px; padding-left: 10px; background-color: rgb(0, 128, 255);}
+p.whs4 {color: #ffffff; text-align: center; font-size: 14pt; font-weight: normal;}
+p.whs5 {font-weight: bold; font-size: 12pt;}
+ol.whs6 {list-style: decimal; list-style-type: decimal; list-style-position: outside; list-style-image: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_arch.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Introduction");
+addAvenueInfo("Untitled","","snmp/j_snmp_arch.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script><!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs1">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs2">
+
+<tr>
+<td bgcolor="#0080FF" width="100%" class="whs3">
+<p align="center" class="whs4">Building SNMP Agents</td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+
+<p>&nbsp;</p>
+
+<h1><span style="font-size: 12pt;"><font size=3 style="font-size:12pt;">Overview</font></span> </h1>
+
+<p>&nbsp;</p>
+
+<p>The Simple Network Management Protocol (SNMP) is by far, the dominant 
+ protocol in Network Management. This Protocol (SNMP) was designed to meet 
+ network management needs with ease.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs5">Steps to Build SNMP Agents</p>
+
+<p class="whs5">&nbsp;</p>
+
+<p>Following are the steps to build Standalone SNMP Agents using the WebNMS 
+ Agent Toolkit. </p>
+
+<ol type="1" class="whs6">
+	
+	<li class=kadov-p><p>Create a new project using <span style="font-weight: bold;"><B>MIB 
+ Compiler</B></span>.</p></li>
+	
+	<li class=kadov-p><p>Load a MIB as input to the agent. </p></li>
+	
+	<li class=kadov-p><p>Generate and compile the code for the standalone 
+ SNMP agent using MIB Compiler. </p></li>
+	
+	<li class=kadov-p><p>Start the agent using MIB Compiler. </p></li>
+	
+	<li class=kadov-p><p>Test the SNMP agent using <span style="font-weight: bold;"><B>MIB 
+ Browser</B></span>.</p></li>
+</ol>
+
+<p>Additionally, the guide provides complete reference to the features 
+ of SNMP Agent and its implementations. WebNMS Agent Toolkit helps to provide 
+ both Standalone SNMP Agent and Multi-Protocol agent that supports SNMP. 
+ To build Multi-Protocol agent using SNMP Adaptor, refer to <span style="font-weight: bold;"><B>Building 
+ Multi-Protocol Agent</B></span> <span style="font-weight: bold;"><B>with</B></span> 
+ <span style="font-weight: bold;"><B>SNMP Support - SNMP Adaptor </B></span>section. 
+ The <span style="font-weight: bold;"><B>FAQ</B></span> explains all queries regarding 
+ SNMP Agent and its features. The <span style="font-weight: bold;"><B>Troubleshooting</B></span> 
+ manual assists the users to resolve their issues, when they encounter 
+ any error or problem while working with the tool. The <span style="font-weight: bold;"><B>Tutorial</B></span> 
+ section demonstrates complete implementation of the SNMP agent with other 
+ applications. <span style="font-weight: bold;"><B>Migration Guide</B></span> 
+ helps to know more about migrating from 4.2 to 5.0/5.1.0 and 5.1.0 to 
+ 6.0.0. </p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_arch.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

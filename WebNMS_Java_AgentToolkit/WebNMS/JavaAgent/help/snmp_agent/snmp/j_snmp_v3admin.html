@@ -1,0 +1,890 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_v3admin</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=6169>
+<meta name=layout-width content=698>
+<meta name=date content="10 25, 2004 7:44:34 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs2 {text-align: center;}
+img_whs3 {border: none; width: 329px; height: 330px; float: none;}
+table.whs4 {border-spacing: 0px; margin-left: 40px;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+img_whs7 {border: none; width: 42px; height: 42px; float: none;}
+img_whs8 {border: none; float: none; width: 349px; height: 257px;}
+img_whs9 {border: none; width: 345px; height: 189px; float: none;}
+img_whs10 {border: none; width: 429px; height: 369px; float: none;}
+img_whs11 {border: none; width: 346px; height: 227px; float: none;}
+ol.whs12 {list-style: disc;}
+ul.whs13 {list-style: disc;}
+p.whs14 {text-align: justify;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_v3.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/snmpagent_j2mecdc.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("SNMPv3 Administration Tool");
+addTocInfo("SNMPv3 Administration Tool\nOperations");
+addTocInfo("SNMPv3 Administration Tool\nUSM Operations");
+addTocInfo("SNMPv3 Administration Tool\nVACM Group Operations");
+addTocInfo("SNMPv3 Administration Tool\nVACM Group Access Operations");
+addTocInfo("SNMPv3 Administration Tool\nVACM View Operations");
+addAvenueInfo("Untitled","snmp/j_snmp_v3.html","snmp/snmpagent_j2mecdc.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>15.0 &nbsp;SNMPv3 
+ Administration Tool </h1>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>15.1 <a href="#Overview">Overview</a></p>
+
+<p>15.2 <a href="#Operations">Connecting to SNMPv3 Agent</a></p>
+
+<p>15.3 <a href="#USM Operations">USM Operations</a></p>
+
+<p>15.4 <a href="#VACM Group Operations">VACM Group Operations</a></p>
+
+<p>15.5 <a href="#VACM Group Access Operations">VACM Group Access Operations</a></p>
+
+<p>15.6 <a href="#VACM View Operations">VACM View Operations</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><span class=expandtext><a name=Overview></a>15.1 &nbsp;Overview</span> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>This document will help you use the SNMP V3Admin tool which is used 
+ for configuring USM user tables and VACM tables for SNMPv3 agent at runtime.<br>
+<br>
+The SNMP V3 administration tool allows you to add, modify, and delete rows 
+ in the User Security Model (USM) table and in the View-based Access Control 
+ Model (VACM) tables.</p>
+
+<p>&nbsp;</p>
+
+<p>The SNMP V3Admin tool can be started in two ways:</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>From 
+ Launcher</B></span>: Double click on SNMPV3Admin icon under SNMP agent.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Using 
+ Scripts</B></span>: Run the <span style="font-style: italic;"><I>SnmpV3AdminTool.bat/.sh</I></span> 
+ script file present under '&lt;JavaAgent_Home&gt;/bin' directory.</p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=Operations></a>15.2 Connecting to SNMPv3 Agent</p>
+
+<p>&nbsp;</p>
+
+<p>The SNMP V3Admin tool can be connected to an existing SNMPv3 agent as 
+ follows:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>15.2.1 Connect 
+ to SNMPv3 Agent</B></span>:<br>
+<br>
+Click on <span style="font-style: italic;"><I>Operations-&gt;Connect</I></span> 
+ to connect to the SNMPv3 agent. The <span style="font-style: italic;"><I>User 
+ Profile Information</I></span> dialog pops up.</p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/j_snmp_v3admin_userprofile.jpg" x-maintain-ratio="TRUE" width="329px" height="330px" border="0" class="img_whs3"></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Enter the following details in the <span style="font-style: italic;"><I>User 
+ Profile Information</I></span> dialog:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Target 
+ Host</B></span>: The host in which the SNMPv3 agent is running.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted
+										style="font-weight: normal;"><span 
+ style="font-weight: bold;"><B>Target Port</B></span>: The port in which the agent 
+ is running.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted
+										style="text-align: justify;"><span 
+ style="font-weight: bold;"><B>Security Name</B></span>: The security name of 
+ the user on whose behalf the operations are to be carried out in the SNMP 
+ v3 agent. Refer to the <a href="j_snmp_v3.html#defaultuser">Default Users 
+ of SNMPv3 Agent</a> section to know the default security names of the 
+ users to connect to the SNMPv3 agent.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Auth 
+ Protocol</B></span>: The authentication protocol to be used for authenticating 
+ the user. Either MD5 or SHA protocol can be used. If no authentication 
+ is required, select NO_AUTH from the list.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Auth 
+ Password</B></span>: The authentication password of the user. This is not 
+ required for NO_AUTH users.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Priv 
+ Protocol</B></span>: The type of privacy protocol to be used for encryption. 
+ Choose either NO_PRIV or CBC_DES.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Priv 
+ Password</B></span>: The private key used for encryption. This is not required 
+ for NO_PRIV users.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Context 
+ Name</B></span>: The name of the SNMP Context.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Click <span style="font-style: italic;"><I>OK</I></span> 
+ to connect to SNMPV3 agent.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">Once the security credentials that are 
+ provided using the tool are successfully authenticated by the agent, then 
+ the request will be sent to the agent to retrieve the USM and VACM table 
+ information. After the information are retrieved it will be exposed in 
+ the left side panel of Admin Tool. The purpose of connecting to the agent 
+ is as follows:</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>helps the admin 
+ user to know about the type of user configured to the agent. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>you can perform 
+ minor validations using these details.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>15.2.2 Disconnect 
+ from SNMPv3 Agent:</B></span><br>
+<br>
+Choose <span style="font-style: italic;"><I>Operations-&gt;Disconnect</I></span> 
+ to disconnect from the agent. You can also click the Disconnect icon from 
+ the toolbar.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="USM Operations"></a>15.3 &nbsp;USM 
+ Operations</p>
+
+<p>&nbsp;</p>
+
+<p>The USM operations possible using SNMPv3 administration tool are:</p>
+
+&nbsp; 
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>15.3.1 Add 
+ User</B></span>:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">This operation lets you add a new user 
+ to the existing list of users in the USM table of the SNMPv3 agent. </p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=44>
+<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan=1
+	rowspan=1
+	width=792>
+<p><b style="font-weight: bold;">Note</b>: When you add a new user, the 
+ auth and priv protocol details of the user must be the same as the user 
+ for which you connected to the SNMPv3 agent, i.e., the type of user connected 
+ to the agent using the admin tool acts as a 'clone from user' for any 
+ new user added to the USM table. By default, you would connect to the 
+ agent as 'auth' user and hence you can add only 'auth' user.</td></tr>
+</table>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">You have two options while adding a new 
+ user:</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Create a new user 
+ and map it to the existing VACM details. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Create a new user 
+ along with the authorization (VACM) details. The user need not do the 
+ VACM operations separately.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.3.1.1 Creating a New User and Map it 
+ to the Existing VACM Details</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&nbsp;</p>
+
+<p class=Sub-topic2-Content>To create a new user, choose <span style="font-weight: bold;"><B>USM 
+ operations-&gt;Add User</B></span> from menu bar. Now, the <span style="font-style: italic;"><I>User 
+ Settings</I></span> dialog pops up.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/j_snmp_v3admin_usersettings.jpg" x-maintain-ratio="TRUE" width="349px" height="257px" border="0" class="img_whs8"></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following are the information in this dialog. 
+ &nbsp;In the 
+ User Settings dialog, provide the Security Name, and Auth Password or 
+ Priv Password or both, depending on the user type:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Security 
+ Name</B></span>: Name of the user to be added to the existing list of users 
+ in the USM User Table.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted
+										style="text-align: justify;"><span 
+ style="font-weight: bold;"><B>Auth Protocol</B></span>: The authentication protocol 
+ used for authenticating the request sent to the SNMPv3 agent by the manager 
+ on behalf of this newly added user. User with either MD5 protocol and 
+ SHA protocol can be used.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Auth 
+ Password</B></span>: The authentication password for the user. This is disabled, 
+ if NO_AUTH user is selected while connecting to the agent.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted
+										style="font-weight: normal;"><span 
+ style="font-weight: bold;"><B>Priv Protocol</B></span>: The type of privacy protocol 
+ to be used for encrypting the requests sent to the agent by the manager 
+ on behalf of this newly added user.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted
+										style="font-weight: normal;"><span 
+ style="font-weight: bold;"><B>Priv Password</B></span>: The private protocol 
+ used for encryption. This is disabled, if NO_PRIV user is selected while 
+ connecting to the agent.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Click on <span style="font-style: italic;"><I>Next</I></span>. 
+ The <span style="font-style: italic;"><I>Group Settings</I></span> dialog pops 
+ up.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/j_snmp_v3admin_groupsettings.jpg" x-maintain-ratio="TRUE" width="345px" height="189px" border="0" class="img_whs9"></p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>All the existing user groups are listed in 
+ the 'Group Name' field. Select the appropriate 'Group Name' from the list 
+ and click <span style="font-style: italic;"><I>Update </I></span>to complete 
+ the operation<span style="font-style: italic;"><I>.</I></span></p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-style: normal; font-weight: bold;">15.3.1.2 Creating a 
+ New User along with the Authorization (VACM) Details</p>
+
+<p class=Sub-topic2-Content
+	style="font-style: normal; font-weight: bold;">&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">To create a new user, configure the user 
+ details as explained in 15.3.1.1 section for 'User Settings'. All the 
+ authorization details for the newly created user, i.e., adding a group, 
+ access, and view to the VACM table, can be configured by doing the following 
+ steps:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name=groupname></a>15.3.1.2.1 Adding 
+ a New Group Name</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">To add a new group name, provide the name 
+ in the <span style="font-style: italic;"><I>GroupName</I></span> field of the 
+ '<span style="font-weight: bold;"><B>Group Settings</B></span>' dialog. This 
+ creates a new group name.<span style="text-align: center;"> Click 'Next' 
+ &nbsp;to add 
+ a new access name.</span></p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-style: normal; font-weight: bold;"><a name=accessname></a>15.3.1.2.2 
+ Adding a New Access Name</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Access Settings dialog is as shown below:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/j_snmp_v3admin_accesssettings.jpg" x-maintain-ratio="TRUE" width="429px" height="369px" border="0" class="img_whs10"><br>
+<br>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Provide the following information in this dialog: 
+ </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>groupLabel</B></span>: 
+ The group under which the newly created user will be categorized.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Context 
+ Prefix</B></span>: The prefix for the context name with which the manager 
+ is querying the agent.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Security 
+ Level</B></span>: The security level of the user with regard to authentication 
+ and privacy. A security level of <span style="font-style: italic;"><I>noAuthNoPriv</I></span> 
+ is less than <span style="font-style: italic;"><I>authNoPriv</I></span> which 
+ in turn is less than <span style="font-style: italic;"><I>authPriv</I></span>.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Security 
+ Model</B></span>: The security model used for gaining access allowed by this 
+ entry. In our case, this is USM (User Security Model) and is not editable.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Context 
+ Match</B></span>: If the value of this object is <span style="font-style: italic;"><I>exact(1)</I></span>, 
+ the value in Context Prefix should exactly match Context Name. If the 
+ value is <span style="font-style: italic;"><I>prefix(2)</I></span>, then it is 
+ enough for the Context Name to have Context prefix as the prefix.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Read 
+ View Name</B></span>: The MIB View for which read access is allowed.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Write 
+ View Name</B></span>: The MIB View for which write access is allowed.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Notify 
+ View Name</B></span>: The MIB View for which notification access is allowed.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name=viewname></a>15.3.1.2.3 Adding a 
+ New View Name</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To specify a new View name, click the '...' 
+ symbol of Read/Write/Notify View Name. The <span style="font-style: italic;"><I>View 
+ Settings</I></span> dialog pops up. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/j_snmp_v3admin_viewsettings.jpg" x-maintain-ratio="TRUE" width="346px" height="227px" border="0" class="img_whs11"></p>
+
+<p align="center" class="whs2">&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following fields are present in this dialog:</p>
+
+<ol type="disc" class="whs12">
+	
+	<ul type="disc" class="whs13">
+		
+		<li class=kadov-p><p><span style="font-weight: bold;"><B>View Name</B></span>: 
+ The name of the MIB view.</p></li>
+		
+		<li class=kadov-p><p><span style="font-weight: bold;"><B>SubTree</B></span>: 
+ &nbsp;The subtree 
+ OID in the MIB for which Read/Write/Notify access is allowed for the user.</p></li>
+		
+		<li class=kadov-p><p><span style="font-weight: bold;"><B>FamilyMask</B></span>: 
+ &nbsp;The field 
+ used to control the elements of the OID sub tree that are considered relevant 
+ when determining the view in which an OID is in. The default value is 
+ &quot;ff&quot;.</p></li>
+		
+		<li class=kadov-p><p><span style="font-weight: bold;"><B>FamilyType</B></span>: 
+ This can be either &quot;included&quot; or &quot;excluded&quot; where 
+ 'included' denotes the view of all the ObjectID under the OID specified 
+ in SubTree. The type &quot;excluded&quot; denotes the specified view of 
+ ObjectID under the OID specified in SubTree, i.e., the OID with the next 
+ group, say .1.3.7 cannot be accessed by the user.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">By default, the existing views are listed 
+ and the fields such as <span style="font-style: italic;"><I>Family Mask</I></span> 
+ and <span style="font-style: italic;"><I>Family Type</I></span> are disabled. 
+ When you create a new view by specifying the new View name, the <span 
+ style="font-style: italic;"><I>Family Mask</I></span> and <span style="font-style: italic;"><I>Family 
+ Type</I></span> fields are enabled.<br>
+<br>
+After providing the necessary details, click <span style="font-style: italic;"><I>Update</I></span> 
+ to complete the operation. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.3.2 Modify User</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can modify the password details of existing 
+ users using the Modify User option. To do this option:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span class=glosstext>Select 
+ USM Operations -&gt; Modify User or</span></p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span class=glosstext>Select 
+ Modify User icon from the toolbar</span></p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Upon invoking Modify User, the <span style="font-style: italic;"><I>User</I></span> 
+ <span style="font-style: italic;"><I>Settings</I></span> dialog pops up. Specify 
+ the necessary details and click <span style="font-style: italic;"><I>Update</I></span> 
+ to complete the operation.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=44>
+<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan=1
+	rowspan=1
+	width=792>
+<p><b style="font-weight: bold;">Note</b>: You cannot change configuration 
+ for NO_AUTH user. For NO_PRIV users, the oldPrivPassword and PrivPassword 
+ fields will be disabled.</td></tr>
+</table>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>15.3.3 Delete 
+ User</B></span></p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">You can delete an existing user from USM 
+ user table using the Delete User option. To do this option:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-style: italic;"><I>USM 
+ Operations</I></span> -&gt; <span style="font-style: italic;"><I>Delete User 
+ </I></span>or</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Right-click on 
+ the user name in the left hand panel and select 'Delete User' or </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the 'Delete 
+ User' icon from the toolbar.</p></li>
+	</ul>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=44>
+<p align="center" class="whs2"><img src="../warning_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan=1
+	rowspan=1
+	width=792>
+<p class="whs14"><b style="font-weight: bold;">Warning</b>: 
+ Any request from the admin tool will be sent to the agent on behalf of 
+ the type of user with which you have connected to the agent from the tool. 
+ Hence, care must be taken while deleting entries related to this type 
+ of user from USM and VACM tables as it hampers the processing of the request 
+ sent from the tool in the agent.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="VACM Group Operations"></a>15.4 &nbsp;VACM 
+ Group Operations</p>
+
+<p>&nbsp;</p>
+
+<p class="whs14">The users in the USM table can be further 
+ categorized into VACM groups. This group along with other constraints 
+ is used for deciding the access permissions for a particular user. The 
+ following VACM group operations can be performed:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.4.1 Add Group</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The <span style="font-style: italic;"><I>Add Group</I></span> 
+ operation is used for adding a new VACM group. You can invoke <span style="font-style: italic;"><I>Add 
+ Group</I></span> operation by any of the following ways:</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select 'VACM Operations 
+ -&gt; Group -&gt; Add Group' from the menu bar</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click the 'Add 
+ Group' icon in the toolbar.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Upon invoking the '<span style="font-style: italic;"><I>Add 
+ Group</I></span>' operation, the <span style="font-style: italic;"><I>Group Settings</I></span> 
+ dialog pops up. Specify the appropriate details as specified in the '<a 
+ href="#groupname">Add Group Name</a>' section and click <span style="font-style: italic;"><I>Update</I></span> 
+ to add a new VACM Group. These details will be persisted in <span style="font-style: italic;"><I>VacmSecurityToGroupTable 
+ </I></span>present under the &nbsp;<span style="font-weight: bold;"><B>JavaAgent_Home&gt;/snmpprojects/&lt;project_name&gt;/agent/bin/conf</B></span> 
+ directory.&nbsp; </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=44>
+<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan=1
+	rowspan=1
+	width=792>
+<p><b style="font-weight: bold;">Note</b>: The value of the SecurityName 
+ field to the Security Model field must be unique in the <span style="font-style: italic;"><I>VacmSecurityToGroupTable</I></span> 
+ file.</td></tr>
+</table>
+
+&nbsp; 
+
+<br>&nbsp; 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span 
+ style="font-weight: bold;"><B>15.4.2 Modify 
+ Group</B></span> 
+
+<br>&nbsp; 
+ 
+
+<p class=Sub-topic2-Content>The Modify Group operation lets you modify 
+ the Group Name of an existing group. The SecurityModel and SecurityName 
+ fields cannot be modified.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This operation can be invoked by selecting 
+ '<span style="font-style: italic;"><I>VACM Operations -&gt; Modify User' 
+ </I></span>from the menu bar. The Group Settings dialog pops up. Specify the 
+ appropriate Group Name and click <span style="font-style: italic;"><I>Update</I></span>.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.4.3 Delete Group</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: normal;">You can delete an existing group from 
+ the VACM Group list by invoking Delete Group operation. Select the group 
+ to be deleted and invoke the Delete Group operation. The corresponding 
+ entry will be deleted from the <span style="font-style: italic;"><I>VacmSecurityToGroupTable</I></span> 
+ file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="VACM Group Access Operations"></a>15.5 &nbsp;VACM 
+ Group Access Operations</p>
+
+<p>&nbsp;</p>
+
+<p>The VACM Group Access Operations manipulate the <span style="font-style: italic;"><I>VacmAccessTable 
+ </I></span>file, which determines the access rights of each group. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.5.1 Add Access</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This operation lets you add a new access in 
+ the VACM Access table. This operation can be invoked by selecting '<span 
+ style="font-style: italic;"><I>VACM Operations -&gt; Access -&gt; Add Access</I></span>' 
+ from the menu bar.</p>
+
+&nbsp; 
+
+<p class=Sub-topic2-Content>The <span style="font-style: italic;"><I>Access 
+ Settings</I></span> dialog comes up. Provide relevant details as explained 
+ in the <a href="#accessname">Add New Access Name</a> section. Click on 
+ <span style="font-style: italic;"><I>Update</I></span> to complete the Add Access 
+ operation.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.5.2 Modify Access</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">If you need to modify the access settings 
+ in the VACM Access table, then you need to perform the <span style="font-style: italic;"><I>Modify 
+ Access</I></span> operation. The access details can be modified from the 'Access 
+ Settings' dialog. &nbsp;Only 
+ <span style="font-style: italic;"><I>Context Match</I></span>, <span style="font-style: italic;"><I>Read 
+ View Name</I></span>, <span style="font-style: italic;"><I>Write View Name,</I></span> 
+ and <span style="font-style: italic;"><I>Notify View Name</I></span> fields can 
+ be modified. After providing the relevant details, click <span style="font-style: italic;"><I>Update</I></span> 
+ to complete the operation.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.5.3 Delete Access</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This operation is used to delete the access 
+ settings from the VACM Access table and can be invoked the same way you 
+ invoke the 'Delete User' operation. The corresponding entry will get deleted 
+ from the <span style="font-style: italic;"><I>VacmAccessTable</I></span> file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="VACM View Operations"></a>15.6 &nbsp;VACM 
+ View Operations</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class="whs14">The VACM View operations are used for defining 
+ the View details for the entries in the VACM table.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.6.1 Add View</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This operation lets you add a new view in the 
+ <span style="font-style: italic;"><I>VacmViewTreeFamilyTable</I></span>. Upon 
+ invoking the Add View operation, the <span style="font-style: italic;"><I>View 
+ Settings</I></span> dialog pops up. After providing the relevant details as 
+ explained in the '<a href="#viewname">Add New View Name</a>' section, 
+ click <span style="font-style: italic;"><I>Update</I></span> to add view for 
+ the group. &nbsp;</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">15.6.2 Modify View</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This operation lets you modify an existing 
+ view in the <span style="font-style: italic;"><I>VacmViewTreeFamilyTable</I></span>. 
+ Upon invoking this operation, the View Settings dialog is displayed. Only 
+ the <span style="font-style: italic;"><I>FamilyMask</I></span> and <span style="font-style: italic;"><I>FamilyType</I></span> 
+ fields can be modified here. After providing the relevant details, click 
+ Update to complete the operation.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>15.6.3</B></span> 
+ <span style="font-weight: bold;"><B>Delete View</B></span></p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This operation lets you delete an existing 
+ view from the <span style="font-style: italic;"><I>VacmViewTreeFamilyTable</I></span>. 
+ Select the view to be deleted and invoke the Delete View operation. The 
+ corresponding entry will be deleted from the <span style="font-style: italic;"><I>VacmViewTreeFamilyTable</I></span> 
+ file.</p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_v3.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/snmpagent_j2mecdc.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

@@ -1,0 +1,540 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>proxy</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="06 4, 2003 2:09:40 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=3035>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+p.whs2 {text-align: right; font-weight: bold;}
+table.whs3 {border-spacing: 0px; border-spacing: 0px;}
+col.whs4 {width: 44px;}
+col.whs5 {width: 792px;}
+td.whs6 {width: 44px;}
+p.whs7 {text-align: center;}
+img_whs8 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+td.whs9 {width: 792px;}
+hr.whs10 {float: aligncenter; color: #000000;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("FAQ\nProxy");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><a name=proxy15></a>Proxy FAQs </h1>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy1">Can 
+ I create a subagent for the existing master agent?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy2">Can 
+ we run multiple subagents on one CPU?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy3">How 
+ are the subagents registered with the Master Agent?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy4">I have 
+ a legacy Master Agent that supports SNMPv1, SNMPv2, SNMPv3 subagents, 
+ and I want to use WebNMS toolkit to build a Master Agent proxying SNMP 
+ request to the legacy Master Agent (now behaving as a subagent in this 
+ scenario). Does the WebNMS Master Agent have to support SNMPv3, SNMPv2 
+ or SNMPv1?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy5">What 
+ are the capabilities provided by a Proxy Agent?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy6">How 
+ can we delete and add an entry to the Proxy Table?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy7">We 
+ are using HP-UX like a production platform and it is coming with some 
+ Snmp agents implementing the HP-UX MIB. All agents are controlled by a 
+ Master agent. So the question is can we use this same Master agent to 
+ control our agent developed with your tool.</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy8">What 
+ is different of Master Agent and Subagents job?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy9">Without 
+ using proxy features, I wonder if SNMP Agents support the Master Agent 
+ and Subagents architecture?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy10">Can 
+ Subagent work as Master Agent</a>?</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy11">Do 
+ you use your own designed proxytable (noStandard) without supporting RFC 
+ 2573?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy12">Is 
+ there possibility for Master agent reaction, if wrong values are configured 
+ for some tables ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy13">Where 
+ can I use context Based Proxy, Instance Based Proxy and Oid Based Proxy.</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy14">Is 
+ WebNMS Agent an Extensible Agent?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxyq15">Is 
+ it possible to add my own proxyTable and process the request to the subagents 
+ by using WebNMSAgentAPI's?</a></p></li>
+</ol>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy1></a>1. Can I create a subagent 
+ for the existing master agent?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes. The Agent Toolkit allows to create Windows subagent and Solaris 
+ subagent for the existing Master Agent. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy2></a>2. Can we run multiple 
+ subagents on one CPU?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes you can do that. You can start as many subagents in the same CPU 
+ at different port numbers. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy3></a>3. How are the subagents 
+ registered with the Master Agent?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Sub Agents can be registered to the Master Agent using dynamic registration 
+ or static registration. The Dynamic registration feature enables subagents 
+ to be registered through SNMP Manager ie. you can configure subagents 
+ through SNMP Manager application and make any agent as subagent to your 
+ Agent. Multiple agents can also be registered as subagents to WebNMS Master 
+ agent. Dynamic Registration also supports OID, Context and Instance based 
+ registration. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b><a name=proxy4></a>4. I have a legacy Master that supports SNMPv1, 
+ SNMPv2, SNMPv3 subagents, and I want to use WebNMS toolkit to build a 
+ Master Agent proxying SNMP request to the legacy Master Agent (now behaving 
+ as a subagent in this scenario).&nbsp; Does the WebNMS Master Agent have 
+ to support SNMPv3, SNMPv2 or SNMPv1?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes, both static and dynamic proxy concept can be used in your Master 
+ agent. Please refer the documentation in Building SNMP Agents -&gt; Implementing 
+ SNMP Proxy section. These documents will help you know about the various 
+ kinds of Proxy implementation. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs3">
+<col class="whs4">
+<col class="whs5">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs6">
+<p align="center" class="whs7"><img src="../../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs9">
+<p><b style="font-weight: bold;">Note</b>: The Static implementation and 
+ the Dynamic Registration should not use the same Subagent registration 
+ OID, for them to co-exist.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy5></a>5. What are the capabilities 
+ provided by a Proxy Agent?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Proxy Agent provides the following advantages: - </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Context Based Proxy 
+ Support.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instance Based Proxy 
+ Support.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Registering Subagents 
+ with the Proxy agent during Runtime. (Dynamic Registration)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Removal of the Subagent 
+ Registrations during Runtime. You can also make it suspended for some 
+ time.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Any standard SNMP Agent 
+ can be registered as a Subagent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Proxy Agent can be 
+ of SNMPv3 version and Subagents can be of v1 or v2c version.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Communication is by 
+ standard SNMP PDU</p></li>
+</ul>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy6></a>6. How can we delete 
+ and add an entry to the Proxy Table?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Adding and deleting an entry from the Proxy Table is very simple. Rows 
+ can be added or deleted using any of the following options </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Remote Configuration</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Text files</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>API Calls</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Before Agent start up. 
+ </p></li>
+</ol>
+
+<p>Please refer Adding Subagent Entries in Implementing Proxy section of 
+ Building SNMP Agents for more information. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy7></a>7. We are using HP-UX 
+ like a production platform and it is coming with some Snmp agents implementing 
+ the HP-UX MIB. All agents are controlled by a Master agent. So the question 
+ is can we use this same Master agent to control our agent developed with 
+ your tool.</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The requirement is to integrate the WebNMS agent as a subagent to a 
+ Master agent, that has HP-UX agents also registered as subagents. It is 
+ possible to do so provided the Master agent is NOT a HP-UX agent. Just 
+ in case, you want to make the WebNMS agent as a subagent to the Master 
+ Agent developed using HP-UX. It CANNOT be done so, as HP-UX requires some 
+ shared libraries for its implementation which is not currently supported 
+ by WebNMS. A solution for this case may be, the WebNMS agent can be made 
+ as the Master agent and the HP-UX agent as its subagent. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy8></a>8. What is different 
+ of Master Agent and Subagents job?</b></p>
+
+<p>&nbsp;</p>
+
+<p>Master Agent : - </p>
+
+<p>Master Agent does not contain any information other than the subagent 
+ details. It just acts as&nbsp;&nbsp; a forwarder between the Manager and 
+ the Subagent. The Manager would forward the&nbsp; request to the Master 
+ Agent which in turn would forward to the Subagent registered in it. The&nbsp; 
+ Master Agent identifies the Subagents either using their OID or Community 
+ or Instance (three&nbsp; ways of registering subagents). </p>
+
+<p>Subagent : - </p>
+
+<p>Subagents contain the MIB information and thus provides the required 
+ information to the&nbsp; Manager through the Master Agent. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><a name=proxy9></a><b>9. Without using proxy features,&nbsp; I wonder 
+ if SNMP Agents&nbsp; support the Master Agent and Subagents architecture</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>The concept of Master- Subagent comes into picture only when the Proxy 
+ feature is&nbsp; implemented. Hence, without Proxy, there is no Master- 
+ Subagent. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy10></a></b>10. Can Subagent 
+ work as Master Agent? </p>
+
+<p>&nbsp;</p>
+
+<p>Yes. This is possible. In this case you can have two Master Agents and 
+ register one of the&nbsp; Master Agent as subagent to the other Master 
+ agent. The Master agent that has been&nbsp; registered as a subagent will 
+ forward the requests to the subagents registered under it. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy11></a>11. Do you use your 
+ own designed proxytable (noStandard) without supporting RFC 2573?</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS uses a proprietary ProxyTable for registering the subagent details 
+ in the Master Agent and our Agent supports RFC 2573 clause. In case you 
+ want to use your own proxy table, then the table has to be defined in 
+ the format similar to the WebNMS' s proxy table. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy12></a>12. Is there possibility 
+ for Master agent reaction, if wrong values are configured for some tables 
+ ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>If a wrong value is specified, say for example,&nbsp; in the subagent 
+ registration table you have specified an Integer value in place of a String 
+ value, then in that case the Master Agent would throw an error. OR&nbsp;&nbsp; 
+ If no such subagent exists and you have specified a wrong port or a wrong 
+ host in the Master Agent then in that case the Master Agent would look 
+ up for such a host or port and knowing that no such subagent exists, a 
+ general failure error will be thrown for a request. </p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=proxy13></a>13. Where can I use 
+ context Based Proxy, Instance Based Proxy and OID Based Proxy.</b> </p>
+
+<p>&nbsp;</p>
+
+<p>OID Based Proxy can be used when two different OIDs need to be accessed 
+ as Subagents. Context Based Proxy can be used when Agents running with 
+ two different communities need to be accessed as Subagents. And, Instance 
+ Based Proxy can be used when two different instances (rows) of a Table 
+ need to be accessed as Subagents.</p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b><a name=proxy14></a>14. Is WebNMS Agent an Extensible Agent? </b></p>
+
+<p>&nbsp;</p>
+
+<p>Yes. WebNMS Agents are Extensible Agents. Using Proxy feature, you can 
+ register as many agents as subagents to the Master Agent (extensible agent) 
+ even during runtime.</p>
+
+<p align="right" class="whs2"><a href="#proxy15">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs10">
+
+
+<p class=Numbered
+	style="font-weight: bold;"><a name=proxyq15></a>15. Is it possible 
+ to use my own Table to register subagents dynamically using WebNMS</p>
+
+<p class=Numbered
+	style="font-weight: bold;">Agent API?</p>
+
+&nbsp; 
+
+<p class=Numbered>Yes. It is possible for the user to choose his own table 
+ for adding the subagents dynamically. To achieve this, the user has to 
+ specify the entry-level OID of his own table using setRegisteredOid (&lt;user 
+ table entry oid&gt;); method, available in DynamicRegistration class for 
+ OID-based proxy, DynamicRegistrationWithInstance class for Instance-based 
+ proxy, DynamicRegistrationWithCommunity class for Community-based proxy, 
+ provided his table has the same number of columns as defined in the respective 
+ proxy tables.</p>
+
+<p class=Numbered
+	style="text-align: right; font-weight: bold;"
+	align=right><a href="#proxy15">Questions</a></p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

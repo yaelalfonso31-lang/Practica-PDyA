@@ -1,0 +1,228 @@
+<?xml version="1.0"?>
+<configuration>
+	<property name="ProductTitle" value="WebNMS Agent Toolkit Java Edition 6"/>
+<property name="FrameImage" value="./images/launcher/launch16.jpg"/>
+<property name="LabelImage" value="./images/launcher/launch.jpg"/>
+<property name="Internationalize" value="true"/>
+<property name="Language" value="en"/>
+<property name="Country" value="IN"/>
+<property name="PropertiesFileName" value="Tools"/>
+<property name="PropertiesFilePath" value="conf"/>
+<property name="UpdateManagerImplClass" value="com.adventnet.tools.update.installer.UpdateManager"/>
+<property name="NumberOfColumns" value="3"/>
+<property name="ExitDialogPresent" value="True"/>
+<property name="Tutorials" value="no"/>
+<property name="TutorialFilePath" value="help/tutorials"/>
+<property name="TutorialFilePath" value="help/tutor/tutor_intro.html"/>
+<property name="ToolBarImages" value="images/toolkit.png,images/properties.png,images/patch.png,images/support.png,images/logmessage.png,images/help.png,images/exit.png"/>
+<property name="ToolBarViewImages" value="images/toolkit_large.png,images/properties_large.png,images/patch_large.png,images/support_large.png,images/logmsg_large.png,images/help_large.png,images/exit_large.png"/>
+<property name="SettingsImage" value="images/settings.jpg"/>
+<property name="SettingsAppImage" value="images/appln_settings.jpg"/>
+<property name="JavaOptions" value="-mx200M"/>
+<property name="AboutMessage" value="WebNMS Agent Toolkit Java Edition Release 6"/>
+<property name="AboutImage" value="./images/launcher/about.jpg"/>
+<property name="AppList" value="SNMP Agent,MIB Compiler,MIB Browser,MIB Editor,Snmp V3Admin,V3Config,Multi-Protocol Agent,JMX Compiler,MIB Browser1,MIB Editor1,MBean Browser,TL1 Browser,Web Browser,TL1 Agent,TL1 Compiler,TL1 Browser1,TL1 Message Builder"/>
+<property name="Howtopresent" value="no"/>
+<property name="JavaHomeEnabled" value="yes"/>
+<property name="ErrorAreaSize" value="100"/>
+<property name="FrameHeight" value="550"/>
+<property name="ToolBarWidth" value="750"/>
+<property name="ToolBarHeight" value="250"/>
+<property name="FrameWidth" value="800"/>
+<property name="DividerLocationSize" value="250"/>
+<property name="ErrorAreaSize" value="100"/>
+<property name="SubLauncherBackImage" value="images/back_t.png"/>
+<property name="SupportURL" value="http://www.webnms.com/javaagent/support.html"/>
+
+<sub_launcher>
+<property name="AppName" value="SNMP Agent"/>
+<property name="ToolTip" value="Tools to Build and Manage SNMP Agents"/>
+<property name="AppType" value="sublauncher"/>
+<property name="Classpath" value="null"/>
+<property name="Classname" value=""/>
+<property name="AppImage" value="./images/launcher/snmpagent_32.png"/>
+<property name="SubLauncherSize" value="300"/>
+<property name="Description" value="User friendly tools to build Standalone SNMP Agent."/>
+<property name="InterfaceFile" value="null"/>
+
+<application>
+<property name="AppName" value="MIB Compiler"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetAgentUtilities.jar;./jars/JimiProClasses.zip;./jars/AdventNetSnmp.jar;./jars/AdventNetSnmpAgent.jar;./jars/AdventNetTL1.jar;./jars/AdventNetRuleEngine.jar;./jars/BuilderSwing.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/xalan.jar;./jars/AdventNetLogging.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetSNMPAgentTools.jar;./jars/AdventNetJMacs.jar;./jars/AdventNetCCLUtils.jar"/>
+<property name="Classname" value="com.adventnet.agent.compiler.mibcompiler.MibCompiler"/>
+<property name="AppImage" value="./images/launcher/compiler.jpg"/>
+<property name="Description" value="MIB Compiler generates Java stub files for building SNMP Agents from MIBs."/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="AppName" value="MIB Browser"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./classes;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/AdventNetSnmp.jar;./classes/editor;./classes/jimi.zip;./jars/AdventNetSnmpAgent.jar;./jars/BuilderSwing.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetSNMPAgentTools.jar;./jars/AdventNetJMacs.jar;./jars/AdventNetLogging.jar;./jars/MibBrowser.jar;./jars/AdventNetCCLXMLParser.jar;./jars/AdventNetCCLUtils.jar"/>
+<property name="Classname" value="com.adventnet.agent.utilities.ui.snmp.MibBrowserApplication"/>
+<property name="AppImage" value="./images/launcher/mibbrowser.jpg"/>
+<property name="Description" value="MIB Browser is used to view and operate on data available through an SNMP Agent on a managed device"/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="AppName" value="MIB Editor"/>
+<property name="ToolTip" value="Create and Edit MIB's"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./mibs/classes;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetSnmp.jar;./jars/AdventNetSnmpAgent.jar;./jars/BuilderSwing.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetSNMPAgentTools.jar;./jars/;./jars/;./jars/AdventNetJMacs.jar;./jars/AdventNetCCLUtils.jar;./jars/AdventNetLogging.jar"/>
+<property name="Classname" value="com.adventnet.agent.mibeditor.MibEditor"/>
+<property name="AppImage" value="./images/launcher/editor.jpg"/>
+<property name="Description" value="MIB Editor is used to create and edit MIB files."/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="AppName" value="V3Config"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetAgentUtilities.jar;./jars/JimiProClasses.zip;./jars/AdventNetSnmp.jar;./jars/AdventNetSnmpAgent.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetSNMPAgentTools.jar;./jars/AdventNetLogging.jar"/>
+<property name="Classname" value="com.adventnet.agent.v3apps.SnmpV3DataEntry"/>
+<property name="AppImage" value="./images/launcher/v3apps.jpg"/>
+<property name="Description" value="Tool for configuring USM user tables and Vacm entries for SNMPv3 Agent"/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="AppName" value="Snmp V3Admin"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetAgentUtilities.jar;./jars/JimiProClasses.zip;./jars/AdventNetSnmp.jar;./jars/AdventNetSnmpAgent.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetSNMPAgentTools.jar;./jars/AdventNetLogging.jar;./jars/AdventNetSNMPv3AdminTool.jar"/>
+<property name="Classname" value="com.adventnet.snmp.snmpv3.ui.RemoteConfiguration"/>
+<property name="AppImage" value="./images/launcher/v3apps.jpg"/>
+<property name="Description" value="Admin Tool for configuring USM user tables and Vacm Tables for SNMPv3 Agent at Runtime"/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+</sub_launcher>
+
+<sub_launcher>
+<property name="AppName" value="Multi-Protocol Agent"/>
+<property name="ToolTip" value="Tools to Build and Manage Multi-Protocol Agents"/>
+<property name="AppType" value="sublauncher"/>
+<property name="Classpath" value="null"/>
+<property name="Classname" value=""/>
+<property name="AppImage" value="./images/launcher/managementtool.png"/>
+<property name="SubLauncherSize" value="300"/>
+<property name="Description" value="User friendly tools to build Multi-Protocol Agent."/>
+<property name="InterfaceFile" value="null"/>
+
+<application>
+<property name="AppName" value="JMX Compiler"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetAgentUtilities.jar;./jars/JimiProClasses.zip;./jars/AdventNetSnmp.jar;./jars/AdventNetSnmpAgent.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/BuilderSwing.jar;./jars/AdventNetTL1.jar;./jars/AdventNetTL1Agent.jar;./jars/AdventNetJmxAgent.jar;./jars/xalan.jar;./jars/AdventNetJMacs.jar;./jars/AdventNetCCLUtils.jar;./jars/servlet.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetJMXAgentTools.jar;./jars/AdventNetSNMPAgentTools.jar;./jars/AdventNetTL1AgentTools.jar;./jars/webserver.jar;./jars/AdventNetAgentWCF.jar;./jars/jasper.jar;./jars/AdventNetLogging.jar;./servlets"/>
+<property name="Classname" value="com.adventnet.agent.compiler.jmxcompiler.JMXCompiler"/>
+<property name="AppImage" value="./images/launcher/masthead.jpg"/>
+<property name="Description" value="JMX Compiler is used to generate Java stub files for building
+Multi-Protocol Agents from MIB files."/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="DisplayName" value="MIB Browser"/>
+<property name="AppName" value="MIB Browser1"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/AdventNetSnmp.jar;./classes/editor;./classes/jimi.zip;./jars/AdventNetSnmpAgent.jar;./jars/BuilderSwing.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetSNMPAgentTools.jar;./jars/AdventNetJMacs.jar;./jars/AdventNetLogging.jar;./jars/MibBrowser.jar;./jars/AdventNetCCLXMLParser.jar;./jars/AdventNetCCLUtils.jar"/>
+<property name="Classname" value="com.adventnet.agent.utilities.ui.snmp.MibBrowserApplication"/>
+<property name="AppImage" value="./images/launcher/mibbrowser.jpg"/>
+<property name="Description" value="MIB Browser is used to view and operate on data available through an SNMP Agent on a managed device"/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="DisplayName" value="MIB Editor"/>
+<property name="AppName" value="MIB Editor1"/>
+<property name="ToolTip" value="Create and Edit MIB's"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./mibs/classes;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetSnmp.jar;./jars/AdventNetSnmpAgent.jar;./jars/BuilderSwing.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetSNMPAgentTools.jar;./jars/;./jars/;./jars/AdventNetJMacs.jar;./jars/AdventNetCCLUtils.jar;./jars/AdventNetLogging.jar"/>
+<property name="Classname" value="com.adventnet.agent.mibeditor.MibEditor"/>
+<property name="AppImage" value="./images/launcher/editor.jpg"/>
+<property name="Description" value="MIB Editor is used to create and edit MIB files"/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="AppName" value="MBean Browser"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value=".;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/swingall.jar;./jars/AdventNetAgentUtilities.jar;./jars/BuilderSwing.jar;./jars/AdventNetSnmpAgent.jar;./jars/xml.jar;./jars/AdventNetJmxAgent.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetJMXAgentTools.jar;./jars/com.sun.net.ssl.jar;./jars/AdventNetLogging.jar"/>
+<property name="Classname" value="com.adventnet.agent.remotebrowser.RemoteBrowser"/>
+<property name="AppImage" value="./images/launcher/rmibrowser.jpg"/>
+<property name="Description" value="MBean Browser is a client tool to manage Multi-Protocol Agents through RMI, CORBA and HTTP Adaptors"/>
+<property name="InterfaceFile" value="null"/>
+</application>
+<application>
+<property name="DisplayName" value="TL1 Browser"/>
+<property name="AppName" value="TL1 Browser1"/>
+<property name="AppType" value="java"/>
+<property name="Classpath"
+value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetTL1.jar;./jars/AdventNetTL1Agent.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/crimson.jar;./jars/jaxp.jar;./jars/xalan.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetTL1AgentTools.jar;./jars/AdventNetJMacs.jar"/>
+<property name="Classname"
+value="com.adventnet.tl1.browser.TL1BrowserApplication"/>
+<property name="AppImage" value="./images/launcher/tl1browser.jpg"/>
+<property name="Description" value="TL1 Browser is used to view and operate on
+data available through TL1 NE (agent)."/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="AppName" value="Web Browser"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value=".;./images;./conf;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetUpdateManager.jar;./jars/swingall.jar;./jars/BuilderSwing.jar;./jars/AdventNetSnmpAgent.jar;./jars/xml.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar"/>
+<property name="Classname" value="com.adventnet.agent.webbrowser.WebBrowser"/>
+<property name="AppImage" value="./images/launcher/webbrowser.jpg"/>
+<property name="Description" value="Manage Multi-Protocol Agents through HTML pages"/>
+<property name="InterfaceFile" value="null"/>
+ <property name="UserPopupMenuItem" value="com.adventnet.agent.webbrowser.WebBrowserMenu"/>
+</application>
+
+</sub_launcher>
+
+<sub_launcher>
+<property name="AppName" value="TL1 Agent"/>
+<property name="ToolTip" value="Tools to Build and Manage TL1 Agents"/>
+<property name="AppType" value="sublauncher"/>
+<property name="Classpath" value="null"/>
+<property name="Classname" value=""/>
+<property name="AppImage" value="./images/launcher/tl1agent_32.png"/>
+<property name="SubLauncherSize" value="300"/>
+<property name="Description" value="User friendly Tools to build Standalone TL1 Agent which conforms to Bellcore GR 831."/>
+<property name="InterfaceFile" value="null"/>
+
+<application>
+<property name="AppName" value="TL1 Compiler"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/JimiProClasses.zip;./jars/AdventNetSnmp.jar;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetSnmpAgent.jar;./jars/AdventNetJmxAgent.jar;./jars/BuilderSwing.jar;./jars/crimson.jar;./jars/jaxp.jar;./jars/xalan.jar;./jars/xml.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/AdventNetLogging.jar;./jars/AdventNetTL1.jar;./jars/AdventNetTL1Agent.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetTL1AgentTools.jar;./jars/AdventNetJMacs.jar;./jars/AdventNetCCLUtils.jar"/>
+<property name="Classname" value="com.adventnet.agent.compiler.tl1compiler.TL1Compiler"/>
+<property name="AppImage" value="./images/launcher/tl1Compiler.jpg"/>
+<property name="Description" value="TL1 Compiler is used to generate Java stub
+files for building TL1 Agents from TL1 Command Set (TCS) files"/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="AppName" value="TL1 Browser"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetTL1.jar;./jars/AdventNetTL1Agent.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/crimson.jar;./jars/jaxp.jar;./jars/xalan.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetTL1AgentTools.jar;./jars/AdventNetJMacs.jar"/>
+<property name="Classname" value="com.adventnet.tl1.browser.TL1BrowserApplication"/>
+<property name="AppImage" value="./images/launcher/tl1browser.jpg"/>
+<property name="Description" value="TL1 Browser is used to view and operate on data available through TL1 NE(agent) on a managed device"/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+<application>
+<property name="AppName" value="TL1 Message Builder"/>
+<property name="ToolTip" value="Define TL1 Message in XML"/>
+<property name="AppType" value="java"/>
+<property name="Classpath" value="./jars/swingall.jar;./images;./conf;./jars/AdventNetUpdateManager.jar;./jars/AdventNetUtils.jar;./jars/ApiUtils.jar;./jars/AdventNetAgentUtilities.jar;./jars/AdventNetSnmpAgent.jar;./jars/AdventNetTL1Editor.jar;./jars/AdventNetTL1.jar;./jars/AdventNetAgentRuntimeUtilities.jar;./jars/AdventNetAgentUIUtilities.jar;./jars/AdventNetTL1AgentTools.jar;./jars/AdventNetTL1Agent.jar;./jars/crimson.jar;./jars/jaxp.jar;./jars/xalan.jar;./jars/AdventNetJMacs.jar"/>
+<property name="Classname" value="com.adventnet.agent.tl1editor.TL1Editor"/>
+<property name="AppImage" value="./images/launcher/tl1Editor.jpg"/>
+<property name="Description" value="TL1 Message Builder is used to define TL1 Messages in XML i.e create TL1 Command Sets (TCS)."/>
+<property name="InterfaceFile" value="null"/>
+</application>
+
+</sub_launcher>
+
+</configuration>
+

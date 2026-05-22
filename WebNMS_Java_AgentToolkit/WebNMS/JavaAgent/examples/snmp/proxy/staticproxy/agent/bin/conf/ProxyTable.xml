@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: ProxyTable.xml,v 1.2 2009/08/26 04:29:08 babji Exp $ -->
+<Table>
+    <row>
+        <column name="proxyOid"  value=".1.3.6.1.2.1.1" ></column>
+        <column name="proxyHost"  value="localhost" ></column>
+        <column name="proxyPortNumber"  value="8010" ></column>
+        <column name="proxyVersion"  value="2" ></column>
+        <column name="proxyCommunity"  value="public" ></column>
+        <column name="proxyTimeOut"  value="4000" ></column>
+        <column name="proxyRetries"  value="0" ></column>
+        <column name="proxyRowStatus"  value="1" ></column>
+    </row>
+</Table>

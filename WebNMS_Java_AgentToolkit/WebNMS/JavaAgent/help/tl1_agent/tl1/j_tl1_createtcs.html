@@ -1,0 +1,1002 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Create TCS file</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="5406">
+  <meta name="layout-width" content="732">
+  <meta name="date" content="06 2, 2003 10:17:21 AM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+p.whs5 {text-align: center;}
+img_whs6 {border: medium none ; width: 42px; height: 42px; float: none;}
+ol.whs7 {list-style-type: decimal; list-style-position: outside; list-style-image: none;}
+ul.whs8 {list-style-type: disc; list-style-position: outside; list-style-image: none;}
+col.whs9 {width: 851px;}
+tr.whs10 {height: 17px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_standards.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_createdataset.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Defining a TCS file");
+addTocInfo("Defining a TCS file\nCreating a New TCS File in TL1 Message Builder");
+addTocInfo("Defining a TCS file\n Creating an Input Message");
+addTocInfo("Defining a TCS file\n Creating an Input Message\n Adding a Verb");
+addTocInfo("Defining a TCS file\n Creating an Input Message\nAdding Modifier1");
+addTocInfo("Defining a TCS file\n Creating an Input Message\nAdding Staging Parameter Block");
+addTocInfo("Defining a TCS file\n Creating an Input Message\nAdding Message Payload Block");
+addTocInfo("Defining a TCS file\n Creating an Input Message\n Adding Response Block");
+addTocInfo("Defining a TCS file\nCreating an Autonomous Message");
+addTocInfo("Defining a TCS file\nCreating an Autonomous Message\nAdding a Verb");
+addTocInfo("Defining a TCS file\nCreating an Autonomous Message\nAdding Modifier1");
+addTocInfo("Defining a TCS file\nCreating an Autonomous Message\n Adding Modifier2 ");
+addTocInfo("Defining a TCS file\nCreating an Autonomous Message\n Adding Response Block");
+addTocInfo("Defining a TCS file\nSaving the Created TCS File");
+addAvenueInfo("Untitled","tl1/j_tl1_standards.html","tl1/j_tl1_createdataset.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>4.0 Defining a TCS file</h1>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p class="Removing-Bullet-Number"><a href="#overview">4.1 What is a TCS file?</a></p>
+<p class="Removing-Bullet-Number"><a href="#new%20tcs">4.2 Creating a New
+TCS   file in TL1 Message Builder</a> </p>
+<p class="Removing-Bullet-Number"><a href="#input%20intro">4.3 Creating an
+ Input Message</a></p>
+<p class="Sub-topic2-Content"><a href="#inputverb">4.3.1 Adding a Verb</a></p>
+<p class="Sub-topic2-Content"><a href="#inputmod1">4.3.2 Adding Modifier1</a>
+ </p>
+<p class="Sub-topic2-Content"><a href="#input%20mod2">4.3.3 Adding Modifier2</a>
+ </p>
+<p class="Sub-topic2-Content"><a href="#inputspb">4.3.4 Adding Staging Parameter
+ Block</a> </p>
+<p class="Sub-topic2-Content"><a href="#inputmpb">4.3.5 Adding Message Payload
+ Block</a> </p>
+<p class="Sub-topic2-Content"><a href="#inputresp">4.3.6 Adding Response
+ Block</a> </p>
+<p class="Removing-Bullet-Number"><a href="#autintro">4.4 Creating an Autonomous
+ Message</a> </p>
+<p class="Sub-topic2-Content"><a href="#autoverb">4.4.1 Adding a Verb</a>
+ </p>
+<p class="Sub-topic2-Content"><a href="#automod1">4.4.2 Adding Modifier1</a>
+ </p>
+<p class="Sub-topic2-Content"><a href="#automod2">4.4.3 Adding Modifier2</a>
+ </p>
+<p class="Sub-topic2-Content"><a href="#autoresp">4.4.4 Adding Response Block</a>
+ </p>
+<p class="Removing-Bullet-Number"><a href="#savetcs">4.5 Saving the created
+ TCS file</a></p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="overview"></a>4.1 What is a TCS file?</p>
+<p>&nbsp;</p>
+<p>TL1 Command Set file contains input message ,output message, and autonomous
+ message definitions, which are to be implemented in the agent for managing
+ an NE. The input message and the autonomous message definitions are stored&nbsp;
+ in XML format in TCS file.</p>
+<p>&nbsp;</p>
+<p>Defining a TL1 Command Set (TCS) file is the first step toward building
+ a TL1 Agent. The TCS is the source for TL1Compiler for generating code  
+for the TL1 Agent for instrumentation, and also the TCS file&nbsp; will  
+be used in TL1Browser to query the agent. TCS file can be created using  
+the <b>TL1 MessageBuilder </b>provided with the toolkit. TL1 Message builder
+ helps to define input message, output message,&nbsp; and autonomous message
+ as per GR831 specification.</p>
+<p>In this chapter, you learn how to create a new TCS file with two TL1  
+Messages - one an input message and the other an autonomous message.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="new tcs"></a>4.2 Creating a New TCS File
+ in TL1 Message Builder</p>
+<p>&nbsp;</p>
+<p>Follow the steps given below to create a new file in the <b>TL1 MessageBuilder.</b>
+ </p>
+<ol>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Open the <span style="font-weight: bold;"><B>TL1   MessageBuilder</B></span>
+from the&nbsp;<b>&lt;Agent Toolkit Home&gt;</b><span
+ style="font-weight: bold;"><B>/bin</B></span>   directory using the <span
+ style="font-weight: bold;"><B>TL1MessageBuilder.bat/sh</B></span>   file. You can
+also open it from the Launcher. </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Choose <span style="font-weight: bold;"><B>New</B></span>
+ option from the <span style="font-weight: bold;"><B>File Menu.</B></span> </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Choose <span style="font-weight: bold;"><B>Command  
+Set Editor</B></span> from the dialog box. </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Enter the filename and   the name of the directory
+where you would like to save the TCS file and   select <span
+ style="font-weight: bold;"><B>OK.</B></span> </p>
+  </li>
+</ol>
+<p>Now, you will see the Parent Node (your TCS file name) added under the
+ TL1 Tree in the left frame. </p>
+<p>&nbsp;</p>
+Now, you can start adding the commands for the TCS file as explained in  
+the following sections.  
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+  <col class="whs3"><col class="whs4"><tbody>
+    <tr>
+      <td colspan="1" rowspan="1" width="44">
+      <p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></p>
+      </td>
+      <td colspan="1" rowspan="1" width="792">
+      <p><b style="font-weight: bold;">Note</b>: You can also load any existing
+ TCS file and modify it from the TL1 MessageBuilder.&nbsp; Choose <b>Load
+ </b>option from the <b>File Menu </b>to load an already existing TCS file.
+ </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="input intro"></a>4.3 Creating an Input Message</p>
+<p>&nbsp;</p>
+<p>This section explains you how to add a new input message to the TCS  
+file. Let us consider an example where the data in the memory between   two
+given addresses is to be read. The syntax of the command is as follows:</p>
+<p>&nbsp;</p>
+<p>Syntax: RD-MEM-DATA:&lt;TID&gt;:MemDevType:&lt;CTag&gt;:&lt;General  
+Block&gt;:StartAddr, EndAddr;</p>
+<p>&nbsp;</p>
+<p>Refer to TL1 basics for details about the input message syntax.</p>
+<p>&nbsp;</p>
+<p>Here <b>RD-MEM-DATA </b>is the command code and <b>MemDevType</b> is  
+the Access Identifier (AID) of the device, which is to be accessed for  
+reading the memory details. <b>MemDevType</b> can either be <b>ROM</b>  
+or <b>RAM</b>. RD is the Verb, MEM is the Modifier1, and DATA is the Modifier2
+ in the command code. The following sections will teach you to add the  
+above command and its parameters in the TCS file using the <b>TL1 MessageBuilder</b>.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-2"><a name="inputverb"></a>4.3.1 Adding a Verb</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">Verb identifies the action to be taken at the
+ NE on receiving a TL-1 message from an OS. To add the Verb <b>"RD"   </b>for
+the input message, follow the steps given below. </p>
+<ul>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Select the Parent   Node (Your TCS file name) under
+the TL1 Tree in the left frame of the   tool. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Right-click and choose   the <span
+ style="font-weight: bold;"><B>Add Verb</B></span> Option. It can also   be added
+by selecting <span style="font-weight: bold;"><B>Edit-&gt;Add</B></span>   Verb
+option&nbsp;in the menu bar. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">The wizard interface   for verb will be opened
+on the right frame. Enter the following details   </p>
+    </li>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><span style="font-weight: bold;"><B>Message   Type</B></span>
+: Input Message</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><span style="font-weight: bold;"><B>Verb</B></span>
+ :&nbsp; In this example, the action to be taken by the input command is
+ reading the data from the specified memory device. Hence, we can give  
+the verb name as "RD".</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><span style="font-weight: bold;"><B>Command   Code:</B></span>
+Select NO in the Command Code option. In this command, RD-MEM-DATA   is the
+command code; hence, Command Code for the verb RD alone is selected   as
+NO.</p>
+      </li>
+		
+    </ul>
+	
+  </ol>
+</ul>
+<p class="Sub-topic2-Content">After entering the above details, click the
+ OK button. Now the Verb will be added successfully to the TCS file tree.
+ </p>
+<ul>
+	 	
+  <ul>
+		 		<!--(Table)=================================================-->		
+    <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">		<col class="whs4">		 		<tbody>
+        <tr>
+		<td colspan="1" rowspan="1" width="44">		
+          <p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></p>
+          </td>
+		<td colspan="1" rowspan="1" width="792">		
+          <p><b style="font-weight: bold;">Note</b>: For this Command,&nbsp;
+ we shall define AID, MPB, Response Block, and Description in Modifier2.
+ They need to be defined only when Command Code option is selected as Yes.
+ </p>
+          </td>
+        </tr>
+		
+      </tbody>
+    </table>
+	
+  </ul>
+</ul>
+<p class="Sub-topic-2"><a name="inputmod1"></a>4.3.2 Adding Modifier1</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">The first Modifier identifies where the action
+ is to be applied in the NE. To add the Modifier1 <b>"MEM"</b>   for the
+input message, follow the steps given below. MEM is the memory   from which
+the data is to be read and sent to the TL1 Manager. </p>
+<ol>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Right-click on the   VERB "RD" in the TCS file
+tree for which Modifier1 has to be   added. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose "Add   Modifier1" from the pop-up menu.
+The wizard interface for Modifier1   opens in the right frame. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the following   details: </p>
+    </li>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Modifier :   Because we will be getting the
+memory details ofom the device let us name   the Modifier1 as "MEM".</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Command Code:   Select NO&nbsp; in the Command
+Code option.</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Inherit Option:   Select NO as the Inherit option,
+because there are&nbsp; no details from   the Verb that is needed to be inherited
+by the modifier 1.</p>
+      </li>
+		
+    </ul>
+	
+  </ol>
+</ol>
+<ol>
+	 	
+  <ul>
+		 		<!--(Table)=================================================-->		
+    <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">		<col class="whs4">		 		<tbody>
+        <tr>
+		<td colspan="1" rowspan="1" width="44">		
+          <p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></p>
+          </td>
+		<td colspan="1" rowspan="1" width="792">		
+          <p><b style="font-weight: bold;">Note</b>: For this Command,&nbsp;
+ we shall define AID, MPB, Response Block, and description in Modifier2.
+ AID, MPB, Response Block, and Description need to be defined only when  
+Command Code option is selected as Yes.</p>
+          </td>
+        </tr>
+		
+      </tbody>
+    </table>
+	
+  </ul>
+</ol>
+<p class="Sub-topic-2"><a name="input mod2"></a>4.3.3 Adding Modifier2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<p class="Sub-topic-2">&nbsp;&nbsp;</p>
+<p class="Sub-topic-2"><span
+ style="font-weight: normal; font-size: 10pt;"><font size=2 style="font-size:10pt;">The   second modifier may
+be used to further define the identity of the object   upon which the action
+is to be taken. Modifier </font></span><span style="font-size: 10pt;"><font size=2 style="font-size:10pt;">Data</font></span><span
+ style="font-weight: normal; font-size: 10pt;"><font size=2 style="font-size:10pt;"> is the actual data that  
+is to be read from the memory device. To add the Modifier2 </font></span><span
+ style="font-size: 10pt;"><font size=2 style="font-size:10pt;">"DATA"</font></span><span
+ style="font-weight: normal; font-size: 10pt;"><font size=2 style="font-size:10pt;">   for the input message,
+follow the steps given below.</font></span> </p>
+<ol type="1" class="whs7">
+	 	<li style="font-weight: normal; font-size: 10pt;"
+ class="kadov-p-CSub-topic-2">
+    <p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;">Right-click
+ on the Modifier1 "MEM" in the TCS file tree for which Modifier2   has to
+be added. </p>
+  </li>
+	 	<li style="font-weight: normal; font-size: 10pt;"
+ class="kadov-p-CSub-topic-2">
+    <p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;">Choose
+ "Add Modifier2" from the pop-up menu. The wizard interface for   Modifier2
+opens in the right frame. </p>
+  </li>
+	 	<li style="font-weight: normal; font-size: 10pt;"
+ class="kadov-p-CSub-topic-2">
+    <p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;">Enter
+ the following details:</p>
+  </li>
+</ol>
+<ul type="disc" class="whs8">
+	 	<li class="kadov-p-CSub-topic-2">
+    <p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;"><span
+ style="font-weight: bold;"><B>Modifier</B></span> : Because we will be reading
+ the data from the memory specified, &nbsp;let
+ us name the Modifier2 as "DATA" &nbsp;</p>
+  </li>
+	 	<li class="kadov-p-CSub-topic-2">
+    <p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;"><span
+ style="font-weight: bold;"><B>Command Code:</B></span> Select YES in the Command
+ Code option.</p>
+  </li>
+	 	<li class="kadov-p-CSub-topic-2">
+    <p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;"><span
+ style="font-weight: bold;"><B>Inherit Option:</B></span> Select NO as the Inherit
+ option, because there are &nbsp;no
+ details from the Modifier1 &nbsp;that
+ is needed to be inherited by the Modifier2. &nbsp;</p>
+  </li>
+	 	<li class="kadov-p-CSub-topic-2">
+    <p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;"><span
+ style="font-weight: bold;"><B>Description:</B></span> Add the required description
+ in this block. For example, add the below text in the block &nbsp;&nbsp;&nbsp;&nbsp;"This
+ command reads the data between the two given memory addresses from the  
+specified memory device" . &nbsp;</p>
+  </li>
+</ul>
+<p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;">Adding
+AID, MPB, Resp   Block, and description &nbsp;for
+ the input message are dealt with in the next three sections.</p>
+<p class="Sub-topic-2" style="font-weight: normal; font-size: 10pt;">&nbsp;</p>
+<p class="Sub-topic-2"><a name="inputspb"></a>4.3.4 Adding Staging Parameter
+ Block</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content"><b style="font-weight: bold;">Access Identifier
+ Block(AID)</b>: AID is used to uniquely identify the entity, within the
+ target NE, to be acted upon by the input message to the NE. In this example,
+ The data can be read from either of the two memory devices ROM or RAM.  
+Hence, we can name the AID as <b>"MemDevType"</b>. </p>
+<ul>
+	 	
+  <ul>
+		 		<!--(Table)=================================================-->		
+    <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">		<col class="whs4">		 		<tbody>
+        <tr>
+		<td colspan="1" rowspan="1" width="44">		
+          <p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></p>
+          </td>
+		<td colspan="1" rowspan="1" width="792">		
+          <p><b style="font-weight: bold;">Note</b>: AID will be added in
+ the Modifer2 in this example as mentioned earlier.</p>
+          </td>
+        </tr>
+		
+      </tbody>
+    </table>
+	
+  </ul>
+</ul>
+<p class="Sub-topic2-Content">Follow the steps given below to add the parameter
+ MemDevType in the AID Block.</p>
+<ol>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the "..."   button next to the AID Block.
+      </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the first parameter   <span
+ style="font-weight: bold;"><B>Name</B></span> of the Response Block as   <span
+ style="font-weight: bold;"><B>"MemDevType".</B></span> </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose parameter   Type as "String". </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose <span style="font-weight: bold;"><B>Seperator</B></span>
+ as " "(An empty space). </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">After entering the   above details, click the <span
+ style="font-weight: bold;"><B>"Add"</B></span>   button.You will find the new parameter
+added to the AID Block.&nbsp; </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the <span style="font-weight: bold;"><B>OK</B></span>
+ button to finish adding the AID block.</p>
+    </li>
+	
+  </ol>
+</ol>
+<p class="Sub-topic-2"><a name="inputmpb"></a>4.3.5 Adding Message Payload
+ Block</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">Message Payload Block indicates the subject
+ matter of the message. In this example, we will be entering the starting
+ address and the ending address of the memory, between which we will be  
+requiring the data to read from, in the Message Payload Block. Hence,   the
+Message Payload Block Parameters are <b>"StartAddr"</b>   and <b>"EndAddr"</b>.
+Follow the steps given below to add the   parameters to the Message Payload
+Block.</p>
+<ol>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the <span style="font-weight: bold;"><B>"..."</B></span>
+ button next to the Message Payload Block. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click <span style="font-weight: bold;"><B>Add   Block</B></span>
+button. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the first parameter   <span
+ style="font-weight: bold;"><B>Name</B></span> of the Response Block as   <span
+ style="font-weight: bold;"><B>"StartAddr".</B></span> </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose parameter   <span
+ style="font-weight: bold;"><B>Type</B></span> as <span
+ style="font-weight: bold;"><B>"Integer".</B></span>   </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Select <span style="font-weight: bold;"><B>EQ_VAL</B></span>
+ as "false". If <span style="font-weight: bold;"><B>true</B></span>   is selected
+, the parameter should be given as name=value in input message.   </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the <span style="font-weight: bold;"><B>"Add"</B></span>
+ button. </p>
+    </li>
+	
+  </ol>
+</ol>
+<p class="Sub-topic2-Content">You will find the new parameter added to the
+ Message Payload Block. The other parameter</p>
+<p class="Sub-topic2-Content">"EndAddr" can be added to the Message   Payload
+Block in a similar manner. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-2"><a name="inputresp"></a>4.3.6 Adding Response Block</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">When RD-MEM-DATA command is sent to the TL1
+ Agent, the Agent must respond with the data between the given memory address
+ for the device given in the AID block. Hence, the response block has to
+ be defined. The response block has the following information.</p>
+<ul>
+	 	
+  <ol>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">addr</b></p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted" style="font-weight: bold;">memdata</p>
+      </li>
+		
+    </ul>
+	
+  </ol>
+</ul>
+<p class="Sub-topic2-Content">The syntax of the response is as follows:</p>
+<ol>
+	 	
+  <ol>
+		 		<!--(Table)=================================================-->		
+    <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs9">		 		<tbody>
+        <tr class="whs10">
+		<td width="851">		
+          <p class="Code">&lt;cr&gt;&lt;lf&gt;&lt;lf&gt;&nbsp;</p>
+		
+          <p class="Code">^^^&lt;rsphdr&gt;&lt;cr&gt;&lt;lf&gt;&nbsp;</p>
+		
+          <p class="Code">M^^&lt;ctag&gt;^COMPLD&lt;cr&gt;&lt;lf&gt;&nbsp;</p>
+		
+          <p class="Code">^^^"&lt;addr&gt;,&lt;memdata&gt;"&lt;cr&gt;&lt;lf&gt;&nbsp;</p>
+		
+          <p class="Code">;</p>
+          </td>
+        </tr>
+		
+      </tbody>
+    </table>
+		 		
+    <p>&nbsp;</p>
+		 		<!--(Table)=================================================-->		
+    <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">		<col class="whs4">		 		<tbody>
+        <tr>
+		<td colspan="1" rowspan="1" width="44">		
+          <p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></p>
+          </td>
+		<td colspan="1" rowspan="1" width="792">		
+          <p><b style="font-weight: bold;">Note</b>: <b>^ </b>represents
+ Blank Space</p>
+          </td>
+        </tr>
+		
+      </tbody>
+    </table>
+	
+  </ol>
+</ol>
+<p class="Sub-topic2-Content">Following are the steps involved in adding
+ the Response Block.</p>
+<ol>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the "..."   button next to the Response block.
+      </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose response type   as <span
+ style="font-weight: bold;"><B>Quote</B></span> and click on&nbsp; <span
+ style="font-weight: bold;"><B>Add Block</B></span>. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the first parameter   <span
+ style="font-weight: bold;"><B>Name</B></span> of the Response Block as   "addr".
+      </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose parameter   <span
+ style="font-weight: bold;"><B>Type</B></span> as <span
+ style="font-weight: bold;"><B>"String".</B></span>   </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Select <span style="font-weight: bold;"><B>EQ_VAL</B></span>
+ as "True". If true is selected, the response will be displayed   in Name=Value
+format.&nbsp; </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose <span style="font-weight: bold;"><B>Delimiter</B></span>
+ as ",". This will enable more parameters to be added to the   Response Block.
+      </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the <span style="font-weight: bold;"><B>"Add"</B></span>
+ button. </p>
+    </li>
+	
+  </ol>
+</ol>
+<p class="Sub-topic2-Content">You will find the new parameter added to the
+ Response Block. The other parameter "memdata" can be added to   the Response
+Block in a similar manner. </p>
+<p>&nbsp;</p>
+<p>After entering all the above explained details for Verb, Modifier1,  
+and Modifier2, click the <b>OK</b> button. The new command code will be  
+created successfully in the TCS file.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><b style="font-weight: bold;"><a name="autintro"></a><b>4.4
+ Creating an Autonomous Message</b></b></p>
+<p>&nbsp;</p>
+<p>This section explains how to add an Autonomous Message to the TCS file.
+ Let us consider an example where an alarm message will be sent by the  
+NE/NS to the Agent, indicating the administrator the occurrence of a particular
+ event.</p>
+<p>&nbsp;</p>
+<p>The syntax of the autonomous message is as follows:</p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+  <col class="whs9"><tbody>
+    <tr class="whs10">
+      <td width="851">
+      <p class="Code">&lt;cr&gt;&lt;lf&gt;&lt;lf&gt;&nbsp;</p>
+      <p class="Code">^^^&lt;rsphdr&gt;&lt;cr&gt;&lt;lf&gt;&nbsp;</p>
+      <p class="Code">&lt;almcode&gt;^&lt;atag&gt;^REPT^ALM^SECU&lt;cr&gt;&lt;lf&gt;&nbsp;</p>
+      <p class="Code">^^^"&lt;AID&gt;,&lt;NOTICODE&gt;,&lt;SECUALMTYPE&gt;"&lt;cr&gt;&lt;lf&gt;&nbsp;</p>
+      <p class="Code">;&nbsp;</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p>Here, <b>REPT-ALM-SECU </b>is the autonomous message code. REPT is the
+ Verb that reports the event, ALM is the Modifier1 indicating that an Alarm
+ is being sent, and SECU is the Modifier2 in the command code that stands
+ for security. The following sections will teach you to add the above command
+ and its parameters in the TCS file using the <b>TL1 MessageBuilder</b>.
+ </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-2"><a name="autoverb"></a>4.4.1 Adding a Verb</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">To add the Verb <b>"REPT" </b>for   the Autonomous
+Message, follow the steps given below. </p>
+<ol>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Select the Parent   Node (Your TCS filename) under
+the TL1 Tree in the left frame of the tool.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Right-click and choose   the Add Verb Option. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">The wizard interface   for verb will be opened
+on the right frame.&nbsp; </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the following   details: </p>
+    </li>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Message Type   : "Autonomous Message"</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Verb :&nbsp;   Give the verb name as "REPT"
+that stands for REPORT.&nbsp;</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Command Code:   Select NO in the Command Code
+option. In this autonomous message, REPT^MEM^DATA   is the message code;
+hence, Command Code for the verb REPT alone is selected   as NO</p>
+      </li>
+		
+    </ul>
+	
+  </ol>
+</ol>
+<p class="Sub-topic2-Content">After entering the above details, click the
+ OK button. Now, the Verb will be added successfully to the TCS file tree.</p>
+<ol>
+	 	
+  <ol>
+		 		<!--(Table)=================================================-->		
+    <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">		<col class="whs4">		 		<tbody>
+        <tr>
+		<td colspan="1" rowspan="1" width="44">		
+          <p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></p>
+          </td>
+		<td colspan="1" rowspan="1" width="792">		
+          <p><b style="font-weight: bold;">Note</b>: For this Command,&nbsp;
+ we shall define the Response Block and description in Modifier1. Response
+ Block is to be defined only when Command Code option is selected as Yes.</p>
+          </td>
+        </tr>
+		
+      </tbody>
+    </table>
+	
+  </ol>
+</ol>
+<p class="Sub-topic-2"><b style="font-weight: bold;"><b
+ style="font-weight: bold;"><b style="font-weight: bold;"><a
+ name="automod1"></a>4.4.2 Adding Modifier1</b></b></b></p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">To add the Modifier1 <b>"ALM"</b>   for the
+autonomous message, follow the steps given below. </p>
+<ul>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Right-click on the   Verb "REPT" in the TCS file
+tree for which Modifier1 has to   be added.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose "Add   Modifier1" from the pop-up menu.
+The wizard interface for Modifier1   opens in the right frame. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the following   details:</p>
+    </li>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Modifier :   Because we will be reporting an
+alarm message, enter the Modifier1 as   "ALM".</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Command Code:   Select YES in the Command Code
+option.</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Inherit Option:   Select NO as the Inherit option,
+because there are&nbsp; no details from   the Verb that is needed to be inherited
+by the Modifier1.</p>
+      </li>
+		
+    </ul>
+	
+  </ol>
+</ul>
+<ul>
+	 	
+  <ul>
+		 		<!--(Table)=================================================-->		
+    <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">		<col class="whs4">		 		<tbody>
+        <tr>
+		<td colspan="1" rowspan="1" width="44">		
+          <p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></p>
+          </td>
+		<td colspan="1" rowspan="1" width="792">		
+          <p><b style="font-weight: bold;">Note</b>: For this Command,&nbsp;
+ we have to define the Response Block and description in Modifier1 since
+ Command Code option is <b>YES</b>. Adding Response Block for this example
+ Autonomous message is explained in chapter <b>4.4.4</b>.</p>
+          </td>
+        </tr>
+		
+      </tbody>
+    </table>
+	
+  </ul>
+</ul>
+<p class="Sub-topic-2"><a name="automod2"></a>4.4.3 Adding Modifier2 </p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">To add the Modifier2 <b>"SECU"</b>   for the
+Autonomous Message, follow the steps given below. </p>
+<ol>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Right-click on the   Modifier1 <span
+ style="font-weight: bold;"><B>"ALM"</B></span> in the   TCS file tree for which
+Modifier2 has to be added. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose <span style="font-weight: bold;"><B>"Add  
+Modifier2"</B></span> from the pop-up menu. The wizard interface for   Modifier1
+opens in the right frame. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the following   details:</p>
+    </li>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Modifier :   Enter the name of the Modifier2
+as <span style="font-weight: bold;"><B>"SECU".</B></span></p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Command Code:   Select <span
+ style="font-weight: bold;"><B>NO</B></span> in the Command Code   option.</p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted">Inherit Option:   Select YES as the Inherit
+option. This will inherit the Response Block   details from the Modifier1.</p>
+      </li>
+		
+    </ul>
+	
+  </ol>
+</ol>
+<p class="Sub-topic2-Content">Adding Response Block for the autonomous&nbsp;
+ message is dealt with in the following section.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-2"><a name="autoresp"></a>4.4.4 Adding Response Block</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">The response block has the following information.</p>
+<ol>
+	 	
+  <ul>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted"><b style="font-weight: bold;">AID</b>:   It is
+the AID of the NE from where the Autonomous message originated.</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted"><b style="font-weight: bold;">NOTICODE</b>:  
+This is the actual information of the Autonomous Message</p>
+    </li>
+	
+  </ul>
+	 	
+  <ul>
+		 		<li class="kadov-p-CBulletted">
+      <p class="Bulletted"><b style="font-weight: bold;">SECUALMTYPE</b>:
+ This is the type of the security-related alarm. It can be minor, major,
+ or critical.</p>
+    </li>
+	
+  </ul>
+</ol>
+<p class="Sub-topic2-Content">Following are the steps involved in adding
+ the Response Block</p>
+<ol>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the "..."   button next to the Response block</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose response type   as <span
+ style="font-weight: bold;"><B>Quote</B></span> and click <span
+ style="font-weight: bold;"><B>Add   Block.</B></span> &gt;</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the first parameter   <span
+ style="font-weight: bold;"><B>Name</B></span> of the Response Block as   <span
+ style="font-weight: bold;"><B>"SECUALMTYPE".</B></span> </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose parameter   <span
+ style="font-weight: bold;"><B>Type</B></span> as <span
+ style="font-weight: bold;"><B>"String".</B></span>   </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Select EQ_VAL as   "True". If true is selected
+the response will be displayed in   Name=Value format.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose &lt;span style="font-weight:   bold;"&gt;Delimiter
+as ",". This will enable more parameters   to be added to the Response Block.
+      </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">After entering the   above details, click the "Add"
+button.</p>
+    </li>
+	
+  </ol>
+</ol>
+<p class="Sub-topic2-Content">You will find the new parameter added to the
+ Response Block. The other parameters <span style="font-weight: bold;"><B>AID</B></span>
+ and <span style="font-weight: bold;"><B>NOTICODE</B></span>&nbsp; can be added
+ to the Response Block in a similar manner.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">After entering all the above explained details
+ for Verb, Modifier1, and Modifier2, click the <b>OK</b> button. The new
+ autonomous message will be created successfully in the TCS file.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="savetcs"></a>4.5 Saving the Created TCS File</p>
+<p>&nbsp;</p>
+<p>After adding the two command codes: one Input message and one Autonomous
+ message, save the file using the <b>File&gt;&gt;Save</b> option in the  
+<b>Menu Bar</b> or press <b>CNTRL+S.</b> The New TCS file is created and
+ can be used in the TL1 Compiler for code generation and compilation as  
+explained in the next topics.</p>
+<p>&nbsp;</p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_standards.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_createdataset.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+</html>

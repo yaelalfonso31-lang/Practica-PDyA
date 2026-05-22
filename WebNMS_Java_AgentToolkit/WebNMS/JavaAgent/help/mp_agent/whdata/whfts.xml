@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<fts>
+<chunkinfo url="whfwdata0.xml" first="_date_in_desired_format" last="addregistrationlisten"/>
+<chunkinfo url="whfwdata1.xml" first="addres" last="autonomou"/>
+<chunkinfo url="whfwdata2.xml" first="autotomatic" last="common"/>
+<chunkinfo url="whfwdata3.xml" first="commonutil" last="deny"/>
+<chunkinfo url="whfwdata4.xml" first="depend" last="exhibit"/>
+<chunkinfo url="whfwdata5.xml" first="exist" last="getvarbind"/>
+<chunkinfo url="whfwdata6.xml" first="giv" last="integrat"/>
+<chunkinfo url="whfwdata7.xml" first="integrity" last="low_level_udpap"/>
+<chunkinfo url="whfwdata8.xml" first="lpbk" last="newnoauthgrp"/>
+<chunkinfo url="whfwdata9.xml" first="newnoauthus" last="pet"/>
+<chunkinfo url="whfwdata10.xml" first="petnam" last="relat"/>
+<chunkinfo url="whfwdata11.xml" first="relation" last="serialization"/>
+<chunkinfo url="whfwdata12.xml" first="serv" last="specifyingall"/>
+<chunkinfo url="whfwdata13.xml" first="spell" last="togeth"/>
+<chunkinfo url="whfwdata14.xml" first="tomcat" last="volatil"/>
+<chunkinfo url="whfwdata15.xml" first="volum" last="zoho"/>
+
+<tchunkinfo first="0" last="75" url="whftdata0.xml" />
+
+</fts>

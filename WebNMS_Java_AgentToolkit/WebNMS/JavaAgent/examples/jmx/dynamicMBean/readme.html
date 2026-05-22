@@ -1,0 +1,55 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="Author" content="agent-support">
+  <meta name="GENERATOR"
+ content="Mozilla/4.78 [en] (X11; U; Linux 2.4.7-10 i686) [Netscape]">
+  <title>readme</title>
+</head>
+<body>
+<center><b><font size="+2">Example on Dynamic MBean</font></b></center>
+<p><b><u><font size="+1">Introduction</font></u></b></p>
+<p>This is a simple example to illustrate the usage of <i>DynamicMBean</i>
+registered with the Multi-Protocol agent.</p>
+<p><b><u><font size="+1">Source files</font></u></b></p>
+<p>Following are the source files,</p>
+<ul>
+  <li>DynamicJmxAgent.java</li>
+  <li>DynamicSimpleClass.java</li>
+</ul>
+The main file '<i>DynamicJmxAgent.java'</i> has 2 adaptors (HTML/RMI
+registered
+with the MBeanServer. Thus the '<i>AgentSystemInstrument' </i>dynamicmbean
+can be managed by HTTP/RMI/CORBA
+<p><b><u><font size="+1">Compilation</font></u></b></p>
+<p>To compile the source files go to <b><i>WebNMS/JavaAgent/examples/jmx/dynamicMBean</i></b>
+directory in the command prompt and type,</p>
+<p>compile *.java [Windows]<br>
+sh compile sh *.java [Linux/Solaris]</p>
+<p>This will compile the source files in the respective directory.</p>
+<p><b><u><font size="+1">Running the Agent</font></u></b></p>
+<p>To start the agent go to <b><i>WebNMS/JavaAgent/examples/jmx/dynamicMBean</i></b>
+directory in the command prompt and,</p>
+<p>1. Use <b>run.bat or run.sh</b></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; By default,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(a) RMI registry service will be started at port 1099<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(b) HTML&nbsp;Adaptor will be started at 8030<br>
+&nbsp;<br>
+2. Use any webbrowser to connect to the Multi-Protocol server (through
+HTML
+adaptor) by specifying the URL as <b>http://localhost:8030</b></p>
+<p>3. Use MBeanBrowser to access the data through RMI Remote browser
+using
+<span style="font-weight: bold;">MBeanBrowser.bat/MBeanBrowser.sh</span>
+in <b><i>WebNMS/JavaAgent/bin</i></b> directory)</p>
+<p>___________________________________________________________________________________________________________</p>
+<p><img src="../../../images/logo_small.jpg" width="234" height="72"></p>
+<p>Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.</p>
+<br>
+<br>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="GENERATOR"
+ content="Mozilla/4.72 [en] (X11; U; Linux 2.2.14-5.0 i686) [Netscape]">
+  <title></title>
+</head>
+<body>
+<center><b><font size="+1">WebNMS Multi-Protocol Agent - Example on
+Cascader Service</font></b></center>
+<p><br>
+</p>
+<p><b>Contents:</b></p>
+<ul>
+  <li><a href="#Introduction">Introduction</a></li>
+  <li><a href="#Overview">Overview</a></li>
+  <li><a href="#Getting%20Started%20:">Getting Started</a></li>
+  <ul>
+    <li><a href="#Compilation">Compilation</a></li>
+    <li><a href="#Running%20the%20Agent">Running</a></li>
+    <li><a href="#Testing">Testing</a></li>
+  </ul>
+</ul>
+<p><br>
+<a name="Introduction"></a><b>Introduction</b></p>
+<p>This is a simple example to illustrate the usage of Cascading
+service
+provided by the&nbsp; WebNMS JMX implementation. This creates a
+Master-Sub
+agent architecture in Multi-Protocol Agent.<br>
+__________________________________________________________________________________________________________________________
+</p>
+<p><a name="Overview"></a><b>Overview</b></p>
+<p>Cascader Service helps to obtain the Master-SubAgent&nbsp;
+architecture in the Multi-Protocol Agent. This example contains two
+agents, one containing the Cascader Service (DynamicJmxAgent.java)
+which acts as the Master Agent and the other agent
+(StandardJmxAgent.java) acts as the SubAgent.<br>
+<b><i>Master Agent:</i></b><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The
+protocol adaptor supported are HTML at port 8030<br>
+<b><i>Sub Agent:</i></b><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The
+protocol adaptor supported are RMI at port 1099.<br>
+This example starts both the Master and Sub Agents and the cascader
+service is used to cascade and mirror the MBeans available in the Sub
+Agent on the Master Agent side.<br>
+__________________________________________________________________________________________________________________________
+</p>
+<p><a name="Getting Started :"></a><b>Getting Started :</b></p>
+<p><b><u>Source files</u></b></p>
+<p>Following are the generated source files,</p>
+<ul>
+  <li>AgentSystemInstrument.java</li>
+  <li>DynamicJmxAgent.java</li>
+  <li>SimpleClass.java</li>
+  <li>SimpleClassMBean.java</li>
+  <li>StandardJmxAgent.java</li>
+</ul>
+<a name="Compilation"></a><b><u>Compilation</u></b>
+<p>Go to <b><i>WebNMS/JavaAgent/examples/jmx/cascader </i></b>directory
+in the command prompt and type,</p>
+<p>compile *.java&nbsp; [Windows] (or)<br>
+sh compile.sh *.java [Linux/Solaris]</p>
+<p>This compiles the source files and puts it in the respective
+directory. </p>
+<p><a name="Running the Agent"></a><b><u>Running the Agent</u></b></p>
+<p>To start the agent, go to <b><i>WebNMS/JavaAgent/examples/jmx/cascader</i></b>
+directory in the command prompt and</p>
+<p>1. Run the <b>startMasterAgent.bat </b>(for Windows) or <b>startMasterAgent.sh
+</b>(for Linux/Solaris) from the command prompt</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; By default,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(a) the HTML Adaptor Server will be running on 8030</p>
+<p>2. Similarly, run the <b>startSubAgent.bat</b> or <b>startSubAgent.sh</b>
+from the command prompt</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; By default,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(a)
+the RMI Connector Server will be started at port 1099</p>
+<p><a name="Testing"></a><b><u>Testing the Agents and Inferring the
+Output</u></b> <br>
+&nbsp;</p>
+<ul>
+  <li>Use any web browser to connect to the Multi-Protocol Master agent
+(through HTML adaptor) by specifying the URL as <b>http://localhost:8030.</b>This
+will list all the MBeans available with the Master Agent. The Master
+Agent prompt will be ready to accept the input for starting the
+Cascader.</li>
+</ul>
+<ul>
+  <li>Use MBean Browser to view the list of MBeans available in the
+SubAgent.</li>
+</ul>
+<ul>
+  <li>Goto the Master Agent prompt and press any key to start the
+Cascader Service.</li>
+</ul>
+<ul>
+  <li>Connect to the Master Agent via the web browser at port 8030.It
+will list the MBeans available in the Master Agent as well as the
+Standard MBean that was available on the Sub Agent side. This MBean is
+nothing but a mirror of the StandardMBean available at the SubAgent.
+Any set/get requests for
+this MBean will be cascaded to the Original MBean on the Sub Agent side.</li>
+</ul>
+__________________________________________________________________________________________________________________________
+<p><img src="../../../images/logo_small.jpg" nosave="" width="234"
+ height="72"><br>
+Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.</p>
+<br>
+<br>
+</body>
+</html>

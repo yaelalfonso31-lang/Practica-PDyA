@@ -1,0 +1,1433 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=9708>
+<meta name=layout-width content=729>
+<meta name=date content="06 2, 2003 12:21:10 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+h1.whs1 {font-family: Arial, Helvetica;}
+hr.whs2 {/*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs3 {font-size: x-small; font-family: Arial, Helvetica;}
+hr.whs4 {width: 100%; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+table.whs5 {width: 100%; x-border-left: #000000 table-solid; x-border-top: #000000 table-solid; x-border-right: #000000 table-solid; x-border-bottom: #000000 table-solid; border-collapse: separate;}
+table.whs6 {width: 57%; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+p.whs7 {margin-bottom: 0px; margin-top: 0px;}
+p.whs8 {text-align: center; font-size: small; font-family: 'Courier New';}
+img_whs9 {border: none; width: 217px; height: 380px; float: none;}
+img_whs10 {border: none; width: 433px; height: 119px; float: none;}
+table.whs11 {width: 66%; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+p.whs12 {font-size: small; font-family: 'Courier New';}
+img_whs13 {border: none; width: 378px; height: 281px; float: none;}
+img_whs14 {border: none; width: 337px; height: 108px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs3 {font-size:small; }";
+  strNSS += "p.whs7 {margin-bottom:1;margin-top:1; }";
+  strNSS += "p.whs8 {font-size:medium; }";
+  strNSS += "p.whs12 {font-size:medium; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1 class="whs1"><b style="font-weight: bold;">9.3.3.4.3 
+ System Access Control </b></h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr class="whs2">
+
+
+<p class="whs3"><a href="#system access">9.3.3.4.3.0 
+ What is System Access Control</a> <a href="#usersecurity"><br>
+9.3.3.4.3.1 User-Related Security View</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#enable user">9.3.3.4.3.1.1 
+ Enabling User Security View</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#user param">9.3.3.4.3.1.2 
+ User Security Parameters</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#user commands auth">9.3.3.4.3.1.3 
+ User Related Security View Commands for Authentication</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#sysadminusercmds">9.3.3.4.3.1.4 
+ User-Related Security View Commands for System Administration</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#using user">9.3.3.4.3.1.5 
+ Using User Security View</a> <a href="#channel"><br>
+9.3.3.4.3.2 Channel-Related Security View</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#enable channel">9.3.3.4.3.2.1 
+ Enabling Channel Security View</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#channel param">9.3.3.4.3.2.2 
+ Channel Security Parameters</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#channel commands">9.3.3.4.3.2.3 
+ Channel-Related Security View Commands</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#using channel">9.3.3.4.3.2.4 
+ Using Channel-Related Security View.</a></p>
+
+
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs4">
+
+
+<p class=Sub-topic-1><a NAME="system access"></a><b><font style="font-size: medium; font-family: Arial;"
+															size=4
+															face=arial>9.3.3.4.3 
+ .0 What is System Access Control</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>System Access Control authorizes the establishment of 
+ a session (i.e., login) and its continuation until logoff.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Before granting a session, the the JMX-TL1 Agent will 
+ validate and authenticate the session requester. In addition, the NE/NS 
+ also ensures that the communication path between the NE/NS and the session 
+ requester is trusted so that no intruder can enter the channel.</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The main objective of System Access Control feature 
+ is to reduce the risk of unauthorized access to the NE/NS.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Commands that are available for System Access Control 
+ are explained in User-Related Security View and Channel-Related Security 
+ View.</font> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME=usersecurity></a><b><font style="font-size: medium; font-family: Arial;"
+									size=4
+									face=arial>9.3.3.4.3 .1 User-Related 
+ Security View</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The User-Related Security View contains the security 
+ parameters and its values associated with all the users authorized to 
+ access the JMX-TL1 Agent.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Using the User-Related Security View&nbsp; system access 
+ control is possible. The user details and various other privileges associated 
+ with the user are entered in the User related Security View.</font> </p>
+
+<blockquote>
+<p><a NAME="enable user"></a><b><font style="font-family: Arial, Helvetica;"
+										face=arial>9.3.3.4.3 .1.1 Enabling 
+ User Security View</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Follow the steps given below to enable User Security 
+ view in JMX-TL1 Agent</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs5">
+
+<tr>
+<td>&nbsp; 
+<br><i 
+ style="font-style: italic;"><font style="font-family: 'Courier New', Courier;"
+									face="courier new">1. In the <b>JMX 
+ Compiler</b>, choose <b>Project&gt;&gt;Settings </b>from the <b>MenuBar 
+ </b>or using the shortcut key <b>CNTRL+SHIFT+S</b>.&nbsp; A Dialog Box 
+ will appear with Settings tree on the left frame of the box.&nbsp;</font></i> 
+ <i><font style="font-family: 'Courier New', Courier;"
+			face="courier new"><br>
+2. Choose the node <b>Security</b> under the TL1 Adaptor, from the Settings 
+ tree.&nbsp;</font></i> <i><font style="font-family: 'Courier New', Courier;"
+								face="courier new"><br>
+3. Here enable Security Option. Now you can choose any of the five security 
+ views available. User Security is enabled by default</font></i></td></tr>
+</table>
+
+<p><a NAME="user param"></a><b><font style="font-family: Arial, Helvetica;"
+									face=arial>9.3.3.4.3 .1.2 User Security 
+ Related Parameters</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following are the user detail parameters that are 
+ available in the User Related Security View.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">User Name (UID)</b>: This 
+ parameter contains the User Name of the user. User Name can be a maximum 
+ of 10 Alpha Numeric characters.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Password (PID)</b>: This 
+ parameter contains the password for the corresponding user name. password 
+ will be present in encrypted format. MD5&nbsp; Algorithm is used for encryption.</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">User Status (STATE)</b>: 
+ This parameter determines if the particular user name is functioning i.e. 
+ in service (IS) or not functioning i.e. out of service (OS).</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Password Aging Time (PAGE)</b>: 
+ This is the expiry duration for the password. When an user logs in after 
+ the page period, he/she will be intimated with the details of the PCNN 
+ and PCND.&nbsp; The user has to change the password before the PCND or 
+ the PCNN period. The password aging time is in days. Default value is 
+ 60. Range is between 0<br>
+to 999 days.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Early warning on imminent 
+ password aging (PCND)</b>: This is the time period in number of days after 
+ the PAGE, which is allowed for the user to change his password. The unit 
+ of PCND is in days. Default value is 7. Range is between 0 to 999 days</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Early warning on imminent 
+ password aging (PCNN)</b>: This is the number of times that a user can 
+ log in after PAGE limit was reached and before which the user has to change 
+ his password.&nbsp;Default value 3. . Range is between 0 to 999 times&nbsp;</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Time of Last Log in (LastLoginTimeStamp)</b>: 
+ This is the last recorded Login time of a user. This time will be displayed 
+ every time a user logs in.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Password Obsolescence 
+ Interval (POINT)</b>: This is the minimum time interval&nbsp; that is 
+ required if the User wishes to use a password that was already used. Unit 
+ of POINT is in days.&nbsp;&nbsp;Please note that POINT has not been implemented 
+ in this release. Default value 180. Range is between 0 to 999 days</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">User ID Aging Interval 
+ (UOUT)</b>: This parameter specifies the aging or expiry interval of a 
+ particular User Id. At the&nbsp; end of this interval, the UID is disabled 
+ if during&nbsp; this interval it has never been used to setup a session. 
+ Default value is 90. Range is between 0 to 999 days.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Channel Identifier List 
+ (CID)</b> : This is the list of channels (like TCP UDP etc) through which 
+ a particular user has access. Default value is TCP.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">User Access Privilege 
+ (UAP)</b>: This parameter contains information about the access privileges. 
+ UAP is alphanumeric. By default the TL1 compiler takes the UAP value of 
+ &quot;priv1&quot;.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">List of Ports (LSTOI)</b>: 
+ This is the list of objects or ports (or directory numbers) that a particular 
+ user is authorized to access. The user needs to handle this parameter.</font></p>
+
+<p><a NAME="user commands auth"></a><b><font style="font-family: Arial, Helvetica;"
+											face=arial>9.3.3.4.3 .1.3 User 
+ Related Security View Commands for Authentication</font></b> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>1. Command for User 
+ Authentication</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following is the input message format for User Authentication.</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>ACT-USER::&lt;UID&gt;:&lt;CTag&gt;::&lt;PID&gt;;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The User Name (or User ID) has to be entered in the 
+ Access Identifier Block and the Password is to be entered in the Message 
+ payload block</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>e.g. Input Message.:- <b>ACT-USER::root:1::public;</b></font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above example <b>Logs in </b>the user with UID &quot;<b>root</b>&quot; 
+ and PID &quot;<b>public</b>&quot; from the TL1Agent</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>2. Command for logging 
+ out of the TL1 Agent</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following is the input message format for logging out.</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>CANC-USER::&lt;UID&gt;:&lt;CTag&gt;::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>CANC-USER just closes the connection of the user with 
+ the TL1 Agent, but the session will not be closed. UID is the Username 
+ of the user who wishes to log out.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>e.g. Input Message:-&nbsp; <b>CANC-USER::root:2::;</b></font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above example <b>Logs out </b>the user with UID 
+ &quot;<b>root</b>&quot; from the TL1Agent</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>3. Command for Editing 
+ the Password</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Using the below command any user can edit his/her password</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>ED-PID::&lt;UID&gt;:&lt;CTag&gt;::a,b;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>where &quot;a&quot; is the old Password (PID)&nbsp; 
+ and &quot;b&quot; is the new Password (PID ).&nbsp; UID is the Username 
+ of the user who wishes to change the PID.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>&nbsp;e.g.:- <b>ED-PID::root:3::public,secret;</b></font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above example changes the password of the user &quot;root&quot; 
+ from &quot;public&quot; to &quot;secret&quot;</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>4. Command for Retrieving 
+ the User Security Parameters.</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This command can be used by a user to retrieve the Security 
+ Parameters associated with that said user (except password, which cannot 
+ be retrieved).</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following is the input message format for the command 
+ for retrieving the User Security Parameter details.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>RTRV-USER-SECU:&lt;TID&gt;:&lt;UID&gt;:&lt;CTag&gt;::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>UID is the User ID of the user who is retrieving the 
+ security-related parameters related to that UID.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>e.g. Input Message:&nbsp;&nbsp; <b>RTRV-USER-SECU::root:12::;</b></font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above Input command example <b>retrieves </b>the 
+ User Security Details of the user &quot;<b>root</b>&quot; as shown below 
+ in the Output Response</font><br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="57%" border="1" bordercolor="#000000" class="whs6">
+
+<tr>
+<td>&nbsp; 
+<br><b 
+ style="font-weight: bold;"><font style="font-size: x-small; font-family: 'Times New Roman', Times;"
+									size=2
+									face="times new roman">Response Message 
+ Received From :localhost</font></b><b><font style="font-size: x-small; font-family: 'Times New Roman', Times;"
+											size=2
+											face="times new roman"><br>
+&lt;CR&gt;</font></b><b><font style="font-size: x-small; font-family: 'Times New Roman', Times;"
+								size=2
+								face="times new roman"><br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-09 20:25:02&lt;CR&gt;</font></b><b><font 
+ style="font-size: x-small; font-family: 'Times New Roman', Times;"
+	size=2
+	face="times new roman"><br>
+&lt;LF&gt;M&nbsp; 12 RTRV&lt;CR&gt;</font></b><b><font style="font-size: x-small; font-family: 'Times New Roman', Times;"
+														size=2
+														face="times new roman"><br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;UID=root:CID=TCP,UAP=1:PAGE=60,PCND=7,POINT=180,UOUT=90,LSTOI=1&quot;&lt;CR&gt;</font></b><b><font 
+ style="font-size: x-small; font-family: 'Times New Roman', Times;"
+	size=2
+	face="times new roman"><br>
+&lt;LF&gt;;</font></b></td></tr>
+</table>
+
+<p><a NAME=sysadminusercmds></a><b><font style="font-family: Arial, Helvetica;"
+										face=arial>9.3.3.4.3 .1.4 User 
+ Related Security View Commands for System Administration</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following commands are administrator commands. Only 
+ the root user can use the following commands. The default user name and 
+ password for the administrator are &quot;<b>root</b>&quot; and &quot;<b>public</b>&quot; 
+ respectively. The administrator cannot change the user name but can change 
+ the&nbsp; password using the ED-USER-SECU (Edit) command which is explained 
+ in the proceeding sections.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>1. Entering New User 
+ Details into the User Security View.</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following is the input message format for entering user 
+ details in the User Security View.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>ENT-USER-SECU ::&lt;UID&gt;:&lt;CTag&gt;: 
+ PID,CID,UAP :&nbsp; PCND,PCNN,POINT,UOUT,LSTOILIST;</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Using this command, a new user and his details can be 
+ added to the User Security View. The first list in the MPB namely&nbsp; 
+ PID,CID and UAP are position defined and their values have to be entered</font> 
+ <font style="font-family: Arial, Helvetica;"
+		face=arial>in that order. The next list namely PCND, PCNN, POINT, 
+ UOUT, LSTOILIST,<b> </b>is keyword defined and can be entered in any sequence 
+ provided the right values are assigned to the appropriate parameters. 
+ Also please remember that only either of the two values PCNN and PCND 
+ should be given.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g.:-&nbsp;</font></b> 
+ </p>
+
+<p class="whs7"><b style="font-weight: bold;"><font 
+ style="font-family: Arial, Helvetica;"
+	face=arial>ENT-USER-SECU::user1:13::user1,TCP,2:page=56,pcnd=8,uout=30,point=87,</font></b> 
+ </p>
+
+<p class="whs7"><b style="font-weight: bold;"><font 
+ style="font-family: Arial, Helvetica;"
+	face=arial>lstoi=file;&nbsp;</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above Input command example <b>creates a new user 
+ </b>&quot;<b>user1</b>&quot; with User Security Parameter values shown 
+ in it.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>2.Editing Existing User 
+ Details in the User Security View.</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following is the input message format for editing the 
+ user details in the User Security View.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>ED-USER-SECU::&lt;UID&gt;:&lt;CTag&gt;: 
+ UID,PID,CID,UAP :&nbsp; PCND,PCNN,POINT,UOUT,LSTOILIST;</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Using the above command, the administrator can edit 
+ and modify the details of any user in the User Security View.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The first list in the MPB namely&nbsp; UID, PID, CID 
+ and UAP are position defined and their values have to be entered in that 
+ order. The next list in the MPB is Keyword defined and can be entered 
+ in any sequence provided the right values are assigned to the appropriate 
+ parameters.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g.</font></b> </p>
+
+<p class="whs7"><b style="font-weight: bold;"><font 
+ style="font-family: Arial, Helvetica;"
+	face=arial>ED-USER-SECU::user1:13::user1,pswd,TCP,2:page=56,pcnd=4,uout=32,</font></b> 
+ </p>
+
+<p class="whs7"><b style="font-weight: bold;"><font 
+ style="font-family: Arial, Helvetica;"
+	face=arial>point=84,lstoi=file;&nbsp;</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above input command example edits the User Security 
+ details of the User&nbsp; &quot;user1&quot; with new User Security parameter 
+ values shown in it. Please note that it is not mandatory that during editing 
+ all the MPB values should be given. Only the parameter which is to be 
+ changed can be given.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>3.Deleting a User from 
+ the User Security View.</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following is the input message format for deleting a 
+ user from the User Security View.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>DLT-USER-SECU ::&lt;UID&gt;:&lt;CTag&gt;::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Using the above command, any user can be permanently 
+ removed from the User Security View by the administrator.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The User Name (UID) of the user to be removed is entered 
+ in the Access IDentifier (AID) block</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>&nbsp;e.g.:- DLT-USER-SECU::user1:14::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above Input command example <b>deletes </b>the user 
+ &quot;<b>user1</b>&quot; from the User Security view.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">4. Retrieving User-Related 
+ Security View Details</b></font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following command is used by the administrator to 
+ retrieve the User-Related Security View details of a particular user.</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following is the input message format for terminating 
+ the session of the user from the User Security View.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>RTRV-USER-SECU :&lt;TID&gt;:&lt;UID&gt;:&lt;CTag&gt;:&lt;GB&gt;:;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>UID&nbsp; is the User ID of the user whose user security 
+ details are to be retrieved.&nbsp;</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. RTRV-USER-SECU::user1:4::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above example retrieves the user security details 
+ of the user with User ID&quot;user1&quot;.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Note </b>: After adding, 
+ editing or deleting an entry in the security view, the respective security 
+ entry will be updated in the corresponding text file available under the 
+ <b><i>&lt;Your Project&gt;/agent/bin/conf </i></b>directory.</font></p>
+</blockquote>
+
+<blockquote>
+<a NAME="using user"></a>
+
+<b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+									face=arial>9.3.3.4.3 .1.5 Using User 
+ Security View</font></b> 
+</blockquote>
+
+<blockquote>
+<a NAME="login/out"></a>
+
+<b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+									face=arial>9.3.3.4.3 .1.5.1 Logging 
+ in and Logging Out</font></b> 
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Logging in and Logging out can otherwise be called as 
+ Authentication. Follow the steps given below to login and logout of the 
+ JMX-TL1 Agent. Here we will be logging in as the <b>administrator </b>whose 
+ default user name and password are <b>&quot;root&quot; </b>and <b>&quot;public&quot;</b> 
+ respectively.</font> </p>
+
+<blockquote>
+&nbsp; 
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs5">
+
+<tr>
+<td>&nbsp; 
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">1. Create a <b>Multi-Protocol 
+ TL1 Agent .</b></i></font> 
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">2. Start the 
+ Agent at a specified port, say 9099.</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">3. Start the 
+ <b>TL1Browser</b> by selecting the <b>Tools &gt;&gt; TL1Browser </b>option&nbsp; 
+ from the <b>Menu Bar </b>of the TL1 Compiler.&nbsp;</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">4. Load <b>tl1security.tcs 
+ </b>file using the <b>File&gt;&gt;Load </b>option in the <b>Menu Bar</b>.&nbsp;</i></font> 
+ </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">5. Choose <b>Operations&gt;&gt;Connect</b> 
+ option in the <b>MenuBar</b>.&nbsp;</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">6. Enter the 
+ <b>Host Name </b>and<b> Port Number </b>where the agent is running in 
+ the dialog box that appears.&nbsp;</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">7. Click <b>OK</b>. 
+ Now you will be connected to the TL1 Agent.&nbsp;</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">8. Authenticate 
+ into the TL1 Agent by sending the Input command &quot;<b>ACT-USER::root:1::public;</b>&quot; 
+ by choosing <b>Operations&gt;&gt;Send </b>in the <b>MenuBar</b> or using 
+ the shortcut key <b>CTRL+N</b>.&nbsp; <br>
+The Agent will respond by sending the following Autonomous Message. This 
+ means that you have successfully authenticated into the TL1 Agent.&nbsp;</i></font> 
+ </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;"><b style="font-weight: bold;">Autonomous 
+ Message Received From :localhost&nbsp;</b> <b><br>
+&lt;CR&gt;&nbsp;</b> <b><br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; rajeshm 2002-04-11 12:22:25&lt;CR&gt;&nbsp;</b> 
+ <b><br>
+&lt;LF&gt;** 1 REPT EVT SESSION&lt;CR&gt;&nbsp;</b> <b><br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;rajeshm:NO&quot;&lt;CR&gt;&nbsp;</b> <b><br>
+&lt;LF&gt;&nbsp;&nbsp; /*NOTICE:This is a private computer system. &lt;LF&gt;&nbsp; 
+ Unauthorised access or use may lead to prosecution*/&lt;CR&gt;&nbsp;</b> 
+ <b><br>
+&lt;LF&gt;;&nbsp;</b> </i></font></p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">10. You can <b>logout 
+ </b>of the TL1 Agent anytime using the CANC-USER command shown below</i></font> 
+ </p>
+<p><b style="font-weight: bold;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new"><i style="font-style: italic;">CANC-USER::root:2::;</i></font></b></td></tr>
+</table>
+</blockquote>
+
+<a NAME="adding user entry"></a>
+
+<b style="font-weight: bold;"><font style="font-size: small; font-family: Arial;"
+									size=3
+									face=arial>9.3.3.4.3 .1.5.2 Adding 
+ User-Related Security Parameter Values</font></b> 
+
+<br>&nbsp; 
+ 
+
+<p><font style="font-size: small; font-family: Arial;"
+		size=3
+		face=arial>Values&nbsp; for the User-Related Security Parameters 
+ can be added or modified in the following two ways:</font> </p>
+
+<p><font style="font-size: small; font-family: Arial;"
+		size=3
+		face=arial>1. From the <b>JMX Compiler </b>Security Settings before 
+ <b>code generation</b></font> </p>
+
+<p><font style="font-size: small; font-family: Arial;"
+		size=3
+		face=arial>2. From the <b>TL1 Browser//Craft Console </b>using 
+ the commands related to User Security View. This can be done only <b>during 
+ runtime</b>.</font> </p>
+
+<blockquote>
+<p><b style="font-weight: bold;"><font style="font-size: small; font-family: Arial;"
+										size=3
+										face=arial>1. From the JMX Compiler</font></b> 
+ </p>
+
+<p><font style="font-size: small; font-family: Arial;"
+		size=3
+		face=arial>Follow the steps given below to add the values for User 
+ Security View parameters. In this chapter we will be taking an example 
+ of adding a new user with user name <b>&quot;User1&quot; </b>and password 
+ <b>&quot;pswd&quot; </b>to the User Security View.</font> </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs5">
+
+<tr>
+<td>&nbsp; 
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">1. In the <b>JMX 
+ Compiler</b>, choose <b>Project&gt;&gt;Settings</b>from the <b>MenuBar 
+ </b>or using the shortcut key <b>CNTRL+SHIFT+S</b>.&nbsp; <br>
+A Dialog Box will appear with Settings tree on the left frame of the box.&nbsp;</i></font> 
+ 
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">2. Choose the 
+ node <b>Security</b> under the TL1 Adaptor Node, from the Settings tree.&nbsp;</i></font> 
+ </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">3. Here enable 
+ <b>Security </b>Option. Now you can choose any of the five security views 
+ available. User Security is enabled by default</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">4. Choose <b>User 
+ Security </b>from the <b>Security View </b>option <br>
+Now the new User Security entries and values can be added or modified from 
+ the table below the &quot;Security View&quot; option</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">5. Click the 
+ <b>Add </b>button below the table to add a new entry to the User Security 
+ View. A <b>&quot;Security Settings&quot;</b> dialog box will appear, where 
+ you will have to enter the new user details as shown below.</i></font> 
+ </p>
+<p align="center" class="whs8"><i><img src="images/user_add.jpg" x-maintain-ratio="TRUE" width="217px" height="380px" border="0" class="img_whs9"> </i></p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">6. After adding 
+ the new entry details as shown above click the <b>OK </b>button. The new 
+ entry for the User Security View will be added to the table as shown below.</i></font> 
+ </p>
+<p align="center" class="whs8"><i><img src="images/user_addedtable.jpg" x-maintain-ratio="TRUE" width="433px" height="119px" border="0" class="img_whs10"> </i></p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">7. Now <b>Generate 
+ </b>and <b>Compile </b>the code for the loaded TCS and <b>Start </b>the 
+ TL1 Agent</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">8. The newly 
+ added user (<b>User1</b>) can now authenticate into the TL1 Agent as explained&nbsp; 
+ in the <b>Logging in and Logging out</b> section. The User Id to be passed 
+ in the AID block will be <b>User1 </b>and the Password will be pswd</i></font> 
+ </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;"><b style="font-weight: bold;">Note: 
+ </b>The values of the parameters of an existing users can also be modified 
+ from this configuration table.</i></font> <br>
+&nbsp;</td></tr>
+</table>
+</blockquote>
+
+<blockquote>
+<b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+									face=arial>2. From the TL1 Browser</font></b> 
+ 
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>New user and his/her details can also be added or the 
+ values of the parameters of the existing users can be modified from the 
+ <b>TL1 Browser</b>. This can be done using the Commands related to User 
+ Security View available in the <b>tl1security.tcs </b>file. Please follow 
+ the steps given below.</font> </p>
+
+<p>&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs5">
+
+<tr>
+<td>&nbsp; 
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">1. <b>Start </b>a 
+ Multi-Protocol TL1 Agent at a specified port and connect to the Agent 
+ from the&nbsp;</i> <i><b><br>
+TL1 Browser</b>.</i> </font>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">2. <b>Login 
+ as the administrator</b> as explained in the <b>Logging in and Logging 
+ out </b>section. Only the Administrator has the authority to add a new 
+ user or modify the existing values of the user parameters of that user 
+ (Except PID)</font></i> </p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">3. To Add a 
+ new user with user name <b>&quot;User1&quot;</b> and password <b>&quot;pswd&quot;</b> 
+ type the following input message in the input message block&nbsp;</font></i> 
+ </p>
+<p><b style="font-weight: bold;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new"><i style="font-style: italic;">ENT-USER-SECU 
+ :: User1:3::pswd,craft, priv1:65,8,-3,180,91,2;</i></font></b> </p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">ENT-USER-SECU 
+ can also be selected from the <b>tl1security.tcs</b> file tree.</font></i> 
+ </p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">4. Now send 
+ the input message&nbsp; by selecting <b>Operations &gt;&gt; Send&nbsp; 
+ </b>from the <b>Menu Bar</b> or pressing the shortcut key <b>CTRL+N</b>.</font></i> 
+ </p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">5.You will find 
+ the following message in the <b>Response&nbsp; Message </b>block in the 
+ TL1 browser.</font></i> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;"><b style="font-weight: bold;">Request 
+ Sent = ENT-USER-SECU :: User1:3::pswd,craft, priv1:65,8,-3,180,91,2;</b> 
+ <b><br>
+Response Message Received From :localhost</b> <b><br>
+&lt;CR&gt;</b> <b><br>
+&lt;LF&gt;&lt;LF&gt; Source 02-01-10 13:55:46&lt;CR&gt;</b> <b><br>
+&lt;LF&gt;M&nbsp; 3 COMPLD&lt;CR&gt;</b> <b><br>
+&lt;LF&gt;;</b> </i></font></p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">The above response 
+ message means that the new user &quot;User1&quot; and his details have 
+ been added to the User Security View.</font></i> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">6. The newly 
+ added user (User1) can now <b>authenticate </b>into the TL1 Agent as explained&nbsp; 
+ in the <b>Logging in and Logging out </b>section. The User Id to be passed 
+ in the AID block will be <b>User1 </b>and the Password will be <b>pswd</b></i> 
+ </font><br>
+&nbsp;</td></tr>
+</table>
+</blockquote>
+
+<blockquote>
+<font style="font-family: Arial, Helvetica;"
+		face=arial>Similarly all the other User Security Related commands 
+ such as ED-USER-SECU, DLT-USER-SECU, RTRV-USER-SECU can be used from the 
+ TL1 Browser.</font> 
+</blockquote>
+</blockquote>
+
+<b><font style="font-size: medium; font-family: Arial;"
+										size=4
+										face=arial><a NAME=channel></a>9.3.3.4.3 
+ .2 Channel Security View</font></b> 
+
+<br>&nbsp; 
+ 
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Channel-Related Security View contains the security 
+ parameters associated with all channels. Channels dealt with here are 
+ the Transport Protocols like the TCP, Craft Interface etc.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Thus the channel related security view contains details 
+ related to security for each of the protocols. Using the Channel related 
+ Security View System Access control is possible. Using this view the administrator 
+ can restrict certain channels to certain users or certain resource of 
+ a system can be made accessible only through certain channels.</font> 
+ </p>
+
+<blockquote>
+<p><a NAME="enable channel"></a><b><font style="font-family: Arial, Helvetica;"
+										face=arial>9.3.3.4.3 .2.1 Enabling 
+ Channel Security View</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Follow the steps given below to enable Channel Security 
+ View in TL1 Agent</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs5">
+
+<tr>
+<td>&nbsp; 
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">1. In the <b>JMX 
+ Compiler</b>, choose <b>Project&gt;&gt;Settings </b>from the <b>MenuBar 
+ </b>or using the shortcut key <b>CNTRL+SHIFT+S</b>.&nbsp; A Dialog Box 
+ will appear with Settings tree on the left frame of the box.&nbsp;</i> 
+ <i><br>
+2. Choose the node <b>Security</b> under <b>TL1 Adaptor</b> from the Settings 
+ tree.&nbsp;</i> <i><br>
+3. Here enable the <b>Security </b>Option. Now you can choose any of the 
+ security views available. User Security is enabled by default&nbsp;</i> 
+ <i><br>
+4. Enable the <b>Channel</b> <b>Security </b>Option</i> <i><br>
+Now you will find the Channel Security listed in the Security View Table. 
+ You can modify the values of the Channel Security View parameters from 
+ this table</i> <br>
+&nbsp;</font></td></tr>
+</table>
+
+<p><a NAME="channel param"></a><b><font style="font-family: Arial, Helvetica;"
+										face=arial>9.3.3.4.3 .2.2 Channel 
+ Security Related Parameters</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">1.Channel Identity (CID)</b>: 
+ This is the key parameter that is used to identify the channel. CID can 
+ be any of the transport protocols such as TCP, UDP, Craft Interface etc. 
+ If only User security and Channel security are enabled then the user access 
+ through a channel is only with the channels specified with his CID List.</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">2.Channel Status (STATUS)</b>: 
+ This parameter determines if the particular Channel is functioning (inservice) 
+ or not functioning (outofservice).</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">3.Maximum Invalid Sessions 
+ (MXINV)</b>: This is the maximum number of invalid username &amp; password 
+ entries that is allowed while trying to access to a particular channel. 
+ Once this value is reached, the agent will be in a state of alert. The 
+ unit of MXINV is count in the number of times. Default value is 5 and 
+ the range of MAXINV is 1 to 9.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">4.Duration of Alert (DURAL)</b>: 
+ This is the duration in time for which the TL1 Agent will be in a state 
+ of alert after MAXINV value is reached. During this period&nbsp; any messages 
+ received from that particular&nbsp; client will not be processed till 
+ the DURAL period expires.&nbsp; Unit of DURAL is in minutes. While entering 
+ the values through the TL1 Browser,&nbsp;&nbsp; DURAL will have to be 
+ specified in HH-MM-SS format. Default value is one minute (00-01-00). 
+ The range of DURAL is 00-00-01 to 99-59-59.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">5.Time Out Interval (TMOUT)</b>: 
+ This is the maximum time for which a user who is logged in through a particular 
+ channel can stay idle. After the time out value is reached, the user will 
+ be automatically logged off. TMOUT is in minutes. While entering the values 
+ through the TL1 Browser,&nbsp; TMOUT will have to be specified in HH-MM-SS 
+ format. If channel TMOUT is reached then Autonomous will be sent to that 
+ session specifying canceling the session &quot;CANC&quot;. TMOUT has to 
+ be specified in HH-MM-SS format. Default value is 15 minutes and the range 
+ is upto 99 minutes.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">6.Channel Access Privilege 
+ (CHAP)</b>: This parameter contains the set of privileges that the user 
+ of a particular channel has. The privileges include list of commands, 
+ ports etc. CHAP will have to be&nbsp; specified in levels of 1, 2 etc. 
+ default privilege is&nbsp; priv1.The privilege values can be upto 8 AN 
+ characters long with a maximum of 25 characters</font></p>
+
+<p><a NAME="channel commands"></a><b><font style="font-family: Arial, Helvetica;"
+											face=arial>9.3.3.4.3 .2.3 Channel-Related 
+ Security View Commands</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following are the Channel-Related Security view commands 
+ that have been implemented in the TL1 Agent. These commands facilitate 
+ System(or security) Administration and Resource Access control.</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>Administrator Commands</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following commands are administrator commands in 
+ Command Security View. Only the <b>&quot;root&quot; </b>User can use the 
+ following commands. The default User Name and Password for the administrator 
+ are &quot;<b>root</b>&quot; and &quot;<b>public</b>&quot; respectively.</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>1.Command for Entering 
+ a New Channel</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This command is used by the administrator to enter the 
+ Security Parameters associated with the Channel Identifiers</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Format of the Input Command is as follows</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>ENT-CID-SECU : &lt;TID&gt; 
+ : &lt;CID&gt;: &lt;CTag&gt;:&lt;GB&gt;:CHAP:DURAL,MXINV,TMOUT;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Channel ID is entered in the AID block. The first 
+ list in the MPB namely CHAP is a&nbsp; position defined parameter.&nbsp; 
+ The next list in the MPB namely DURAL, MXINV, TMOUT are Keyword defined 
+ and can be entered in any sequence provided the right values are assigned 
+ to the appropriate parameters.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">e.g.&nbsp;</b></font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">ENT-CID-SECU::craft:10::2,MXINV=5,DURAL=00-13-23,TMOUT=26;</b></font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above example adds a new channel &quot;<b>craft</b>&quot; 
+ with privilege as <b>2</b> to the Channel Security View.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>2.Command for Editing 
+ Channel-Related Security Details.</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Using the following command, the administrator can edit 
+ and modify the details of any Security Parameters associated with the 
+ Channel Identifiers</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Format of the Input Command is as follows</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>ED-CID-SECU:&lt;TID&gt;:&lt;CID&gt;:&lt;CTag&gt;:&lt;GB&gt;:CHAP:DURAL,MXINV,TMOUT;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>All parameter blocks are position defined, except DURAL, 
+ MXINV and TMOUT which are keyword defined. Only those Data Parameters 
+ that are to be edited are entered. Those that remain unaffected are omitted 
+ from the command.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">e.g.</b></font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">ED-CID-SECU::craft:10::1&amp;2,MXINV=7,DURAL=00-13-23,TMOUT=26;</b></font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above example changes the Channel Access Privilege 
+ (CHAP) and MAXINV values of the channel &quot;<b>craft</b>&quot;.</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>3. Command for Deleting 
+ Channel Related Security Parameters.</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Using the following command, the administrator can delete 
+ the Security Parameters associated with any channel identifier in the 
+ Channel Security View.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Format of the Input Command is as follows</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>DLT-CID-SECU:&lt;TID&gt;:&lt;CID&gt;:&lt;CTag&gt;:&lt;GB&gt;:;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>e.g. <b>DLT-CID-SECU::craft:10::;</b></font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above example input command deletes the Channel 
+ Craft from the Channel Security View</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Channel ID (CID) of the Channel whose security parameters 
+ are to be deleted&nbsp; is entered in the Access IDentifier (AID) block</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>4. Command for Retrieving 
+ Channel Security Parameters</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This command is to retrieve the Security Parameters 
+ associated with any and all channel identifiers. (These identifiers may 
+ signify the user system interface ports of the NE/NS, or directory numbers 
+ of users authorized to have access to the NE/NS operations database.) 
+ This command al though is a administrator related command&nbsp; any user 
+ can retrieve the details of the cid mentioned in his cidList.&nbsp;</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Format of the Input Command is as follows</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>RTRV-CID-SECU:&lt;TID&gt;:&lt;CID&gt;:&lt;CTag&gt;:&lt;GB&gt;:;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>CID is the channel identifier which&nbsp; may be a single 
+ CID or a block of CIDS, where the block may include all CIDS.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>e.g.&nbsp;<b> RTRV-CID-SECU::tcp:2::;</b></font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above example retrieves the Channel Related Security 
+ details of the channel &quot;tcp&quot; as shown in the response below.</font><br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="66%" border="1" bordercolor="#000000" class="whs11">
+
+<tr>
+<td>
+<blockquote>
+&nbsp;<b><font style="font-size: x-small; font-family: 'Times New Roman', Times;"
+				size=2
+				face="times new roman"><br>
+Response Message Received From :localhost</font></b><b><font style="font-size: x-small; font-family: 'Times New Roman', Times;"
+															size=2
+															face="times new roman"><br>
+&lt;CR&gt;</font></b><b><font style="font-size: x-small; font-family: 'Times New Roman', Times;"
+								size=2
+								face="times new roman"><br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-12 16:41:50&lt;CR&gt;</font></b><b><font 
+ style="font-size: x-small; font-family: 'Times New Roman', Times;"
+	size=2
+	face="times new roman"><br>
+&lt;LF&gt;M&nbsp; 2 RTRV&lt;CR&gt;</font></b><b><font style="font-size: x-small; font-family: 'Times New Roman', Times;"
+														size=2
+														face="times new roman"><br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;TCP:1:MXINV=5,DURAL=0-1-0,TMOUT=15&quot;&lt;CR&gt;</font></b><b><font 
+ style="font-size: x-small; font-family: 'Times New Roman', Times;"
+	size=2
+	face="times new roman"><br>
+&lt;LF&gt;;</font></b> 
+</blockquote></td></tr>
+</table>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">Note </b>: After adding, 
+ editing or deleting an entry in the security view, the respective security 
+ entry will be updated in the corresponding text file available under the 
+ <b><i>&lt;Your Project&gt;/agent/bin/conf </i></b>directory.</font></p>
+
+<p><a NAME="using channel"></a><b><font style="font-family: Arial, Helvetica;"
+										face=arial>9.3.3.4.3 .2.4 Using 
+ Channel Related Security View.</font></b> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>Adding Channel-Related 
+ Security Parameter Values</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Values&nbsp; for the Channel-Related Security Parameters 
+ can be added or modified in the following two ways:</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>1. From the <b>JMX Compiler </b>Security Settings before 
+ <b>code generation</b></font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>2. From the <b>TL1 Browser/Craft Console </b>using the 
+ commands related to User Security View. This can be done only <b>during 
+ runtime</b>.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>In this chapter we will be taking an example of adding 
+ a new Channel <b>CRAFT </b>to the Channel Security View along with the 
+ values for the Channel Security parameters</font> </p>
+
+<blockquote>
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>1. From the JMX Compiler</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Follow the steps given below to add the values for Channel 
+ Security View parameters.</font> </p>
+
+<p>&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs5">
+
+<tr>
+<td>&nbsp; 
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">1. In the <b>JMX 
+ Compiler</b>, choose <b>Project&gt;&gt;Settings </b>from the <b>MenuBar 
+ </b>or using the shortcut key <b>CNTRL+SHIFT+S</b>.&nbsp;</i> <i><br>
+A Dialog Box will appear with Settings tree on the left frame of the box.&nbsp;</i> 
+ </font>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">2. Choose the 
+ node <b>Security</b> under the <b>TL1 Adaptor</b> from the Settings tree.&nbsp;</font></i> 
+ </p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">3. Here enable 
+ <b>Security </b>Option. Now you can choose any of the five security views 
+ available. User Security is enabled by default</font></i> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">4. Choose <b>Channel 
+ Security </b>from the <b>Security View </b>option</i> <i><br>
+Now the new <b>Channel</b> <b>Security</b> entries and values can be added 
+ or modified from the table below the &quot;Security View&quot; option</i> 
+ </font></p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">5. Click the 
+ <b>Add </b>button below the table to add a new entry to the Channel Security 
+ View. A <b>&quot;Security Settings&quot;</b> dialog box will appear, where 
+ you will have to enter the new Channel details as shown below.</font></i> 
+ </p>
+<p class="whs12">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="images/j_tl1_chnl_add.jpg" x-maintain-ratio="TRUE" width="378px" height="281px" border="0" class="img_whs13"> </p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">6. After adding 
+ the new entry details as shown above click the <b>OK </b>button. The new 
+ entry for the Channel Security View will be added to the table as shown 
+ below.</font></i> </p>
+<p class="whs12">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="images/j_tl1_chnl_table.jpg" x-maintain-ratio="TRUE" width="337px" height="108px" border="0" class="img_whs14"> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">7. Now <b>Generate 
+ </b>and <b>Compile </b>the code for the loaded TCS and <b>Start </b>the 
+ TL1 Agent</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;">8. Now the new 
+ Channel namely &quot;CRAFT&quot; has been added to the Channel Security 
+ view.&nbsp;</i></font> </p>
+<p><font style="font-size: small; font-family: 'Courier New';"
+		size=3
+		face="courier new"><i style="font-style: italic;"><b style="font-weight: bold;">Note:</b>The 
+ values of the parameters of an existing Channel can also be modified from 
+ this configuration table. <br>
+&nbsp;</i></font></td></tr>
+</table>
+</blockquote>
+
+<blockquote>
+<b style="font-weight: bold;"><font style="font-size: small; font-family: Arial, Helvetica;"
+									size=3
+									face=arial>2. From the TL1 Browser</font></b> 
+ 
+
+<p><font style="font-size: small; font-family: Arial, Helvetica;"
+		size=3
+		face=arial>New Channel and its details can also be added or the 
+ values of the parameters of the existing channel can be modified from 
+ the TL1 Browser. This can be done using the Commands related to Channel 
+ Security View available in the <b>tl1security.tcs file</b>. Following 
+ the steps be below.</font></p>
+</blockquote>
+
+<blockquote>
+&nbsp; 
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs5">
+
+<tr>
+<td>&nbsp; 
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">1. <b>Start </b>a 
+ Multi-Protocol TL1 Agent at a specified port and connect to the Agent 
+ from the&nbsp;<b>TL1 Browser</b>.</i> </font>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">2. <b>Login 
+ as the administrator</b> as explained in the <b>Logging in and Logging 
+ out </b>section. Only the Administrator has the authority to add a new 
+ Channel or modify the existing values of the channel parameters.</font></i> 
+ </p>
+<p><i style="font-style: italic;"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new">3. To Add a 
+ new Channel <b>&quot;CRAFT&quot; </b>and its details to the Channel Security 
+ View,&nbsp;<b> </b>type the following input message in the input message 
+ block&nbsp;</font></i> </p>
+<p><b style="font-weight: bold;">ENT-CID-SECU::CRAFT:4::priv2,MXINV=7,DURAL=00-03-00,TMOUT=23;</b></p>
+<p><i style="font-style: italic;"><font style="font-family: 'Courier New', Courier;"
+										face="courier new">ENT-CID-SECU 
+ can also be selected from the <b>tl1security.tcs</b> file tree.&nbsp;</font></i></p>
+<p><i style="font-style: italic;"><font style="font-family: 'Courier New', Courier;"
+										face="courier new">4. Now send 
+ the input message&nbsp; by selecting <b>Operations &gt;&gt; Send&nbsp; 
+ </b>from the <b>Menu Bar</b> or pressing the shortcut key <b>CTRL+N</b>.</font></i></p>
+<p><i style="font-style: italic;"><font style="font-family: 'Courier New', Courier;"
+										face="courier new">5. You will 
+ find the following message in the <b>Response&nbsp; Message </b>block 
+ in the TL1 browser.</font></i></p>
+<p><b style="font-weight: bold;"><font style="font-size: x-small;"
+										size=2>Request Sent = </font><font 
+ style="font-size: x-small;"
+	size=2>ENT-CID-SECU::CRAFT:4::priv2,MXINV=7,DURAL=00-03-00,TMOUT=23;</font></b><b><font 
+ style="font-size: x-small;"
+	size=2><br>
+Response Message Received From :localhost&nbsp;</font></b><b><font style="font-size: x-small;"
+	size=2><br>
+&lt;CR&gt;&nbsp;</font></b><b><font style="font-size: x-small;"
+									size=2><br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-11 11:49:29&lt;CR&gt;&nbsp;</font></b><b><font 
+ style="font-size: x-small;"
+	size=2><br>
+&lt;LF&gt;M&nbsp; 4 COMPLD&lt;CR&gt;&nbsp;</font></b><b><font style="font-size: x-small;"
+	size=2><br>
+&lt;LF&gt;;&nbsp;</font></b> </p>
+<p><i style="font-style: italic;"><font style="font-family: 'Courier New', Courier;"
+										face="courier new">The above response 
+ message means that you have successfully added a new channel <b>&quot;CRAFT&quot;</b> 
+ to the Channel Security View.</font></i><font style="font-size: small; font-family: 'Courier New';"
+												size=3
+												face="courier new"> <br>
+&nbsp;</font></td></tr>
+</table>
+</blockquote>
+
+<blockquote>
+<font style="font-family: Arial, Helvetica;"
+		face=arial>Similarly all the other Channel Security Related commands 
+ such as ED-CID-SECU, DLT-CID-SECU, CANC-CID-SECU and&nbsp; RTRV-CID-SECU 
+ can be used from the TL1 Browser.</font> 
+</blockquote>
+</blockquote>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

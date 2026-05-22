@@ -1,0 +1,192 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="Author"
+ content="AdventNet Agent Toolkit (Java Edition) 4.2 release">
+  <meta name="GENERATOR"
+ content="Mozilla/4.76 [en] (WinNT; U) [Netscape]">
+  <title>Readme for the AclTableExample</title>
+</head>
+<body>
+<center>
+<h2><b>Example on Access control (ACL) and View access control (VACL)
+for
+SNMP v1/v2c Agent</b></h2>
+</center>
+<p><br>
+<b><u>Introduction</u>:</b></p>
+<p>This explains on an example Agent configured for different
+communities
+with different access levels. This Agent implementation helps to
+understand
+how to use the Acl Table implementation and use it for "<b><i>community
+based
+authentication</i></b>".</p>
+<p><b><u>Overview</u>:</b></p>
+<p>In this example we have defined an Agent for the "AGENT-SAMPLE-MIB".
+There
+are four communities configured with various access levels in this
+Agent.
+The access levels are as described below,<br>
+&nbsp;</p>
+<ul>
+  <li><i>NO_ACCESS(0)</i> - Restricting access completely.</li>
+</ul>
+<ul>
+  <li><i>READ_ONLY(1)</i> - Allowing only read access.</li>
+</ul>
+<ul>
+  <li><i>WRITE_ONLY(2)</i>- Allowing only write access..</li>
+</ul>
+<ul>
+  <li><i>READ_WRITE(3)</i>- Allowing both read and write access.</li>
+</ul>
+<p><br>
+The example Agent will get started with four communities in the
+aclTable
+and two communites in the vaclTable with access levels, manager lists
+and
+the status of their registration are as follows:</p>
+<p><b>In aclTable:</b><br>
+</p>
+<table width="100%" border="1" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td bgcolor="#ccffff" valign="top">Community Name(aclCommunity)<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Access Level (aclAccess)<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Managers (aclManagers)<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Row Status (aclStatus)<br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top"><b>public&nbsp;</b></td>
+      <td valign="top">READ_WRITE (3)</td>
+      <td valign="top">All Managers(0:0:0:0)&nbsp;</td>
+      <td valign="top">ACTIVE (1)</td>
+    </tr>
+    <tr>
+      <td valign="top"><b>private</b></td>
+      <td valign="top">READ_ONLY (1)</td>
+      <td valign="top">localhost;192.168.1.93;karthikn;rajeshr&nbsp;</td>
+      <td valign="top">ACTIVE (1)</td>
+    </tr>
+    <tr>
+      <td valign="top"><b>zoho&nbsp;</b></td>
+      <td valign="top">WRITE_ONLY (2)</td>
+      <td valign="top">localhost;192.168.1.93;gkrishna;kashok</td>
+      <td valign="top">ACTIVE (1)</td>
+    </tr>
+    <tr>
+      <td valign="top"><b>zohocorp&nbsp;</b></td>
+      <td valign="top">NO_ACCESS (0)</td>
+      <td valign="top">localhost;192.168.1.19;valli</td>
+      <td valign="top">ACTIVE (1)</td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<b>In vaclTable:</b><br>
+<br>
+<table width="100%" border="1" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td bgcolor="#ccffff" valign="top">Community Name<br>
+(aclCommunity - External Index)<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">MIB Views <br>
+(vaclmibViews - allows access for variables coming under the specified
+OID)<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Row Status<br>
+(vaclviewStatus)<br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">public&nbsp;</td>
+      <td valign="top"><b>.1.3.6</b></td>
+      <td valign="top">ACTIVE (1)</td>
+    </tr>
+    <tr>
+      <td valign="top">private</td>
+      <td valign="top"><b>.1.3.6.1.4.1.2162.4.1&nbsp;</b></td>
+      <td valign="top">ACTIVE (1)</td>
+    </tr>
+    <tr>
+      <td valign="top">zoho&nbsp;</td>
+      <td valign="top"><b>.1.3.6.1.4.1.2162.4.3 </b></td>
+      <td valign="top">ACTIVE (1)</td>
+    </tr>
+    <tr>
+      <td valign="top">zohocorp&nbsp;</td>
+      <td valign="top"><b>.1.3.6.1.4.1.2162.1.2 </b></td>
+      <td valign="top">ACTIVE (1)</td>
+    </tr>
+  </tbody>
+</table>
+<br>
+These entries are stored in the, <br>
+<br>
+for aclTable - <i>"&lt;Installation Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\accessControlTable\agent\bin\conf\AccessControlTable.xml</i>"
+<br>
+for vaclTable - <i>"&lt;Installation Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\accessControlTable\agent\bin\conf\ViewAccessControlTable.xml</i>"
+&nbsp;<br>
+<br>
+which gets loaded when the Agent gets started. After the Agent is
+started
+the entries for this table can be modified/added/deleted remotely using
+the
+"aclTable" present in the "AGENT-SNMP-CONFIG-MIB". Remote configuration
+of
+this table can be prevented by commenting the code
+<p><i>acl = new
+com.adventnet.snmp.snmp2.agent.AclTableRequestHandler((SnmpAgent)this,
+aclTable);</i><br>
+<i>acl.addRegistrationListener(hdlr);</i></p>
+<p>in the "<i>AclandVaclTableExample.java</i>" file.</p>
+<p><b><u>Source files</u>:</b></p>
+<p>Example is generated for AGENT-SAMPLE-MIB with aclTable and
+vaclTable option
+enabled in the MibCompiler-&gt;Project -&gt; Settings menu.</p>
+<p>Main file will contain the following to enable this feature.</p>
+<p>* aclTable and vaclTable are instantiated from&nbsp;
+com.adventnet.snmp.snmp2.agent
+package.</p>
+<p>* Tables Registered with PduRequestHandler.</p>
+<p><b><u>Compilation</u>:</b></p>
+<p>1. Go to the directory,</p>
+<p>&nbsp;&nbsp; <i>"&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\examples\snmp\aclandvacl\agent\bin"
+&nbsp;</i></p>
+<p>2. Compile the source by executing,</p>
+<p>&nbsp;&nbsp; <i>sh compile.sh </i>(for Linux users) OR<br>
+&nbsp;&nbsp; <i>compile&nbsp; </i>(for Windows Users)</p>
+<p><b><u>Running the Agent</u>:</b></p>
+<p>1. Go to the&nbsp;<i>"&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\aclandvacl\agent\bin"
+</i>directory and execute,</p>
+<p>&nbsp;&nbsp; <i>sh run.sh &lt;options&gt;</i>(OR)<br>
+&nbsp;&nbsp; <i>run &lt;options&gt;</i></p>
+<p>where, <i>&lt;options&gt;</i> specify the options in which you want
+to
+start the Agent.</p>
+<p>Now test the Agent with snmp requests with the above communities.
+Try to
+add new communities, delete available communities and modifying access
+values
+. Similarly test the Agent with different community for different views
+as
+it is mentioned in the above tables.<br>
+<br>
+</p>
+<p><img src="../../../images/logo_small.jpg" nosave=""
+ alt="AdventNet oval logo" width="234" height="72"><br>
+Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.<br>
+&nbsp;</p>
+<br>
+</body>
+</html>

@@ -1,0 +1,1092 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=date content="06 2, 2003 10:29:17 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=8289>
+<meta name=layout-width content=944>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px; border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 851px;}
+tr.whs4 {height: 17px;}
+td.whs5 {width: 851px;}
+col.whs6 {width: 44px;}
+col.whs7 {width: 792px;}
+td.whs8 {width: 44px;}
+p.whs9 {text-align: center;}
+img_whs10 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs11 {width: 792px;}
+p.whs12 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_testing.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_autonomous.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Instrumenting Generated Code");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure ");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure \nTL1 Agent Main File");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure \nSource (src) Files");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure \nConf Files ");
+addTocInfo("Instrumenting Generated Code\nGenerated Code Structure \n Handler Files");
+addTocInfo("Instrumenting Generated Code\n Instrumenting the Generated Code ");
+addTocInfo("Instrumenting Generated Code\nCode Merging ");
+addAvenueInfo("Untitled","tl1/j_tl1_testing.html","tl1/j_tl1_autonomous.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>8.0 Instrumenting Generated Code</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p class=Removing-Bullet-Number><a href="#over">8.1&nbsp; Instrumentation 
+ overview</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#gencode">8.2 Generated Code Structure</a> 
+ </p>
+
+<p class=Sub-topic2-Content><a href="#main">8.2.1 TL1 Agent Main File</a> 
+ </p>
+
+<p class=Sub-topic2-Content><a href="#stub">8.2.2 Source Files</a> </p>
+
+<p class=Sub-topic2-Content><a href="#conf">8.2.3 Conf Files</a> </p>
+
+<p class=Sub-topic2-Content><a href="#handle">8.2.4 Handler Files</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#instrument">8.3 Instrumenting 
+ the Generated Code</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#codemerge">8.4 Code Merging</a> 
+ </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=over></a>8.1 Instrumentation Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Instrumentation is done in the TL1Agent to get the actual values from 
+ your device/ application .This chapter explains the process of adding 
+ the actual functionality to the generated code, so that the agent responds 
+ with the desired information .&nbsp; Upon Instrumentation, the agent will 
+ send the appropriate response to the manager for the incoming message. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=gencode></a>8.2 Generated Code Structure </p>
+
+<p>&nbsp;</p>
+
+<p>The TL1 Compiler expects a TCS file in XML format as the input. For 
+ an input TCS, following files will be generated </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TL1 Agent Main File</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Source Files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Conf Files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Handler Files</p></li>
+</ul>
+
+<p class=Sub-topic-2><a name=main></a>8.2.1 TL1 Agent Main File </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The default name of the main file is <b>WebNMSTL1Agent.java</b>.&nbsp; 
+ This file can be found inside the&nbsp;<b>&lt;Agent Toolkit Home&gt;</b><b><i>/tl1projects/&lt;Your 
+ Project&gt;/agent/src </i></b>directory. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This file is the main file for the TL1 Agent. 
+ This file takes care of registering all the commands with the command 
+ Registry. This file contains methods that initialize the TL1Agent and 
+ take care of registering the command codes in the Command Registry and 
+ returning their instances. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Also, you can enable/disable and configure 
+ the settings of TL1 Agent features Self Monitoring, Built-in-Commands, 
+ Asynchronous Message processing, and Security&nbsp; from the <b>WebNMSTL1Agent.java 
+ </b>file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=stub></a>8.2.2 Source (src) Files</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Two types of source files are generated when 
+ code is generated for any TCS file from the TL1 Compiler: </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The source files 
+ for Input&nbsp; Messages and</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The source&nbsp; 
+ files for Autonomous messages. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>They are explained in following sections </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;"><a name=respstub></a>Input 
+ Message Source Files: </b>These are src files generated for the input 
+ message type command codes. The Input Message type src Files contain two 
+ methods - <b>getAck()</b> and <b>DoAction()</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">getAck():</b>This 
+ method will be called from the TL1Engine before processing the TL1 input 
+ message. You can instrument the <b>getAck() </b>method to receive appropriate 
+ <b>Acknowldgement Messages</b>. You can return appropriate Acknowledgement 
+ codes codes based on your requirement by using the static variables defined 
+ in the <b>com.adventnet.tl1.message. TL1AckMessage</b> class. If &quot;null&quot; 
+ is returned, then no acknowledgement is sent by the TL1 agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Following Code snippet shows a sample getAck() 
+ method</p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr class="whs4">
+		<td width="851px" class="whs5">
+		<p class=Code>public String getAck(TL1AgentRequestInfo reqInfo) 
+ {</p>
+		<p class=Code>/** Return a meaningful ack-code to send acknowlegement</p>
+		<p class=Code>For e.g: ack = com.adventnet.tl1.message.TL1AckMessage.IN_PROGRESS; 
+ */</p>
+		<p class=Code>String ack = null;</p>
+		<p class=Code>return ack;</p>
+		<p class=Code>}</td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>doAction(): This method will be called by the 
+ TL1Engine for processing the input Message. This method will return a 
+ TL1Agent ResponseInfo, which contains the response values, the line types, 
+ and all the required information to form the response. You can write your 
+ code here to instrument and get the desired response. Following information 
+ will be useful for instrumenting the doaction() method to process the 
+ input message. A sample doAction() method is available in chapter 8.3 
+ of this section </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">a. Parameter for Getting the Input Message 
+ Information </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The incoming request information can be retrieved 
+ from the TL1AgentRequestInfo(), which is passed as a parameter to the 
+ doAction() method. All the major parameters of the Input Message such 
+ as the verb, modifiers, AID, C-Tag, MPB, etc., can be retrieved. You can 
+ refer to the JavaDocs for the information that can be retrieved from the 
+ <span style="font-weight: bold;"><B>TL1AgentRequestInfo().</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>&lt;TL1AgentRequestInfo&gt;.getMessagePayload()</B></span> 
+ will return a Vector array.&nbsp; Each element in the array represents 
+ a Block and each element in the Vector represents the parameters. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">b. Getting the Access Identifier Information 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The generated code also gives the incoming 
+ AccessID in the form of a<span style="font-weight: bold;"><B> &lt;verb&gt;_&lt;modifier1&gt;_AID 
+ </B></span>class object. The <span style="font-weight: bold;"><B>&lt;verb&gt;_&lt;modifier1&gt;_AID.java</B></span> 
+ also gets generated if an AID is defined for that command code. TL1 Agent 
+ supports all the valid AID syntaxes. The valid syntaxes are: </p>
+
+<p class=Sub-topic3-content>x </p>
+
+<p class=Sub-topic3-content>x, y </p>
+
+<p class=Sub-topic3-content>x-y-z-.... </p>
+
+<p class=Sub-topic3-content>x&amp;y&amp;z&amp;... </p>
+
+<p class=Sub-topic3-content>x&amp;&amp;y </p>
+
+<p class=Sub-topic3-content>x-y-z-...&amp;-a&amp;-b&amp;-... </p>
+
+<p class=Sub-topic3-content>x-y-z-...&amp;&amp;-a </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Based on the syntax of the Access ID, code 
+ is generated. The AID object is defined as public. </p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>public AUD_EQPT_AID[] 
+ accessId = null;</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, if the Command code is AUD-EQPT 
+ and the AID syntax is &quot;x,y&quot;, then the code will be generated 
+ as follows: </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr class="whs4">
+		<td width="851px" class="whs5">
+		<p class=Code>accessId = new AUD_EQPT_AID[1];&nbsp; </p>
+		<p class=Code>accessId[0] = new AUD_EQPT_AID(aidVector);</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>The AUD_EQPT_AID contains 2 variables with 
+ the names as defined in the tcs. In this case - x and y. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The incoming AID values can be retreived from 
+ this AUD_EQPT_AID object reference.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example, if the incoming AID is 10,12 then 
+ accessId[0].x will be 10 and accessId[0].y will be 12. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Suppose if the AID syntax is x-y&amp;-z, then 
+ the code generated would be as follows.</p>
+
+<ul>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr class="whs4">
+		<td width="851px" class="whs5">
+		<p class=Code>int nos = 2;&nbsp; </p>
+		<p class=Code>int position = 1;&nbsp; </p>
+		<p class=Code>String[] temp = new String[nos];&nbsp; </p>
+		<p class=Code>for (int j=0; j&lt;nos; j++) {&nbsp; </p>
+		<p class=Code>temp[j] = aidVector.elementAt(position).toString();&nbsp; 
+ </p>
+		<p class=Code>if(j != nos-1)&nbsp; </p>
+		<p class=Code>aidVector.removeElementAt(position);&nbsp; </p>
+		<p class=Code>}&nbsp; </p>
+		<p class=Code>accessId = new AUD_EQPT_AID[nos];&nbsp; </p>
+		<p class=Code>for(int j=0; j&lt;nos; j++) {&nbsp; </p>
+		<p class=Code>aidVector.setElementAt(temp[j], position);&nbsp; 
+ </p>
+		<p class=Code>accessId[j] = new AUD_EQPT_AID(aidVector);&nbsp; 
+ </p>
+		<p class=Code>}</p>
+		<p class=Code>&nbsp;</td></tr>
+		</table>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>In the AUD_EQPT_AID, only x and y are defined 
+ because,&nbsp; y and z should be of the same type for this AID. If the 
+ incoming AID is phase 25 &amp; 30 then the individual values can be retrieved 
+ as follows : </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr class="whs4">
+		<td width="851px" class="whs5">
+		<p class=Code>for(int i=0; i&lt;accessId.length; i++) {&nbsp; </p>
+		<p class=Code>System.out.println(accessId[i].x+&quot;&nbsp;&nbsp; 
+ &quot;+accessId[i].y);&nbsp; </p>
+		<p class=Code>}</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>The output for the above code will be as follows: 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">phase 25 </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">phase 30 </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>c. Forming 
+ the Request Block Information</B></span> :The doAction() method returns a 
+ TL1AgentResponseInfoobject. This contains the necessary information to 
+ form and send the Response message. A sample code of forming the <span 
+ style="font-weight: bold;"><B>TL1AgentResponseInfo</B></span> would be as follows: 
+ </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr class="whs4">
+		<td width="851px" class="whs5">
+		<p class=Code>String[] responseKeys = null;</p>
+		<p class=Code>boolean[] nameEqVal = null;</p>
+		<p class=Code>Object[] defaultRespValues = null;</p>
+		<p class=Code>String[] delimiters = null;</p>
+		<p class=Code>TL1Line line = null;</p>
+		<p class=Code>Vector responseVector = new Vector();</p>
+		<p class=Code>responseKeys = respKeys[0];</p>
+		<p class=Code>//defaultRespValues = defaultValues[0];</p>
+		<p class=Code>/* Instrumentation */</p>
+		<p class=Code>defaultRespValues = new Object[3];</p>
+		<p class=Code>defaultRespValues[0] = System.getProperty(&quot;java.home&quot;);</p>
+		<p class=Code>defaultRespValues[1] = System.getProperty(&quot;java.vm.name&quot;);</p>
+		<p class=Code>defaultRespValues[2] = System.getProperty(&quot;java.vm.info&quot;);</p>
+		<p class=Code>delimiters = respDelimiters[0];</p>
+		<p class=Code>nameEqVal = nameEqualsValue[0];</p>
+		<p class=Code>line = TL1MessageFormatter.createTL1Line(responseKeys,defaultRespValues,delimiters,lineTypes[0],nameEqVal);</p>
+		<p class=Code>responseVector.add(line);</p>
+		<p class=Code>TL1AgentResponseInfo responseInfo = new TL1AgentResponseInfo();</p>
+		<p class=Code>responseInfo.setResponseLinesVector(responseVector);</p>
+		<p class=Code>return responseInfo;</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Similar code is generated by default in the 
+ Response src&nbsp; files. You can instrument those to send the appropriate 
+ response.&nbsp; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The completion code can also be set in the 
+ TL1AgentResponseInfo as follows: </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr class="whs4">
+		<td width="851px" class="whs5">
+		<p class=Code>responseInfo.setCompletionCode(com.adventnet.tl1.message. 
+ </p>
+		<p class=Code>TL1ResponseMessage.DENIED);</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Thus, the static variables defined in the <span 
+ style="font-weight: bold;"><B>com.adventnet.tl1.message.TL1ResponseMessage</B></span> 
+ class could be used for sending the Completion Code. If no Completion 
+ Code is specified in the responseTable, then the default completion code 
+ will be taken as<span style="font-weight: bold;"><B> com.adventnet.tl1.message.TL1ResponseMessage.COMPLETED</B></span></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Also, a TL1AgentException can be thrown from 
+ within the doAction() method (Note that the doAction() throws TL1AgentException). 
+ This is converted to an error message as the response. The completion 
+ code will automatically be set to DENY. The error code has to be specified 
+ while throwing an exception. Static variables are defined in Class TL1Errors 
+ for specifying the error code. The code for throwing a sample exception 
+ would be as follows. </p>
+
+<ol>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr class="whs4">
+		<td width="851px" class="whs5">
+		<p class=Code>throw new TL1AgentException(&quot;Invalid AID&quot;, 
+ TL1Errors.IIAC);</td></tr>
+		</table>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>This throws an INVALID ACCESS IDENTIFIER error 
+ message with the completion code as DENY. Further explanation on error 
+ messages can be found in the troubleshooting section. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B><a name=autonstub></a>Autonomous 
+ type Source Files</B></span>: Autonomous src files are generated for the output 
+ codes defined in the TCS file. The Autonomous message type src file contains 
+ the below method. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>public void 
+ sendAutonomous ( )</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This method can be called from the application 
+ code which is interested in sending alarm to TL1 NE.&nbsp;&nbsp; The TL1AgentResponseInfo 
+ passed as a parameter in this method will be set as the User Data in the 
+ autonomous message. This autonomous message&nbsp; will be caught and converted 
+ to TL1 autonomous message by the TL1Engine.&nbsp; Please refer to Java 
+ Docs for more information. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please refer to section 9.0 on Sending Autonomous 
+ Messages for more details.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The static variables defined in the <span style="font-weight: bold;"><B>com.adventnet.tl1.message.TL1AutonomousMessage</B></span> 
+ class could be used for sending the Alarm Code. If no Alarm Code specified 
+ in the userData table is set in the autonomous message, then the default 
+ alarm code will be taken as <span style="font-weight: bold;"><B>com.adventnet.tl1.message.TL1AutonomousMessage.MAJOR_ALARM</B></span></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=conf></a>8.2.3 Conf Files </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Conf files for all the security views are available 
+ in the <span style="font-weight: bold;"><B>WebNMS\JavaAgent\tl1projects\&lt;Your 
+ Project&gt;\agent\bin\conf</B></span> directory.&nbsp; Also a text file for 
+ logging security related information namely SecurityLog.txt file will 
+ be available in this directory. Following are the text files that are 
+ available in the directory. </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>UserSecurity.txt</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>CommandSecurity.txt&nbsp;</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ChannelSecurity.txt&nbsp;</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>OperationsSecurity.txt&nbsp;</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>ResourceSecurity.txt&nbsp;</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SecurityLog.txt</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>These files are generated depending on the 
+ security configuration in the TL1 Compiler settings. The conf files will 
+ be in text format. </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs6">
+		<col class="whs7">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs8">
+		<p align="center" class="whs9"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs10"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs11">
+		<p><b style="font-weight: bold;">Note</b>: These files should NOT 
+ be altered by the user. These are provided for persistence</p>
+		<p>storage and not for reconfiguring the settings. </td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2><a name=handle></a>8.2.4&nbsp; Handler Files </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When Resource and/or Operations-Related security 
+ is enabled in the TL1 Compiler before code generation, the respective 
+ handler files will be generated in the <span style="font-weight: bold;"><B>JavaAgent\tl1projects\&lt;Your 
+ Project&gt;\agent\handler</B></span> directory. i.e. <span style="font-weight: bold;"><B>ResourceSecurityHandler.java</B></span> 
+ file will be generated when resource security is enabled and <span style="font-weight: bold;"><B>OperationSecurityHandler.java</B></span> 
+ file will be generated when Operations-Related security is enabled. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can instrument these handler files to make 
+ the Operations security view and Resource view to respond in a way that 
+ you require. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can use these files to check the necessary 
+ conditions to be satisfied for the respective security. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When Resource security and Operation security 
+ are&nbsp; selected, the methods <span style="font-weight: bold;"><B>CheckPostForResourceSecurity() 
+ </B></span>and <span style="font-weight: bold;"><B>CheckPostForOperationSecurity()</B></span> 
+ are called respectively. If other security views are selected along with 
+ User Security, the corresponding set methods with corresponding information 
+ are called. So, these information can be obtained using getters. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You have to instrument the checkPostFor&lt;Resource/Operation&gt;Security() 
+ method in the same way security restrictions are achieved for resource 
+ security. By default the checkPost method returns true. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>If you wish to send any error message when 
+ the security restrictions are violated, an exception can be thrown as 
+ follows. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>throw new 
+ TL1AgentException(&quot;Error occured&quot;,TL1Errors.ICNV)</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Here, the key is the resource name, and the 
+ value is TL1ResourceSecurity object. The Resource security related information 
+ can be obtained from that. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=instrument></a>8.3&nbsp; Instrumenting the 
+ Generated Code </p>
+
+<p>&nbsp;</p>
+
+<p>After generating the src files and testing any prototype agent, the 
+ next step would be to instrument those files to communicate with the device 
+ and perform the necessary operations. The appropriate response to be sent 
+ to the manager for the incoming message needs to be filled in the generated 
+ Response src files.</p>
+
+<p>&nbsp;</p>
+
+<p>The doAction() of a sample Response src file looks like as follows : 
+ </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr class="whs4">
+<td width="851px" class="whs5">
+<p class=Code>/**</p>
+<p class=Code>* This method will be invoked by the TL1 NE for processing 
+ the input Message.</p>
+<p class=Code>* User can do his instrumentation here as how he needs to 
+ have the response.</p>
+<p class=Code>* If the user needs to send any autonomous messages defined 
+ here he can just</p>
+<p class=Code>* call the method sendAutonomous() for the corresponding 
+ autonomous messages</p>
+<p class=Code>* using the get method for it's reference in the main file.</p>
+<p class=Code>* @return A TL1AgentResponseInfo which contains the response 
+ values, the line</p>
+<p class=Code>* types and all the required information to form the response.</p>
+<p class=Code>*/</p>
+<p class=Code>public TL1AgentResponseInfo doAction(TL1AgentRequestInfo 
+ reqInfo)</p>
+<p class=Code>throws TL1AgentException {</p>
+<p class=Code>/** Default Response **/</p>
+<p class=Code>/** Implementation for selected types **/</p>
+<p class=Code>String[] responseKeys = null;</p>
+<p class=Code>boolean[] nameEqVal = null;</p>
+<p class=Code>Object[] defaultRespValues = null;</p>
+<p class=Code>String[] delimiters = null;</p>
+<p class=Code>TL1Line line = null;</p>
+<p class=Code>Vector responseVector = new Vector();</p>
+<p class=Code>responseKeys = respKeys[0];</p>
+<p class=Code>//defaultRespValues = defaultValues[0];</p>
+<p class=Code>/* Implementation for QUOTED type */</p>
+<p class=Code>defaultRespValues = new Object[2];</p>
+<p class=Code>defaultRespValues[0] = System.getProperty(&quot;os.name&quot;);</p>
+<p class=Code>defaultRespValues[1] = System.getProperty(&quot;os.version&quot;);</p>
+<p class=Code>delimiters = respDelimiters[0];</p>
+<p class=Code>nameEqVal = nameEqualsValue[0];</p>
+<p class=Code>line = TL1MessageFormatter.createTL1Line(responseKeys,defaultRespValues,delimiters,lineTypes[0],nameEqVal);</p>
+<p class=Code>responseVector.add(line);</p>
+<p class=Code>responseKeys = respKeys[1];</p>
+<p class=Code>//defaultRespValues = defaultValues[1];</p>
+<p class=Code>/* Implementation for UNQUOTED type */</p>
+<p class=Code>defaultRespValues = new Object[1];</p>
+<p class=Code>defaultRespValues[0] = System.getProperty(&quot;user.name&quot;);</p>
+<p class=Code>delimiters = respDelimiters[1];</p>
+<p class=Code>nameEqVal = nameEqualsValue[1];</p>
+<p class=Code>line = TL1MessageFormatter.createTL1Line(responseKeys,defaultRespValues,delimiters,lineTypes[1],nameEqVal);</p>
+<p class=Code>responseVector.add(line);</p>
+<p class=Code>responseKeys = respKeys[2];</p>
+<p class=Code>//defaultRespValues = defaultValues[2];</p>
+<p class=Code>/* Implementation for COMMENT */</p>
+<p class=Code>defaultRespValues = new Object[1];</p>
+<p class=Code>defaultRespValues[0] = &quot;These informations are taken 
+ from the machine where agent</p>
+<p class=Code>runs &quot;;</p>
+<p class=Code>delimiters = respDelimiters[2];</p>
+<p class=Code>nameEqVal = nameEqualsValue[2];</p>
+<p class=Code>line = TL1MessageFormatter.createTL1Line(responseKeys,defaultRespValues,delimiters,lineTypes[2],nameEqVal);</p>
+<p class=Code>responseVector.add(line);</p>
+<p class=Code>TL1AgentResponseInfo responseInfo = new TL1AgentResponseInfo();</p>
+<p class=Code>responseInfo.setResponseLinesVector(responseVector);</p>
+<p class=Code>return responseInfo;</p>
+<p class=Code>}</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>As seen from the above code, by default (i.e., without any instrumentation) 
+ the agent will send some default values as per the type in the response 
+ message. </p>
+
+<p>&nbsp;</p>
+
+<p>You can add your own code below the comment , </p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp; *&nbsp;&nbsp; Add your code below this comment for doing the&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+ * </p>
+
+<p>&nbsp; *&nbsp;&nbsp; necessary action and form the TL1AgentResponseInfo. 
+ * </p>
+
+<p>&nbsp;</p>
+
+<p>and fill the response values in the responseLines Hashtable. </p>
+
+<p>&nbsp;</p>
+
+<p>Also, you can send multiple lines in the Response Message. For more 
+ information, please refer to the examples under the&nbsp;<b>&lt;Agent 
+ Toolkit Home&gt;</b><span style="font-weight: bold;"><B>/examples/tl1</B></span> 
+ directory.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=codemerge></a>8.4&nbsp; Code Merging </p>
+
+<p>&nbsp;</p>
+
+<p>Code merging, is an option provided for users who prefer to shift between 
+ releases. It is mainly used for migration purposes. Say, if a developer 
+ using 4.0 version of Agent Toolkit decides to migrate to the 4.2 version, 
+ then he can make use of this</p>
+
+<p>Merging option wherein the manually added code (using the tags) is merged 
+ with the code, present in the file generated by the new version of the 
+ toolkit, to attain the functions available in the old version. </p>
+
+<p>&nbsp;</p>
+
+<p>The user code is normally&nbsp; added to the generated files using the 
+ following tags.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs12">// User code starts here</p>
+
+<p>//Add your code here....</p>
+
+<p class="whs12">// User code ends here </p>
+
+<p>&nbsp;</p>
+
+<p>OR </p>
+
+<p>&nbsp;</p>
+
+<p class="whs12">/* User code starts here */</p>
+
+<p>Add your code here</p>
+
+<p class="whs12">/* User code ends here */ </p>
+
+<p>&nbsp;</p>
+
+<p>OR </p>
+
+<p>&nbsp;</p>
+
+<p class="whs12">// WebNMS code ends here</p>
+
+<p>// Your code can be added here</p>
+
+<p class="whs12">// WebNMS code starts here </p>
+
+<p>&nbsp;</p>
+
+<p>These are the custom tags which can be used anywhere in the generated 
+ code. The user has to just include his code in the file with these tags. 
+ When regenerated, the MibCompiler looks for these tags and preserves the 
+ changes in the newly generated code. If&nbsp; either of the tags are not 
+ given merging will not be proper. Please note that the last tags</p>
+
+<p>are also supported and when these get generated in certain files, the 
+ user has to just include the codes between these tags which is generated, 
+ by default. Thus code merging is supported on all generated java files. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>In our earlier releases, when regenerating the source code,&nbsp; the 
+ existing src files will be overwritten or will remain untouched based 
+ on the option selected by the user in the MibCompiler UI. And this was 
+ totally based on string comparison. Normally</p>
+
+<p>we take the user codes by identifying the user code tags. The line prior 
+ to the &quot;starting user tag&quot; is taken as the reference string. 
+ The number of occurrences of the reference string in that file from the 
+ beginning is taken into account. This reference string (and occurrence) 
+ has to be located in the new file. It is added below the reference string 
+ in the new file as per the reference string count. If we are not able 
+ to locate the reference string in the new file, it will be added at the 
+ end of the file. This type of merging has the following constraints :- 
+ </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Since the entire line 
+ (prior line to the user tag) is taken as the reference string any space 
+ added within the line is not considered and hence the reference string 
+ in the new file is not available when trying to locate it. Thus the merging 
+ will not be proper. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>This method&nbsp; is 
+ also time consuming. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>There is also a possibility 
+ of adding the user codes in between different methods. The below example 
+ explains the problems faced, in detail. Consider this as the block of 
+ code available in the old file.</p></li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr class="whs4">
+<td width="851px" class="whs5">
+<p class=Code>....</p>
+<p class=Code>....</p>
+<p class=Code>void method1()</p>
+<p class=Code>{</p>
+<p class=Code>int i=0;</p>
+<p class=Code>i=i+10;</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>void method2()</p>
+<p class=Code>{</p>
+<p class=Code>int j=0;</p>
+<p class=Code>for(int i=0; i&lt;10; i++)</p>
+<p class=Code>{&nbsp;</p>
+<p class=Code>j=j+i;</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>//User code starts here</p>
+<p class=Code>int k=10;</p>
+<p class=Code>//User code ends here</p>
+<p class=Code>.....</p>
+<p class=Code>.....</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>As said in the old file, the code within the tags should be present 
+ in the second method [void method2()] of the new file, after merging. 
+ The reference line for the user code is &quot;}&quot; and the number of 
+ occurrences of this character is 2 in the whole</p>
+
+<p>file. After regenerating, though it should be added in the 2nd method, 
+ considering the count of references specified in the old version , the 
+ method is erroneously added before the 2nd method. And, the new file appears 
+ as below, after regeneration.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr class="whs4">
+<td width="851px" class="whs5">
+<p class=Code>....</p>
+<p class=Code>....</p>
+<p class=Code>void method1()</p>
+<p class=Code>{&nbsp;</p>
+<p class=Code>for(int k=0; k&lt;15; k++)</p>
+<p class=Code>System.out.println(&quot;k value is +</p>
+<p class=Code>&quot;+k);</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>for (int i=0; i&lt;0; i++)&nbsp;</p>
+<p class=Code>{</p>
+<p class=Code>System.out.println(&quot;I value is +&quot;</p>
+<p class=Code>+i);</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>int i=0;</p>
+<p class=Code>i=i + 10 ;</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>//User code starts here</p>
+<p class=Code>int k=10;</p>
+<p class=Code>//User code ends here</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>void method2()</p>
+<p class=Code>{</p>
+<p class=Code>int i=0;</p>
+<p class=Code>for (int i=0; i&lt;0 ; i++)</p>
+<p class=Code>{</p>
+<p class=Code>j=j+i;</p>
+<p class=Code>} </p>
+<p class=Code>The user code should have been added here </p>
+<p class=Code>....</p>
+<p class=Code>....</p>
+<p>&nbsp;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1>Enhancements in Code Merging </p>
+
+<p>&nbsp;</p>
+
+<p>To overcome all these problems a much better merging has been used. 
+ As per this option, the entire java file is converted into a sequence 
+ of tokens. This&nbsp; sequence of tokens exists for both the old file 
+ and the new file.</p>
+
+<p>&nbsp;</p>
+
+<p>A set of &quot;Productions&quot; is defined while parsing the java file 
+ and each production contains reference tokens called as the starting token 
+ and ending token. Each production might be like package, imports, classInfo, 
+ methods, variables and so on. Using this Production concept the entire 
+ java file is split into a number of parts as Package part, Import Part, 
+ ClassInfo Part, Methods part, etc.,. While merging option is chosen, the 
+ respective part alone is taken for checking and the method or variable 
+ is added in its exact place or at the end of that section (if reference 
+ string is not available). Hence merging is based on method level merging. 
+ This saves a lot of time also.</p>
+
+<p>&nbsp;</p>
+
+<p>When merging option is chosen the entire java file is not searched for 
+ the reference token, instead the respective methods in which the reference 
+ token is present is considered. In case, the user tags are not available 
+ in the old file then the code</p>
+
+<p>is added just below that method and not at the end of the file.</p>
+
+<p>&nbsp;</p>
+
+<p>Also, please note that, each token contains some special tokens which 
+ denotes the comments, spaces and empty lines available above the tokens.&nbsp; 
+ For merging purposes, these special tokens in each token of the old file 
+ is considered and there after it searches for the user code starting tag. 
+ If it is available, then the following sequence of tokens is taken as 
+ user code tokens, up to the token which contains user code end tag in 
+ its special token. Then the following sequence of token's value is taken 
+ as reference string up to the token which contains new line character 
+ in its special token.</p>
+
+<p>&nbsp;</p>
+
+<p>Now the reference string in the new file is searched for, by getting 
+ the information from tokens. After locating the proper place in the new 
+ file, the tokens are inserted (which are the user codes) above the starting 
+ reference token in new file. Please note, from this release the last line 
+ is considered as the reference line for code merging.</p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_testing.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_autonomous.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

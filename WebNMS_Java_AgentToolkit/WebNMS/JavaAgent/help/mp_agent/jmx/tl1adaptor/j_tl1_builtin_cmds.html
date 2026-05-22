@@ -1,0 +1,683 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Building TL1 Agent</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="4021">
+  <meta name="layout-width" content="912">
+  <meta name="date" content="06 2, 2003 12:11:08 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {width: 100%;}
+table.whs2 {width: 100%; border-collapse: separate;}
+table.whs3 {width: 886px; border-collapse: separate;}
+td.whs4 {width: 876px;}
+p.whs5 {font-family: Arial,sans-serif;}
+p.whs6 {font-family: Arial,Helvetica;}
+table.whs7 {width: 872px; border-collapse: separate;}
+td.whs8 {width: 862px;}
+table.whs9 {border-collapse: separate; left: 0px; top: 3464px; width: 886px; height: 111px;}
+table.whs10 {width: 893px; border-collapse: separate;}
+td.whs11 {width: 883px;}
+div.whs12 {text-align: right;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><b style="font-weight: bold;"><font
+ style="color: rgb(0,0,0); font-family: Arial,Helvetica;"
+ color="#000000" face="arial">9.3.3.2 &nbsp;Built-in-Commands   Support </font></b></h1>
+<p>&nbsp;</p>
+<p><font style="font-size: x-small; font-family: Arial;" size="2"
+ face="arial"><a href="#what">9.3.3.2</a></font><font
+ style="font-size: x-small; font-family: Arial;" size="2" face="arial">.<a
+ href="#what">1 What are Built-in Commands?</a> <a href="#enable"><br>
+9.3.3.2</a>.<a href="#enable">2 Enabling Built-in Commands</a> <a
+ href="#cmds"><br>
+9.3.3.2</a>.<a href="#cmds">3 Built-in Commands in AdventNet TL1 Agent</a>
+ <a href="#general"><br>
+9.3.3.2</a>.<a href="#general">4 Using General Built-in Commands</a> <a
+ href="#da"><br>
+9.3.3.2</a>.<a href="#da">5 Using Delayed Activation Built-in Commands</a></font>
+ </p>
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs1"><br>
+<a name="what"></a> <b style="font-weight: bold;"><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">9.3.3.2</font></b><b><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">.1 What are Built-in Commands?</font></b>  
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Built-in Commands
+are provisioning input commands common   to all OS/NE interfaces. They are
+commonly used input commands that have   already been implemented in the
+Multi-protocol TL1 Agent.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Some General
+Built-in Commands as well as Built-in Commands   for Delayed Activation have
+already been implemented in the TL1 Agent   and are available in the <b>tl1builtincommand.tcs
+</b>file. This file   can be loaded from the TL1 Browser to query any running
+agent. Please   note that since the commands in the TCS file has already
+been implemented,   it should not be loaded in the JMX Compiler for code
+generation</font>   </p>
+<p>&nbsp;</p>
+<p><a name="enable"></a><b><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">9.3.3.2.</font></b><b><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">2 Enabling Built-in Commands</font></b> </p>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Follow the steps
+below to enable Built-in Commands support   in the JMX-TL1 Agent. Please
+note that you have to enable Built-in Commands   support before code generation.</font><br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="1" bordercolor="#000000" class="whs2">
+  <tbody>
+    <tr>
+      <td>
+      <ol>
+	 	<li class="kadov-p" style="font-family: 'Courier New';"><font
+ style="font-family: 'Courier New';" face="courier new"><i><span>In the <b>JMXCompiler</b>,
+ choose <b>Project&gt;&gt;Settings </b>from the <b>menu bar </b>or using
+ the shortcut key <b>CNTRL+SHIFT+S</b>.&nbsp;A Dialog Box appears with  
+Settings tree on the left frame of the box.&nbsp;</span></i></font></li>
+	 	<li class="kadov-p"
+ style="font-size: small; font-family: 'Courier New';"><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new"><i style="font-size: 10pt;"><span
+ style="font-size: 10pt;"><font size=2 style="font-size:10pt;">Choose the node <b style="font-size: 10pt;">General
+ </b>under the <b style="font-size: 10pt;">TL1 adaptor </b>from the <b
+ style="font-size: 10pt;">Settings </b>tree.&nbsp;</font></span></i><i><br>
+	Here, you can enable or disable <b style="font-size: 10pt;">Built-in   Commands</b>
+support.&nbsp;</i>&nbsp;</font></li>
+      </ol>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p><a name="cmds"></a><b><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">9.3.3.2</font></b><b><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">.3 Built-in Commands in AdventNet TL1 Agent</font></b> </p>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The TL1 Agent
+supports six general Built-in Commands   and three Built-in Commands for
+Delayed Activation. You can use these&nbsp;   commands to query the JMX-TL1
+Agent both from the TL1 Browser and from   the Craft or telnet terminal.</font>
+</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The JMX-TL1 Agent
+supports the following Built-in Commands   for Delayed Activation feature.</font>
+</p>
+<ul>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Activate Delay Activation</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Cancel Delay Activation</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Retrieve Delay Activation</font></li>
+</ul>
+<font style="font-family: Arial,Helvetica;" face="arial">The JMX-TL1 Agent
+supports the following general Built-in   Commands.</font>  
+<ul>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Inhibiting Autonomous Messages</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Allowing Autonomous Messages</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Clearing Autonomous Messages</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Setting Source Identification.</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Getting List Of Built-in commands</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Getting all registered Commands</font></li>
+</ul>
+<a name="general"></a><b style="font-weight: bold;"><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">9.3.3.2.</font></b><b><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">4 Using General Built-in Commands</font></b>  
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Following are
+the general Built-in commands that are   available in the JMX-TL1 Agent.
+These commands are available in the <b>tl1builtincommands.tcs</b>   file.
+Before testing the examples for Built-in commands, make sure you   do the
+following.</font><br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="1" bordercolor="#000000" class="whs2">
+  <tbody>
+    <tr>
+      <td>
+      <ol>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Run a <b
+ style="font-family: Arial,sans-serif;">Multi-Protocol   TL1 Agent </b>at
+a specified Port.&nbsp;</span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Connect to   the Agent using the
+          <b style="font-family: Arial,sans-serif;">TL1Browser</b>.&nbsp;</span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Load the <b
+ style="font-family: Arial,sans-serif;">TCS</b> for which the Agent was  
+created, <b style="font-family: Arial,sans-serif;">tl1security.tcs</b>,  
+and <b style="font-family: Arial,sans-serif;">tl1builtincommands.tcs</b>
+ in the <b style="font-family: Arial,sans-serif;">TL1Browser.</b></span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Expand the   <b
+ style="font-family: Arial,sans-serif;">tl1security.tcs </b>tree and   select
+          <b style="font-family: Arial,sans-serif;">ACT-USER </b>command.&nbsp;</span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Authenticate   into the TL1 Agent
+by sending the&nbsp; Input command "<b
+ style="font-family: Arial,sans-serif;">ACT-USER::root:1::public;</b>".&nbsp;<br>
+	Here, the user is the "root" ( the administrator) and the   password is
+"public".&nbsp;For more information on Authentication,   refer to "Testing
+the TL1 Agent" (Chapter 7).</span></font></i></li>
+	 	<li class="kadov-p"
+ style="font-size: small; font-family: 'Courier New';"><i><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new"><span
+ style="font-size: 10pt; font-family: Arial,sans-serif;"><font size=2 style="font-size:10pt;">After   executing
+the above command successfully, you can start using the general   Built-in
+commands that are available in the <b
+ style="font-size: 10pt; font-family: Arial,sans-serif;">tl1builtincommands.tcs</b>
+ as explained in the following sections.</font></span></font></i></li>
+      </ol>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p><b><font style="font-family: Arial,Helvetica;" face="arial">1. Command
+To Inhibit Autonomous Message</font></b>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this Built-in Command is as follows:</font>   </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">INH-AUTMSG:::&lt;ctag&gt;::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">When this Built
+in Command is executed, the agent stops   sending Autonomous messages. All
+the Autonomous Messages generated after   executing this command will be
+stored in the memory and will not be displayed.</font>   </p>
+<p><b><font style="font-family: Arial,Helvetica;" face="arial">E.g.: INH-AUTMSG:::4::;</font></b>
+</p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">2.</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial"> Command To Allow Autonomous
+Messages</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this built-in command is as follows:</font>   </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">ALW-AUTMSG:::&lt;ctag&gt;::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">This Command
+generally follows Inhibit Autonomous Message   Command. After execution of
+this command, the agent will start sending   Autonomous Messages that were
+initially stopped using the Inhibit Autonomous   Message Command.</font>
+</p>
+<p><b><font style="font-family: Arial,Helvetica;" face="arial">E.g.: ALW-AUTMSG:::5::;</font></b>
+</p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">3. Command To Clear  
+Autonomous Messages</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this built-in command is as follows:</font>   </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">CLR-ALARM:::&lt;ctag&gt;::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">This Command
+is used to clear all the Autonomous messages   that are collected in the
+memory as a result of execution of Inhibit Autonomous   Message Command.
+The execution of this command usually follows Inhibit   Command.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">For example,
+you&nbsp; may initially want to stop receiving   Autonomous Messages, for
+which you may execute the Inhibit Autonomous   Message Command. Then after
+a while, you may want to view only the Autonomous   Messages&nbsp; from a
+given time, i.e., you may not need the previously   generated Autonomous
+Messages. Under such circumstances, you can execute   the Clear Autonomous
+Message command followed by Allow Autonomous Message   Command.</font> </p>
+<p><b><font style="font-family: Arial,Helvetica;" face="arial">E.g.: CLR-ALARM:::6::;</font></b>
+</p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">4.Command To Set the
+ Source Identification String</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this built-in command is as follows:</font>   </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">SET-SID:::&lt;ctag&gt;::&lt;INPUT
+ SOURCE ID STRING&gt;;</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">This Built-in
+Command is used for setting the source   identification string. The default
+value "machine name" can   be replaced by a string of your choice using this
+string. Source identifier   resets output and autonomous message header.
+It identifies the NE from   where output and autonomous messages are coming.</font>
+</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">E.g.: SET-SID:::7::System;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The above example&nbsp;
+sets "System" as the   source identification string.</font> </p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">5. Command To Get the
+ List of Built-in Commands</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this built-in command is as follows:</font>   </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">GET-CMD-BLTIN:::&lt;ctag&gt;::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">This Command
+lists all the available Built-in Commands.</font>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Example Request:</font>
+</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">GET-CMD-BLTIN:::1::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Example Response:</font><br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="886" border="1" bordercolor="#000000" class="whs3">
+  <tbody>
+    <tr>
+      <td class="whs4">&nbsp; <br>
+<font
+ style="font-family: Arial,sans-serif;" face="arial"><i
+ style="font-family: Arial,sans-serif;">Request Sent   = GET-CMD-BLTIN:::1::;<br>
+Response Message Received From :localhost<br>
+&lt;CR&gt;<br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; system 02-01-08 19:39:35&lt;CR&gt;<br>
+&lt;LF&gt;M&nbsp; 67 COMPLD&lt;CR&gt;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ALW-AUTMSG"&lt;CR&gt;<br>
+&lt;LF&gt;&nbsp;&nbsp; "CLR-ALARM"&lt;CR&gt;<br>
+&lt;LF&gt;&nbsp;&nbsp; "INH-AUTMSG"&lt;CR&gt;<br>
+&lt;LF&gt;&nbsp;&nbsp; "SET-SID"&lt;CR&gt;<br>
+&lt;LF&gt;&nbsp;&nbsp; "GET-CMD"&lt;CR&gt;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ACT-DA"&lt;CR&gt;<br>
+&lt;LF&gt;&nbsp;&nbsp; "CANC-DA"&lt;CR&gt;<br>
+&lt;LF&gt;&nbsp;&nbsp; "RTRV-DA"&lt;CR&gt;<br>
+&lt;LF&gt;;</i></font></td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p><b><font style="font-family: Arial,Helvetica;" face="arial">6. Command
+To Get the List of All Registered Commands.</font></b>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this built-in command is as follows:</font>   </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">GET-CMD-REG:::&lt;ctag&gt;::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">This Command
+Lists all the Commands that are registered   with the agent. This includes
+the registered Built-in Commands as well   as the Commands that are specific
+to the TCS file.</font> </p>
+<p>&nbsp;</p>
+<p><a name="da"></a><b><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">9.3.3.2.</font></b><b><font
+ style="font-size: medium; font-family: Arial,Helvetica;" size="4"
+ face="arial">5 Using Delayed Activation Built-in Commands</font></b>   </p>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Following the
+Built-in commands for Delayed Activation   feature are available in the JMX-TL1
+Agent. These commands are available   in the <b>tl1builtincommands.tcs</b>
+file. Before testing the examples   for Built-in commands, make sure you
+do the following.</font><br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="1" bordercolor="#000000" class="whs2">
+  <tbody>
+    <tr>
+      <td>
+      <ol>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Run a <b
+ style="font-family: Arial,sans-serif;">Multi-Protocol   TL1 Agent </b>at
+a specified Port.</span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Connect to   the Agent using the
+          <b style="font-family: Arial,sans-serif;">TL1Browser</b>.</span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Load the <b
+ style="font-family: Arial,sans-serif;">TCS</b> for which the Agent was  
+created, <b style="font-family: Arial,sans-serif;">tl1security.tcs</b>,  
+and <b style="font-family: Arial,sans-serif;">tl1builtincommands.tcs</b>
+ in the <b style="font-family: Arial,sans-serif;">TL1Browser.</b></span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Expand the   <b
+ style="font-family: Arial,sans-serif;">tl1security.tcs </b>tree and   select
+          <b style="font-family: Arial,sans-serif;">ACT-USER </b>command.</span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">Authenticate   into the TL1 Agent
+by sending the&nbsp; Input command "<b
+ style="font-family: Arial,sans-serif;">ACT-USER::root:1::public;</b>".<br>
+	Here, the user is the "root" ( the administrator) and the   password is
+"public".&nbsp;Please refer to Chapter 7 on "Testing   the TL1 Agent" for
+more information on Authentication.</span></font></i></li>
+	 	<li class="kadov-p" style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span
+ style="font-family: Arial,sans-serif;">After executing   the above command
+successfully, you can start using the Built-in commands   that are available
+in the <b style="font-family: Arial,sans-serif;">tl1builtincommands.tcs</b>
+ as explained in the following sections.</span></font></i></li>
+      </ol>
+      <p class="whs5"><i>Please note that Delay
+Activation   of messages are session specific. Retrieving, Activating and
+Canceling   of Delayed Activation of Messages are also session specific.</i></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p><b><font style="font-family: Arial,Helvetica;" face="arial">1.Command
+To Activate Delayed Activation</font></b>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this command is as follows:</font> </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">ACT-DA::[ALL|ORDNUM]:&lt;ctag&gt;::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">This command
+executes the input message, which is stored   in a message pending buffer
+for manual activation. This can also be called   as Delayed Manual Activation.</font>
+</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">By specifying
+ALL in the AID part of the command, all   the pending messages in the buffer
+will be executed and corresponding   responses will be sent immediately.</font>
+</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">E.g.:ACT-DA::all:26::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The above example
+activates all commands that were delayed   activation and sends the processed
+response.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">When ORDNUM,
+i.e., order number is specified in the   AID part of the command, the input
+message for the corresponding order   number alone will be executed and response
+will be sent.</font> </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">E.g.: ACT-DA::3:26::;</font></b>
+ </p>
+<p class="whs6">The above example activates the
+ command with Order Number as 3 that was delayed activation and sends the
+ processed response.</p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">2.</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial"> Command To Cancel Delayed
+Activation</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this command is as follows:</font> </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">CANC-DA::[ALL|ORDNUM]:&lt;ctag&gt;::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Using this Command,
+the Delayed activation of the input   message that was initially&nbsp; stored
+in a Message Pending buffer for   execution at a later time can be canceled.
+This input command deletes   the input message from the message pending buffer.</font>
+</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">By specifying
+<b>ALL </b>in the AID part of the command,   all the pending messages in
+the buffer are deleted.</font> </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">E.g.:CANC-DA::all:26::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The above example
+cancels the execution of all commands   that were delayed activation.</font>
+</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">When <b>ORDNUM,
+</b>i.e., order number is specified   in the AID part of the command,&nbsp;
+the input message for the corresponding   order number alone will be deleted
+from the message pending buffer.</font>   </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">E.g.:CANC-DA::3:26::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The above example
+cancels the execution of the command   with Order Number as 3 that was delayed
+activation.</font> </p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">3.Command To Retrieve
+ Delayed Activation</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The syntax for
+this command is as follows:</font> </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">RTRV-DA::[ALL|ORDNUM]:&lt;ctag&gt;::TTYPE=TIME/MANUAL,TTIMEGE=yy-mm-dd-hh-mm,
+ TTIMELE=yy-mm-dd-hh-mm;</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Execution of
+this command lists&nbsp; the pending input   messages in the buffer for Delayed
+Activation.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The AID part
+of the command is compulsory.&nbsp;</font>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">By specifying
+<b>ALL </b>in the AID part of the command,   all the pending messages for
+Delayed Activation in the buffer gets retrieved   and listed. The MPB list
+is keyword defined.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">E.g., Request
+Sent:</font> </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">RTRV-DA::all:::;</font></b>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">E.g., Response:</font><br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="872" border="1" bordercolor="#000000" class="whs7">
+  <tbody>
+    <tr>
+      <td class="whs8"><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new"><i><span
+ style="font-size: 10pt; font-family: Arial,sans-serif;"><font size=2 style="font-size:10pt;">Response   Message
+Received From :localhost&nbsp;<br>
+&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-08 17:14:07&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;M&nbsp; 16 COMPLD&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ORDERNUMBER=2:GB=,18-0-0:OR_MESG=RTRV-PM"&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&nbsp;&nbsp; ":GB=2-1-8,18-0-0:OR_MESG=ALW-LPBK"&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ORDERNUMBER=3:GB=2-1-9:OR_MESG=RD-MEM"&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ORDERNUMBER=4:GB=2-1-9,18-30-0:OR_MESG=OPR-SYNCNSW"&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;;</font></span>&nbsp;</i></font></td>
+    </tr>
+  </tbody>
+</table>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The above examples
+retrieves the all the commands that   were Delayed activation.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">When <b>ORDNUM,
+</b>i.e., order number is specified   in the AID part of the command,&nbsp;
+the input message for the corresponding   order number alone gets retrieved
+from the message pending buffer and   listed.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">E.g., Request
+Sent</font> </p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">RTRV-DA::1:23::;</font></b>
+ </p>
+<p class="whs6">E.g., Response</p>
+<p>&nbsp; </p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells height="111" width="886" border="1" bordercolor="#000000" class="whs9">
+  <tbody>
+    <tr>
+      <td class="whs4"><font
+ style="font-family: Arial,sans-serif;" face="arial"><i
+ style="font-family: Arial,sans-serif;">Response   Message Received From
+: localhost&nbsp;<br>
+&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-09 22:51:49&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;M&nbsp; 23 COMPLD&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ORDERNUMBER=1:OR_MESG=RD-MEM"&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;;</i></font></td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The above examples
+retrieves the Delay activation command   with OrderNumber 1.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">TTYPE, TTIMEGE,
+and TTIMELE are the Message Payload   block parameters for which values can
+be passed. These are optional inputs.   One, two, or all the three MPB parameters
+can be passed as input along   with any one of the AIDs. This helps in retrieving
+the required Input   message quickly.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial"><b
+ style="font-weight: bold;">TTYPE </b>is the target   type, which can be
+Manual Delayed Activation input message or Automatic   Delayed Activation
+input message. TTYPE can be MANUAL, or TIME, or BOTH.</font>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial"><b
+ style="font-weight: bold;">TTIMEGE </b>is the equal   to or greater than
+time for which pending input message is to be retrieved   and listed.</font>
+</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial"><b
+ style="font-weight: bold;">TTIMELE </b>is the equal   to or lesser than
+time for which pending input message is to be retrieved   and listed.</font>
+</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">TTIMEGE<b> </b>and
+TTIMELE are applicable only when&nbsp;   TTYPE is specified as TIME.</font>
+</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">E.g., Request</font>
+</p>
+<p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">RTRV-DA::all:25::TTYPE=TIME,
+ TTIMEGE=02-01-08, TTIMELE=02-01-09;</font></b> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">E.g., Response</font><br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="893" border="1" bordercolor="#000000" class="whs10">
+  <tbody>
+    <tr>
+      <td class="whs11">&nbsp; <br>
+<font
+ style="font-family: Arial,sans-serif;" face="arial"><i
+ style="font-family: Arial,sans-serif;">Response Message   Received From
+:localhost&nbsp;<br>
+&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-01-08 17:21:58&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;M&nbsp; 25 COMPLD&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ORDERNUMBER=2:GB=,18-0-0:OR_MESG=RTRV-PM"&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ORDERNUMBER=0:GB=2-1-8,18-0-0:OR_MESG=ALW-LPBK"&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;&nbsp;&nbsp; "ORDERNUMBER=3:GB=2-1-9:OR_MESG=RD-MEM"&lt;CR&gt;&nbsp;<br>
+&lt;LF&gt;;</i></font></td>
+    </tr>
+  </tbody>
+</table>
+<div align="right" class="whs12">&nbsp; </div>
+&nbsp;  <br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

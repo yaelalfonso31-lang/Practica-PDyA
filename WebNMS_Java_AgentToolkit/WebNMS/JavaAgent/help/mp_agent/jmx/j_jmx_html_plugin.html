@@ -1,0 +1,323 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_html_plugin</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-ppt>
+<meta name=KeyWords content="SSL, Plug in web server, other Web servers">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1475>
+<meta name=layout-width content=786>
+<meta name=date content="05 30, 2003 5:56:17 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs2 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.2.6 Plugging in Your Own Web server</h1>
+
+&nbsp;<br><!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><font style="font-size: x-small; font-family: Arial, Helvetica;"
+		size=2
+		face=arial>9</font>.2.6.1 <a href="#implement">Implementing the 
+ HttpServerInterface</a> </p>
+
+<p>9.2.6.2 <a href="#modify">Modifying HTML Adaptor Code</a> </p>
+
+<p>9.2.6.3 <a href="#enable">Enabling SSL Support in Your Web Server</a>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p>The AdventNet HTML Adaptor uses Tomcat 3.2.4 Web server by default.&nbsp; 
+ You can plug in any other Web server instead of the Tomcat server. This 
+ facility of plugging in a Web server has been enabled by providing the 
+ HttpServerInterface. All you have to do to plug in your own Web server 
+ is to perform the two steps given below: </p>
+
+<ol>
+	
+	<li class=kadov-P-CNumbered><p class=Numbered>Write a class that implements 
+ the HttpServerInterface</p></li>
+	
+	<li class=kadov-P-CNumbered><p class=Numbered>Modify the agent code 
+ to use your interface</p></li>
+</ol>
+
+<p>These steps are discussed below in detail. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=implement></a>9.2.6.1 Implementing 
+ the HttpServerInterface</p>
+
+<p>&nbsp;</p>
+
+<p>The interface for plugging in your Web server must perform the functions 
+ such as: starting, stopping, and restarting the server and setting the 
+ configuration file. The following methods from the HttpServerInterface 
+ must be implemented in the interface</p>
+
+<p>you write: </p>
+
+<p>&nbsp; </p>
+
+<p>startHttpServer </p>
+
+<p>public void startHttpServer() </p>
+
+<p>throws java.lang.Exception </p>
+
+<p>Method to start the Web Server initially. </p>
+
+<p>Throws: </p>
+
+<p>java.lang.Exception - while error starting Web Server. </p>
+
+<p>&nbsp;</p>
+
+<p>stopHttpServer </p>
+
+<p>public void stopHttpServer() </p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+ throws java.lang.Exception </p>
+
+<p>Stops the Web Server. </p>
+
+<p>Throws: </p>
+
+<p>java.lang.Exception - on error while stopping Web Server. </p>
+
+<p>&nbsp;</p>
+
+<p>restartHttpServer </p>
+
+<p>public void restartHttpServer() </p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+ throws java.lang.Exception </p>
+
+<p>Restarts the Web Server. </p>
+
+<p>Throws: </p>
+
+<p>java.lang.Exception - while error trying to restart the Web Server. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>setConfigFileName </p>
+
+<p>public void setConfigFileName(java.lang.String configFileName) </p>
+
+<p>Setter for the configuration file Name with location. </p>
+
+<p>Parameters: </p>
+
+<p>configFileName - The configuration file name with path. </p>
+
+<p>&nbsp;</p>
+
+<p>getConfigFileName </p>
+
+<p>public java.lang.String getConfigFileName() </p>
+
+<p>Getter for the configFileName. </p>
+
+<p>Returns: </p>
+
+<p>The configuration file Name by which the Server is running.</p>
+
+<p>&nbsp;</p>
+
+<p>The AdventNet HTML Adaptor uses HtmlAdaptorServerImpl, which is a default 
+ implementation of the HttpServerInterface. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=modify></a>9.2.6.2 Modifying HTML 
+ Adaptor Code</p>
+
+<p>&nbsp;</p>
+
+<p>Once the class file implementing the HttpServerInterface is available, 
+ the agent code has to be modified to replace the default HtmlAdaptorServerImpl 
+ class with your implementation. The default HtmlAdaptorServerImpl class 
+ basically provides the means to specify and modify the configurations 
+ of the Web server and pass on the requests from the Web server to the 
+ HTML Adaptor API. </p>
+
+<p>&nbsp;</p>
+
+<p>When you plug in your Web server, your interface must perform the same 
+ function of the default implementation. To replace HtmlAdaptorServerImpl 
+ with your implementation, change the code (shown in bold) in the registerAdventNetAdaptors() 
+ method of the</p>
+
+<p>agent main file. </p>
+
+<p>&nbsp; </p>
+
+<p>htmladaptor= new HtmlAdaptor();</p>
+
+<p>htmladaptor.setParentDir(agentDir);</p>
+
+<p>htmladaptor.registerAuthentication();</p>
+
+<p>htmladaptor.addHttpServerInterface(new HtmlAdaptorServerImpl());</p>
+
+<p>name = &quot;Adaptors:type=HTMLAdaptor&quot;;</p>
+
+<p>server.registerMBean(htmladaptor, new ObjectName(name));</p>
+
+<p>htmladaptor.setLogFile(&quot;agentDir/jmxprojects/&lt;projectname&gt;/agent/bin/HtmlNotif.ser&quot;);</p>
+
+<p>// you can specify your own log file name and directory</p>
+
+<p>&nbsp;</p>
+
+<p>Here,&nbsp; isHtmlSSL is a boolean tag which specifies if authentication 
+ is enabled. isJarFile is a boolean tag that specifies if the configuration 
+ files are to be read from the jar. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=enable></a>9.2.6.3 Enabling SSL in 
+ your Webserver</p>
+
+<p>&nbsp;</p>
+
+<p>In case you want to enable SSL in your Web server, you have to first 
+ get a SSLServerSocket. This can be done using the com.adventnet.agent.security.Httpssl 
+ class. This class has been built using the SunJSSE RI. </p>
+
+<p>&nbsp;</p>
+
+<p>The com.adventnet.agent.security.Httpssl class also contains methods 
+ to set the SSL parameters such as: keystore name, keypassword, manager 
+ algorithm, trust store, trust store password, etc. These methods simplify 
+ your task of configuring the Web server for SSL. &nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

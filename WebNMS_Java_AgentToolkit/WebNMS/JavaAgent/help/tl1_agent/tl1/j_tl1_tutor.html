@@ -1,0 +1,1831 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>TL1 Agent Tutorials</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=date content="07 9, 2003 7:35:35 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=12695>
+<meta name=layout-width content=631>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+p.whs9 {margin-top: 0; margin-bottom: 0;}
+col.whs10 {width: 851px;}
+td.whs11 {width: 851px;}
+ol.whs12 {list-style: decimal;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs9 {margin-top:1;margin-bottom:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_trouble.html"><img SRC="../nav_prev.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Tutorial");
+addTocInfo("Tutorial\nObjective of the Tutorial");
+addTocInfo("Tutorial\nApplication Notes");
+addTocInfo("Tutorial\nDefining the TCS File");
+addTocInfo("Tutorial\nDefining the TCS File\nCreating a New TCS File in TL1 Message Builder");
+addTocInfo("Tutorial\nDefining the TCS File\nCreating Input Message \"GET-SYSTEM\"");
+addTocInfo("Tutorial\nDefining the TCS File\nCreating Input Message \"GET-SYSTEM-JAVAINFO\"");
+addTocInfo("Tutorial\nDefining the TCS File\nCreating Input Message \"GET-SYSTEM-MEM\"");
+addTocInfo("Tutorial\nDefining the TCS File\nCreating the Autonomous Message \"ALM-FREEMEM\"");
+addTocInfo("Tutorial\nGenerating Code for the TCS File");
+addTocInfo("Tutorial\nCompiling the Generated Code");
+addTocInfo("Tutorial\nStarting the Agent");
+addTocInfo("Tutorial\nTesting the Agent");
+addTocInfo("Tutorial\nInstrumenting the Agent");
+addTocInfo("Tutorial\nTesting the Instrumented Agent");
+addAvenueInfo("Untitled","tl1/j_tl1_trouble.html","");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>24.0 TL1 Agent Tutorial</h1>
+
+<p>&nbsp; </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>1.0 <a href="#Introduction to TL1 Tutorial">Introduction</a></p>
+
+<p>2.0 <a href="#Objective of the Tutorial">Objective of the Tutorial</a></p>
+
+<p>3.0 <a href="#Application Notes">Application Notes</a></p>
+
+<p>4.0 <a href="#Defining TCS">Defining the TCS File</a></p>
+
+<p class=Sub-topic2-Content>4.1 <a href="#new tcs">Creating New TCS File</a></p>
+
+<p class=Sub-topic2-Content>4.2 <a href="#get-system">Creating Input Message 
+ &quot;GET-SYSTEM&quot;</a></p>
+
+<p class=Sub-topic2-Content>4.3 <a href="#get-system-javainfo">Creating 
+ Input Message &quot;GET-SYSTEN-JAVAINFO&quot;</a></p>
+
+<p class=Sub-topic2-Content>4.4 <a href="#get-system-mem">Creating Input 
+ Message &quot;GET-SYSTEM-MEM&quot;</a></p>
+
+<p class=Sub-topic2-Content>4.5 <a href="#alm-freemem">Creating Autonomous 
+ Message &quot;ALM-FREEMEM&quot;</a></p>
+
+<p>5.0 <a href="#Generating Code">Generating Code for the TCS</a></p>
+
+<p>6.0 <a href="#Compiling the Generated Code">Compiling the Generated 
+ Code</a></p>
+
+<p>7.0 <a href="#starting the Agent">Starting the Agent</a></p>
+
+<p>8.0 <a href="#Testing the Agent">Testing the Agent</a></p>
+
+<p>9.0 <a href="#Instrumenting the Agent">Instrumenting the Agent</a></p>
+
+<p>10.0 <a href="#Testing the Instrumented Agent">Testing the Instrumented 
+ Agent</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="Introduction to TL1 Tutorial"></a>1.0 Introduction</p>
+
+<p>&nbsp; </p>
+
+<p>Transactional Language 1 (TL1), is the dominant network management protocol 
+ used for managing Telecommunication Networks. Using the tools packaged 
+ with WebNMS Agent Toolkit, it is possible to develop '<span style="font-weight: bold;"><B><b>Standalone 
+ TL1 Agents'</b></B></span> and '<span style="font-weight: bold;"><B>Multi-Protocol<b> 
+ agents with support to TL1 adaptors'</b></B></span>. Multi-Protocol agents 
+ developed provide common instrumentation for all protocol adaptors.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic-1><a name="Objective of the Tutorial"></a>2.0 Objective 
+ of the Tutorial</p>
+
+<p>&nbsp; </p>
+
+<p>This tutorial concentrates on the development of a Standalone TL1 Agent. 
+ It explains the steps involved in developing the TL1 Agent. After going 
+ through the steps given in the sections followed you will be able to,</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Define a TCS (TL1 Command 
+ Set) file using the <b>TL1Message Builder </b>tool. This is the Input 
+ Message, in XML file format, required for creating a TL1 Agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generate code for the 
+ TCS&nbsp; file using the <b>TL1 Compiler</b> tool.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Compile the generated 
+ code using <b>TL1 Compiler </b>tool.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Test the agent created 
+ with the <b>TL1 Browser tool</b> (for default values) and</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrument the TL1 
+ Agent for actual values.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name="Application Notes"></a>3.0 Application Notes</p>
+
+<p>&nbsp; </p>
+
+<p>Transaction Language 1 (TL1) is defined for OS/NE (machine-to-machine) 
+ interfaces. TL1 corresponds to the User System Language (USL), which is 
+ the language for human-to-machine interactions. Operations functions such 
+ as surveillance, memory administration, need to be performed between an 
+ OS and a NE. TL1 Agents are widely used to manage NE's (Network Elements) 
+ residing in a device.</p>
+
+<p>&nbsp; </p>
+
+<p>Let us take the following scenario for our tutorial.</p>
+
+<p>&nbsp; </p>
+
+<p>Say, you want to get some details from a system.&nbsp; You may need 
+ to get the memory related information and java related information like 
+ &quot;Java_Home&quot; etc., from the system. These details will be queried 
+ from the OS (Manager) to the NE. (system) The agent, upon receiving the 
+ request, will get the appropriate details from the system and send those 
+ details to the OS, as a response. The Manager can also query for all the 
+ equipments for which the agent has to send the details of all the equipments 
+ in a single response.</p>
+
+<p>&nbsp; </p>
+
+<p>Basically, you have to do a &quot;GET&quot; on the system. As you must 
+ be aware, going through the basics of TL1, &quot;GET&quot;&nbsp; is a 
+ verb defined in the Command Code of the Input message in the TCS file.</p>
+
+<p>&nbsp; </p>
+
+<p>In addition to getting the&nbsp; system details, you may also want to 
+ send an alarm to the OS, when the free memory is being viewed. Autonomous 
+ messages (similar to trap in SNMP) can be sent from the agent to the manager 
+ when any change occurs in the NE or when anything has to be reported to 
+ the OS.</p>
+
+<p>&nbsp; </p>
+
+<p>Let us see how the response and autonomous messages are sent and the 
+ target of developing a tl1 agent is achieved in the following sections.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic-1><a name="Defining TCS"></a>4.0 Defining the TCS File</p>
+
+<p>&nbsp;</p>
+
+<p>TL1 Command Set file contains input message ,output message, and autonomous 
+ message definitions, which are to be implemented in the agent for managing 
+ an NE. The input message and the autonomous message definitions&nbsp; 
+ are&nbsp; strored in XML format in TCS file.</p>
+
+<p>&nbsp;</p>
+
+<p>Defining a TL1 Command Set (TCS) file is the first step toward building 
+ a TL1 Agent. The TCS is the source for TL1Compiler for generating code 
+ for the TL1 Agent for instrumentation, and also the TCS file&nbsp; will 
+ be used in TL1Browser to query&nbsp; the agent. TCS file can be created 
+ using the <b>TL1 MessageBuilder </b>provided with the toolkit. TL1 Message 
+ builder helps to define input message, output message,&nbsp; and autonomous 
+ message as per GR831 specification. </p>
+
+<p>&nbsp; </p>
+
+<p>In this section, you will learn how to create a TCS file. The TCS file 
+ contains the following Commands</p>
+
+<ol>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>GET-SYSTEM</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>GET-SYSTEM-JAVAINFO</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>GET-SYSTEM-MEM</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>ALM-FREEMEM</p></li>
+</ol>
+
+<p>The first three commands are Input Message type commands and the fourth 
+ command is an Autonomous Message&nbsp; type command.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="new tcs"></a>4.1 Creating a New TCS File 
+ in TL1 Message Builder</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to create a new 
+ file in the <b>TL1 MessageBuilder.</b></p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Open the <span style="font-weight: bold;"><B>TL1 
+ MessageBuilder</B></span> from the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home</B></span><span style="font-style: italic; font-weight: bold;"><I><B>&gt;/bin</B></I></span> 
+ directory using the TL1MessageBuilder.bat/sh file. You can also open it 
+ from the Launcher.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose New option 
+ from the <span style="font-weight: bold;"><B>File Menu</B></span>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>Command 
+ Set Editor</B></span> from the dialog box.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the <span style="font-weight: bold;"><B>filename</B></span> 
+ as <span style="font-weight: bold;"><B>&quot;systeminfo&quot;</B></span> and 
+ the <span style="font-weight: bold;"><B>name of the directory</B></span> where 
+ you would like to save the TCS file and select OK.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Now, you will see the Parent Node (systeminfo) 
+ added under the TL1 Tree in the left frame.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Now, you can start adding the commands for 
+ the TCS file as explained in the following sections. </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic-2><a name=get-system></a>4.2 Creating Input Message 
+ &quot;GET-SYSTEM&quot;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The syntax of the command is as follows: </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Syntax: GET-SYSTEM:&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:&lt;General 
+ Block&gt;:&lt;MPB&gt;;</b> </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Refer to TL1 basics for details about the&nbsp; 
+ input message syntax. </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Here <b>GET-SYSTEM </b>is the command code. 
+ GET is the Verb and SYSTEM is the Modifier1 in the command code. The following 
+ sections will teach you to add the above command and its parameters in 
+ the&nbsp; TCS&nbsp; file using the <b>TL1 MessageBuilder</b>. </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding the Verb 
+ &quot;GET&quot;</b></p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Verb identifies the action to be taken at the 
+ NE on receiving a TL-1 message from an OS. To add the Verb <b>&quot;GET&quot; 
+ </b>for the input message, follow the steps given below.</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select the Parent 
+ Node (systeminfo) under the TL1 Tree in the left frame of the tool.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Right-click and choose 
+ the <span style="font-weight: bold;"><B>Add Verb</B></span> Option.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The wizard interface 
+ for verb will be opened on the right frame. Enter the following details:</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Message Type</B></span> : Input Message</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Verb</B></span> : In this example, the action to 
+ be taken by the input command is getting the details from the specified 
+ system. Hence we can give the verb name as <span style="font-weight: bold;"><B>&quot;GET&quot;</B></span>.</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Command Code</B></span> : Select<span style="font-weight: bold;"><B> 
+ NO</B></span> in the Command Code option. In this command, GET-SYSTEM is the 
+ command code; hence, Command Code for the verb GET alone is selected as 
+ NO.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>After entering the above details, click the 
+ <span style="font-weight: bold;"><B>OK</B></span> button. Now the Verb will be 
+ added successfully to the TCS file tree.</p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		<col class="whs4">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs5">
+		<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs8">
+		<p><b style="font-weight: bold;">Note</b>: For this Command,&nbsp; 
+ we shall define AID, MPB, Response Block, and Description in Modifier1. 
+ They need to be defined only when Command Code option is selected as Yes.</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Modifier1 
+ &quot;SYSTEM&quot;</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The first Modifier identifies where the action 
+ is to be applied in the NE. To add the Modifier1 <b>&quot;SYSTEM&quot;</b> 
+ for the input message, follow the steps given below. SYSTEM is the device 
+ from which the system details are to be obtained and sent to the TL1 Manager.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Right-click on the 
+ VERB &quot;GET&quot; in the TC S file tree for which Modifier1 has to 
+ be added.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>&quot;Add 
+ Modifier1&quot;</B></span> from the pop-up menu. The wizard interface for 
+ Modifier1 opens in the right frame.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Enter the following 
+ details :</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Modifier</B></span> : Because we will be getting 
+ the system details from the device, let us name the Modifier2 as <span 
+ style="font-weight: bold;"><B>&quot;SYSTEM&quot;</B></span>.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Command Code</B></span> : Select <span style="font-weight: bold;"><B>YES</B></span> 
+ in the Command Code option.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Inherit Option</B></span> : Select <span style="font-weight: bold;"><B>NO</B></span> 
+ as the Inherit option, because there are no details from the Verb that 
+ is needed to be inherited by the modifier1.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Description</B></span> : Add the required description 
+ in this block. For example, add the below text in the block &quot;This 
+ command retrieves the general system information namely OS Name, OS Version, 
+ User Name, and JavaHome&quot;.</p></li>
+		</ul>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Adding AID, MPB, and Response Block for the 
+ input message are dealt with in the next three sections.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name="input spb"></a>Adding Staging Parameter 
+ Block</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Access Identifier 
+ Block(AID)</b>: AID is used&nbsp; to&nbsp; uniquely identify&nbsp; the 
+ entity, within the target NE, to be acted upon by the input message to 
+ the NE.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to add the parameter 
+ <b>&quot;System1&quot; </b>in the AID Block.</p>
+
+<ol>
+	
+	<ol>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Click the &quot;....&quot; 
+ button next to the AID Block.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Enter the first parameter 
+ Name of the Response Block as &quot;system1&quot;.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose parameter 
+ Type as &quot;String&quot;.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose Separator 
+ as &quot; &nbsp;&quot;.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>After entering the 
+ above details, click the &quot;Add&quot; button. You will find the new 
+ parameter added to the AID Block.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the OK button 
+ to finish adding the AID block.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Response 
+ Block</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When GET-SYSTEM command is sent to the TL1 
+ Agent, the Agent must respond with the system details for the device given 
+ in the AID block. Hence, the response block has to be defined. The response 
+ block has the following information.</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>OS Name </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>OS Version </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>JAVA INFO </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>USER NAME Following are the steps involved 
+ in adding the Response Block</p>
+
+<ol>
+	
+	<ol>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Click the &quot;...&quot; 
+ button next to the Response block.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose response type 
+ as Quote and click on <span style="font-weight: bold;"><B>Add Block</B></span>.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Enter the first name 
+ parameter Name of the Response Block as <span style="font-weight: bold;"><B>&quot;OS 
+ NAME&quot;</B></span>.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose paramter <span 
+ style="font-weight: bold;"><B>Type</B></span> as <span style="font-weight: bold;"><B>&quot;String&quot;</B></span>.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>EQ 
+ VAL</B></span> as <span style="font-weight: bold;"><B>&quot;True&quot;</B></span>. 
+ If true is selected, the response will be displayed in Name=Value format.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>Delimiter</B></span> 
+ as &quot;,&quot; . This will enable more parameters to be added to the 
+ Response Block.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Click the<span style="font-weight: bold;"><B> 
+ &quot;Add&quot;</B></span> button.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Enter the next parameter 
+ of the Response Block as <span style="font-weight: bold;"><B>&quot;OS_VERSION&quot;</B></span> 
+ as follow the steps 4 to 7.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>You will find the new parameters with response 
+ type as quote added to the Response Block.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>The other parameters with different response 
+ types can also be added easily to the Response Block in a similar manner.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>After entering all the above explained details 
+ for Verb and Modifier1,&nbsp; the <b>OK</b> button. The new command code 
+ will be created successfully in the TCS file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=get-system-javainfo></a>4.3 Creating Input 
+ Message &quot;GET-SYSTEM-JAVAINFO&quot;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The syntax of the command is as follows: </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Syntax: GET-SYSTEM-JAVAINFO:&lt;TID&gt;:&lt;AID&gt;:&lt;CTag&gt;:&lt;GB&gt;:&lt;MPB&gt;;</b> 
+ </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Refer to TL1 basics for details about the&nbsp; 
+ input message syntax.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Here <b>GET-SYSTEM-JAVAINFO </b>is the command 
+ code. GET is the Verb, SYSTEM is the Modifier1, and JAVAINFO is the Modifier2 
+ in the command code. The following sections will teach you to add the 
+ above command and its parameters in the&nbsp; TCS&nbsp; file using the 
+ <b>TL1 MessageBuilder</b>. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding the Verb 
+ &quot;GET&quot;</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The verb GET and its details are already added 
+ in the previous section (section 4.2.1).&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Modifier1 
+ &quot;SYSTEM&quot;</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Modifier &quot;SYSTEM&quot; and its details 
+ are already added in the previous section (section 4.2.2).&nbsp;</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Modifier2 
+ &quot;JAVAINFO&quot;</b></p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>The second modifier may be used to further 
+ define the identity of the object upon which the action is to be taken. 
+ Modifier JAVAINFO is the actual information that is to be retrieved from 
+ the system. To add the Modifier2 <b>&quot;JAVAINFO&quot;</b> for the input 
+ message, follow the steps given below.</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Right-click on the 
+ Modifier1 <b>&quot;SYSTEM&quot;</b> in the TCS file tree for which Modifier2 
+ has to be added.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose &quot;Add 
+ Modifier2&quot; from the pop-up menu. The wizard interface for Modifier1 
+ opens in the right frame.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the following 
+ details:</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Modifier</B></span> : Because we will be retrieving 
+ the Java related information from the system specified, let us name the 
+ Modifier2 as &quot;JAVAINFO&quot;.</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Command Code</B></span> : Select YES in the Command 
+ Code option.</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Inherit Option</B></span> : Select NO as the Inherit 
+ option, because there are no details from the Modifier1 that is needed 
+ to be inherited by the Modifier2.</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Description </B></span>: Add the required description 
+ in this block. For example, add the below text in the block &quot;This 
+ command returns information about JAVA and JVM:.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Adding AID, MPB, and&nbsp; Response Block for 
+ the input message are dealt with in the next three sections.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Staging 
+ Parameter Block</b> </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Access Identifier 
+ Block(AID)</b>: AID is used&nbsp; to&nbsp; uniquely identify the entity, 
+ within the target NE, to be acted upon by the input message to the NE. 
+ </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to add the parameter 
+ <b>&quot;System1&quot; </b>in the AID Block.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the &quot;...&quot; 
+ button next to the AID Block.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the first parameter 
+ <span style="font-weight: bold;"><B>Name</B></span> of the Response Block as 
+ &quot;System1&quot;.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose parameter 
+ <span style="font-weight: bold;"><B>Type</B></span> as <span style="font-weight: bold;"><B>&quot;String&quot;</B></span>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Separator 
+ as &quot; &quot;.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>After entering the 
+ above details, click the <span style="font-weight: bold;"><B>&quot;Add&quot;</B></span> 
+ button. You will find the new parameter added to the AID Block.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the OK button 
+ to finish adding the AID block.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Response 
+ Block</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When GET-SYSTEM-JAVAINFO command is sent to 
+ the TL1 Agent, the Agent must respond with the system details for the 
+ device given in the AID block. Hence, the response block has to be defined. 
+ The response block has the following information. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>JAVA HOME</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>JVM NAME</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>JVM INFO</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>USER NAME</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Following are the steps involved in adding 
+ the Response Block </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the &quot;...&quot; 
+ button next to the Response block.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose response type 
+ as <span style="font-weight: bold;"><B>UNQUOTE</B></span> and click on <span 
+ style="font-weight: bold;"><B>Add Block</B></span>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the first parameter 
+ <span style="font-weight: bold;"><B>Name</B></span> of the Response Block as 
+ &quot;JAVA_HOME&quot;.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose parameter 
+ <span style="font-weight: bold;"><B>Type</B></span> as <span style="font-weight: bold;"><B>&quot;String&quot;</B></span>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>EQ_VAL</B></span> 
+ as<span style="font-weight: bold;"><B> &quot;True&quot;</B></span>. If true is 
+ selected, the response will be displayed in Name=Value format.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>Delimiter</B></span> 
+ as &quot;,&quot;. This will enable more parameters to be added to the 
+ Response Block.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the<span style="font-weight: bold;"><B> 
+ &quot;Add&quot;</B></span> button.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the next parameter 
+ of the Response Block as &quot;JVM_NAME&quot; and follow the steps 4 to 
+ 7.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>You will find the new parameters with response 
+ type as unquote added to the Response Block. The other parameters can 
+ also be added to the Response Block in a similar manner.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>After entering all the above explained details 
+ for the Verb, Modifier1, and Modifier2, click the <b>OK</b> button. The 
+ new command code will be created successfully in the TCS file.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic-2><a name=get-system-mem></a>4.4 Creating Input Message 
+ &quot;GET-SYSTEM-MEM&quot;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The syntax of the command is as follows: </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Syntax: GET-SYSTEM-MEM:&lt;TID&gt;:&lt;MEMORY&gt;:&lt;CTag&gt;:&lt;GB&gt;:&lt;MPB&gt;;</b> 
+ </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Refer to TL1 basics for details about the&nbsp; 
+ input message syntax. </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Here <b>GET-SYSTEM-MEM </b>is the command code. 
+ GET is the Verb, SYSTEM is the Modifier1, and MEM is the Modifier2 in 
+ the command code. The following sections will teach you to add the above 
+ command and its parameters in the&nbsp; TCS&nbsp; file using the <b>TL1 
+ MessageBuilder</b>. </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding the Verb 
+ &quot;GET&quot;</b></p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>The verb GET and its details are already added 
+ in the previous section (section 4.2.1).</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Modifier1 
+ &quot;SYSTEM&quot;</b></p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>The Modifier &quot;SYSTEM&quot; and its details 
+ are already added in the previous section (section 4.2.2).</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Modifier2 
+ &quot;MEM&quot;</b></p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>The second modifier may be used to further 
+ define the identity of the object upon which the action is to be taken. 
+ Modifier MEM is the actual memory detail that is to be retrieved from 
+ the system. To add the Modifier2 <b>quot;JAVAINFO&quot;</b> for the input 
+ message, follow the steps given below.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Right-click the Modifier1 
+ <span style="font-weight: bold;"><B>&quot;SYSTEM'</B></span> in the TCS file 
+ free for which Modifier2 has to be added.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>&quot;Add 
+ Modifier2&quot;</B></span> from the pop-up menu. The wizard interface for 
+ Modifier1 opens in the right frame.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the following 
+ details :</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Modifier</B></span> : Because we will be retrieving 
+ the memory information from the system specified, let us name the Modifier2 
+ as <span style="font-weight: bold;"><B>&quot;MEM&quot;</B></span>.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Command Code</B></span> : Select <span style="font-weight: bold;"><B>YES</B></span> 
+ in the Command Code option,</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Inherit Option</B></span> : Select NO as the Inherit 
+ option, because there are no details from the Modifier1 that is needed 
+ to be inherited by the Modifier2.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Description</B></span> : Add the required description 
+ in this block. For example, add the below text in the block &quot;This 
+ command returns the memory status&quot;.</p></li>
+		</ul>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Adding AID, MPB, and&nbsp; Response Block&nbsp;&nbsp; 
+ for the input message are dealt with in the next three sections.</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Staging 
+ Parameter Block</b> </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Access Identifier 
+ Block(AID)</b>: AID is used&nbsp; to&nbsp; uniquely identify&nbsp; the 
+ entity, within the target NE, to be acted upon by the input message to 
+ the NE. In this tutorial the memory to be retrieved can be <i>Free Memory 
+ </i>or <i>Total Memory. </i>Hence the AID values can be Free and Total 
+ </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to add the parameter 
+ <b>&quot;MEMORY &quot; </b>in the AID Block.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the &quot;<b>...</b>&quot; 
+ button next to the AID Block.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the first parameter 
+ <b>Name </b>of the Response Block as <b>&quot;MEMORY DEVICE&quot;.</b></p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose parameter 
+ <b>Type </b>as <b>&quot;String&quot;</b>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <b>Separator 
+ </b>as <b>&quot; &quot;</b>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>After entering the 
+ above details, click the <b>&quot;Add&quot; </b>button. You will find 
+ the new parameter added to the AID Block.&nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the <b>OK </b>button 
+ to finish adding the AID block. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding Response 
+ Block</b></p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>When GET-SYSTEM-MEMORY command is sent to the 
+ TL1 Agent, the Agent must respond with the memory in bytes for the memory 
+ device given in the AID block. Hence, the response block has to be defined. 
+ The response block has the following information.</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">MEMORY 
+ IN BYTES</b></p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Following are the steps involved in adding 
+ the Response Block.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Click the &quot;<b>...</b>&quot; 
+ button next to the Response block.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose response type 
+ as <b>UNQUOTE </b>and click on&nbsp; <b>Add Block.</b></p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Enter the first parameter 
+ <b>Name </b>of the Response Block as <b>&quot;MEMORY_IN_BYTES&quot;.</b> 
+ </p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose parameter 
+ <b>Type </b>as <b>&quot;String&quot;</b>.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Select <b>EQ_VAL</b> 
+ as <b>&quot;True&quot;</b>. If true is selected, the response will be 
+ displayed in Name=Value format.&nbsp;</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose <b>Delimiter 
+ </b>as <b>&quot;,&quot;</b>. This will enable more parameters to be added 
+ to the Response Block.</p></li>
+		
+		<li style="class=kadov-p-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Click the <b>&quot;Add&quot; 
+ </b>button.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>You will find the new parameters with response 
+ type as unquote added to the Response Block.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>After entering all the above explained details 
+ for the Verb, Modifier1, and Modifier2, click the <b>OK</b> button. The 
+ new command code will be created successfully in the TCS file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=alm-freemem></a>4.5 Creating the Autonomous 
+ Message &quot;ALM-FREEMEM&quot;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This section explains how to add an Autonomous 
+ Message to the TCS file. Here an alarm message will be sent by the NE/NS 
+ to the Agent, when GET-SYSTEM-MEM command is executed with &quot;Free&quot; 
+ as the AID. That is the Agent will send a Autonomous Message when free 
+ memory in the system is viewed. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Here, <b>ALM-FREEMEM </b>is the command code. 
+ ALM is the Verb indicating that an Alarm is being sent, and FREEMEM is 
+ the Modifier2 in the command code that stands for free memory. The following 
+ sections will teach you to add the above command and its parameters in 
+ the TCS&nbsp; file using the <b>TL1 MessageBuilder</b>. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Adding the Verb 
+ &quot;ALM&quot;</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add the Verb <b>&quot;ALM&quot; </b>for 
+ the Autonomous Message, follow the steps given below.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Select the Parent 
+ Node (systeminfo) under the TL1 Tree in the left frame of the tool.</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Right-click and choose 
+ the <b>Add Verb</b> Option. The wizard interface for verb will be opened 
+ on the right frame.&nbsp;</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Enter the following 
+ details: </p></li>
+	</ol>
+	
+	<ol>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Message Type </b>: &quot;Autonomous Message&quot; 
+ </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Verb </b>: In this example, the action to be 
+ taken by the Autonomous message is to send an alarm message. Hence, give 
+ the verb name as <b>&quot;ALM&quot;</b>. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Command Code</b>: Select <b>NO </b>in the Command 
+ Code option. In this command, ALM-FREEMEM is the command code; hence, 
+ Command Code for the verb &quot;ALM&quot; alone is selected as NO. </p></li>
+		</ul>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>After entering the above details, click the 
+ <b>OK </b>button. Now, the Verb will be added successfully to the TCS 
+ file tree.</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		<col class="whs4">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs5">
+		<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs8">
+		<p><b style="font-weight: bold;">Note</b>: For&nbsp; this Command,&nbsp; 
+ we shall define the Response Block and description in Modifier1. Response 
+ Block is to be defined only when Command Code option is selected as Yes</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>After entering all the above explained details 
+ for Verb and Modifier1click the <b>OK</b> button. The new command code 
+ will be created successfully in the TCS file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Saving and Viewing the Created TCS File </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><font style="font-family: Arial, Helvetica;"
+									face=Arial>After adding the commands: 
+ Input messages and one Autonomous message, save the file using the <b>File&gt;&gt;Save</b> 
+ option in the <b>Menu Bar</b> or press <b>CNTRL+S.</b> The TCS file <b>systeminfo.tcs</b> 
+ is now created and can be used in the TL1 Compiler for code generation 
+ and compilation as explained in the following topics.</font> </p>
+
+<p class="whs9">&nbsp;</p>
+
+<p class=Sub-topic-1><a name="Generating Code"></a>5.0 Generating Code 
+ for the TCS File</p>
+
+<p class="whs9">&nbsp;</p>
+
+<p>After creating the TCS file, which is the input for building the TL1 
+ Agent, the next step is generating the code for the TCS file created.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Creating a New Project and Loading the TCS.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to <b>create a 
+ new project</b> for a standalone TL1 Agent.</p>
+
+<ol>
+	
+	<ol>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Launch the TL1 Compiler 
+ by executing the <b>TL1Compiler.sh/bat</b> file under the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home</B></span><span style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><b>/bin 
+ </b>directory.</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>File&gt;&gt;New Project 
+ option from the <b style="font-style: italic;">File Menu </b>or using 
+ the shortcut key <b style="font-style: italic;">CTRL+SHIFT+N&nbsp;</b></p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Enter the details 
+ of the <b style="font-style: italic;">Workspace</b>,<b style="font-style: italic;"> 
+ Project Name, </b>and the <b style="font-style: italic;">directory </b>of 
+ the project in the <b style="font-style: italic;">Project Settings </b>Dialog 
+ Box.</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Click <b style="font-style: italic;">OK</b> 
+ after entering the details.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>A new project is now created.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-family: Arial, Helvetica;">Follow the steps given below 
+ to <b>load a TCS </b>for the project created above.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose <b>TCS&gt;&gt;Load 
+ TCS File </b>from the <b>Menu Bar</b>.</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Choose the <b>systeminfo.tcs 
+ </b>file that that you created in the previous section or choose the already 
+ defined file from the&nbsp;<b> </b>file from the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home</B></span><span style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><b>/examples/tl1/tutorial/agent/tcs 
+ </b>directory.</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Click the <b>Load 
+ TCS </b>button after selecting the TCS file.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>The TCS file will be loaded to the TL1 Compiler. 
+ You can <b>view the TCS file tree</b> in the <b>TCS View </b>of the Workspace 
+ panel.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><font style="font-family: Arial, Helvetica;"
+							face=Arial><b style="font-weight: bold;">Generating 
+ Code&nbsp;</b></font></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><font style="font-family: Arial, Helvetica;"
+									face=Arial>Please follow the steps 
+ given below to generate the code for any&nbsp; loaded TCS. Before following 
+ the steps given below, load the <b>systeminfo.tcs</b>&nbsp; with the default 
+ project settings.</font>&nbsp;</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>After loading the 
+ TCS file, generate the code by choosing the <b>Build -&gt; Generate Source</b> 
+ option in the <b>Menu Bar </b>or using the Ctrl+G shortcut key. You can 
+ also use the Generate Source icon from the <b>Toolbar.</b> <br>
+		<br>
+		This generates the stub files in the destination project directory.<br>
+		<br>
+		The status of code generation can be seen in the bottom most part 
+ of the tool. The message &quot;<b>Code generation succeeded</b>&quot; 
+ means that the code has been generated successfully without any errors. 
+ If the message &quot;<b>Code generation failed</b>&quot; is received, 
+ it means that some errors have occurred during code generation. Refer 
+ to trouble shooting section for more details.<br>
+		<br>
+		The generated files can be viewed in the <b>FileView</b> tab.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-1><a name="Compiling the Generated Code"></a>6.0 Compiling 
+ the Generated Code</p>
+
+<p>&nbsp;</p>
+
+<p>After generating the code for the TCS file(s), the next stage in agent 
+ development is compiling the source code.&nbsp; This section shows how 
+ to compile the source code without any instrumentation. You can compile 
+ your project either from the UI or from the Command prompt as explained 
+ in the following sections.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Compiling the Code from the TL1 Compiler UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to compile the 
+ generated code using the TL1 Compiler UI.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>After generating 
+ the source code, compile the code by choosing the <b>Build --&gt; Generate 
+ Source </b>from the <b>File Menu </b>or click Compile source icon in the 
+ toolbar. You can also use the&nbsp; <b>CTRL + C</b> shortcut key to compile 
+ the project.<br>
+		<br>
+		This compiles the source files and puts them in the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home</B></span><span style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><b>/tl1projects/projectname 
+ </b>directory.<br>
+		<br>
+		On successful compilation, the status &quot;<b>Compilation Succeeded</b>&quot; 
+ can be seen in the bottom most part of the tool. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2>Compiling the Code from the Command Line. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can also compile the source from the command 
+ prompt. Please follow the steps given below to compile the source files 
+ from the command prompt.</p>
+
+<ol>
+	
+	<ol>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Open a command prompt/ 
+ terminal.</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Go to the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home</B></span><span style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><b>/tl1projects/projectname 
+ </b>directory.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Execute the following&nbsp; 
+ command<b><br>
+		javac -d agent\bin agent\src\*.java</b><br>
+		<br>
+		The above command will compile all the files under <b>agent/src</b> 
+ directory and if the compilation is successful, the compiled class files 
+ can be found under <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home</B></span><span style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><b>/tl1projects/projectname/agent/bin</b> 
+ directory.&nbsp;<br>
+		<br>
+		Now all the files have been compiled and the Agent can be started. 
+ </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic-1><a name="starting the Agent"></a>7.0 Starting the 
+ Agent</p>
+
+<p>&nbsp;</p>
+
+<p>After successfully compiling the Agent, you can start the Agent either 
+ from the TL1 Compiler UI or from the Command prompt as explained in the 
+ following sections. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Starting from the TL1 Compiler UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can start and stop the Agent from the TL1 
+ Compiler UI by clicking the <b>Build &gt;&gt; Start Agent </b>and<b>Build&gt;&gt; 
+ Stop Agent </b>option in the <b>menu bar.</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Starting from the Command Line </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to start and stop 
+ the Agent from the command prompt.</p>
+
+<ol>
+	
+	<ol>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Open a command prompt/ 
+ terminal.</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Go to the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home</B></span><span style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><b>/tl1projects/projectname/agent/bin 
+ </b>directory where the compiled files are available.</p></li>
+		
+		<li style="class=kadov-P-CNumbered: ;"
+			class=kadov-p-CNumbered><p class=Numbered>Execute the <b>Run.bat/Run.sh 
+ </b>command<br>
+		<br>
+		You will find the following details at the end of the execution 
+ of the above command <br>
+		TL1 Server started on 9099<br>
+		Registering Commands...<br>
+		Registration Done.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>This means that the Agent has been successfully 
+ started on port 9099.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="Testing the Agent"></a>8.0 Testing the Agent</p>
+
+<p>&nbsp;</p>
+
+<p>Follow the steps given below to test the Agent created in the previous 
+ chapter. It is assumed that a Standalone TL1 Agent created using <b>systeminfo.tcs</b> 
+ file is running on port 9099.</p>
+
+<ol>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Start the TL1 Browser 
+ Application using the <b>TL1Browser.bat</b> or <b>TL1Browser.sh</b> file 
+ from the <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home</B></span><span 
+ style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><b>/tl1projects/projectname/bin</b> 
+ directory. It can also be started from the launcher.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Load the <b>systeminfo.tcs 
+ </b>and <b>tl1security.tcs </b>files using the <b>File&gt;&gt;Load</b> 
+ option in the <b>menu bar</b>.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Choose <b>Operations&gt;&gt;Connect</b> 
+ option in the <b>MenuBar</b>.&nbsp;</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Enter the Host Name and 
+ Port Number where the agent is running in the dialog box that appears.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Click <b>OK</b>. Now 
+ you will be connected to the Agent.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Authenticate into the 
+ TL1 Agent by sending the Input command <b style="font-style: italic;">&quot;ACT-USER::root:1::public;&quot; 
+ </b>by choosing <b style="font-style: italic;">Operations&gt;&gt;Send</b> 
+ in the <b style="font-style: italic;">menu bar </b>or using the shortcut 
+ key <b style="font-style: italic;">CTRL+N.</b><br>
+	<br>
+	The Agent will respond by sending the following Autonomous Message. 
+ This means that you have successfully authenticated into the TL1 Agent.<i><b><br>
+	<br>
+	Autonomous Message Received From :localhost</b><b><br>
+	&lt;CR&gt;<br>
+	&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; system 2002-04-11 12:22:25&lt;CR&gt;<br>
+	&lt;LF&gt; ** 1 REPT EVT SESSION&lt;CR&gt;<br>
+	&lt;LF&gt;&nbsp;&nbsp; &quot;system:NO&quot;&lt;CR&gt;<br>
+	&lt;LF&gt;&nbsp;&nbsp; /*NOTICE:This is a private computer system. 
+ &lt;LF&gt;&nbsp; Unauthorised access or use may lead to prosecution*/&lt;CR&gt;<br>
+	&lt;LF&gt;;</b></i> </p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Now expand the TCS tree 
+ of <b>systeminfo.tcs </b>file.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Choose the command code<b 
+ style="font-style: italic;"> GET-SYSTEM-JAVAINFO</b></p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Send the message by choosing 
+ <b style="font-style: italic;">Operations&gt;&gt;Send</b> in the <b style="font-style: italic;">menu 
+ bar </b>or using the shortcut key <b style="font-style: italic;">CTRL+N</b>.<br>
+	<br>
+	The Agent will respond with some default dummy values as shown in the 
+ response message below.&nbsp; <b style="font-weight: bold;"><i style="font-style: italic;"><br>
+	<br>
+	Response Message Received From :localhost<br>
+	&lt;CR&gt;<br>
+	&lt;LF&gt;&lt;LF&gt; rajeshm 2002-06-07 22:13:29&lt;CR&gt;<br>
+	&lt;LF&gt;M 3 COMPLD&lt;CR&gt;<br>
+	&lt;LF&gt; not_initialized,not_initialized,not_initialized&lt;CR&gt;<br>
+	&lt;LF&gt;;</i></b><br>
+	<br>
+	This means that your Agent works!</p></li>
+</ol>
+
+<p class=Sub-topic-1><a name="Instrumenting the Agent"></a>9.0 Instrumenting 
+ the Agent</p>
+
+<p>&nbsp;</p>
+
+<p>Instrumentation involves the modification of source codes generated 
+ or adding of user codes to the generated code to make the Agent respond 
+ with the desired values.</p>
+
+<p>&nbsp;</p>
+
+<p>Following files are instrumented to make the TL1 Agent respond desirably. 
+ Please note that no instrumentation is required in the <b>WebNMSTL1Agent.java</b> 
+ file in this example. </p>
+
+<ol>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">GET_SYSTEM.java 
+ </b>is instrumented to send the system information like the OS Name, OS 
+ version, System Info, and User Name to the manager.</p></li>
+</ol>
+
+<p>Following code snippet shows the user code required for instrumenting 
+ the file.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs10">
+
+<tr>
+<td width="851px" class="whs11">
+<p class=Code>/* Implementation for QUOTED type */</p>
+<p class=Code>defaultRespValues = new Object[2];</p>
+<p class=Code>defaultRespValues[0] = System.getProperty(&quot;os.name&quot;);</p>
+<p class=Code>&gt;defaultRespValues[1] = System.getProperty(&quot;os.version&quot;);</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>&gt;/* Implementation for UNQUOTED type */</p>
+<p class=Code>defaultRespValues = new Object[1];</p>
+<p class=Code>defaultRespValues[0] = System.getProperty(&quot;user.name&quot;);</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>/* Implementation for COMMENT */</p>
+<p class=Code>defaultRespValues = new Object[1];</p>
+<p class=Code>defaultRespValues[0] = &quot;These information are taken 
+ from the machine where agent runs &quot;;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>The above code snippet shows the instrumentation required in the GET_SYSTEM.java 
+ file, for all the response blocks namely, quoted type, unquoted type, 
+ and comment&nbsp; in the response message. </p>
+
+<ol start="2" type="1" class="whs12">
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">GET_SYSTEM_JAVAINFO.java 
+ </b>is instrumented to send the Java related Information like Java Home, 
+ JVM Name, User Name, and JVM Info to the manager. </p></li>
+</ol>
+
+<p>Following code snippet shows the user code required for instrumenting 
+ the file.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs10">
+
+<tr>
+<td width="851px" class="whs11">
+<p class=Code>/* Instrumentation */</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>defaultRespValues = new Object[3];</p>
+<p class=Code>defaultRespValues[0] = System.getProperty(&quot;java.home&quot;);</p>
+<p class=Code>defaultRespValues[1] = System.getProperty(&quot;java.vm.name&quot;);</p>
+<p class=Code>defaultRespValues[2] = System.getProperty(&quot;java.vm.info&quot;);</td></tr>
+</table>
+
+<ol start="3" type="1" class="whs12">
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">GET_SYSTEM_MEM.java 
+ </b>is instrumented to send the amount of free or total memory available, 
+ depending on the AID, to the manager.</p></li>
+</ol>
+
+<p>Following code snippets shows the user code required for instrumenting 
+ the file.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs10">
+
+<tr>
+<td width="851px" class="whs11">
+<p class=Code>/** Instrumentation */</p>
+<p>&nbsp;</p>
+<p class=Code>else{</p>
+<p class=Code>throw new TL1AgentException(&quot;Access id missing &quot;,TL1Errors.IIAC);</p>
+<p class=Code>}</p>
+<p class=Code>String memoryToBeViewed = aid.get(0).toString();</p>
+<p class=Code>if(!(memoryToBeViewed.equalsIgnoreCase(&quot;Free&quot;)) 
+ &amp;&amp; !(memoryToBeViewed.equalsIgnoreCase(&quot;Total&quot;))){</p>
+<p class=Code>throw new TL1AgentException(&quot;No such object &quot;,TL1Errors.ANSO);</p>
+<p class=Code>}</p>
+<p>&nbsp;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>The above instrumentation is done to check for AID that can be passed 
+ in the command. The code checks if the AID is <b>Free</b> or <b>Total. 
+ </b>If the AIDis not any of the two, it will throw an error &quot;Invalid 
+ Access Identifier&quot;</p>
+
+<p>&nbsp;</p>
+
+<p>The following code snippet shows the instrumentation required for calling 
+ the autonomous message <b>ALM-FREEMEM </b>when the free memory is viewed 
+ i.e., when <b>Free </b>is passed as the AID in the command GET-SYSTEM-MEM.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs10">
+
+<tr>
+<td width="851px" class="whs11">
+<p class=Code>defaultRespValues = new Object[1];</p>
+<p class=Code>Runtime rt = Runtime.getRuntime();</p>
+<p class=Code>if(memoryToBeViewed.equalsIgnoreCase(&quot;Total&quot;)){</p>
+<p class=Code>defaultRespValues[0] = new Long(rt.totalMemory());</p>
+<p class=Code>}</p>
+<p class=Code>else{</p>
+<p class=Code>defaultRespValues[0] = new Long(rt.freeMemory());</p>
+<p class=Code>String alert = &quot;Free memory of the system is beeing 
+ viewed&quot;;</p>
+<p class=Code>mainAgent.getALM_FREEMEM().sendAutonomous(alert);</p>
+<p class=Code>}</td></tr>
+</table>
+
+<ol start="4" type="1" class="whs12">
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">ALM_FREEMEM.java 
+ </b>is instrumented to send an Autonomous Message to the manager when 
+ the Free Memory is viewed.&nbsp;</p></li>
+</ol>
+
+<p>Following code snippet shows the instrumentation required in the file</p>
+
+<p>&nbsp;</p>
+
+<p>The method <b>When public void sendAutonomous(String alert)</b> gets 
+ the string autonomous message string from the GET_SYSTEM_MEM.java this 
+ string is sent to the manager with the autonomous message.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs10">
+
+<tr>
+<td width="851px" class="whs11">
+<p class=Code>defValues = new Object[1];</p>
+<p class=Code>defValues[0] = alert;</p>
+<p class=Code>line = TL1MessageFormatter.createTL1Line</p>
+<p class=Code>(keys,defValues,delimiters,lineType,nameEqValue);</p>
+<p class=Code>responseVector.add(line);</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>The instrumented source files are available in the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home</B></span><span style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><i><b>/examples 
+ /tl1/ tutorial /agent/src </b></i>directory. You can either add the above 
+ codes in the respective files or overwrite the <b><i>agent </i></b>directory 
+ under <b><i>&lt;Your Project&gt;</i></b> directory with the agent directory 
+ under the <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home</B></span><span 
+ style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><i><b>/examples/tl1/tutorial</b></i>.&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>After instrumenting the source files, re-compile the TL1 Agent source 
+ and then start the Agent. The Instrumented TL1 Agent will now be started.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="Testing the Instrumented Agent"></a>10.0 
+ Testing the Instrumented Agent</p>
+
+<p>&nbsp;</p>
+
+<p>After starting the Instrumented Agent, you can test the Agent by following 
+ the steps given below.</p>
+
+<ol>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Start the TL1 Browser 
+ Application using the <b>TL1Browser.bat</b> or <b>TL1Browser.sh</b> file 
+ from the <span style="font-weight: bold;"><B>&lt;Agent Toolkit Home</B></span><span 
+ style="font-style: italic; font-weight: bold;"><I><B>&gt;</B></I></span><b>/bin</b> 
+ directory. It can also be started from the launcher.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Load the <b>systeminfo.tcs 
+ </b>and <b>tl1security.tcs </b>files using the <b>File&gt;&gt;Load</b> 
+ option in the <b>menu bar</b>.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Choose <b>Operations&gt;&gt;Connect</b> 
+ option in the <b>MenuBar</b>.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Enter the Host Name (localhost) 
+ and Port Number (9099)where the agent is running in the dialog box that 
+ appears.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Click <b>OK</b>. Now 
+ you will be connected to the Agent.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Authenticate into the 
+ TL1 Agent by sending the Input command <b>&quot;ACT-USER::root:1::public;&quot; 
+ </b>by choosing <b>Operations&gt;&gt;Send</b> in the <b>menu bar </b>or 
+ using the shortcut key <b>CTRL+N.</b><br>
+	<br>
+	The Agent will respond by sending the following Autonomous Message. 
+ This means that you have successfully authenticated into the TL1 Agent.<i><b><br>
+	<br>
+	Autonomous Message Received From :localhost</b><b><br>
+	&lt;CR&gt;<br>
+	&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; system 2002-04-11 12:22:25&lt;CR&gt;<br>
+	&lt;LF&gt; ** 1 REPT EVT SESSION&lt;CR&gt;<br>
+	&lt;LF&gt;&nbsp;&nbsp; &quot;system:NO&quot;&lt;CR&gt;<br>
+	&lt;LF&gt;&nbsp;&nbsp; /*NOTICE:This is a private computer system. 
+ &lt;LF&gt;&nbsp; Unauthorised access or use may lead to prosecution*/&lt;CR&gt;<br>
+	&lt;LF&gt;;</b></i> </p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Now expand the TCS tree 
+ of <b>systeminfo.tcs </b>file.</p></li>
+	
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Choose the command code<b> 
+ GET-SYSTEM-MEM </b>and send the command with <b>free </b>as the <b>AID</b>.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Send the message by choosing 
+ <b>Operations&gt;&gt;Send</b> in the <b>menu bar </b>or using the shortcut 
+ key <b>CTRL+N</b>.<br>
+	<br>
+	The Agent will respond with the response message shown below.&nbsp; 
+ <b><i><br>
+	<br>
+	Response Message Received From :localhost<br>
+	&lt;CR&gt;<br>
+	&lt;LF&gt;&lt;LF&gt; rajeshm 2002-06-08 14:49:15&lt;CR&gt;<br>
+	&lt;LF&gt;M 4 COMPLD&lt;CR&gt;<br>
+	&lt;LF&gt; MEMORY_IN_BYTES=1310296&lt;CR&gt;<br>
+	&lt;LF&gt;;</i></b> <br>
+	<br>
+	The above response can be seen in the Response Block.&nbsp;<br>
+	<br>
+	Also, since we have instrumented the Agent to send an Autonomous message 
+ when free memory is viewed, the Agent will send the following Autonomous 
+ Message when the above command is executed.<span style="font-weight: bold; font-style: italic;"><I><B><br>
+	<br>
+	Autonomous Message Received From :localhost<br>
+	&lt;CR&gt;<br>
+	&lt;LF&gt;&lt;LF&gt; rajeshm 2002-06-08 14:49:15&lt;CR&gt;<br>
+	&lt;LF&gt;*C 2 REPT&lt;CR&gt;<br>
+	&lt;LF&gt; /*Free memory of the system is being viewed*/&lt;CR&gt;<br>
+	&lt;LF&gt;;</B></I></span><br>
+	<br>
+	The above Autonomous Message can be viewed in the Autonomous Message 
+ Block.<br>
+	<br>
+	The Response Message and the Autonomous Message shown above shows how 
+ an Agent can be instrumented to respond with actual values desired by 
+ the user.</p></li>
+</ol>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_trouble.html"><img SRC="../nav_prev.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

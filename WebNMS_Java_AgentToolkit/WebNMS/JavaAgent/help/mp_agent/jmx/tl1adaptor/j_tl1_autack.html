@@ -1,0 +1,236 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=556>
+<meta name=layout-width content=794>
+<meta name=date content="05 30, 2003 7:02:09 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {width: 100%; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+div.whs2 {text-align: right;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><b style="font-weight: bold;"><font style="color: #000000;"
+										color=#000000><font style="font-family: Arial, Helvetica;"
+															face=arial>9.3.3.7&nbsp; 
+ Configuring Automatic Acknowledgement </font></font></b></h1>
+
+<p>&nbsp;</p>
+
+<p><font style="font-size: x-small; font-family: Arial, Helvetica;"
+		size=2
+		face=arial><a href="#what">9.3.3.7</font><font style="font-size: x-small;"
+														size=2>.1 What 
+ is Automatic Acknowledgement?</font></a><font style="font-family: Arial, Helvetica;"
+												face=arial> </font><font 
+ style="font-size: x-small;"
+	size=2><a href="#enable"><br>
+9.3.3.7.2 Enabling Automatic Acknowledgement.</a></font><font style="font-family: Arial, Helvetica;"
+	face=arial> </font><font style="font-size: x-small;"
+							size=2><a href="#configure"><br>
+9.3.3.7.3 Configuring Automatic Acknowledgement</a></font> </p>
+
+
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs1">
+
+
+&nbsp;<br><a NAME=what></a>
+
+<font style="font-size: medium;"
+		size=4><b>9.3.3.7</b></font><b><font style="font-size: medium;"
+											size=4>.1 What is Automatic 
+ Acknowledgement?</font></b><font style="font-family: Arial, Helvetica;"
+									face=arial> </font>
+
+<br>&nbsp;
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>When the NE takes more than two seconds to send the 
+ response for an input message, an acknowledgement message is sent to the 
+ manager automatically. The TL1 Agent takes care of this automatic acknowledgement. 
+ When the response is not sent within two seconds, then the agent sends 
+ an acknowledgement of type &quot;IN PROGRESS&quot;.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Automatic Acknowledgement feature is available in both 
+ standalone and Multi Protocol TL1 Agents.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><a NAME=enable></a></font><font style="font-size: medium;"
+													size=4><b>9.3.3.7</font><font 
+ style="font-size: medium;"
+	size=4>.2 Enabling Automatic Acknowledgement.</font></b><font style="font-family: Arial, Helvetica;"
+	face=arial> </font></p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This feature can be enabled or disabled using the following 
+ method .</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>tl1adaptor.setAutoAckEnabled(true) 
+ ;</font></b></p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This should be added in <b>registerAdventNetAdaptors()</b> 
+ method in <b>AdventNetJMXAgent.java.</b> By default, Autotomatic Acknowledgement 
+ is enabled in the Multi-Protocol TL1 Agent.&nbsp; If you wish to cancel 
+ the feature, return <b>false </b>in the method.</font></p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><a NAME=configure></a></font><font style="font-size: medium;"
+														size=4><b>9.3.3.7</font><font 
+ style="font-size: medium;"
+	size=4>.3 Setting Automatic Acknowledgement Time</font></b><font style="font-family: Arial, Helvetica;"
+	face=arial> </font></p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The default time, two seconds, for receiving the Automatic 
+ Acknowledgement is configurable by the user. The following methods can 
+ be used.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">tl1adaptor.setAckTime(3000);</b></font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This&nbsp;</font><font style="font-family: Arial, Helvetica;"
+											face=arial> should be added 
+ in registerAdventNetAdaptors() method in AdventNetJMXAgent.java.</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Here, <b>3000 </b>represents <b>milliseconds </b>after 
+ which acknowledgement needs to be sent.</font> </p>
+
+<div align="right" class="whs2">
+&nbsp; 
+</div>
+
+&nbsp;
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

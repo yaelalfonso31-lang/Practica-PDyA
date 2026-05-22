@@ -1,0 +1,389 @@
+
+-- File Name : AGENT-SAMPLE-MIB
+-- Date      : Fri Feb 12 15:49:59 IST 2010
+-- Author    : WebNMS Agent Toolkit Java Edition - MIB Editor 6
+
+
+--
+-- AGENT-SAMPLE-MIB       module definition
+--
+-- The       definitions in this module illustrate the use of different
+-- command       clauses available with the Advent Extensible agent, to
+-- instrument       data collection for the MIB objects.
+--
+-- This       file is tailored to be used on a Windows95/NT platform
+-- because      of the use of some system commands)
+--
+-- Ver       1.0
+
+AGENT-SAMPLE-MIB	DEFINITIONS ::= BEGIN
+	IMPORTS
+		TEXTUAL-CONVENTION, DisplayString, RowStatus
+			FROM SNMPv2-TC
+		mgmt, enterprises, DisplayString
+			FROM RFC1213-MIB
+		MODULE-IDENTITY, enterprises, OBJECT-TYPE, NOTIFICATION-TYPE, Integer32
+			FROM SNMPv2-SMI;
+
+	zoho	MODULE-IDENTITY
+		LAST-UPDATED	"9902121521Z"
+		ORGANIZATION	"ZOHO Corp."
+		CONTACT-INFO	"ZOHO Corp.
+						5645 Gibraltar Drive 
+						Pleasanton, CA 94588 USA 
+
+						Phone: +1-925-924-9500 
+						Fax: +1-925-924-9600
+
+						ZOHO Development Center (I) Pvt. Ltd.,
+						Vijaya Nagar,
+					
+Velachery,
+						Chennai - 600 042
+						Tamil Nadu
+						INDIA
+
+						Phone: +91 44 243 2414
+
+						Email: agent-support@webnms.com"
+		DESCRIPTION		"enterprise OID"
+		REVISION		"9912180051Z"
+		DESCRIPTION		""
+		::=  {  enterprises  2162  }
+
+	org	OBJECT IDENTIFIER
+		::=  {  iso  3  }
+
+	dod	OBJECT IDENTIFIER
+		::=  {  org  6  }
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	mgmt	OBJECT IDENTIFIER
+		::=  {  internet  2  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	products	OBJECT IDENTIFIER
+		::=  {  zoho  1  }
+
+	events	OBJECT IDENTIFIER
+		::=  {  zoho  2  }
+
+	experimental	OBJECT IDENTIFIER
+		::=  {  zoho  3  }
+
+	demo	OBJECT IDENTIFIER
+		::=  {  zoho  4  }
+
+	webNMS	OBJECT IDENTIFIER
+		::=  {  products  1  }
+
+	agent	OBJECT IDENTIFIER
+		::=  {  products  2  }
+
+	agentSystem	OBJECT IDENTIFIER
+		::=  {  demo  1  }
+
+	agentDisk	OBJECT IDENTIFIER
+		::=  {  demo  2  }
+
+	aapplications	OBJECT IDENTIFIER
+		::=  {  demo  3  }
+
+	aroute	OBJECT IDENTIFIER
+		::=  {  demo  4  }
+
+	utilities	OBJECT IDENTIFIER
+		::=  {  demo  6  }
+
+	notifications	OBJECT IDENTIFIER
+		::=  {  demo  7  }
+
+	tftpModule	OBJECT IDENTIFIER
+		::=  {  agent  2  }
+
+	agentDescr	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Description of the agent"
+		::=  {  agentSystem  1  }
+
+	agentSupportContact	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Support information for the Agent"
+		::=  {  agentSystem  3  }
+
+	agentLocation	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Location information for the Agent"
+		::=  {  agentSystem  4  }
+
+	agentAvailMemory	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Currently available memory"
+		::=  {  agentSystem  5  }
+
+	agentPlatformName	OBJECT-TYPE	
+		SYNTAX			DisplayString  ( SIZE ( 0 .. 255  ) ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Gives you the agent Platform"
+		REFERENCE		"The uname command ."
+		::=  {  agentSystem  6  }
+
+	adiskTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  AdiskEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"User statistics of disk in table form"
+		REFERENCE
+		" Just for test..."
+		::=  { agentDisk  1 }
+
+	adiskEntry	OBJECT-TYPE
+		SYNTAX		AdiskEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The entry for"
+		REFERENCE		" Just for test..."
+		INDEX		{  adiskID  }
+		::=  { adiskTable 1 }
+
+	AdiskEntry  ::=  SEQUENCE {
+		adiskID  Integer32,
+		adiskName  DisplayString,
+		adiskCapacity  Integer32,
+		adiskUsed  Integer32,
+		adiskFree  Integer32
+		}
+
+
+	adiskID	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Disk's unique ID"
+		REFERENCE		" Just for test..."
+		::=  {  adiskEntry  1  }
+
+
+	adiskName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Disk's Name"
+		REFERENCE		" Just for test..."
+		::=  {  adiskEntry  2  }
+
+
+	adiskCapacity	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Disk Capacity"
+		::=  {  adiskEntry  3  }
+
+
+	adiskUsed	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Amount of disk space used"
+		::=  {  adiskEntry  4  }
+
+
+	adiskFree	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Amout of disk space free"
+		::=  {  adiskEntry  5  }
+
+	aaplicationTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  AaplicationEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This table contains the applications' information.This provides an
+			illustration of the usage of the CLASS-COMMAND."
+		::=  { aapplications  1 }
+
+	aaplicationEntry	OBJECT-TYPE
+		SYNTAX		AaplicationEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		INDEX		{  aaplicationID  }
+		::=  { aaplicationTable 1 }
+
+	AaplicationEntry  ::=  SEQUENCE {
+		aaplicationID  Integer32,
+		aaplicationName  DisplayString,
+		aaplicationVersion  DisplayString,
+		aaplicationInstallDate  DisplayString,
+		aaplictionTablestatus  RowStatus
+		}
+
+
+	aaplicationID	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The applications' Id."
+		::=  {  aaplicationEntry  1  }
+
+
+	aaplicationName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The application name."
+		::=  {  aaplicationEntry  2  }
+
+
+	aaplicationVersion	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The version of the application used"
+		::=  {  aaplicationEntry  3  }
+
+
+	aaplicationInstallDate	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The Install date of the application."
+		::=  {  aaplicationEntry  4  }
+
+
+	aaplictionTablestatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  aaplicationEntry  5  }
+
+	aaplicationUserTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  AaplicationUserEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Description"
+		::=  { aapplications  2 }
+
+	aaplicationUserEntry	OBJECT-TYPE
+		SYNTAX		AaplicationUserEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  aaplicationID, aaplicationUserId  }
+		::=  { aaplicationUserTable 1 }
+
+	AaplicationUserEntry  ::=  SEQUENCE {
+		aaplicationUserId  Integer32,
+		aaplicationUserName  DisplayString,
+		aaplictionUserTableStatus  RowStatus
+		}
+
+
+	aaplicationUserId	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  aaplicationUserEntry  1  }
+
+
+	aaplicationUserName	OBJECT-TYPE	
+		SYNTAX			DisplayString  ( SIZE ( 0 .. 255  ) ) 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  aaplicationUserEntry  2  }
+
+
+	aaplictionUserTableStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Column Description"
+		::=  {  aaplicationUserEntry  3  }
+
+	agentDate	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Get local date."
+		::=  {  utilities  1  }
+
+	agentNetstat	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Gives the netstat command result"
+		REFERENCE		"Check with OS "
+		::=  {  utilities  2  }
+
+	agentPing	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Ping a specified host with given flags"
+		REFERENCE		"For flags refer man page "
+		::=  {  utilities  3  }
+
+	scalarNotifications	NOTIFICATION-TYPE
+		OBJECTS			{ agentNetstat, agentLocation, agentAvailMemory, agentPing }
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  notifications  1  }
+
+	tableNotifications	NOTIFICATION-TYPE
+		OBJECTS			{ adiskName, aaplicationUserName, adiskUsed }
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  notifications  2  }
+
+	tftpServerName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The TFTP Server name ."
+		DEFVAL			{ "localhost" }
+		::=  {  tftpModule  1  }
+
+	tftpSourceFileName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The source file name to be TFTPed."
+		DEFVAL			{ "autoexec.bat" }
+		::=  {  tftpModule  2  }
+
+	tftpDestFileName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The destination file name of the TFTP"
+		DEFVAL			{ "destFile.txt" }
+		::=  {  tftpModule  3  }
+
+	tftpRequest	OBJECT-TYPE	
+		SYNTAX			INTEGER  { get ( 1 ) , put ( 2 ) } 
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The type of TFTP request"
+		::=  {  tftpModule  4  }
+
+END

@@ -1,0 +1,459 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>package_structure</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 25, 2004 7:02:53 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2179>
+<meta name=layout-width content=654>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+table.whs1 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs2 {width: 100px;}
+col.whs3 {width: 634px;}
+th.whs4 {width: 100px;}
+th.whs5 {width: 634px;}
+td.whs6 {width: 100px;}
+p.whs7 {text-align: center;}
+td.whs8 {width: 634px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../release_notes/j_bugs_fixed.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../release_notes/j_third_party_software.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Release Notes\nPackage Structure");
+addAvenueInfo("Untitled","release_notes/j_bugs_fixed.html","release_notes/j_third_party_software.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Package Structure</h1>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS Agent Toolkit package is installed under <b><i style="font-weight: normal;">&lt;Agent 
+ Toolkit Home&gt;</i></b> directory from wherever the files are extracted. 
+ The directory structure and the files under <b><i style="font-weight: normal;">&lt;Agent 
+ Toolkit Home&gt;</i></b> directory are as follows: <br>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs1">
+<col class="whs2">
+<col class="whs3">
+
+<tr>
+<th width="100px" class="whs4">Directory</th>
+<th width="634px" class="whs5">Files</th></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">bin</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains shell scripts/batch files to run each tool as a separate application.</p>
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>HtmlBrowser.bat/sh 
+ - used to invoke WebBrowser</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>JMXAgentSourceGen.bat/sh 
+ - command line tool which is used to generate Multi-protocol stub files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>setenv.bat/sh - It 
+ defines environmental variables which are used in other scripts and batch 
+ files.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>SnmpAgentSourceGen.bat/sh 
+ - command line tool which is used to generate Standalone SNMP stub files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>SnmpMigrationTool.bat/sh 
+ - Tool to convert 4.2 generated configuration files to 5.1.0 generated 
+ files.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>SnmpV3AdminTool.bat/sh 
+ - Tool to configure USM tables and VACM tables for SNMPv3 agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TL1AgentSourceGen.bat/sh 
+ - command line tool which is used to generate Standalone SNMP stub files</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>UpdateManager.bat/sh 
+ - used to install service pack.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>JMXCompiler.bat/.sh 
+ - used for running the JMX Compiler application.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MibBrowser.bat/MibBrowser.sh 
+ - to run the MIB Browser.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MibCompiler.bat/MibCompiler.sh 
+ - to run MIB Compiler.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MibEditor.bat/MibEditor.sh 
+ - to run MIB Editor.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MBeanBrowser.bat/MBeanBrowser.sh 
+ - to run MBean Browser.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TL1Browser.bat/TL1Browser.sh 
+ - to run TL1 Browser</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TL1Compiler.bat/TL1Compiler.sh 
+ - to run the TL1Compiler</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TL1MessageBuilder.bat/TL1MessageBuilder.sh 
+ - to run the TL1 Editor</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>v3apps.bat/v3apps.sh 
+ - to run the v3 configuration tool.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>JmxXMLTranslator.bat/.sh 
+ - Batch file used for translating the XML files upgraded from 4.1 to 4.2 
+ release.</p></li>
+</ul></td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">conf</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>apiTablesxml - contains 
+ the Model MBean descriptor files for configuration tables supported by 
+ Multi-protocol agents.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>settings - property 
+ files for compiler tools</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: normal;">defaultV3Settings</b> 
+ - snmpv3.ser and defaultsnmpv3.ser has the default configuration for SNMPv3 
+ USM, VACM, Community Authentication and Notification Filtering.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>appenderConfig - sample 
+ configuration file for configuring SNMP Trap Appender.</p></li>
+</ul></td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">connector</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Contains all files 
+ related to HTTP Connector</p></li>
+</ul></td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">dll</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains dll files which are used in the packaging of sub-agent for 
+ windows. </p>
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>proxy - contains config 
+ file for SNMP subagent registration to Windows native agent.</p></li>
+</ul></td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">examples</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains various example files, organized as shown below. </p>
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">jmx: 
+ </b>Contains examples that illustrate various features supported by Multi-protocol 
+ agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">snmp: 
+ </b>Contains examples that use SNMP API and various features of SNMP Agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">tl1: 
+ </b>Contains examples that use TL1 API and features of TL1 Agent. It also 
+ contains the TL1 tutorial.</p></li>
+</ul></td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">etc</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains all property files for HTML adaptor and HTTP connector.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">help </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains the complete help files in HTML format. Folders being. </p>
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>images</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>gettingstarted</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>mp_agent - This includes 
+ building multi-protocol agent related documenation as well as its javadocs.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>snmp_agent - This includes 
+ building snmp agent related documenation as well as its javadocs.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>tl1_agent - This includes 
+ building tl1agent related documenation as well as its javadocs.</p></li>
+</ul></td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">images </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains the images used by the WebNMS Agent Toolkit.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">jars </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains the jar files used by WebNMS Agent Toolkit and they are listed 
+ in Agent Toolkit Jars Description section.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">lib</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains libraries for licensing.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">jmxprojects </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Multi-Protocol Agent projects created using JMX Compiler will be under 
+ this folder. This folder is created only when a project is generated using 
+ JMX Compiler.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">logs </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains the log files - *.err and *.out - which stores the error and 
+ output messages</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">mibs </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains standard MIB files, configuration MIBs and the sample MIBs 
+ supplied by WebNMS. &nbsp;Any 
+ mib file created using the MIB Editor gets stored in this mib&nbsp;folder 
+ by default.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">reference </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>jmx - A reference implementation 
+ has been used for explaining Multi-Protocol agent development and the 
+ features supported by Multi-Protocol agents. The docs folder contains 
+ the help files for the reference implementation.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>snmp - This reference 
+ implementation directory contains a shopping cart application for explaining 
+ the features supported by SNMP agents. The docs folder has the help files 
+ required for understanding the shopping cart application.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>shoppingcart - sources 
+ and binaries related to shopping cart application.</p></li>
+</ul></td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">snmpprojects </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>SNMP Agent projects created using MIB Compiler will be under this folder. 
+ This folder is created only when a project is generated using MIB Compiler.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">subagents </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>NTutils - Contains 
+ utility files for NT subagents.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>solarisutils -Contains 
+ utility files for making solaris subagents.</p></li>
+</ul></td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">tcs </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains all the tcs files and the data set files. Any tcs file created 
+ using the TL1MessageBuilder gets stored in this tcs&nbsp;folder by default.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">tl1projects</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>TL1 Agent projects created using TL1 Compiler will be under this folder. 
+ This folder is created only when a project is generated using TL1 Compiler. 
+ </td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">tomcat</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Contains all files related to tomcat webserver</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">Agent Toolkit.sh/ <br>
+&nbsp;Agent Toolkit.bat</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Shell script/Batch file for running Agent Toolkit.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">COPYRIGHT</td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>Copyright file.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">LICENSE <br>
+&nbsp;AGREEMENT </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>License Agreement file.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="100px" class="whs6">
+<p align="center" class="whs7">README.html </td>
+<td colspan="1" rowspan="1" width="634px" class="whs8">
+<p>README file for the WebNMS Agent Toolkit.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../release_notes/j_bugs_fixed.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../release_notes/j_third_party_software.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

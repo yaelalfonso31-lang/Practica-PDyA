@@ -1,0 +1,71 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="Author"
+ content="AdventNet Agent Toolkit (Java Edition) 4.2 release">
+  <meta name="GENERATOR"
+ content="Mozilla/4.76 [en] (WinNT; U) [Netscape]">
+  <title>Readme for the Table Indices Example</title>
+</head>
+<body>
+<center>
+<h2><b>Example on various Table Indices Implementation</b></h2>
+</center>
+<b><u>Introduction</u>:</b>
+<p>This explains an example agent which implements single index,
+multiple
+index, implied index and External Index implementation for SNMP v1/v2c
+Agents.
+</p>
+<p><b><u>Overview</u>:</b></p>
+<p>In this example we have developed an Agent for the TABLE MIB in the <b>WebNMS\JavaAgent\mibs</b>
+directory.</p>
+<p>In this example integerIndexTable will have integer as index data
+type,
+multiple-index table will have integer and display string as index data
+types,
+impliedIndexTable will have octet string as index data type and
+external index
+table will have an external index from integerIndexTable.</p>
+<p><b><u>Source files</u>:</b></p>
+<p>In main file request handler for all the tables will be instantiated.</p>
+<p>IntegerIndexTableRequestHandler.java file will processes the request
+for
+the IntegerIndexTable.<br>
+MultipleIndexTableRequestHandler.java file will process the request for
+MultipleIndexTable.
+<br>
+ImpliedIndexTableRequestHandler.java file will process the request for
+ImpliedIndexTable.
+<br>
+ExternalIndexTableRequestHandler.java file will process the request for
+ExternalIndexTable.
+</p>
+<p><b><u>Compilation</u>:</b></p>
+<p>1. Go to the respective directory:</p>
+<p>&nbsp;&nbsp;&nbsp;"<i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\tablehandling\tables\agent\bin</i>"
+to
+compile the source.</p>
+<p>2. Compile the source by executing,</p>
+<p>&nbsp;&nbsp; <i>sh compile.sh </i>(for Linux users) OR<br>
+&nbsp;&nbsp; <i>compile </i>(for Windows Users)</p>
+<p><b><u>Starting the Agent</u>:</b></p>
+<p>1. Go to&nbsp;"<i>&lt;Installation Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\tablehandling\tables\agent\bin"
+</i>directory and type:</p>
+<p>&nbsp;&nbsp; <i>sh run.sh &lt;options&gt;</i>(OR)<br>
+&nbsp;&nbsp; <i>run &lt;options&gt;</i></p>
+<p>where, <i>&lt;options&gt;</i> specify the options in which you run
+the
+Agent.<br>
+&nbsp;</p>
+<p><img src="../../../../images/logo_small.jpg" nosave=""
+ alt="AdventNet oval logo" width="234" height="72"><br>
+Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.<br>
+&nbsp;</p>
+<br>
+<br>
+</body>
+</html>

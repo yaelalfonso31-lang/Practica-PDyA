@@ -1,0 +1,190 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+ <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="agent-support">
+   <meta name="GENERATOR" content="Mozilla/4.76 [en] (WinNT; U) [Netscape]">
+   <title>appresources</title>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<center>
+<h2>
+<font face="Arial,Helvetica">Application Resources</font></h2></center>
+
+<center>
+<hr WIDTH="100%"></center>
+<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">The com.adventnet.refimpl.webserver.api.WebServerResource
+is the api class which provides static methods to access the resources
+in the web-server. This class provides static methods for accessing the
+following resources :</font>
+<ul>
+<li>
+<font face="Arial,Helvetica"><a href="#serverinof">Servers Information</a></font></li>
+
+<li>
+<font face="Arial,Helvetica"><a href="#authinfo">Authentication Information</a></font></li>
+
+<li>
+<font face="Arial,Helvetica"><a href="#reqlog">Requests Log</a></font></li>
+
+<li>
+<font face="Arial,Helvetica"><a href="#resplog">Responses Log</a></font></li>
+
+<li>
+<font face="Arial,Helvetica"><a href="#errorlevel">Error Level Information</a></font></li>
+</ul>
+
+<h3>
+<a NAME="serverinof"></a><font face="Arial,Helvetica">Servers Information</font></h3>
+<font face="Arial,Helvetica">The application can be configured to start
+with more than one web-server (identified by a server name). Each server
+information is initialized after reading the configuration (property) file.
+This information can be obtained using :</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<table border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 BORDER COLS=1 WIDTH="100%" >
+<tr>
+<td><tt>Vector serversInfo = WebServerResource.getServerInfoVector();</tt></td>
+</tr>
+</table>
+<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">The vector contains objects of com.adventnet.refimpl.webserver.api.ServerInfo
+representing each server.</font>
+<h3>
+<a NAME="authinfo"></a><font face="Arial,Helvetica">Authentication Information</font></h3>
+<font face="Arial,Helvetica">This web-server application supports user
+level authentication for each server. By default the server is started
+with auth support. User can change the configuration with no Auth by editing
+the property file. The auth information can</font>
+<br><font face="Arial,Helvetica">be obtained using :</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<table border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 BORDER COLS=1 WIDTH="100%" >
+<tr>
+<td><tt>AuthInfo authInfo = WebServerResource.getAuthInfo();&nbsp;</tt>
+<br><tt>&nbsp;Vector userInfoVector = authInfo.getUserInfoVector();&nbsp;</tt>
+<br><tt>&nbsp;&nbsp;&nbsp;</tt>
+<br><tt>&nbsp;<b>//print the first user info&nbsp;</b></tt>
+<br><tt>&nbsp;UserInfo userInfo = (UserInfo)userInfoVector.elementAt(0);&nbsp;</tt>
+<br><tt>&nbsp;System.println("servername = " + userInfo.getServerName());&nbsp;</tt>
+<br><tt>&nbsp;System.println("username = " + userInfo.getUserName());&nbsp;</tt>
+<br><tt>&nbsp;System.println("password = " + userInfo.getPassword());&nbsp;</tt>
+<br><tt>&nbsp;System.println("path = " + userInfo.getPath());</tt></td>
+</tr>
+</table>
+<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">The AuthInfo class also provides api for
+adding new user authentication.</font>
+<h3>
+<a NAME="reqlog"></a><font face="Arial,Helvetica">Requests Log</font></h3>
+<font face="Arial,Helvetica">The request log of all http request entering
+the web-server can be obtained using the below api call :</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<table border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 BORDER COLS=1 WIDTH="100%" >
+<tr>
+<td><tt>Vector requestsInfo = WebServerResource.getRequestVector();</tt></td>
+</tr>
+</table>
+<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">The vector contains objects of com.adventnet.refimpl.webserver.api.RequestInfo
+, each representing the total requests from a particular remote entity.</font>
+<h3>
+<a NAME="resplog"></a><font face="Arial,Helvetica">Responses Log</font></h3>
+<font face="Arial,Helvetica">The responses log of all http responses served
+by the web-server can be obtained using the below api call :</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<table border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 BORDER COLS=1 WIDTH="100%" >
+<tr>
+<td><tt>Vector responseInfo = WebServerResource.getResponseVector();</tt></td>
+</tr>
+</table>
+<font face="Arial,Helvetica"></font>
+<p><font face="Arial,Helvetica">The vector contains objects of com.adventnet.refimpl.webserver.api.ResponseInfo
+, each representing the total responses served to a particular remote entity.</font>
+<h3>
+<a NAME="errorlevel"></a><font face="Arial,Helvetica">Error Level Information</font></h3>
+<font face="Arial,Helvetica">The various error level (200's, 300's, 400's,
+500's) information served by the web-server can be obtained using the below
+api call :</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<table border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 border=1 bordercolor=#000000 BORDER COLS=1 WIDTH="100%" >
+<tr>
+<td><tt>Integer twoHundreds = WebServerResource.getErrorTwoHundreds();&nbsp;</tt>
+<br><tt>Integer threeHundreds = WebServerResource.getErrorThreeHundreds();&nbsp;</tt>
+<br><tt>Integer fourHundreds = WebServerResource.getErrorFourHundreds();&nbsp;</tt>
+<br><tt>Integer fiveHundreds = WebServerResource.getErrorFiveHundreds();&nbsp;</tt></td>
+</tr>
+</table>
+<font face="Arial,Helvetica"></font>
+<p>
+<hr WIDTH="100%">
+<br><font face="Arial,Helvetica">&nbsp;</font>
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<br><font face="Arial,Helvetica"></font>&nbsp;
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

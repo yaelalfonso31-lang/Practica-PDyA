@@ -1,0 +1,748 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>createmib</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="10 25, 2004 2:07:19 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=3772>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+p.whs9 {text-align: justify;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Tutorials\nSteps Involved in Developing the RI using Agent Toolkit  \nCreating a MIB");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Creating a MIB</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#overview">Overview</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#definewebserver">Defining 
+ the ShoppingCart MIB Module</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#definescalars">Defining 
+ the Scalar Group</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#definetables">Defining 
+ the Tabular Group</a> and </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#notif">Defining 
+ Notifications</a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Based on the resources discussed in Application Notes, the MIB has to 
+ be defined.&nbsp; In this section, the steps involved in defining the 
+ MIB for the application is discussed. This will be the first step for 
+ developing a Multi-Protocol agent for the existing Shopping Cart application. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS Agent Toolkit provides the tool &quot;MibEditor&quot; for defining 
+ SMIv1/v2 mibs. The application can be started from the Agent Toolkit launcher 
+ or from <b><i>&lt;Agent Toolkit Home&gt;/bin</i></b>directory using the 
+ <b>MibEditor.bat or MibEditor.sh</b> file. </p>
+
+<p>&nbsp;</p>
+
+<p>We have defined a MIB module under which 3 groups exist. The basic work 
+ to land up with the&nbsp; &quot;ShoppingCart&quot; MIB module is : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Define the Shopping 
+ Cart MIB Module</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Define the Scalar Group</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Define the Tabular 
+ Group and</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Define Notifications</p></li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: </p>
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>To know more on defining 
+ trap type and notification type construct&nbsp; please refer the Defining 
+ a MIB&nbsp; section in the Building SNMP Agents section of 5.0 Product 
+ Help documentation.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Also refer the product 
+ document for defining the external index column.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Please see the final 
+ MIB for the ShoppingCart application in <b><i>&lt;</i></b><b><i>Agent 
+ Toolkit Home</i></b><b><i>&gt;/mibs</i></b> directory. </p></li>
+</ol></td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=definewebserver></a>Defining the &quot;ShoppingCart&quot; 
+ MIB Module</p>
+
+<p>&nbsp;</p>
+
+<p>To define the Shopping Cart MIB Module the following steps need to be 
+ followed.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the MibEditor 
+ tool.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>File -&gt; 
+ Create Mib Module </b>menu or toolbar icon to create the mib module.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A dialog box prompts 
+ asking to fill in the details of the mib. For this example, the following 
+ details have to be used.</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Module name - ShoppingCartMibModule</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>ModuleDirectory - mibs\ (by default).</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>MIB Version - Choose SMIv2 for this case.</li>
+		
+		<li class=kadov-p
+			class=kadov-p>Root OID - enterprises (by default).</li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click OK.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b>ShoppingCartMibModule</b> 
+ gets added to the left side MIB Tree view with a module identity under 
+ enterprises.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>moduleidentity</b> 
+ and right click on it to enable <b>Modify</b> option.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click Modify that enables 
+ the Module Identity tab where again details of the Mib Module has to be 
+ specified. The following values are specified,</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Module Identity - zoho (this has to start in 
+ lower case letters)</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Sub ID - Disabled.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Parent ID - Disabled.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Last-Updated&nbsp; - Disabled.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Organization - ZOHO Corp. Inc.,</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Contact Info - agent-support@webnms.com</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Description - Reference Implementation</li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Now click &quot;SaveNode&quot;. 
+ Ignore Revision, Revision Description details. This is required when any 
+ changes are need to be made in the MIB and maintained later.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The ShoppingCartModule 
+ mib can be seen in the left side frame of the MibEditor with zoho below 
+ the enterprises key. Thus a new mib module is created.</p></li>
+	
+	<li class="kadov-p-CBullettedNow,"><p class="BullettedNow,"
+											to
+											define
+											an
+											Object
+											Identifier,
+											choose
+											&quot;adventnet&quot;&nbsp;
+											in
+											the
+											Mib
+											tree
+											and
+											add
+											a
+											new
+											node
+											by
+											selecting&nbsp;
+											&lt;b>Operations -&gt; Add 
+ Node from the menu bar&nbsp; (or) from the pop-up menu that appears on 
+ right click of the mouse (or)&nbsp; by clicking on the toolbar icon.</p></li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: As specified here, to add a 
+ new node any of the above said options can be used. These options are 
+ implied and hence can be used when you try to add a new node anywhere 
+ in the mib. </td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select Object Identifier 
+ and a&nbsp; tab&nbsp; gets displayed&nbsp; in&nbsp; the right&nbsp; frame.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Enter</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>The Object Identifier name as &quot;shoppingCartModule&quot;.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Make sure that&nbsp; the Parent node selected 
+ in the combo box is &quot;zoho&quot;.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Also fill the Sub ID no as 571. (i.e shoppingCartModule 
+ has an unique node for the enterprise named &quot;zoho&quot;)</li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Then Press <b>Add To 
+ Module</b> button&nbsp; present below. The added &quot;shoppingCartModule&quot; 
+ gets displayed&nbsp; under &quot;zoho&quot; in the mib tree.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The next step is to 
+ define the 3 management objects under the Shopping Cart MIB module. To 
+ begin with, define the shoppingCartSummary group which has different scalars 
+ under it.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME=definescalars></a>Defining Scalars</p>
+
+<p>&nbsp;</p>
+
+<p>From the application resources explained in Application Notes section, 
+ you saw the &quot;scalar&quot; group information as <b>totalItemCount</b> 
+ and<b> totalPrice</b>. Hence a scalar group is defined in the MIB which 
+ contains scalar objects. (management objects which can hold only a single 
+ value). </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Similar to the steps 
+ explained in the previous section (defining shoppingCartModule under zoho) 
+ define an Object Identifier &quot;<b>shoppingCartSummary</b>&quot; under 
+ the shoppingCartModule node with id as &quot;3&quot; . The summary group 
+ gets created.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To add scalars under 
+ that group select &quot;<b>shoppingCartSummary</b>&quot; from&nbsp; the 
+ MIB tree in the left frame and right click on it. Use <b>Add&nbsp; -&gt; 
+ Scalar Object</b> to add a scalar variable.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The MIB tree in the 
+ left frame gets deactivated and all the possible constructs (depending 
+ on whether the MIB file is v1 or v2) which&nbsp; can be added to the parent 
+ node gets activated in the wizard interface.</p></li>
+	
+	<li class=kadov-p-CBulletted>
+	<p class=Bulletted>In the right side tab panel fill in the following 
+ details :</p>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Object Type - totalItemCount</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Sub ID - 1</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Parent - shoppingCartSummary.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Syntax - Integer32 (Select from the combo-box 
+ items).</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Max-Access - read-only.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Status - Current.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Description -&nbsp; The total number of Pet items.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Reference - (optional)</li>
+		
+		<li class=kadov-p
+			class=kadov-p>Defval - Need not specify anything.</li>
+	</ul>
+	</li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Then click on Add to 
+ Module button. The &quot;<b>totalItemCount</b>&quot; object gets added 
+ in the mib tree of left frame.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Similarly define the 
+ node &quot;totalPrice&quot; under the &quot;shoppingCartSummary&quot; 
+ node with id as 2. Now that the scalars are defined the next step would 
+ be define tables for the mib.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME=definetables></a>Defining Tables</p>
+
+&nbsp; 
+
+<p><span style="font-weight: bold;"><B>Steps involved in defining the table 
+ :-</B></span> </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Use <b>Add- &gt; Table 
+ Object</b> construct to add the table <b>shoppingCartTable</b> under shoppingCartModule 
+ group.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The OBJECT TYPE Table 
+ construct opens up with the following columns in the right side tab. Fill 
+ in the required details :</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Object Type - shoppingCartTable</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Sub ID - 2</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Parent - shoppingCartModule</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Max-Access - not-accessible</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Status - current</li>
+		
+		<li class=kadov-p
+			class=kadov-p>Description - This Table contains information 
+ about the items purchased in the shopping cart. Use &quot;...&quot; button 
+ for adding the content.</li>
+		
+		<li class=kadov-p
+			class=kadov-p>Reference - Need not specify.</li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click Add Table.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Table gets listed 
+ in the right side frame itself.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Now to add the Table 
+ entry fill in the following details :</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Object Type - shoppingCartEntry</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>SubID -1</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Table - shoppingCartTable</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Syntax - shoppingCartEntry</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Max-Access - not-accessible</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Status - current</li>
+		
+		<li class=kadov-p
+			class=kadov-p>Need not fill in Description, Reference and Index 
+ column.</li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Now <b>Add Entry</b>.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <i>ShoppingCartEntry</i> 
+ gets listed below <b>shoppingCartTable</b> and the text-fields for adding 
+ column entries gets listed.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Just fill in the details 
+ as given below to add the first column petName,</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Object-Type - petName</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Sub Id - 3.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Entry - ShoppingCartEntry</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Index - Check the Index box. Now this column 
+ acts as the index column for the whole Table.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Syntax - DisplayString.</li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p
+			class=kadov-p>Max access - Not Accessible</li>
+		
+		<li class=kadov-p
+			class=kadov-p>Status - current</li>
+		
+		<li class=kadov-p
+			class=kadov-p>Description, Reference, Default values are optional.</li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Click <b>&quot;Add 
+ Column to Table&quot;.</b></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The next column's Object-Type 
+ is <b>&quot;unitCost&quot;</b> . The syntax is <b>&quot;Integer32&quot;</b> 
+ with Max-Access <b>&quot;read-only&quot; </b>and Sub id <b>&quot;4&quot;</b>. 
+ Index box need not be checked here. Finally, click <b>Add Column to Table.</b></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The next column's Object-Type 
+ is <b>&quot;quantity&quot;</b>. The syntax is <b>&quot;Integer32&quot;</b> 
+ with Max-Access <b>&quot;read-write&quot; </b>and Sub id <b>&quot;5&quot;</b>. 
+ Index box need not be checked here. Finally, click <b>Add Column to Table.</b></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The next column's Object-Type 
+ is <b>&quot;listPrice&quot;</b> . The syntax is <b>&quot;Integer32&quot;</b> 
+ with Max-Access <b>&quot;read-only&quot; </b>and Sub id <b>&quot;6&quot;</b>. 
+ Index box need not be checked here. Finally, click <b>Add Column to Table.</b></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The next column's Object-Type 
+ is <b>&quot;rowStatus&quot;. </b>The syntax is <b>&quot;Row Status&quot;</b> 
+ with Max-Access <b>&quot;read-write&quot; </b>and Sub id <b>&quot;7&quot;</b>. 
+ Index box need not be checked here. Finally, click <b>Add Column to Table.</b></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b>Add to Module</b> 
+ gets activated only when an index column is present.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Since the petName column 
+ is already made as the index column, this gets enabled in the beginning 
+ itself. Now Press <b>Add To Module</b> button .</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Table gets added 
+ in the mib tree under &quot;shoppingCartModule&quot;.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME=notif></a>Defining Notifications</p>
+
+<p>&nbsp; </p>
+
+<p>&quot;out of Stock&quot; Notification. </p>
+
+<p>&nbsp;</p>
+
+<p>We have also defined a Notification group. Traps/Notifications are implemented 
+ in a manner such that Notifications get generated for a particular state 
+ of change in the Shopping Cart. The state of change can be an event happening 
+ in the application. Thus the notification implemented is, </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>outofStockNotification</p></li>
+</ul>
+
+<p>As per our case, the SNMP Agent which we are trying to develop has to 
+ send Notifications to Managers when the following occurs : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Stock count reaches 
+ 15: The maximum inventory level is 20 for each item and when any of the 
+ pet item's stock reaches 15 a Notification is generated to the Managers 
+ stating that the stock level is reducing.</p></li>
+</ul>
+
+<p class="whs9">If this is the requirement, then we have 
+ to define a notification in the MIB (as it is of v2 type). It is very 
+ easy to define traps/notifications using MIB Editor. First, define the 
+ object group <b>notification</b> under the <b>shoppingCartModule</b> node 
+ with ID as <b>1.</b> </p>
+
+<p>&nbsp;</p>
+
+<p class="whs9">Then, to define the Notification Type construct, 
+ select <b>shoppingCartModule </b>and right-click on it. Use <b>Add -&gt; 
+ Notification Type </b>pop-up menu.&nbsp; The Notification Type construct 
+ tab gets enabled in the right. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Notification Type 
+ is <b>outofStockNotification</b></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Sub ID is 1</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Parent Node is shoppingCartModule</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Status is current</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Objects are &quot;petName 
+ and Quantity&quot;. This object can be chosen using the Browse option</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Fill in the other details 
+ if required</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="text-align: justify;">Finally 
+ press <b>&quot;Add to Module&quot;</b> which adds the notification construct 
+ under shoppingCartModule</p></li>
+</ul>
+
+<p>Thus the MIB is defined.</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

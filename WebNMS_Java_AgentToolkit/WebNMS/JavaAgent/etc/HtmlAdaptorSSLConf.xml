@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<HtmlAdaptor>
+	<store name="keyStore">
+		<property name="Name" value="etc/adventnetkey"/>
+		<property name="Password" value="adventnet"/>
+		<property name="Keypassword" value="adventnet"/>
+		<property name="Type" value="JKS"/>
+		<property name="Provider" value="SunJSSE"/>
+		<property name="ManagerAlgorithm" value="SunX509"/>
+	</store>
+	<property name="clientAuth" value ="False"/>
+	<store name="trustStore">				
+		<property name="Name" value="etc/cacerts"/>
+		<property name="Password" value="changeit"/>
+		<property name="Type" value="JKS"/>
+		<property name="Provider" value="SunJSSE"/>
+		<property name="ManagerAlgorithm" value="SunX509"/>		
+	</store>	
+</HtmlAdaptor>	

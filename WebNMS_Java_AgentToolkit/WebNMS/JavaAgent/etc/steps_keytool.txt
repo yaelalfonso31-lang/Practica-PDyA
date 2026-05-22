@@ -1,0 +1,77 @@
+Step 1 :  Creating a private key (adventnetkey)
+
+keytool -genkey -alias adventnet -keystore adventnetkey -storepass adventnet -keypass adventnet -keyalg RSA -sigalg MD5WITHRSA -storetype JKS -validity 250 -dname <CN=localhost, OU=agent, O=adventnet, L=chennai, ST=tamilnadu, C=in>
+
+Step 2 : Creating a public certificate (adventnetcert) for the above key.
+
+keytool -export -v -alias adventnet -file adventnetcert -keystore adventnetkey -storepass adventnet -storetype JKS
+
+Step 3 : Adding the adventnetcert to the trusted store.
+
+keytool -import -v -trustcacerts -noprompt -alias adventnet -file adventnetcert -keypass adventnet -keystore cacerts -storepass changeit
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+keytool usage:
+
+-certreq     [-v] [-alias <alias>] [-sigalg <sigalg>]
+             [-file <csr_file>] [-keypass <keypass>]
+             [-keystore <keystore>] [-storepass <storepass>]
+             [-storetype <storetype>] [-provider <provider_class_name>] ...
+
+-delete      [-v] -alias <alias>
+             [-keystore <keystore>] [-storepass <storepass>]
+             [-storetype <storetype>] [-provider <provider_class_name>] ...
+
+-export      [-v] [-rfc] [-alias <alias>] [-file <cert_file>]
+             [-keystore <keystore>] [-storepass <storepass>]
+             [-storetype <storetype>] [-provider <provider_class_name>] ...
+
+-genkey      [-v] [-alias <alias>] [-keyalg <keyalg>]
+             [-keysize <keysize>] [-sigalg <sigalg>]
+             [-dname <dname>] [-validity <valDays>]
+             [-keypass <keypass>] [-keystore <keystore>]
+             [-storepass <storepass>] [-storetype <storetype>]
+             [-provider <provider_class_name>] ...
+
+-help
+
+-identitydb  [-v] [-file <idb_file>] [-keystore <keystore>]
+             [-storepass <storepass>] [-storetype <storetype>]
+             [-provider <provider_class_name>] ...
+
+-import      [-v] [-noprompt] [-trustcacerts] [-alias <alias>]
+             [-file <cert_file>] [-keypass <keypass>]
+             [-keystore <keystore>] [-storepass <storepass>]
+             [-storetype <storetype>] [-provider <provider_class_name>] ...
+
+-keyclone    [-v] [-alias <alias>] -dest <dest_alias>
+             [-keypass <keypass>] [-new <new_keypass>]
+             [-keystore <keystore>] [-storepass <storepass>]
+             [-storetype <storetype>] [-provider <provider_class_name>] ...
+
+-keypasswd   [-v] [-alias <alias>]
+             [-keypass <old_keypass>] [-new <new_keypass>]
+             [-keystore <keystore>] [-storepass <storepass>]
+             [-storetype <storetype>] [-provider <provider_class_name>] ...
+
+-list        [-v | -rfc] [-alias <alias>]
+             [-keystore <keystore>] [-storepass <storepass>]
+             [-storetype <storetype>] [-provider <provider_class_name>] ...
+
+-printcert   [-v] [-file <cert_file>]
+
+-selfcert    [-v] [-alias <alias>] [-sigalg <sigalg>]
+             [-dname <dname>] [-validity <valDays>]
+             [-keypass <keypass>] [-keystore <keystore>]
+             [-storepass <storepass>] [-storetype <storetype>]
+             [-provider <provider_class_name>] ...
+
+-storepasswd [-v] [-new <new_storepass>]
+             [-keystore <keystore>] [-storepass <storepass>]
+             [-storetype <storetype>] [-provider <provider_class_name>] ...
+
+

@@ -1,0 +1,67 @@
+<accessControl>
+<users>
+       <user userName="root" contextName="HTML"    groupName  ="admin"/>
+       <user userName="root" contextName="RMI"    groupName  ="admin"/>
+       <user userName="root" contextName="HTTP"    groupName  ="admin"/>
+       <user userName="root" contextName="CORBA"    groupName  ="admin"/>
+       <user userName="default" contextName="HTML"    groupName  ="default"/>
+	   <user userName="default" contextName="RMI"    groupName  ="default"/>
+	   <user userName="default" contextName="HTTP"    groupName  ="default"/>
+       <user userName="default" contextName="CORBA"    groupName  ="default"/>
+</users>
+
+<groups>
+        <group groupName="admin" viewName="adminView" />
+        <group groupName="default" viewName="defaultView" />
+</groups>
+
+<views>
+<view viewName="adminView" >
+			<mbean mbeanName="*:*">
+				<attributes>
+					<attribute name="*" access="rw" type="included" />
+				</attributes>
+				<operations>
+					<operation name="*" type="included">
+						<params>
+						</params>
+					</operation>
+				</operations>
+			</mbean>
+			<mbeanServer>
+				<operations>
+					<operation name="*" type="included" >
+						<params>
+							<param type="void"/>
+						</params>
+					</operation>
+				</operations>
+			</mbeanServer>
+
+	</view>
+ <view viewName="defaultView" >
+			<mbean mbeanName="*:*">
+				<attributes>
+					<attribute name="*" access="rw" type="included" />
+				</attributes>
+				<operations>
+					<operation name="*" type="included">
+						<params>
+						</params>
+					</operation>
+				</operations>
+			</mbean>
+			<mbeanServer>
+				<operations>
+					<operation name="*" type="included" >
+						<params>
+							<param type="void"/>
+						</params>
+					</operation>
+				</operations>
+			</mbeanServer>
+</view>
+</views>
+
+</accessControl>
+

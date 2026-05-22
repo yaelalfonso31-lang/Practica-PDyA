@@ -1,0 +1,130 @@
+
+-- File Name : UserStorageModel.mib
+-- Date      : Fri Feb 12 16:21:59 IST 2010
+-- Author    : WebNMS Agent Toolkit Java Edition - MIB Editor 6
+
+
+
+UserStorageModelModule	DEFINITIONS ::= BEGIN
+	IMPORTS
+		RowStatus, DisplayString
+			FROM SNMPv2-TC
+		DisplayString
+			FROM RFC1213-MIB
+		OBJECT-TYPE
+			FROM RFC-1212
+		IpAddress, TimeTicks, enterprises, OBJECT-TYPE, Integer32
+			FROM SNMPv2-SMI;
+
+	org	OBJECT IDENTIFIER
+		::=  {  iso  3  }
+
+	dod	OBJECT IDENTIFIER
+		::=  {  org  6  }
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	zoho	OBJECT IDENTIFIER
+		::=  {  enterprises  2162  }
+
+	userStoMod	OBJECT IDENTIFIER
+		::=  {  zoho  300  }
+
+	serverTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ServerEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This Table extracts the information for the Table from an external implementation(for instance, from an application, external system, ...)"
+		::=  { userStoMod  1 }
+
+	serverEntry	OBJECT-TYPE
+		SYNTAX		ServerEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each row is created dynamcially by querying the external source."
+		INDEX		{  serverName  }
+		::=  { serverTable 1 }
+
+	ServerEntry  ::=  SEQUENCE {
+		serverName  DisplayString,
+		serverAddress  IpAddress,
+		serverPort  Integer32,
+		serverType  INTEGER,
+		serverDescr  DisplayString,
+		serverUpTime  TimeTicks,
+		serverStatus  INTEGER,
+		serverRowStatus  RowStatus
+		}
+
+
+	serverName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The name of the server."
+		::=  {  serverEntry  1  }
+
+
+	serverAddress	OBJECT-TYPE	
+		SYNTAX			IpAddress
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"This is the server's address, that is where the server is running."
+		::=  {  serverEntry  2  }
+
+
+	serverPort	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"This tells us the port where the server is running."
+		::=  {  serverEntry  3  }
+
+
+	serverType	OBJECT-TYPE	
+		SYNTAX			INTEGER  { normal ( 0 ) , cache ( 1 ) , proxy ( 2 ) } 
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"This describes the server's main functional type."
+		::=  {  serverEntry  4  }
+
+
+	serverDescr	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The server Description."
+		::=  {  serverEntry  5  }
+
+
+	serverUpTime	OBJECT-TYPE	
+		SYNTAX			TimeTicks
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The server Uptime."
+		::=  {  serverEntry  6  }
+
+
+	serverStatus	OBJECT-TYPE	
+		SYNTAX			INTEGER  { up ( 1 ) , stop ( 2 ) } 
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The server status."
+		::=  {  serverEntry  7  }
+
+
+	serverRowStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"The column of syntax RowStaus for manipulating the rows in this table"
+		::=  {  serverEntry  8  }
+
+END

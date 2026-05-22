@@ -1,0 +1,330 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_http_plugin</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content="Karen Emma Mercy">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1557>
+<meta name=layout-width content=786>
+<meta name=date content="05 30, 2003 5:08:48 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs2 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.6.4 Plugging-in your own Web server </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>9.6.4.1 <a href="#implementing">Implementing the HttpServerInterface</a> 
+ </p>
+
+<p>9.6.4.2 <a href="#handling">Handling HTTP Requests</a> </p>
+
+<p>9.6.4.3 <a href="#modifying">Modifying HTML Adaptor Code</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p>AdventNet HTML Adaptor uses the Tomcat 3.2.4 Web server. You can plug 
+ in any other Web server instead of the Tomcat server. This facility of 
+ plugging in a Web server has been enabled by providing the HttpServerInterface. 
+ All you have to do to plug in your own Web server is to perform the two 
+ steps given below: </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Write a class that implements 
+ the HttpServerInterface</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Call handle() method 
+ of HttpRequestHandlerImpl to handle HTTP requests</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Modify the agent code 
+ to use your interface</p></li>
+</ol>
+
+<p>These steps are discussed below in detail. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=implementing></a>9.6.4.1 Implementing 
+ the HttpServerInterface</p>
+
+<p>&nbsp;</p>
+
+<p>The interface for plugging in your Web server must perform the functions 
+ such as starting, stopping, restarting the server and setting configuration 
+ file. </p>
+
+<p>&nbsp;</p>
+
+<p>The following methods from the HttpServerInterface must be implemented 
+ in the interface you write: </p>
+
+<p>&nbsp; </p>
+
+<p>startHttpServer </p>
+
+<p>public void startHttpServer() </p>
+
+<p>throws java.lang.Exception </p>
+
+<p>Method to start the WebServer initially. </p>
+
+<p>Throws: </p>
+
+<p>java.lang.Exception - while error starting WebServer. </p>
+
+<p>&nbsp;</p>
+
+<p>stopHttpServer </p>
+
+<p>public void stopHttpServer() </p>
+
+<p>throws java.lang.Exception </p>
+
+<p>Stops the WebServer. </p>
+
+<p>Throws: </p>
+
+<p>java.lang.Exception - on error while stopping WebServer. </p>
+
+<p>&nbsp;</p>
+
+<p>restartHttpServer </p>
+
+<p>public void restartHttpServer() </p>
+
+<p>throws java.lang.Exception </p>
+
+<p>Restarts the WebServer. </p>
+
+<p>Throws: </p>
+
+<p>java.lang.Exception - while error trying to restart the WebServer. </p>
+
+<p>&nbsp;</p>
+
+<p>setConfigFileName </p>
+
+<p>public void setConfigFileName(java.lang.String configFileName) </p>
+
+<p>Setter for the configuration file Name with location. </p>
+
+<p>Parameters: </p>
+
+<p>configFileName - The configuration file name with path. </p>
+
+<p>&nbsp;</p>
+
+<p>getConfigFileName </p>
+
+<p>public java.lang.String getConfigFileName() </p>
+
+<p>Getter for the configFileName. </p>
+
+<p>Returns: </p>
+
+<p>The configuration file Name by which the Server is running.</p>
+
+<p>&nbsp;</p>
+
+<p>The AdventNet HTML Adaptor uses HtmlAdaptorServerImpl, which is a default 
+ implementation of the HttpServerInterface. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><a name=handling></a>9.6.4.2 Handling HTTP 
+ Requests</p>
+
+<p>&nbsp;</p>
+
+<p>The class written in the previous step, which implements the HttpServerInterface, 
+ receives the request from the Web server and passes on the details of 
+ the request to the HTTP Connector of the agent.&nbsp; Your Web server 
+ must recieve this request, process it and return the result. For this 
+ a java class that takes care of request handling for your Web server has 
+ to be written. </p>
+
+<p>&nbsp;</p>
+
+<p>AdventNet HTTP Connector uses the Tomcat Web server. Here, com.adventnet.adaptors.http.httpRequestHandlerImpl 
+ class has been written to receive the request from the com.adventnet.adaptors.HttpConnectorServerImpl 
+ class and process it and return the result. For more details regarding 
+ the httpRequestHandlerImpl class, please refer to the javadocs. &nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>In order to pass on the request to HttpRepuestHandlerImpl, your implementation 
+ of the HttpServerInterface must do the following: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instantiate your HttpRequestHandlerImpl 
+ class</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Call the handle() method 
+ and pass the request details</p></li>
+</ul>
+
+<p class="whs2"><a name=modifying></a>9.6.4.3 Modifying HTTP 
+ Connector Code</p>
+
+<p>&nbsp;</p>
+
+<p>Once the class file implementing&nbsp; the HttpServerInterface is available, 
+ the agent code has to be modified to replace the default HttpConnectorServerImpl 
+ class with your implementation. The default HttpConnectorServerImpl class 
+ basically provides the means to specify and modify the configurations 
+ of the Web server and to capture the HTTP requests and processing them. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>When you plug in your Web server, your interface must perform the same 
+ function of the default implementation. To replace HttpConnectorServerImpl 
+ with your implementation, change the code (shown in bold) in the registerAdventNetAdaptors() 
+ method of the agent main file. </p>
+
+<p>&nbsp; </p>
+
+<p>httpconnector= new HttpConnector();</p>
+
+<p>httpconnector.setParentDir(agentDir); </p>
+
+<p>&nbsp;</p>
+
+<p>httpconnector.registerAuthentication();&nbsp;</p>
+
+<p>httpconnector.addHttpServerInterface(new HttpConnectorServerImpl());</p>
+
+<p>name = &quot;Adaptors:type=HTTPConnector&quot;;</p>
+
+<p>server.registerMBean(httpconnector, new ObjectName(name));</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

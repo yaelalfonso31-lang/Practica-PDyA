@@ -1,0 +1,389 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1459>
+<meta name=layout-width content=729>
+<meta name=date content="06 2, 2003 12:06:45 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.whs1 {font-size: x-small; font-family: Arial, Helvetica;}
+hr.whs2 {width: 100%; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs3 {margin-bottom: 0px; margin-top: 0px;}
+table.whs4 {width: 97%; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+td.whs5 {text-align: left; width: 100%;}
+table.whs6 {width: 95%; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+td.whs7 {width: 100%;}
+p.whs8 {margin-bottom: 0px; margin-top: 0px; font-family: 'Courier New';}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs1 {font-size:small; }";
+  strNSS += "p.whs3 {margin-bottom:1;margin-top:1; }";
+  strNSS += "p.whs8 {margin-bottom:1;margin-top:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><b style="font-weight: bold;"><font style="color: #000000;"
+										color=#000000><font style="font-family: Arial, Helvetica;"
+															face=arial>9.3.3.4.6 
+ Autonomous Messages</font></font></b> </h1>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><a href="#auton messages">9.3.3.4.6.1&nbsp; 
+ What are Autonomous Messages?</a> <a href="#events"><br>
+9.3.3.4.6.2&nbsp; Security Related Events to send Autonomous Messages</a> 
+ <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#cancel">9.3.3.4.6.2.1&nbsp; 
+ Cancel Session</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#rept security">9.3.3.4.6.2.2&nbsp; 
+ Reporting Alarm related information to the&nbsp; NE/NS Security</a> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="#rept session">9.3.3.4.6.2.3&nbsp; 
+ Reporting events related to the NE/NS Session</a></p>
+
+
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs2">
+
+
+<br>
+<a NAME="auton messages"></a> <b style="font-size: 12pt;"><font style="font-family: Arial; font-size: 12pt;"
+	face=arial
+	size=4>9.3.3.4.6.1 What are Autonomous Messages?</font></b> 
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Autonomous messages are unsolicited messages emanating 
+ from the Agent to notify the client or the manager of some event that 
+ might be of importance.</font> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME=events></a><b style="font-size: 12pt;"><font style="font-family: Arial; font-size: 12pt;"
+														face=arial
+														size=4>9.3.3.4.6.2 
+ Security Related Events to send Autonomous Messages</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>In addition to the Autonomous Messages generated for 
+ other general events, the&nbsp; TL1 Agent of the Agent Toolkit Java Edition, 
+ supports to generate Autonomous messages for the following Security related 
+ events.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>1. Cancel Session (TMOUT)</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>2. Reporting Alarm related information to the&nbsp; 
+ NE/NS Security.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>3. Reporting events related to the NE/NS Session</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>When any of the above events occur, the Agent sends&nbsp; 
+ Autonomous Messages to the appropriate Managers that are connected to 
+ the Agent.</font> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME=cancel></a><b style="font-size: 12pt;"><font style="font-family: Arial; font-size: 12pt;"
+														face=arial
+														size=4>9<span style="font-size: 12pt;"><font size=3 style="font-size:12pt;">.3.3.4.6.2.1Cancel 
+ Session</font></span></font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial;"
+		face=arial>This is an Autonomous Message transmitted by the NE/NS 
+ to the appropriate manager connected when a session established by the 
+ said user is terminated because of “timeout”, i.e., no messages were exchanged 
+ for an interval equal to TMOUT.</font> </p>
+
+<p><font style="font-family: Arial;"
+		face=arial><b style="font-weight: bold;">Message Code</b>: CANC</font> 
+ </p>
+
+<p class="whs3">&nbsp; </p>
+
+<p class="whs3"><font style="font-family: Arial;"
+														face=arial><b style="font-weight: bold;">Message 
+ format</b>:</font> </p>
+
+<p class="whs3">&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="97%" border="1" bordercolor="#000000" class="whs4">
+
+<tr>
+<td align="left" class="whs5">
+<p class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+														size=3
+														face="courier new"><b 
+ style="font-weight: bold;">&lt;cr&gt;&lt;lf&gt;&lt;lf&gt;&nbsp;<br>
+^^^&lt;SID&gt;^&lt;YY-MM-DD&gt;^&lt;HH-MM-SS&gt; &lt;cr&gt; &lt;lf&nbsp;&gt;<br>
+A^^&lt;ATAG&gt;^CANC&lt;cr&gt;&lt;lf&gt;&nbsp;<br>
+&lt;UID&gt;&gt;&nbsp;&lt;cr&gt;&lt;lf&gt;&nbsp;;</b></font></td></tr>
+</table>
+
+<p><font style="font-family: Arial;"
+		face=arial>Here &lt;SID&gt; is the source (NE/NS) identifier, and 
+ UID refers to the User-ID of the user whose session is terminated due 
+ to timeout.</font></p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="rept security"></a><b style="font-size: 12pt;"><font style="font-family: Arial; font-size: 12pt;"
+	face=arial
+	size=4>9.3.3.4.6.2.2. Reporting Alarm related information to the&nbsp; 
+ NE/NS Security</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial;"
+		face=arial>This is an alarm message transmitted by the NE/NS in 
+ “real time” to the administrator indicating the occurrence of an alarmed 
+ event related to NE/NS security.</font> </p>
+
+<p><font style="font-family: Arial;"
+		face=arial>Following alarm events are included in this category:</font> 
+ </p>
+
+<p><font style="font-family: Arial;"
+		face=arial>1.<b>Security Log overflow/overwrite is imminent </b>: 
+ This message is sent when earlier log entries are about to be overwritten 
+ by new log entries unless the security log is copied over somewhere else, 
+ e.g., the Switching Control Center System [SCCS], for long-timestorage.</font> 
+ </p>
+
+<p><font style="font-family: Arial;"
+		face=arial>2.<b>Intrusion attempt is suspected </b>: This message 
+ is sent when successive login attempts are being made with invalid combinations 
+ of UID, PID, and CID , where the number of successive illegal attempts 
+ has exceeded MXINV</font> </p>
+
+<p><font style="font-family: Arial;"
+		face=arial>3.<b>User-ID </b>needs to be disabled because of non-use: 
+ This message is sent when the said UID has never been used for session 
+ initiation over the UOUT period</font> </p>
+
+<p><font style="font-family: Arial;"
+		face=arial><b style="font-weight: bold;">Message Code </b>: REPT 
+ ALM SECU</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial;"
+										face=arial>Message Format</font></b> 
+ </p>
+
+<p><font style="font-family: Arial;"
+		face=arial>All parameter blocks are position defined.</font> </p>
+
+<p>&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="95%" border="1" bordercolor="#000000" class="whs6">
+
+<tr>
+<td class="whs7"><font style="font-size: small; font-family: 'Courier New';"
+								size=3
+								face="courier new"><b><span style="font-size: 10pt;"><font size=2 style="font-size:10pt;">&lt;cr&gt;&lt;lf&gt;&lt;lf&gt;&nbsp;<br>
+^^^&lt;SID&gt;^&lt;YY-MM-DD&gt;^&lt;HH-MM-SS&gt; &lt;cr&gt; &lt;lf&nbsp;&gt;<br>
+A^B^REPT^ALM^SECU &lt;cr&gt; &lt;lf&gt;&nbsp;<br>
+[^^^&quot;c:d,e&quot; &lt;cr&gt;&lt;lf&gt;]&nbsp;. . .<br>
+^^^&quot;c:d,e&quot; &lt;cr&gt;&lt;lf&gt;;</font></span>&nbsp;</b></font></td></tr>
+</table>
+
+<p><font style="font-family: Arial;"
+		face=arial>Here SID is the source (NE/NS) identifier.</font></p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="rept session"></a><b style="font-size: 12pt;"><font style="font-family: Arial; font-size: 12pt;"
+	face=arial
+	size=4>9.3.3.4.6.2.3.Reporting events related to the NE/NS Session</font></b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial;"
+		face=arial>This is an Autonomous Message transmitted by the NE/NS 
+ to the appropriate manager connected indicating the occurrence of Non-Alarmed 
+ Event related to establishing a session with the NE/NS&nbsp; (i.e. Login)</font> 
+ </p>
+
+<p><font style="font-family: Arial;"
+		face=arial>The following Events are included in this category</font> 
+ </p>
+
+<p><font style="font-family: Arial;"
+		face=arial>1. If the password of a user is about to expire or has 
+ expired due to aging then the user gets this Autonomous message containing 
+ the said information. If there is a grace period over which the existing 
+ password can be continued to be used, the user receives that information 
+ also. Upon receiving this message, the user is required to contact the 
+ administrator who will change the password using the ED-USER-SECU or ED-PID 
+ commands.</font> </p>
+
+<p><font style="font-family: Arial;"
+		face=arial>2. This Autonomous Message also sent when a request 
+ is made to establish a session with the NE/NS. This will contain an advisory 
+ warning regarding unauthorized entry and its consequences.</font> </p>
+
+<p><font style="font-family: Arial;"
+		face=arial><b style="font-weight: bold;">Message Code</b>: REPT 
+ EVT SESSION</font> </p>
+
+<p><font style="font-family: Arial;"
+		face=arial><b style="font-weight: bold;">Message format</b>:</font> 
+ </p>
+
+<p class="whs3">&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="97%" border="1" bordercolor="#000000" class="whs4">
+
+<tr>
+<td class="whs7">
+<p class="whs3"><font style="font-family: 'Courier New';"
+														face="courier new"><b>&lt;cr&gt;&lt;lf&gt;&lt;lf&gt;&nbsp;<br>
+^^^&lt;SID&gt;^&lt;YY-MM-DD&gt;^&lt;HH-MM-SS&gt; &lt;cr&gt; &lt;lf&nbsp;&gt;<br>
+A^^a^REPT^ALM^SECU &lt;cr&gt; &lt;lf&gt;&nbsp;<br>
+^^^&quot;b:c,[d]&quot; &lt;cr&gt;&lt;lf&gt;&nbsp;<br>
+^^^/*&lt;WARN&gt;*/ &lt;cr&gt; &lt;lf&gt;&nbsp;</b></font> </p>
+<p class="whs8"><font style="font-size: small;"
+												size=3><b><span style="font-size: 10pt;"><font size=2 style="font-size:10pt;">;</font></span>&nbsp;</b></font></td></tr>
+</table>
+
+&nbsp; 
+
+<p class="whs3"><font style="font-family: Arial;"
+														face=arial>Here 
+ &lt;SID&gt; is the source (NE/NS) identifier.</font></p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

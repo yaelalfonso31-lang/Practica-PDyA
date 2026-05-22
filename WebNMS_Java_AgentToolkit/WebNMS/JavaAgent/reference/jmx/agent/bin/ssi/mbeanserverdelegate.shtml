@@ -1,0 +1,125 @@
+<html>
+<head>
+<title>MBeanServerDelegate</title>
+<style>
+        a
+{ text-decoration:none;
+}
+</style>
+</head>
+<body  text="#000000"  bgcolor="#FFFFFF"  link="#0000FF"  vlink="#0000FF"  alink="#FF0000"  marginwidth="5"  marginheight="10"  topmargin="10"  leftmargin="5">
+<form method="Post" action="Jmx_static?fname=mbeanserverdelegate.shtml">
+<input type="hidden" name="attrbName" value="JMImplementation:type=MBeanServerDelegate">
+<table width="100%" border=0 cellspacing=0 cellpadding=0>
+	<tr>
+		<td valign=TOP>
+			<table cellspacing="2" bgcolor="#FFFFFF" border=0 width="100%" height="20">
+				<tr>
+					<td height=20 background="images/bline1.jpg" align=Left><font size=+1 color="#0000FF" face="Arial"><b>MBeanServerDelegate</b></font></td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td>&nbsp;</td>
+	</tr>
+	<tr>
+		<td>
+			<table BORDER=0 width="85%">
+				<tr BGCOLOR="#C0C0C0">
+					<td ALIGN=CENTER><b><font face="arial" color="#000000" size=-1>Attribute Name</font></b></td>
+					<td ALIGN=CENTER><b><font face="arial" color="#000000" size=-1>Attribute Type</font></b></td>
+					<td ALIGN=CENTER><b><font face="arial" color="#000000" size=-1>Attribute Access</font></b></td>
+					<td ALIGN=CENTER><b><font face="arial" color="#000000" size=-1>Attribute Value</font></b></td>
+					<td ALIGN=CENTER><b><font face="arial" color="#000000" size=-1>Attribute Description</font></b></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>ImplementationName</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td><font face="arial" color="#000000" size=-1>Read Only</font></td>
+					<td align=center>
+<!--# GET val=JMImplementation:type=MBeanServerDelegate:ImplementationName -->
+					</td>
+					<td><font face="arial" color="#000000" size=-1>Specifies the JMX implementation name (the name of this product).</font></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>ImplementationVendor</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td><font face="arial" color="#000000" size=-1>Read Only</font></td>
+					<td align=center>
+<!--# GET val=JMImplementation:type=MBeanServerDelegate:ImplementationVendor -->
+					</td>
+					<td><font face="arial" color="#000000" size=-1>Specifies the JMX implementation vendor (the vendor of this product)</font></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>ImplementationVersion</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td><font face="arial" color="#000000" size=-1>Read Only</font></td>
+					<td align=center>
+<!--# GET val=JMImplementation:type=MBeanServerDelegate:ImplementationVersion -->
+					</td>
+					<td><font face="arial" color="#000000" size=-1>Specifies the JMX implementation version (the version of this product). </font></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>MBeanServerId</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td><font face="arial" color="#000000" size=-1>Read Only</font></td>
+					<td align=center>
+<!--# GET val=JMImplementation:type=MBeanServerDelegate:MBeanServerId  -->
+					</td>
+					<td><font face="arial" color="#000000" size=-1>Specifies the ID of this JMX MBean Server</font></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>SpecificationName</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td><font face="arial" color="#000000" size=-1>Read Only</font></td>
+					<td align=center>
+<!--# GET val=JMImplementation:type=MBeanServerDelegate:SpecificationName -->
+					</td>
+					<td><font face="arial" color="#000000" size=-1>Specifies the full name of the JMX specification implemented by this product.</font></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>SpecificationVendor</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td><font face="arial" color="#000000" size=-1>Read Only</font></td>
+					<td align=center>
+<!--# GET val=JMImplementation:type=MBeanServerDelegate:SpecificationVendor -->
+					</td>
+					<td><font face="arial" color="#000000" size=-1>Specifies the vendor of the JMX specification implemented by this product.</font></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>SpecificationVersion</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td><font face="arial" color="#000000" size=-1>Read Only</font></td>
+					<td align=center>
+<!--# GET val=JMImplementation:type=MBeanServerDelegate:SpecificationVersion -->
+					</td>
+					<td><font face="arial" color="#000000" size=-1>Specifies the version of the JMX specification implemented by this product.</font></td>
+				</tr>
+				<tr>
+					<td COLSPAN=5>&nbsp;</td>
+				</tr>
+				<tr>
+					<td COLSPAN=5 ALIGN=RIGHT><input type="submit" name="refreshButton" value="Refresh">&nbsp;&nbsp;</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td>&nbsp;</td>
+	</tr>
+	<tr>
+		<td valign=TOP><br>
+			<table cellspacing="2" bgcolor="#FFFFFF" border=0 width="100%" height="20">
+				<tr>
+					<td height=20 background="images/bline1.jpg" align=RIGHT>&nbsp;</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+<div align=left> <font face="Arial,helvetica" color="#000000" size=-1>Copyright &copy; 2009  ZOHO Corp. All Rights Reserved.</font></div>
+</form>
+</body>
+</html>
+

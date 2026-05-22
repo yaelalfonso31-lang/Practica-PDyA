@@ -1,0 +1,117 @@
+<!-- AdventNet ModelMBean Descriptor DTD for JMX (1.0, Final Release)-->
+
+<!-- 
+The following are the tags supporting JMX descriptors/MetaData for Model MBeans.
+This follows the JMX 1.0, Final Release. 
+-->
+
+<!ELEMENT ModelMBean (ModelMBeanDescriptor?, attributeDescriptors?,operationDescriptors?,notificationDescriptors?)>
+
+<!-- 
+The ModelMBeanDescriptor element contains the general parameters related to the MBean.
+These parameters will be shared by the attributes/operations/notifications if it is
+not specifically described in the attribute/operation/notification tags.
+-->
+<!ELEMENT ModelMBeanDescriptor EMPTY>
+<!ATTLIST ModelMBeanDescriptor
+          name			    CDATA		#REQUIRED
+		  descriptorType    NMTOKEN		#FIXED "mbean"
+		  displayName	    CDATA		#IMPLIED
+		  log				(T|F)       #REQUIRED
+		  logfile   	    CDATA		#IMPLIED
+		  currencyTimeLimit	NMTOKEN		#REQUIRED
+		  export    	    CDATA		#IMPLIED
+		  visibility	    (1|2|3|4)   #IMPLIED
+		  persistPolicy	(Never|OnUpdate|OnTimer|NoMoreOftenThan)     #REQUIRED
+		  persistPeriod	    NMTOKEN		#IMPLIED
+		  persistLocation   CDATA		#REQUIRED
+		  persistName       CDATA		#REQUIRED
+		  description	    CDATA		#IMPLIED
+		  presentationString CDATA		#IMPLIED >
+
+
+<!ELEMENT attributeDescriptors (attribute*)>
+<!ELEMENT operationDescriptors (operation*)>
+<!ELEMENT notificationDescriptors (notification*)>
+
+
+
+<!ELEMENT attribute (protocolMap?,columnAttribute*)>
+<!ATTLIST attribute
+          name			    CDATA		#REQUIRED
+		  descriptorType    NMTOKEN		#FIXED "attribute"
+		  description	    CDATA		#IMPLIED
+          type	            NMTOKEN		#REQUIRED          
+          isReadable	    (T|F)		#REQUIRED
+          isWritable	    (T|F)		#REQUIRED
+          isIs      	    (T|F)		#REQUIRED
+          displayName	    CDATA		#IMPLIED
+          getMethod		    NMTOKEN		#IMPLIED
+          setMethod		    NMTOKEN		#IMPLIED
+          iterable	        (T|F)       #IMPLIED
+                    
+          currencyTimeLimit	NMTOKEN		#IMPLIED		  
+		  visibility	    (1|2|3|4)   #IMPLIED
+		  persistPolicy	(Never|OnUpdate|OnTimer|NoMoreOftenThan)     #IMPLIED
+		  persistPeriod	    NMTOKEN		#IMPLIED		  
+		  presentationString CDATA		#IMPLIED >
+                    
+
+<!ELEMENT protocolMap EMPTY>
+<!ATTLIST protocolMap
+          name			    CDATA		#REQUIRED		  
+          type	            CDATA		#REQUIRED
+          value             CDATA		#REQUIRED >
+
+
+<!ELEMENT columnAttribute (protocolMap?)>
+<!ATTLIST columnAttribute
+          name			    CDATA		#REQUIRED
+		  descriptorType    NMTOKEN		#FIXED "attribute"
+          type	            NMTOKEN		#REQUIRED
+          isReadable	    (T|F)		#REQUIRED
+          isWritable	    (T|F)		#REQUIRED
+          isIs      	    (T|F)		#REQUIRED >
+
+
+<!ELEMENT operation (params)>
+<!ATTLIST operation
+          name			    CDATA		#REQUIRED
+		  descriptorType    NMTOKEN		#FIXED "operation"
+          displayName       CDATA		#REQUIRED
+          description	    CDATA		#IMPLIED
+          role (constructor|getter|setter|operation)		#REQUIRED
+          impact   (INFO|ACTION|ACTION_INFO|UNKNOWN)        #IMPLIED
+          operResponseType  CDATA		#IMPLIED          
+                    
+          targetObjectClassName   NMTOKEN		#IMPLIED		        
+          targetObjectType   (objectReference)        #IMPLIED              
+                    
+          currencyTimeLimit	NMTOKEN		#IMPLIED		  
+		  visibility	    (1|2|3|4)   #IMPLIED		  
+		  presentationString CDATA		#IMPLIED >
+
+
+<!ELEMENT params (param*)>
+<!ELEMENT param EMPTY>
+<!ATTLIST param
+          name			    NMTOKEN		#REQUIRED		  
+          type	            NMTOKEN		#REQUIRED >
+
+
+
+<!ELEMENT notification EMPTY>
+<!ATTLIST notification
+          name			    CDATA		#REQUIRED
+		  descriptorType    NMTOKEN		#FIXED "notification"
+		  description	    CDATA		#IMPLIED
+		  notifTypes	    CDATA		#REQUIRED
+		  severity          (1|2|3|4|5) #REQUIRED
+		  messageText       CDATA		#IMPLIED 
+		  
+		  log				(T|F)       #IMPLIED
+		  logfile   	    CDATA		#IMPLIED
+		  visibility	    (1|2|3|4)   #IMPLIED
+		  presentationString CDATA		#IMPLIED >
+		  		  
+		  

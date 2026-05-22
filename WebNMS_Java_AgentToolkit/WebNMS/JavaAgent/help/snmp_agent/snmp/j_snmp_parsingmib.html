@@ -1,0 +1,425 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Parsing MIBs</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2259>
+<meta name=layout-width content=545>
+<meta name=date content="05 14, 2003 6:09:02 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+p.whs1 {font-weight: bold;}
+table.whs2 {border-spacing: 0px;}
+col.whs3 {width: 32px;}
+col.whs4 {width: 97px;}
+col.whs5 {width: 129px;}
+col.whs6 {width: 456px;}
+th.whs7 {width: 32px;}
+th.whs8 {width: 97px;}
+th.whs9 {width: 129px;}
+th.whs10 {width: 456px;}
+p.whs11 {text-align: center;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<p class=Sub-topic-1>4.11 Parsing MIBs</p>
+
+<p>&nbsp;</p>
+
+<p>While loading MIB files in MIB Editor, it performs the following operations. 
+ </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Parsing and validating 
+ the syntax of the MIB module </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Constructing the MIB 
+ module into the tree structure </p></li>
+</ul>
+
+<p>While performing the parsing and validation of the MIB files, if the 
+ MIB modules fail to conform to the SMI standards, the loading will not 
+ be done. However, the Editor application requirements might mandate the 
+ loading of the non-standard files. On the other hand, some applications 
+ might require a stricter check on the compliance to the standards. </p>
+
+<p>&nbsp;</p>
+
+<p>The parsing and validating syntax of the MIB file can be configurable. 
+ Agent Toolkit provides the following set of parsing levels which facilitates 
+ to select the level of parsing required by the Mib Editor application.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Lenient </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Normal </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Serious</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Critical </p></li>
+</ul>
+
+<p>In the Mib Editor application, parsing level has to be set first before 
+ loading a MIB. This level, once set, is used for subsequent MIBs that 
+ are loaded. If the level needs to be modified for the next set of MIBs 
+ loaded, it has to be set again. It is recommended to use the higher parsing 
+ level (SERIOUS, CRITICAL) for validating the MIB file and not for loading 
+ the MIB file in the application. It affects the performance of the application 
+ while loading the MIB files, because it takes considerable amount of time 
+ and resources, such as memory, CPU usage etc. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">Constructing the MIB Module into the Tree 
+ Structure </p>
+
+<p>&nbsp;</p>
+
+<p>If parsing is completed successfully, the API resolves the parent and 
+ child nodes in the current module. If there are any unresolved nodes, 
+ it tries to load from the imported module that is defined in the IMPORTS 
+ section. If the unresolved object is not present even in the imported 
+ module, unresolved TC construct {objectName1, objectName2, ...} exception 
+ is thrown. </p>
+
+<p>If the parsing level is NORMAL, SERIOUS, or CRITICAL, and if the MIB 
+ file contains errors, then the compiled files (cmi and cds files) or the 
+ serialized files (ser files) will not be created. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">Checks for Various Parsing Levels</p>
+
+<p>&nbsp;</p>
+
+<p>The following tables describes the different levels of parsing that 
+ can be set and their corresponding checks.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<th colspan="1" rowspan="1" class="whs7">
+<p>S.No.</th>
+<th class="whs8">
+<p>Level of Parsing</th>
+<th class="whs9">Checks</th>
+<th class="whs10">
+<p>Description</th></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=32>
+<p align="center" class="whs11">1</td>
+<td colspan=1
+	rowspan=1
+	width=97>
+<p align="center" class="whs11">Lenient</td>
+<td colspan=1
+	rowspan=1
+	width=129>
+<p align="center" class="whs11">No Checks</td>
+<td colspan=1
+	rowspan=1
+	width=456>
+<p>This level accepts all types of MIB files. For example, it allows both 
+ SMIv1 and v2.</td></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=32>
+<p align="center" class="whs11">2</td>
+<td colspan=1
+	rowspan=1
+	width=97>
+<p align="center" class="whs11">Normal</td>
+<td colspan=1
+	rowspan=1
+	width=129>
+<p align="center" class="whs11">Default checks</td>
+<td colspan=1
+	rowspan=1
+	width=456>
+<p>This level is the default level conforming to the obsolete standards, 
+ such as RFC 1902, RFC 1903, etc. Most MIBs follow the obsolete standard.</td></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=32>
+<p align="center" class="whs11">3</td>
+<td colspan=1
+	rowspan=1
+	width=97>
+<p align="center" class="whs11">Serious</td>
+<td colspan=1
+	rowspan=1
+	width=129>
+<p align="center" class="whs11">Serious Checks</td>
+<td colspan=1
+	rowspan=1
+	width=456>
+<p>This level strictly follows the current standard. It accepts the constructs 
+ with interoperability and implementation problems.</td></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=32>
+<p align="center" class="whs11">4</td>
+<td colspan=1
+	rowspan=1
+	width=97>
+<p align="center" class="whs11">Critical</td>
+<td colspan=1
+	rowspan=1
+	width=129>
+<p align="center" class="whs11">Critical Checks</td>
+<td colspan=1
+	rowspan=1
+	width=456>
+<p>This level completely follows the SMIv1 and v2 standards. However, it 
+ does not accept the backward compatibility constructs, constructs with 
+ interoperability and implementation problems, etc.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class="whs1">Normal Parsing Level </p>
+
+<p>&nbsp;</p>
+
+<p>When the parsing level is normal (default parsing level), the following 
+ checks are included. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT_IDENTIFIER_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_DEFAULT </p></li>
+</ul>
+
+<p class="whs1">Serious Parsing Level</p>
+
+<p>&nbsp;</p>
+
+<p>When the parsing level is serious, the following checks are done in 
+ addition to Normal checks. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>IMPORTS_CONSTRUCT </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MODULE_IDENTITY_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT_TYPE_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TRAP_TYPE_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>NOTIFICATION_TYPE_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TEXTUAL_CONVENTION_CONSTRUCT 
+ </p></li>
+</ul>
+
+<p class="whs1">Critical Parsing Level</p>
+
+<p>&nbsp;</p>
+
+<p>When the parsing level is critical, the following checks are done in 
+ addition to Serious checks. &nbsp;</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AGENT_CAPABILITIES_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT_GROUP_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>NOTIFICATION_GROUP_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT_IDENTITY_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MODULE_COMPLIANCE_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_IDENTIFIERS </p></li>
+</ul>
+
+<p>When the parsing level is Lenient, none of the above checks are done. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>There are some rules that a MIB file should follow, without which the 
+ MIB tree is not formed properly. When the parser encounters such violations, 
+ MibException is thrown.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The OID construct should 
+ contain atleast two suboids. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The second and its 
+ subsequent suboids should be number or nameNumber to identify their ancestors 
+ and their position in the MIB tree. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In the OBJECT_IDENTIFIER 
+ construct, if the first suboid is a number, it should be 0. 1, or 2. If 
+ the suboid is a name Number, it should be ccit(0), iso(1), or joint-iso-ccit(2). 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The label of the last 
+ suboid should be same as the descriptor.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The table entry should 
+ be the first child of the table node. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The table entry should 
+ be defined as a child of the corresponding table object. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The module name of 
+ the MIB file should start with uppercase letter. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The TC name should 
+ not start with lowercase letter. </p></li>
+</ul>
+
+<p>Therefore, the following checks are done even when the parsing level 
+ is set to lenient. These checks are termed as &quot;Very Critical Checks&quot; 
+ and are done irrespective of the parsing level.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_ATLEAST_TWO_SUBOID 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_SECOND_SUBOID 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_FIRST_SUBOID 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_LAST_SUBOID </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_ROW_OBJID </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_WRONG_TABLE_OBJECT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>VALIDATE_MODULE_NAME 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>VALIDATE_TC_NAME </p></li>
+</ul>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body></html>

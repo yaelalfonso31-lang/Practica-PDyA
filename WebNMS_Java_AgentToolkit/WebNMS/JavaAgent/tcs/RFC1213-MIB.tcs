@@ -1,0 +1,933 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--File Name		: RFC1213-MIB-->
+<!--Date			: Wed Aug 08 14:35:50 GMT+05:30 2001-->
+<!--Author			: WebNMS Agent Toolkit (Java/JMX Edition) - TL1 Message Builder 4.2 -->
+
+<TL1MESSAGE-COMMANDSET>
+<AUTONOMOUS-MESSAGE CMD-VERB="REPT">
+
+<RESPONSE-BLOCK TYPE="QUOTE">
+	<PARAM NAME="objName" TYPE="STRING" NAME_EQ_VAL="true"/>
+</RESPONSE-BLOCK>
+
+	<CMD-MODIFIER VALUE="egpNeighborLoss" TYPE="CRITICAL">
+
+	</CMD-MODIFIER>
+
+</AUTONOMOUS-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="DELETE">
+
+	<CMD-MODIFIER VALUE="EGPNEIGHTABLE">
+		<DESCRIPTION>This is for deleting a row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="egpNeighAddr" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="UDPTABLE">
+		<DESCRIPTION>This is for deleting a row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="udpLocalAddress" TYPE="STRING" />
+			<PARAM NAME="udpLocalPort" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="TCPCONNTABLE">
+		<DESCRIPTION>This is for deleting a row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="tcpConnLocalAddress" TYPE="STRING" />
+			<PARAM NAME="tcpConnLocalPort" TYPE="STRING" />
+			<PARAM NAME="tcpConnRemAddress" TYPE="STRING" />
+			<PARAM NAME="tcpConnRemPort" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPROUTETABLE">
+		<DESCRIPTION>This is for deleting a row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipRouteDest" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPNETTOMEDIATABLE">
+		<DESCRIPTION>This is for deleting a row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipNetToMediaIfIndex" TYPE="STRING" />
+			<PARAM NAME="ipNetToMediaNetAddress" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="ATTABLE">
+		<DESCRIPTION>This is for deleting a row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="atIfIndex" TYPE="STRING" />
+			<PARAM NAME="atNetAddress" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IFTABLE">
+		<DESCRIPTION>This is for deleting a row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ifIndex" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPADDRTABLE">
+		<DESCRIPTION>This is for deleting a row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipAdEntAddr" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="SET">
+
+	<CMD-MODIFIER VALUE="IPADDRTABLE">
+		<DESCRIPTION>This is for setting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipAdEntAddr" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="columnValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IFTABLE">
+		<DESCRIPTION>This is for setting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ifIndex" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="columnValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPNETTOMEDIATABLE">
+		<DESCRIPTION>This is for setting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipNetToMediaIfIndex" TYPE="STRING" />
+			<PARAM NAME="ipNetToMediaNetAddress" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="columnValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="TCPCONNTABLE">
+		<DESCRIPTION>This is for setting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="tcpConnLocalAddress" TYPE="STRING" />
+			<PARAM NAME="tcpConnLocalPort" TYPE="STRING" />
+			<PARAM NAME="tcpConnRemAddress" TYPE="STRING" />
+			<PARAM NAME="tcpConnRemPort" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="columnValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="SCALAR">
+		<DESCRIPTION>This is for setting scalar value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-group-scalar"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="group" TYPE="STRING"/>
+			<PARAM NAME="scalar" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="scalarValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="scalar" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="ATTABLE">
+		<DESCRIPTION>This is for setting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="atIfIndex" TYPE="STRING" />
+			<PARAM NAME="atNetAddress" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="columnValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPROUTETABLE">
+		<DESCRIPTION>This is for setting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipRouteDest" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="columnValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="UDPTABLE">
+		<DESCRIPTION>This is for setting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="udpLocalAddress" TYPE="STRING" />
+			<PARAM NAME="udpLocalPort" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="columnValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="EGPNEIGHTABLE">
+		<DESCRIPTION>This is for setting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="egpNeighAddr" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="columnValue" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="GET">
+
+	<CMD-MODIFIER VALUE="IFTABLE">
+		<DESCRIPTION>This is for getting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ifIndex" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPROUTETABLE">
+		<DESCRIPTION>This is for getting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipRouteDest" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="SCALAR">
+		<DESCRIPTION>This is for getting scalar value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-group-scalar"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="group" TYPE="STRING"/>
+			<PARAM NAME="scalar" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="scalar" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="EGPNEIGHTABLE">
+		<DESCRIPTION>This is for getting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="egpNeighAddr" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="ATTABLE">
+		<DESCRIPTION>This is for getting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="atIfIndex" TYPE="STRING" />
+			<PARAM NAME="atNetAddress" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPNETTOMEDIATABLE">
+		<DESCRIPTION>This is for getting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipNetToMediaIfIndex" TYPE="STRING" />
+			<PARAM NAME="ipNetToMediaNetAddress" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="UDPTABLE">
+		<DESCRIPTION>This is for getting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="udpLocalAddress" TYPE="STRING" />
+			<PARAM NAME="udpLocalPort" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="TCPCONNTABLE">
+		<DESCRIPTION>This is for getting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="tcpConnLocalAddress" TYPE="STRING" />
+			<PARAM NAME="tcpConnLocalPort" TYPE="STRING" />
+			<PARAM NAME="tcpConnRemAddress" TYPE="STRING" />
+			<PARAM NAME="tcpConnRemPort" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPADDRTABLE">
+		<DESCRIPTION>This is for getting column value from agent.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table-column"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+			<PARAM NAME="column" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipAdEntAddr" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="GETALL">
+
+	<CMD-MODIFIER VALUE="EGPNEIGHTABLE">
+		<DESCRIPTION>This is for getting all rows from a table.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="egpNeighState" TYPE="STRING"/>
+			<PARAM NAME="egpNeighAddr" TYPE="STRING"/>
+			<PARAM NAME="egpNeighAs" TYPE="STRING"/>
+			<PARAM NAME="egpNeighInMsgs" TYPE="STRING"/>
+			<PARAM NAME="egpNeighInErrs" TYPE="STRING"/>
+			<PARAM NAME="egpNeighOutMsgs" TYPE="STRING"/>
+			<PARAM NAME="egpNeighOutErrs" TYPE="STRING"/>
+			<PARAM NAME="egpNeighInErrMsgs" TYPE="STRING"/>
+			<PARAM NAME="egpNeighOutErrMsgs" TYPE="STRING"/>
+			<PARAM NAME="egpNeighStateUps" TYPE="STRING"/>
+			<PARAM NAME="egpNeighStateDowns" TYPE="STRING"/>
+			<PARAM NAME="egpNeighIntervalHello" TYPE="STRING"/>
+			<PARAM NAME="egpNeighIntervalPoll" TYPE="STRING"/>
+			<PARAM NAME="egpNeighMode" TYPE="STRING"/>
+			<PARAM NAME="egpNeighEventTrigger" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPNETTOMEDIATABLE">
+		<DESCRIPTION>This is for getting all rows from a table.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="ipNetToMediaIfIndex" TYPE="STRING"/>
+			<PARAM NAME="ipNetToMediaPhysAddress" TYPE="STRING"/>
+			<PARAM NAME="ipNetToMediaNetAddress" TYPE="STRING"/>
+			<PARAM NAME="ipNetToMediaType" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="ATTABLE">
+		<DESCRIPTION>This is for getting all rows from a table.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="atIfIndex" TYPE="STRING"/>
+			<PARAM NAME="atPhysAddress" TYPE="STRING"/>
+			<PARAM NAME="atNetAddress" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="UDPTABLE">
+		<DESCRIPTION>This is for getting all rows from a table.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="udpLocalAddress" TYPE="STRING"/>
+			<PARAM NAME="udpLocalPort" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPROUTETABLE">
+		<DESCRIPTION>This is for getting all rows from a table.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="ipRouteDest" TYPE="STRING"/>
+			<PARAM NAME="ipRouteIfIndex" TYPE="STRING"/>
+			<PARAM NAME="ipRouteMetric1" TYPE="STRING"/>
+			<PARAM NAME="ipRouteMetric2" TYPE="STRING"/>
+			<PARAM NAME="ipRouteMetric3" TYPE="STRING"/>
+			<PARAM NAME="ipRouteMetric4" TYPE="STRING"/>
+			<PARAM NAME="ipRouteNextHop" TYPE="STRING"/>
+			<PARAM NAME="ipRouteType" TYPE="STRING"/>
+			<PARAM NAME="ipRouteProto" TYPE="STRING"/>
+			<PARAM NAME="ipRouteAge" TYPE="STRING"/>
+			<PARAM NAME="ipRouteMask" TYPE="STRING"/>
+			<PARAM NAME="ipRouteMetric5" TYPE="STRING"/>
+			<PARAM NAME="ipRouteInfo" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPADDRTABLE">
+		<DESCRIPTION>This is for getting all rows from a table.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="ipAdEntAddr" TYPE="STRING"/>
+			<PARAM NAME="ipAdEntIfIndex" TYPE="STRING"/>
+			<PARAM NAME="ipAdEntNetMask" TYPE="STRING"/>
+			<PARAM NAME="ipAdEntBcastAddr" TYPE="STRING"/>
+			<PARAM NAME="ipAdEntReasmMaxSize" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IFTABLE">
+		<DESCRIPTION>This is for getting all rows from a table.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="ifIndex" TYPE="STRING"/>
+			<PARAM NAME="ifDescr" TYPE="STRING"/>
+			<PARAM NAME="ifType" TYPE="STRING"/>
+			<PARAM NAME="ifMtu" TYPE="STRING"/>
+			<PARAM NAME="ifSpeed" TYPE="STRING"/>
+			<PARAM NAME="ifPhysAddress" TYPE="STRING"/>
+			<PARAM NAME="ifAdminStatus" TYPE="STRING"/>
+			<PARAM NAME="ifOperStatus" TYPE="STRING"/>
+			<PARAM NAME="ifLastChange" TYPE="STRING"/>
+			<PARAM NAME="ifInOctets" TYPE="STRING"/>
+			<PARAM NAME="ifInUcastPkts" TYPE="STRING"/>
+			<PARAM NAME="ifInNUcastPkts" TYPE="STRING"/>
+			<PARAM NAME="ifInDiscards" TYPE="STRING"/>
+			<PARAM NAME="ifInErrors" TYPE="STRING"/>
+			<PARAM NAME="ifInUnknownProtos" TYPE="STRING"/>
+			<PARAM NAME="ifOutOctets" TYPE="STRING"/>
+			<PARAM NAME="ifOutUcastPkts" TYPE="STRING"/>
+			<PARAM NAME="ifOutNUcastPkts" TYPE="STRING"/>
+			<PARAM NAME="ifOutDiscards" TYPE="STRING"/>
+			<PARAM NAME="ifOutErrors" TYPE="STRING"/>
+			<PARAM NAME="ifOutQLen" TYPE="STRING"/>
+			<PARAM NAME="ifSpecific" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="TCPCONNTABLE">
+		<DESCRIPTION>This is for getting all rows from a table.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="tcpConnState" TYPE="STRING"/>
+			<PARAM NAME="tcpConnLocalAddress" TYPE="STRING"/>
+			<PARAM NAME="tcpConnLocalPort" TYPE="STRING"/>
+			<PARAM NAME="tcpConnRemAddress" TYPE="STRING"/>
+			<PARAM NAME="tcpConnRemPort" TYPE="STRING"/>
+		</RESPONSE-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+
+<INPUT-MESSAGE  CMD-VERB="CREATE">
+
+	<CMD-MODIFIER VALUE="UDPTABLE">
+		<DESCRIPTION>This is for creating a new row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="udpLocalAddress" TYPE="STRING" />
+			<PARAM NAME="udpLocalPort" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPROUTETABLE">
+		<DESCRIPTION>This is for creating a new row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipRouteDest" TYPE="STRING" />
+			<PARAM NAME="ipRouteIfIndex" TYPE="STRING" />
+			<PARAM NAME="ipRouteMetric1" TYPE="STRING" />
+			<PARAM NAME="ipRouteMetric2" TYPE="STRING" />
+			<PARAM NAME="ipRouteMetric3" TYPE="STRING" />
+			<PARAM NAME="ipRouteMetric4" TYPE="STRING" />
+			<PARAM NAME="ipRouteNextHop" TYPE="STRING" />
+			<PARAM NAME="ipRouteType" TYPE="STRING" />
+			<PARAM NAME="ipRouteProto" TYPE="STRING" />
+			<PARAM NAME="ipRouteAge" TYPE="STRING" />
+			<PARAM NAME="ipRouteMask" TYPE="STRING" />
+			<PARAM NAME="ipRouteMetric5" TYPE="STRING" />
+			<PARAM NAME="ipRouteInfo" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="EGPNEIGHTABLE">
+		<DESCRIPTION>This is for creating a new row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="egpNeighState" TYPE="STRING" />
+			<PARAM NAME="egpNeighAddr" TYPE="STRING" />
+			<PARAM NAME="egpNeighAs" TYPE="STRING" />
+			<PARAM NAME="egpNeighInMsgs" TYPE="STRING" />
+			<PARAM NAME="egpNeighInErrs" TYPE="STRING" />
+			<PARAM NAME="egpNeighOutMsgs" TYPE="STRING" />
+			<PARAM NAME="egpNeighOutErrs" TYPE="STRING" />
+			<PARAM NAME="egpNeighInErrMsgs" TYPE="STRING" />
+			<PARAM NAME="egpNeighOutErrMsgs" TYPE="STRING" />
+			<PARAM NAME="egpNeighStateUps" TYPE="STRING" />
+			<PARAM NAME="egpNeighStateDowns" TYPE="STRING" />
+			<PARAM NAME="egpNeighIntervalHello" TYPE="STRING" />
+			<PARAM NAME="egpNeighIntervalPoll" TYPE="STRING" />
+			<PARAM NAME="egpNeighMode" TYPE="STRING" />
+			<PARAM NAME="egpNeighEventTrigger" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="ATTABLE">
+		<DESCRIPTION>This is for creating a new row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="atIfIndex" TYPE="STRING" />
+			<PARAM NAME="atPhysAddress" TYPE="STRING" />
+			<PARAM NAME="atNetAddress" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPNETTOMEDIATABLE">
+		<DESCRIPTION>This is for creating a new row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipNetToMediaIfIndex" TYPE="STRING" />
+			<PARAM NAME="ipNetToMediaPhysAddress" TYPE="STRING" />
+			<PARAM NAME="ipNetToMediaNetAddress" TYPE="STRING" />
+			<PARAM NAME="ipNetToMediaType" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="TCPCONNTABLE">
+		<DESCRIPTION>This is for creating a new row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="tcpConnState" TYPE="STRING" />
+			<PARAM NAME="tcpConnLocalAddress" TYPE="STRING" />
+			<PARAM NAME="tcpConnLocalPort" TYPE="STRING" />
+			<PARAM NAME="tcpConnRemAddress" TYPE="STRING" />
+			<PARAM NAME="tcpConnRemPort" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IPADDRTABLE">
+		<DESCRIPTION>This is for creating a new row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ipAdEntAddr" TYPE="STRING" />
+			<PARAM NAME="ipAdEntIfIndex" TYPE="STRING" />
+			<PARAM NAME="ipAdEntNetMask" TYPE="STRING" />
+			<PARAM NAME="ipAdEntBcastAddr" TYPE="STRING" />
+			<PARAM NAME="ipAdEntReasmMaxSize" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+	<CMD-MODIFIER VALUE="IFTABLE">
+		<DESCRIPTION>This is for creating a new row.</DESCRIPTION>
+
+		<IDENTIFIER-SYNTAX TYPE="ACCESS-ID">
+		<TYPE-SYNTAX VALUE="module-table"/>
+			<PARAM NAME="module" TYPE="STRING"/>
+			<PARAM NAME="table" TYPE="STRING"/>
+		</IDENTIFIER-SYNTAX>
+
+		<MESSAGE-PAYLOAD-BLOCK>
+			<PARAM NAME="ifIndex" TYPE="STRING" />
+			<PARAM NAME="ifDescr" TYPE="STRING" />
+			<PARAM NAME="ifType" TYPE="STRING" />
+			<PARAM NAME="ifMtu" TYPE="STRING" />
+			<PARAM NAME="ifSpeed" TYPE="STRING" />
+			<PARAM NAME="ifPhysAddress" TYPE="STRING" />
+			<PARAM NAME="ifAdminStatus" TYPE="STRING" />
+			<PARAM NAME="ifOperStatus" TYPE="STRING" />
+			<PARAM NAME="ifLastChange" TYPE="STRING" />
+			<PARAM NAME="ifInOctets" TYPE="STRING" />
+			<PARAM NAME="ifInUcastPkts" TYPE="STRING" />
+			<PARAM NAME="ifInNUcastPkts" TYPE="STRING" />
+			<PARAM NAME="ifInDiscards" TYPE="STRING" />
+			<PARAM NAME="ifInErrors" TYPE="STRING" />
+			<PARAM NAME="ifInUnknownProtos" TYPE="STRING" />
+			<PARAM NAME="ifOutOctets" TYPE="STRING" />
+			<PARAM NAME="ifOutUcastPkts" TYPE="STRING" />
+			<PARAM NAME="ifOutNUcastPkts" TYPE="STRING" />
+			<PARAM NAME="ifOutDiscards" TYPE="STRING" />
+			<PARAM NAME="ifOutErrors" TYPE="STRING" />
+			<PARAM NAME="ifOutQLen" TYPE="STRING" />
+			<PARAM NAME="ifSpecific" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+
+	</CMD-MODIFIER>
+
+</INPUT-MESSAGE>
+
+</TL1MESSAGE-COMMANDSET>

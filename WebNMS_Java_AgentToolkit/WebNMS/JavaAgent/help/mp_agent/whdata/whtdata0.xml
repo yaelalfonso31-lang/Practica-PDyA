@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<tocdata>
+<item name="Introduction" url="jmx/j_introduction.html" />
+<book name="Multi-Protocol Agent Architecture" url="jmx/j_jmx_agent_archi.html" >
+  <book name="Instrumentation Level (MBeans)" url="jmx/j_jmx_agent_archi.html#instrumentation level (mbeans)" >
+    <item name="Standard MBean " url="jmx/j_jmx_agent_archi.html#standard mbean" />
+    <item name="Dynamic MBean" url="jmx/j_jmx_agent_archi.html#dynamic mbean" />
+    <item name="Model MBean" url="jmx/j_jmx_agent_archi.html#model mbean" />
+  </book>
+  <item name="MBean Server" url="jmx/j_jmx_agent_archi.html#mbean server" />
+  <item name="Adaptors" url="jmx/j_jmx_agent_archi.html#adaptors" />
+</book>
+<item name="Standards Supported " url="jmx/j_jmx_standards.html" />
+<book name="Creating a Simple Multi-Protocol Agent using JMX Compiler" url="jmx/j_jmx_simple_agent.html" >
+  <item name="Creating a New Project" url="jmx/j_jmx_simple_agent.html#create new project" />
+  <item name="Loading MIB in JMX Compiler" url="jmx/j_jmx_simple_agent.html#load mib" />
+  <item name="Generating Code for the MIB" url="jmx/j_jmx_simple_agent.html#generate code" />
+  <item name="Compiling the Generated Code" url="jmx/j_jmx_simple_agent.html#compile code" />
+  <item name="Starting and Stopping the Agent" url="jmx/j_jmx_simple_agent.html#start and stop agent" />
+</book>
+<book name="Configuring the Multi-Protocol Agent " url="jmx/j_jmx_agent_configure.html#view based authorization" >
+  <item name="Configuring Source code generation" url="jmx/j_jmx_agent_configure.html#Configuring Source code generation" />
+  <item name="Configuring SNMP Adaptor" url="jmx/j_jmx_agent_configure.html#configuring snmp adaptor" />
+  <item name="Configuring HTML Adaptor" url="jmx/j_jmx_agent_configure.html#configuring html adaptor" />
+  <item name="Configuring RMI Adaptor" url="jmx/j_jmx_agent_configure.html#configuring rmi adaptor" />
+  <item name="Configuring CORBA Adaptor" url="jmx/j_jmx_agent_configure.html#configuring corba adaptor" />
+  <item name="Configuring HTTP Connector" url="jmx/j_jmx_agent_configure.html#configuring http connector" />
+  <item name="Configuring TL1 Adaptor" url="jmx/j_jmx_agent_configure.html#configtl1adap" />
+  <item name="Configuring JMX Standard Services" url="jmx/j_jmx_agent_configure.html#configure jmx standard services" />
+  <item name="Configuring WebNMS Services" url="jmx/j_jmx_agent_configure.html##configure adventnet services" />
+  <item name="Compile Options" url="jmx/j_jmx_agent_configure.html##configure compile options" />
+</book>
+<book name="Testing the Multi-Protocol Agent" url="jmx/j_jmx_test_agent.html" >
+  <item name="SNMP Testing using MIB Browser" url="jmx/j_jmx_test_agent.html#snmp_testing" />
+  <item name="Configuring  MIB Browser " url="jmx/j_jmx_test_agent.html#testing mibbrowser" />
+  <item name="RMI/CORBA/HTTP Testing using MBean Browser" url="jmx/j_jmx_test_agent.html#rmi-corba-tl1-testing" />
+  <item name=" Configuring MBean Browser " url="jmx/j_jmx_test_agent.html##testing mbeanbrowser" />
+  <item name=" TL1 Testing using TL1 Browser" url="jmx/j_jmx_test_agent.html#tl1 testing" />
+  <item name="Sample TL1 Commands" url="jmx/j_jmx_test_agent.html#sample cmds" />
+  <item name="Configuring TL1 Browser" url="jmx/j_jmx_test_agent.html#configuring tl1 browser" />
+  <item name="HTML Testing using Web Browser" url="jmx/j_jmx_test_agent.html#html testing" />
+</book>
+<book name="Instrumenting Generated Code" url="jmx/j_jmx_instru.html" >
+  <book name="Generated Code Structure" url="jmx/j_jmx_instru.html#generated code structure" >
+    <item name="Main File" url="jmx/j_jmx_instru.html#main file" />
+    <item name="Instrumentation Files" url="jmx/j_jmx_instru.html#instrument file" />
+    <item name="XML File" url="jmx/j_jmx_instru.html#xml file" />
+    <item name="Other Files" url="jmx/j_jmx_instru.html#other files" />
+  </book>
+  <book name=" Instrumenting the Generated Code" url="jmx/j_jmx_instru.html#instrumenting the generated code" >
+    <item name="Editing Files Generated for Scalars" url="jmx/j_jmx_instru.html#scalars" />
+    <item name="Editing Files Generated for Tables " url="jmx/j_jmx_instru.html#tables" />
+    <item name="Code Merging " url="jmx/j_jmx_instru.html#codemerging" />
+  </book>
+</book>
+<book name="Sending Notifications from MBeans" url="jmx/j_jmx_notifications.html" >
+  <item name="Implementing Notifications" url="jmx/j_jmx_notifications.html#implementing notifications" />
+  <item name="Notification Types" url="jmx/j_jmx_notifications.html#types of notifications" />
+  <item name="Sending Notifications" url="jmx/j_jmx_notifications.html#sending notifications" />
+  <item name="Viewing Notifications" url="jmx/j_jmx_notifications.html#viewing notification" />
+</book>
+<book name="Protocol Adaptors Supported in Multi-Protocol Agent " url="jmx/j_jmx_adaptors.html" >
+  <item name="HTML Adaptor" url="jmx/j_jmx_html_index.html" />
+  <item name="TL1 Adaptor" url="jmx/j_jmx_tl1_adaptor.html" />
+  <book name="RMI Adaptor" url="jmx/j_jmx_rmi_adaptor.html" >
+    <item name="Registering RMI Adaptor" url="jmx/j_jmx_rmi_adaptor.html#registering rmi adaptor" />
+    <item name="Authenticating the User While Accessing the Agent Through RMI Adaptor" url="jmx/j_jmx_rmi_adaptor.html#authenticating" />
+    <item name="Using SSL for Communication through RMI Adaptor" url="jmx/j_jmx_rmi_adaptor.html#using ssl" />
+    <item name="Testing the JMX Agent Through the RMI Client" url="jmx/j_jmx_rmi_adaptor.html#testing using rmi  client1" />
+  </book>
+  <book name="Corba Adaptor" url="jmx/j_jmx_corba_adaptor.html" >
+    <item name="Registering CORBA Adaptor" url="jmx/j_jmx_corba_adaptor.html#registering corba adaptor" />
+    <item name="Authenticating the User While Accessing the Agent Through CORBA Adaptor" url="jmx/j_jmx_corba_adaptor.html#authenticating the user" />
+  </book>
+  <item name="HTTP Connector" url="jmx/j_jmx_http_index.html" />
+</book>
+<book name="Enabling Authentication Support in Multi-Protocol Agent " url="jmx/j_jmx_authorization.html" >
+  <item name="Architecture" url="jmx/j_jmx_authorization.html#view based - architecture" />
+  <item name="Enabling Authentication" url="jmx/j_jmx_authorization.html#enabling authentication" />
+  <item name="Enabling Authorization (View-Based Access)" url="jmx/j_jmx_authorization.html#enabling authorization" />
+  <item name="Authorizing the request" url="jmx/j_jmx_authorization.html#authorizing the request" />
+  <item name="Default Views Specified in the XML File" url="jmx/j_jmx_authorization.html#default views specified" />
+  <item name="Configuring Views" url="jmx/j_jmx_authorization.html#configuring views" />
+</book>
+<book name="Logging Support for the Multi-Protocol Agent " url="jmx/j_jmx_logging_service.html" >
+  <item name="Logging Service MBean" url="jmx/j_jmx_logging_service.html#log- mbean" />
+  <item name="Logging Levels" url="jmx/j_jmx_logging_service.html#log level" />
+  <item name="Setting Logging Levels" url="jmx/j_jmx_logging_service.html#setting log level" />
+  <item name="Viewing Log Files" url="jmx/j_jmx_logging_service.html#log files" />
+  <item name="Printing of log messages to module specific log files" url="jmx/j_jmx_logging_service.html#printing og log messages" />
+  <item name="Dynamically adding new logging modules and loggers at runtime" url="jmx/j_jmx_logging_service.html##dyn amically adding" />
+  <item name="Archive Support" url="jmx/j_jmx_logging_service.html#archive support" />
+  <item name="Customizing the Logging Service" url="jmx/j_jmx_logging_service.html#cust-log" />
+</book>
+<item name="Supported Storage Types for MBeans" url="jmx/j_jmx_storage_types.html" />
+<item name="External Storage of Data for Tables " url="jmx/j_jmx_tablemodellistener.html" />
+<book name="Loading MBeans Dynamically using MLet Service" url="jmx/j_jmx_mlet_service.html" >
+  <item name="Loading MBeans From a URL" url="jmx/j_jmx_mlet_service.html#loading mebans from url" />
+  <item name="Creating the MLet Service in the Agent" url="jmx/j_jmx_mlet_service.html#creating mlet service in the agent" />
+  <item name="Running the MLet Example" url="jmx/j_jmx_mlet_service.html#running mlet example" />
+</book>
+<book name="Master - SubAgent Architecture in Multi-Protocol Agent" url="jmx/j_jmx_cascader.html" >
+  <item name="The Cascader Service MBean" url="jmx/j_jmx_cascader.html#cascader service mbean" />
+  <item name="Creating the Cascading Service MBean in the Master Agent" url="jmx/j_jmx_cascader.html#creating cascader service mbean" />
+  <item name="Starting the Cascader Service MBean" url="jmx/j_jmx_cascader.html#starting cascader service mbean" />
+  <item name="Cascader Service MBean Attributes" url="jmx/j_jmx_cascader.html#cascader service mbean attributes" />
+  <item name="Cascading Service Functionality" url="jmx/j_jmx_cascader.html#cascading issues" />
+  <item name="Running the Cascader Service Example" url="jmx/j_jmx_cascader.html#running the cascader service example" />
+</book>
+<book name="Accessing legacy SNMP Agents through Multi-Protocol Agent " url="jmx/j_jmx_proxy.html" >
+  <item name="Adding JMX-SNMP Proxy Feature" url="jmx/j_jmx_proxy.html#adding jmx proxy feature" />
+  <item name="Accessing  the SNMP Agent MIB Variables" url="jmx/j_jmx_proxy.html#accessing snmp agent mbeans" />
+  <item name="Forwarding  the Subagent's SNMP Traps as Notification" url="jmx/j_jmx_proxy.html#forward" />
+  <item name="Running the Example" url="jmx/j_jmx_proxy.html#running the example" />
+</book>
+<chunk name="Discovering Other Multi-Protocol Agents in the Network" url="jmx/j_jmx_discovery_service.html" ref="whtdata1.xml" />
+<book name="Monitoring the MBean Attributes" url="jmx/j_jmx_monitor_service.html" >
+  <item name="Counter Monitor" url="jmx/j_jmx_monitor_service.html#counter" />
+  <item name="Gauge Monitor" url="jmx/j_jmx_monitor_service.html#gauge" />
+  <item name="String Monitor" url="jmx/j_jmx_monitor_service.html#string" />
+  <item name="Table Monitor" url="jmx/j_jmx_monitor_service.html#table" />
+  <item name="Monitor Notification" url="jmx/j_jmx_monitor_service.html#monitor notification" />
+  <item name="Running the Example" url="jmx/j_jmx_monitor_service.html#running the example" />
+</book>
+<item name="Using Query Service" url="jmx/j_jmx_query_service.html" />
+<chunk name="Using the Timer Service" url="jmx/j_jmx_timer_service.html" ref="whtdata2.xml" />
+<chunk name="Using the Relation Service" url="jmx/j_jmx_relation_service.html" ref="whtdata3.xml" />
+<chunk name="Writing Custom Protocol Adaptors for the Multi-Protocol Agent" url="jmx/j_jmx_custom_adaptors.html" ref="whtdata4.xml" />
+<item name="Packaging the Multi-Protocol Agent " url="jmx/j_jmx_package_agent.html" />
+<chunk name="FAQ" url="jmx/j_jmxfaq.html" ref="whtdata5.xml" />
+<chunk name="Tutorials" url="jmx/docs/j_jmxtutor_index.html" ref="whtdata6.xml" />
+<item name="Migration Guide" url="jmx/j_migration_guide.html" />
+
+</tocdata>

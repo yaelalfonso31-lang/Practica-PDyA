@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+
+<!--File Name		: SampleCommandSet-->
+<!--Date			: Wed Aug 08 14:30:53 GMT+05:30 2001-->
+<!--Author			: WebNMS Agent Toolkit (Java/JMX Edition) - TL1 Message Builder 4.2 -->
+
+
+<TL1MESSAGE-COMMANDSET> 
+
+   <INPUT-MESSAGE CMD-VERB="AUD" > 
+
+       <DESCRIPTION>AUDIT instructs an NE to check the data and software 
+programs for correctness and consistency internal to the NE</DESCRIPTION> 
+
+        <IDENTIFIER-SYNTAX TYPE="ACCESS-ID" > 
+            <TYPE-SYNTAX VALUE="x-y&#38;&#38;-z"/> 
+            <PARAM NAME="x" TYPE="BOOLEAN"/> 
+            <PARAM NAME="y" TYPE="INTEGER"/> 
+            <PARAM NAME="z" TYPE="INTEGER"/> 
+        </IDENTIFIER-SYNTAX> 
+
+        <CMD-MODIFIER VALUE="EQPT" /> 
+        <DESCRIPTION> EQUIPMENT </DESCRIPTION> 
+
+        <CMD-MODIFIER VALUE="TRK" /> 
+        <CMD-MODIFIER VALUE="LINE" /> 
+
+        <!-- Example of a command code with multiple modfiers --> 
+
+        <CMD-MODIFIER VALUE="LINK" > 
+            <DESCRIPTION>Link Status </DESCRIPTION> 
+
+            <CMD-MODIFIER VALUE="CHECK1" /> 
+            <CMD-MODIFIER VALUE="CHECK2" /> 
+            <CMD-MODIFIER VALUE="CHECK3" > 
+                <DESCRIPTION> CHECK3 FOR LINK </DESCRIPTION> 
+            </CMD-MODIFIER> 
+            <CMD-MODIFIER VALUE="rr" FILE-NAME="validmodrr.txt"> 
+            </CMD-MODIFIER> 
+        </CMD-MODIFIER> 
+  
+
+        <CMD-MODIFIER VALUE="PLK" > 
+            <DESCRIPTION>Describes the behaviour of this command.</DESCRIPTION> 
+
+            <!-- Message Payload Block for this command code --> 
+
+            <MESSAGE-PAYLOAD-BLOCK> 
+                <PARAM NAME="param1" TYPE="STRING" /> 
+                <PARAM NAME="param2" TYPE="INTEGER" /> 
+            </MESSAGE-PAYLOAD-BLOCK> 
+            <MESSAGE-PAYLOAD-BLOCK> 
+                <PARAM NAME="Phase" TYPE="STRING" /> 
+                <PARAM NAME="Iterations_To_Be_Performed" TYPE="INTEGER" /> 
+                <PARAM NAME="Diagnostic_Routine_Termination" TYPE="STRING" /> 
+            </MESSAGE-PAYLOAD-BLOCK> 
+  
+
+            <!-- Expected Reponse Block for this command code. Agent side to 
+                        aused for instrumentation, Manager side to use for validation. --> 
+
+            <RESPONSE-BLOCK TYPE="QUOTE"> 
+                <PARAM NAME="param1" TYPE="STRING" NAME_EQ_VAL="true" DELIMITER=":"/> 
+                <PARAM NAME="param2" TYPE="INTEGER" NAME_EQ_VAL="false" DELIMITER=","/> 
+                <PARAM NAME="param3" TYPE="INTEGER" NAME_EQ_VAL="false" /> 
+            </RESPONSE-BLOCK> 
+
+        </CMD-MODIFIER> 
+
+        <CMD-MODIFIER VALUE="SLK" /> 
+        <CMD-MODIFIER VALUE="DATA" /> 
+
+        <!-- Global message payload block for all command code under this verb 
+                category --> 
+
+        <MESSAGE-PAYLOAD-BLOCK> 
+            <PARAM NAME="Phase" TYPE="STRING" /> 
+            <PARAM NAME="Iterations_To_Be_Performed" TYPE="INTEGER" /> 
+            <PARAM NAME="Diagnostic_Routine_Termination" TYPE="STRING" /> 
+        </MESSAGE-PAYLOAD-BLOCK> 
+
+    </INPUT-MESSAGE> 
+
+    <INPUT-MESSAGE CMD-VERB="RTRV" > 
+
+        <DESCRIPTION> RETRIEVE-ALARM instructs an NE to retrieve and send the 
+current status of its alarm conditions associated with one or more 
+equipment units,facilities,subscriber lines,trunks,links,packet 
+links,signaling links, or test access within the NE </DESCRIPTION> 
+
+        <IDENTIFIER-SYNTAX TYPE="ACCESS-ID" > 
+            <TYPE-SYNTAX VALUE="x-y"/> 
+            <PARAM NAME="x" TYPE="INTEGER"/> 
+            <PARAM NAME="y" TYPE="INTEGER"/> 
+        </IDENTIFIER-SYNTAX> 
+  
+
+        <CMD-MODIFIER VALUE="EQPT" > 
+             <IDENTIFIER-SYNTAX TYPE="ACCESS-ID" > 
+                 <TYPE-SYNTAX VALUE="EQPT1-EQPT2-EQPT3"/> 
+                      <PARAM NAME="EQPT1" TYPE="STRING"/> 
+                      <PARAM NAME="EQPT2" TYPE="STRING"/> 
+                      <PARAM NAME="EQPT3" TYPE="STRING"/> 
+             </IDENTIFIER-SYNTAX> 
+        </CMD-MODIFIER> 
+  
+        <CMD-MODIFIER VALUE="TRK" /> 
+        <CMD-MODIFIER VALUE="LINE" /> 
+
+        <!-- Example of a command code with multiple modfiers --> 
+
+        <CMD-MODIFIER VALUE="LINK" > 
+            <DESCRIPTION>Link Status </DESCRIPTION> 
+
+            <CMD-MODIFIER VALUE="CHECK" /> 
+                          <DESCRIPTION>CHECK3 For LINK </DESCRIPTION> 
+        </CMD-MODIFIER> 
+  
+
+        <CMD-MODIFIER VALUE="PLK" > 
+            <DESCRIPTION>Describes the behaviour of this command.</DESCRIPTION> 
+
+            <!-- Message Payload Block for this command code --> 
+
+            <MESSAGE-PAYLOAD-BLOCK> 
+                <PARAM NAME="param1" TYPE="STRING" /> 
+                <PARAM NAME="param2" TYPE="INTEGER" /> 
+            </MESSAGE-PAYLOAD-BLOCK> 
+            <MESSAGE-PAYLOAD-BLOCK> 
+                <PARAM NAME="Phase" TYPE="STRING" /> 
+                <PARAM NAME="Iterations_To_Be_Performed" TYPE="INTEGER" /> 
+                <PARAM NAME="Diagnostic_Routine_Termination" TYPE="STRING" /> 
+            </MESSAGE-PAYLOAD-BLOCK> 
+  
+
+            <!-- Expected Reponse Block for this command code. Agent side to 
+                        aused for instrumentation, Manager side to use for validation. --> 
+
+            <RESPONSE-BLOCK TYPE="QUOTE"> 
+                <PARAM NAME="param1" TYPE="STRING" /> 
+                <PARAM NAME="param2" TYPE="INTEGER" NAME_EQ_VAL="true" /> 
+            </RESPONSE-BLOCK> 
+
+        </CMD-MODIFIER> 
+
+        <CMD-MODIFIER VALUE="SLK" /> 
+        <CMD-MODIFIER VALUE="DATA" /> 
+
+        <!-- Global message payload block for all command code under this verb 
+                category --> 
+
+        <MESSAGE-PAYLOAD-BLOCK> 
+            <PARAM NAME="Phase" TYPE="STRING" /> 
+            <PARAM NAME="Iterations_To_Be_Performed" TYPE="INTEGER" /> 
+            <PARAM NAME="Diagnostic_Routine_Termination" TYPE="STRING" /> 
+        </MESSAGE-PAYLOAD-BLOCK> 
+
+        </INPUT-MESSAGE> 
+  
+
+  <AUTONOMOUS-MESSAGE CMD-VERB="ALM" TYPE="MAJOR"> 
+
+          <DESCRIPTION>Alarm Status</DESCRIPTION> 
+
+          <CMD-MODIFIER VALUE="REPT" TYPE="CRITICAL"> 
+                          <DESCRIPTION> NOTHING </DESCRIPTION> 
+                </CMD-MODIFIER> 
+
+          <CMD-MODIFIER VALUE="READ" > 
+                          <DESCRIPTION> NOTHING </DESCRIPTION>
+                </CMD-MODIFIER> 
+
+
+      <RESPONSE-BLOCK TYPE="QUOTE"> 
+                        <PARAM NAME="param1" TYPE="STRING" NAME_EQ_VAL="true" /> 
+                        <PARAM NAME="param2" TYPE="INTEGER" NAME_EQ_VAL="false" /> 
+          </RESPONSE-BLOCK> 
+  </AUTONOMOUS-MESSAGE> 
+
+
+</TL1MESSAGE-COMMANDSET> 

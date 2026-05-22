@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: EgpNeighTable.xml,v 1.2 2009/08/26 04:29:09 babji Exp $ -->
+<table>
+    <row>
+        <column name="egpNeighState"  value="1" ></column>
+        <column name="egpNeighAddr"  value="192.168.1.158" ></column>
+        <column name="egpNeighAs"  value="1" ></column>
+        <column name="egpNeighInMsgs"  value="0" ></column>
+        <column name="egpNeighInErrs"  value="0" ></column>
+        <column name="egpNeighOutMsgs"  value="0" ></column>
+        <column name="egpNeighOutErrs"  value="0" ></column>
+        <column name="egpNeighInErrMsgs"  value="0" ></column>
+        <column name="egpNeighOutErrMsgs"  value="0" ></column>
+        <column name="egpNeighStateUps"  value="0" ></column>
+        <column name="egpNeighStateDowns"  value="0" ></column>
+        <column name="egpNeighIntervalHello"  value="1" ></column>
+        <column name="egpNeighIntervalPoll"  value="1" ></column>
+        <column name="egpNeighMode"  value="1" ></column>
+        <column name="egpNeighEventTrigger"  value="1" ></column>
+    </row>
+</table>

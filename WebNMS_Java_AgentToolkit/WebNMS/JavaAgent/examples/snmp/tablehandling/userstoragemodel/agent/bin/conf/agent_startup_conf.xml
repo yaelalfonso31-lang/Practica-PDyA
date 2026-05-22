@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: agent_startup_conf.xml,v 1.2 2009/08/26 04:29:15 babji Exp $ -->
+<Params>
+    <Attribute name="Logging_Level(1-6)"  value="3" ></Attribute>
+    <Attribute name="port"  value="8001" ></Attribute>
+    <Attribute name="version"  value="V2" ></Attribute>
+    <Attribute name="TrapSendingPort"  value="8002" ></Attribute>
+</Params>

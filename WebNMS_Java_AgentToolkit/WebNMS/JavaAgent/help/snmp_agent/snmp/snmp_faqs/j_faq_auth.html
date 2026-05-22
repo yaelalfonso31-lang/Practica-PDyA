@@ -1,0 +1,345 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>authentication</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1693>
+<meta name=layout-width content=737>
+<meta name=date content="05 12, 2003 10:33:45 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+p.whs2 {text-align: right; font-weight: bold;}
+p.whs3 {text-align: left;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("FAQ\nAuthentication and Authorization (vacl) ");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><a name=questions1></a>Authentication and Authorization FAQs </h1>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#auth1">What 
+ are the various types in adding and deleting an entry from an Authentication 
+ Table?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#auth2">Is there 
+ any manner of avoiding the generation of this code. The reason is that 
+ we want to avoid creating an extra file, as well as the extra library 
+ that is needed for XML table handling.</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#auth3">I start 
+ one of my agents like this:java.exe ZCEBTSPDGSIM.StartSimulator -p 1161 
+ -c Z -d 3 and another agent like this: java.exe&quot; ZCEBTSPDGSIM.StartSimulator 
+ -p 2161 -c N -d 3.But for some reason both of my agents are using the 
+ community string &quot;Z&quot;.</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#auth4">Actually 
+ I don't understand very well the way the acltable is used. Do I have to 
+ write some code and to include the table definitions in my own mib?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#auth5">I need 
+ to send traps to several managers. And possibly also restrict access to 
+ only those specific managers. How do I restrict access to the agent? Is 
+ this easy? (I want to restrict on ipadresses)</a> </p></li>
+</ol>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><a name=auth1></a>1. What are the various 
+ types in adding and deleting an entry from an Authentication Table?</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>An entry can be added and deleted from an Authentication Table in either 
+ of the following ways: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Remote Configuration</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Text File</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>API calls and</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Runtime Memory</p></li>
+</ul>
+
+<p>The <a href="../j_snmp_auth.html#configmgr">Authentication</a> section 
+ in Building SNMP Agents will explain more on this. </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><a name=auth2></a>2. Is there any manner 
+ of avoiding the generation of this code. The reason is that we want to 
+ avoid creating an extra file, as well as the extra library that is needed 
+ for XML table handling.</b> </p>
+
+<p><b style="font-weight: bold;">// For Community Based Access Control 
+ Implementation</b> <b><br>
+acl = new com.adventnet.snmp.snmp2.agent.AclTableRequestHandler((SnmpAgent)this, 
+ aclTable);</b><br>
+acl.addRegistrationListener(hdlr); </p>
+
+<p>&nbsp;</p>
+
+<p>The code you specified for the acl implementation is generated by default. 
+ To avoid the creation of an extra file, as well as the extra library that 
+ is needed for XML table handling in acl implementation you can use the 
+ Runtime Memory storage option. It will store the data in the memory. When 
+ we restart the Agent the memory will be lost and the newly added entries 
+ will not be there. </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=auth3></a>3. I start one of my 
+ agents like this:</b> </p>
+
+<p><b style="font-weight: bold;">java.exe ZCEBTSPDGSIM.StartSimulator -p 
+ 1161 -c Z -d 3 and another agent like this:<br>
+java.exe&quot; ZCEBTSPDGSIM.StartSimulator -p 2161 -c N -d 3. </b></p>
+
+<p><b style="font-weight: bold;">But for some reason both of my agents 
+ are using the community string &quot;Z&quot;.</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The first community is taken from command line before instantiating 
+ the acltable. When the acltable is instantiated the community will be 
+ set to the community in the <b>acl.txt file</b>. Here you have the community 
+ as Z in the acl.txt file also.That is the reason you have got the same 
+ output in both printout statements. To process the command line option 
+ community then acltable should not instantiated. </p>
+
+<p>&nbsp;</p>
+
+<p>When you add a new entry, it will write the entries in the xml file. 
+ Hence you can use the RAM storage option to avoid the creation of an extra 
+ file, as well as the extra library that is needed for XML table handling 
+ in acl implementation. </p>
+
+<p>&nbsp;</p>
+
+<p>When you add the new entry for the acl table, it will store the data 
+ in the memory. When you restart the Agent the memory will be lost and 
+ the newly added entries will not be there. </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=auth4></a>4. Actually I don't 
+ understand very well the way the acltable is used. Do I have to write 
+ some code and to include the table definitions in my own mib?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>To Configure the Manager Entries in aclTable the following methods can 
+ be utilized: -</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using the wizard interface 
+ of MIB Compiler UI. (Project -&gt; Settings menu)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using API calls - Instrumenting 
+ the generated code for adding Manager entries.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using AccessControlTable.txt 
+ file.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Remote Configuration.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Or from Command Line.</p></li>
+</ul>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+&nbsp; 
+
+<p><a name=auth5></a><b>5. I need to send traps to several managers. And 
+ possibly also restrict access&nbsp; to only those specific managers. How 
+ do I restrict access to the agent? Is this easy? (I want to&nbsp; restrict 
+ on ipadresses)</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The TFTable, available in our Agent Toolkit is for sending Trap messages 
+ to Multiple Managers who are interested in receiving the Traps and registered 
+ with the Agent to receive the Trap messages generated by the Agent. </p>
+
+<p>&nbsp;</p>
+
+<p>If you want to send a Trap message to say your Machine &quot;localhost&quot; 
+ at port &quot;162&quot; and to one of your neighbor's Machine named &quot;xxxxx&quot; 
+ to the port number &quot;9001&quot;, then you have to add these entries 
+ while generating the Agent, which will send all the generated Trap messages 
+ to the registered Managers at their respective ports. </p>
+
+<p>&nbsp;</p>
+
+<p>You can also add additional Managers to the TFTable by simply doing 
+ a Set request to the forwardingTable present in our <b>agent-snmp-config-mib.txt</b>. 
+ The same can be applicable for removing or restricting a Manager from 
+ receiving traps by deleting that particular row. </p>
+
+<p>&nbsp;</p>
+
+<p>Regarding the restricted access to the Mangers registered in the Agent, 
+ at present it is based on the Community that is specified in the aclCommunity 
+ column present in AclTable (In agent-snmp-config-mib.txt). By using this 
+ you can restrict the access to particular Manager by changing the aclAccess 
+ level in the AclTable. To know more about Access Control Table kindly 
+ refer to <a href="../j_snmp_auth.html">Authentication</a> section in our 
+ Help docs. </p>
+
+<p>&nbsp;</p>
+
+<p align="left" class="whs3">Using this Table, you can specify the Access Levels for 
+ the Various Managers by simply doing a Set Request as similar to that 
+ of the TFTable. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body></html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: ExternalIndexTable.xml,v 1.2 2009/08/26 04:29:15 babji Exp $ -->
+<table>
+    <row>
+        <column name="intindex"  value="1" ></column>
+        <column name="externalcolumn"  value="externalcolumn not initialized" ></column>
+        <column name="externalstatus"  value="1" ></column>
+    </row>
+</table>

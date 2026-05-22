@@ -1,0 +1,240 @@
+
+-- File Name : database-sample-mib.txt
+-- Date      : Fri Feb 12 16:03:26 IST 2010
+-- Author    : WebNMS Agent Toolkit Java Edition - MIB Editor 6
+
+
+
+DATABASE-SAMPLE-MIB	DEFINITIONS ::= BEGIN
+	IMPORTS
+		DisplayString
+			FROM SNMPv2-TC
+		enterprises, OBJECT-TYPE, Integer32, IpAddress
+			FROM SNMPv2-SMI;
+
+	dod	OBJECT IDENTIFIER
+		::=  {  org  6  }
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	zoho	OBJECT IDENTIFIER
+		::=  {  enterprises  2162  }
+
+	products	OBJECT IDENTIFIER
+		::=  {  zoho  1  }
+
+	events	OBJECT IDENTIFIER
+		::=  {  zoho  2  }
+
+	experimental	OBJECT IDENTIFIER
+		::=  {  zoho  3  }
+
+	demo	OBJECT IDENTIFIER
+		::=  {  zoho  4  }
+
+	adatabaseExamples	OBJECT IDENTIFIER
+		::=  {  demo  9  }
+
+	electionResultsTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ElectionResultsEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"User statistics of disk in Table form."
+		::=  { adatabaseExamples  1 }
+
+	electionResultsEntry	OBJECT-TYPE
+		SYNTAX		ElectionResultsEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The entry for each disk."
+		INDEX		{  electionResultsId  }
+		::=  { electionResultsTable 1 }
+
+	ElectionResultsEntry  ::=  SEQUENCE {
+		electionResultsId  Integer32,
+		candidate  DisplayString,
+		percentage  Integer32,
+		electoral  Integer32
+		}
+
+
+	electionResultsId	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Election candidate's ID"
+		::=  {  electionResultsEntry  1  }
+
+
+	candidate	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Election candidate's name"
+		::=  {  electionResultsEntry  2  }
+
+
+	percentage	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Percentage of votes"
+		DEFVAL			{ 50 }
+		::=  {  electionResultsEntry  3  }
+
+
+	electoral	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Electoral results"
+		::=  {  electionResultsEntry  4  }
+
+	networkUsersTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  NetworkUsersEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"network users details"
+		::=  { adatabaseExamples  2 }
+
+	networkUsersEntry	OBJECT-TYPE
+		SYNTAX		NetworkUsersEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The entry for each disk."
+		INDEX		{  networkUserId, networkAddress  }
+		::=  { networkUsersTable 1 }
+
+	NetworkUsersEntry  ::=  SEQUENCE {
+		networkUserId  Integer32,
+		networkAddress  IpAddress,
+		networkUserName  DisplayString,
+		age  Integer32
+		}
+
+
+	networkUserId	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Network User Id"
+		::=  {  networkUsersEntry  1  }
+
+
+	networkAddress	OBJECT-TYPE	
+		SYNTAX			IpAddress
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Network Address"
+		::=  {  networkUsersEntry  2  }
+
+
+	networkUserName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Network user name"
+		::=  {  networkUsersEntry  3  }
+
+
+	age	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"Network user's age"
+		::=  {  networkUsersEntry  4  }
+
+	adminTopoObjectTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  AdminTopoObjectEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		::=  { adatabaseExamples  3 }
+
+	adminTopoObjectEntry	OBJECT-TYPE
+		SYNTAX		AdminTopoObjectEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		INDEX		{  name  }
+		::=  { adminTopoObjectTable 1 }
+
+	AdminTopoObjectEntry  ::=  SEQUENCE {
+		name  DisplayString,
+		community  DisplayString,
+		ipAddress  DisplayString,
+		netMask  DisplayString,
+		type  DisplayString,
+		sysdescr  DisplayString,
+		sysOid  DisplayString
+		}
+
+
+	name	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		::=  {  adminTopoObjectEntry  1  }
+
+
+	community	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		::=  {  adminTopoObjectEntry  2  }
+
+
+	ipAddress	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		::=  {  adminTopoObjectEntry  3  }
+
+
+	netMask	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		::=  {  adminTopoObjectEntry  4  }
+
+
+	type	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		::=  {  adminTopoObjectEntry  5  }
+
+
+	sysdescr	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		::=  {  adminTopoObjectEntry  6  }
+
+
+	sysOid	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		::=  {  adminTopoObjectEntry  8  }
+
+	asimpleQuery	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"This object illustrates the way to retrieve/update column information "
+		::=  {  adatabaseExamples  4  }
+
+	acreateTable	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-write
+		STATUS			current
+		DESCRIPTION		"This object illustrates the way to retrieve/update column information "
+		::=  {  adatabaseExamples  5  }
+
+END

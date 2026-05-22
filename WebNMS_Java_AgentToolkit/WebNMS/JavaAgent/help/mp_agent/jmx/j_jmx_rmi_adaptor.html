@@ -1,0 +1,854 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_jmx_rmi_adaptor</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content="Karen Emma Mercy">
+<meta name=date content="10 28, 2004 8:27:44 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=5532>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 851px;}
+td.whs4 {width: 851px;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+td.whs7 {width: 44px;}
+p.whs8 {text-align: center;}
+img_whs9 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs10 {width: 792px;}
+p.whs11 {margin-left: 40px;}
+table.whs12 {border-spacing: 0px; border-spacing: 0px;}
+img_whs13 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Protocol Adaptors Supported in Multi-Protocol Agent \nRMI Adaptor");
+addTocInfo("Protocol Adaptors Supported in Multi-Protocol Agent \nRMI Adaptor\nRegistering RMI Adaptor");
+addTocInfo("Protocol Adaptors Supported in Multi-Protocol Agent \nRMI Adaptor\nAuthenticating the User While Accessing the Agent Through RMI Adaptor");
+addTocInfo("Protocol Adaptors Supported in Multi-Protocol Agent \nRMI Adaptor\nUsing SSL for Communication through RMI Adaptor");
+addTocInfo("Protocol Adaptors Supported in Multi-Protocol Agent \nRMI Adaptor\nTesting the JMX Agent Through the RMI Client");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.4 RMI Adaptor</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>9.4.1 <a href="#overview">Overview</a></p>
+
+<p>9.4.2 <a href="#registering rmi adaptor">Registering RMI Adaptor</a> 
+ </p>
+
+<p>9.4.3 <a href="#authenticating">Authenticating the User While Accessing 
+ the Agent Through RMI Adaptor</a> </p>
+
+<p>9.4.4 <a href="#using ssl">Using SSL for Communication through RMI Adaptor</a></p>
+
+<p>9.4.5 <a href="#testing using rmi  client1">Testing the JMX Agent Through 
+ the RMI Client</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>9.4.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>RMI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Remote Method Invocation (RMI) enables the 
+ programmer to create distributed applications ( involving communication 
+ between different Java technology-based applications). RMI enables these 
+ applications to invoke methods of remote Java objects from other Java 
+ virtual machines, possibly on different hosts. A Java technology-based 
+ program can make a call on a remote object once it obtains a reference 
+ to the remote object, either by looking up the remote object in the bootstrap 
+ naming service provided by RMI or by receiving the reference as an argument 
+ or a return value. A client can call a remote object in a server, and 
+ that server can also be a client of other remote objects.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>RMI Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Multi-Protocol agent has common instrumentation 
+ that can be accessed through various protocols such as HTML, HTTP, RMI, 
+ CORBA, SNMP, and TL1. The RMI Adaptor enables the Java manager to access 
+ the Multi-Protocol agent information using the Java Remote Method Invocation 
+ (RMI) system. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This topic discusses&nbsp; adding the RMI Adaptor 
+ to the Multi-Protocol agent and testing the agent through RMI Adaptor.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="registering rmi adaptor"></a>9.4.2 Registering 
+ RMI Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p>To create a Multi-Protocol agent with RMI Adaptor, the adaptor must 
+ be registered with the MBean server of the Multi-Protocol agent. This 
+ can be done either from the JMX Compiler user interface or using API calls. 
+ It is the <b><i>com.adventnet.adaptors.rmi.RMIAdaptor </i></b>that acts 
+ as the RMI Adaptor. It extends the <b><i>AbstractAdaptor</i></b> class 
+ present in the com.adventnet.adaptors package. </p>
+
+<p>This RMI Adaptor itself is registered with the MBean server as an MBean. 
+ Therefore, its configuration parameters can also be viewed and changed 
+ through other protocol adaptors. The various methods of registering the 
+ RMI Adaptor are explained in the following sections. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="registering using jmx compiler"></a>9.4.2.1 
+ Using JMX Compiler UI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The RMI Adaptor can be added to the Multi-Protocol 
+ agent from the JMX Compiler user interface before generating code for 
+ the agent.&nbsp; Follow the steps given below to register the RMI Adaptor 
+ from UI:</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu option. Settings dialog appears.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Adaptors 
+ -&gt; RMI</B></span> option from the tree in the dialog.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Configure the following 
+ in the panel that appears on the right side:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Enable <span 
+ style="font-weight: bold;"><B>RMI Connector</B></span> option.</p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Enter the <span 
+ style="font-weight: bold;"><B>Port Number</B></span> (Port at which the RMI Adaptor 
+ is to be started.</p></li>
+		</ul>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Now, when code is generated for the agent, 
+ code required for registering the RMI Adaptor is also generated in the 
+ agent's main file. For more information on creating a Multi-Protocol agent, 
+ please refer to the topic <i><a href="j_jmx_simple_agent.html">Creating 
+ a Simple Agent using JMX Compiler</a></i>&nbsp; in the <i>Buliding Multi-Protocol 
+ agent</i> section. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When this code is compiled and the agent is 
+ started, the RMI Adaptor is started at the specified port. The default 
+ port is 1099. The agent can be started directly from the JMX Compiler 
+ UI or from the command line using the run.bat (for windows)/ run.sh (for 
+ unix) file (present in the <b><i>&lt;projectdir&gt;/agent/bin</i></b>).</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Starting the agent from the command line offers 
+ additional flexibility of configuring the port number using the command 
+ line options. The command line option <b><i>[-rp rmi_port] </i></b>allows 
+ you to configure the port number before starting the agent. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For more information on command line options, 
+ please refer to the section <i><a href="j_jmx_simple_agent.html#start and stop agent">Starting 
+ the Agent</a> </i>in the topic <i>Testing the Agent</i>. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="registering using api"></a>9.4.2.2 Using 
+ API </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The RMI Adaptor can also be registered using 
+ API calls. For this, the following code has to be added to the <b><i>registerAdventNetAdaptors() 
+ </i></b>method of the Agent's main file: </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>rmiadaptor = new RMIAdaptor();<br>
+		name = &quot;Adaptors:type=RMIAdaptor&quot;;&nbsp; <i><br>
+		rmiadaptor.setPort(rmiPort);</i> <i><br>
+		server.registerMBean(rmiadaptor, new ObjectName(name));</i></td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>The package com.adventnet.adaptors.rmi.RMIAdaptor 
+ must also be imported into the agent's main file. Inorder to stop the 
+ adaptor when the agent is shut down, the following code (shown in bold) 
+ has to be added to the <b><i>shutDownJmxAgent()&nbsp;</i></b> method of 
+ the agent's main file: </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>rmiadaptor.stopService();<br>
+		MBeanServerFactory.releaseMBeanServer(server);</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>When this code is compiled and the agent is 
+ started, the RMI Adaptor is started at the specified port. The default 
+ port is 1099. The setPort(rmiPort) method can be used to change the port 
+ at which the adaptor is started.</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs5">
+		<col class="whs6">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs7">
+		<p align="center" class="whs8"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs9"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs10">
+		<p><b style="font-weight: bold;">Note</b>: In case the port number 
+ specified for starting the agent is already occupied, the server creation 
+ fails</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name=authenticating></a>9.4.3 Authenticating the 
+ User While Accessing the Agent Through RMI Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p>The RMI adaptor exposes the attributes and operations of all the MBeans 
+ registered with the MBean server of the Multi-Protocol agent. You may 
+ restrict the access to the MBean information. This can be done using the 
+ Authentication feature. Here, the user is authenticated based on the user 
+ name and password. &nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>The Authentication feature of RMI Adaptor is exposed as a Service MBean. 
+ It may be enabled either from the JMX Compiler user interface or by using 
+ API calls. Both the methods are explained in <a href="j_jmx_authorization.html#enabling authentication" style="x-text-underline: off;
+														x-text-overline: off;
+														x-text-line-through: off;
+														/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">Enabling 
+ Authentication Support in Multi-Protocol agent</a>. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="using ssl"></a>9.4.4 Using SSL for Communication 
+ through RMI Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p class="whs11">SSL (Secure Sockets Layer) protocol is used 
+ for authenticated and encrypted communication between clients and servers. 
+ WebNMS RMI adaptor supports SSL. Secure Sockets Layer has been implemented 
+ on both the server and the client side of the RMI Adaptor. Thus, secured 
+ connection can be established between the server and the client.</p>
+
+<p>&nbsp;</p>
+
+<p>For SSL support in RMI adaptor, a keystore and keypassword is mandatory 
+ on the server side and a trust store and trust store password is mandatory 
+ on the client side.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>9.4.4.1 Enabling SSL Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>SSL can be enabled for the RMI Adaptor either 
+ from the JMX Compiler UI while generating the agent code or by directly 
+ adding the required code in the generated agent main file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-3>9.4.4.1.1 From UI:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Follow the steps given below to enable SSL 
+ support for RMI Adaptor from the JMX Compiler UI:</p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<ol>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Select Project-&gt;Settings 
+ menu option. The <span style="font-style: italic;"><I>Settings</I></span> dialog 
+ appears.</p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Select Adaptors-&gt; 
+ RMI -&gt;SSL option from the tree in the left frame of the Settings dialog.</p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Enable the 
+ 'SSL Support' option.</p></li>
+				
+				<li class=kadov-p
+					class=kadov-p>Enter the Key Store value. The default 
+ value present is 'etc/adventnetkey'. In case you are using a keystore 
+ other than the sample adventnetkey, use the Browse button to specify the 
+ location of the keystore.</li>
+				
+				<li class=kadov-p
+					class=kadov-p>Enter the Key Password corresponding 
+ to the keystore specified. The password for &quot;adventnetkey&quot; is 
+ &quot;adventnet&quot;.</li>
+				
+				<li class=kadov-p
+					class=kadov-p>Enter the Server Socket Factory and Client 
+ Socket Factory values. The default values are <span style="font-style: italic;"><I>com.adventnet.adaptors.rmi.RMISSLServerSocketFactory 
+ </I></span><span>and </span><span style="font-style: italic;"><I>com.adventnet.adaptors.rmi.RMISSLClientSocketFactory 
+ </I></span><span>respectively.</span></li>
+				
+				<li class=kadov-p
+					class=kadov-p>Enter the port through which SSL communication 
+ takes place. The default SSL Port value of '0' means that any anonymous 
+ port is selected for communication.</li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>If Client 
+ Authentication is required, select the 'Client Authentication' check box 
+ and specify the necessary Trust Store and Trust Store Password values. 
+ The default values for Trust Store and Trust Store Password are 'cacerts' 
+ and 'changeit' respectively.</p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Click on 
+ <span style="font-style: italic;"><I>OK</I></span> to complete the configuration.</p></li>
+			</ol>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic-3>9.4.4.1.2 Using API:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>To provide&nbsp; SSL support for RMI Adaptor 
+ using API, add the following code to the <span style="font-style: italic;"><I>registerAdventNetAdaptors()</I></span> 
+ method of the agent's main file.</p>
+
+<p class="whs11">&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs12">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p>&nbsp;&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;rmiadaptor.setSSLEnabled(true);</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hashtable 
+ sslProps = new Hashtable();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; sslProps.put(&quot;keyStore&quot;,&quot;etc/adventnetkey&quot;);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; sslProps.put(&quot;keyStorePassword&quot;,&quot;adventnet&quot;);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; sslProps.put(&quot;trustStore&quot;,&quot;etc/cacerts&quot;);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; sslProps.put(&quot;trustStorePassword&quot;,&quot;changeit&quot;);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; sslProps.put(&quot;clientAuth&quot;,&quot;false&quot;); 
+ // If Client Authentication is required, &quot;true&quot; should be passed 
+ as &nbsp;value<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; sslProps.put(&quot;rmiServerSocketFactory&quot;,&quot;com.adventnet.adaptors.rmi.RMISSLServerSocketFactory&quot;);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; sslProps.put(&quot;rmiClientSocketFactory&quot;,&quot;com.adventnet.adaptors.rmi.RMISSLClientSocketFactory&quot;);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; sslProps.put(&quot;sslPort&quot;,&quot;0&quot;);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; rmiadaptor.setSSLProps(sslProps);</td></tr>
+</table>
+
+<p class="whs11">&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs12">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs7">
+<p align="center" class="whs8"><img src="../warning_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs13"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs10">
+<p><b style="font-weight: bold;">Warning</b>: If keystore is not present 
+ in the corresponding directory, a file not found exception will be thrown 
+ while starting the agent.</td></tr>
+</table>
+
+<p class="whs11">&nbsp;</p>
+
+<p class=Sub-topic-2>9.4.4.2 Packages for SSL Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For SSL support, the packages related to SSL 
+ can be downloaded from Sun Microsystems Inc, ( <a href="http://java.sun.com/products/jsse/index-103.html"
+													target=_blank>http://java.sun.com/products/jsse/</a> 
+ ). After downloading the packages, the jars (<span style="font-style: italic;"><I>jsse.jar</I></span>, 
+ <span style="font-style: italic;"><I>jnet.jar</I></span>, <span style="font-style: italic;"><I>jcert.jar</I></span>) 
+ from the JSSE package must be set in the classpath of the agent and setenv.bat. 
+ The setenv.bat will be available under the <b>&lt;Agent Toolkit Home&gt;/bin</b> 
+ directory and this will be used by MBean Browser for setting the tools 
+ classpath.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs12">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs7">
+<p align="center" class="whs8"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs13"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs10">
+<p><b style="font-weight: bold;">Note</b>: For jdk 1.4 and above, the JSSE 
+ packages are bundled with jdk itself.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="testing using rmi  client1"></a>9.4.5 Testing 
+ the Multi-Protocol agent Through the RMI Client</p>
+
+<p>&nbsp;</p>
+
+<p>The RMI Adaptor exposes the Multi-Protocol agent information through 
+ the RMI protocol. Therefore, the RMI Client can be used to test the Multi-Protocol 
+ agent. For this, either of the following can be used: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MBean Browser, a GUI 
+ test tool.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>RMI Client APIs.</p></li>
+</ul>
+
+<p class=Sub-topic-2><a name="testing using ui1"></a>9.4.5.1 Using MBean 
+ Browser </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The MBean Browser is a UI tool that allows 
+ you to test the Multi-Protocol agent using RMI, CORBA, or HTTP protocol. 
+ To test the agent using RMI Adaptor, you have to connect to the agent 
+ through the RMI Adaptor. Once you connect to the agent through the RMI 
+ Adaptor, all MBeans registered with the MBean server of the Multi-Protocol 
+ agent are listed. Now, you can use the MBean Browser to do the following: 
+ </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>View the MBean's 
+ attributes.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Perform operations 
+ on the MBeans</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>View the notifications 
+ sent by the agent</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Create and register 
+ new MBeans with the MBean server</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Follow the steps given below to connect to 
+ the agent through RMI Adaptor: </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Start MBean Browser 
+ from the Launcher or by executing the <span style="font-weight: bold;"><B>MBeanBrowser.bat 
+ / MBeanBrowser.sh</B></span> from the <b><span style="font-style: italic;"><I>&lt;Agent 
+ Toolkit Home&gt;/bin</I></span></b> directory.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Settings 
+ -&gt; Client Settings</B></span> menu option. Enter the following details 
+ in the dialog that appears:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Client</B></span>: 
+ Select the client through which you would like to connect to the server 
+ (select RMI Client).</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Host 
+ Name</B></span>: Specify the machine name where the agent is running. If the 
+ agent is running in the same machine, specify Host name as localhost.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Port 
+ Number</B></span>: Specify the port in which the HTTP connector is running 
+ (default port is 1099).</p></li>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Now, select <span 
+ style="font-weight: bold;"><B>Operations -&gt; Connect</B></span> menu option.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>In case Authentication is enabled, a dialog 
+ is displayed where you have to enter the user name and password. Now, 
+ connection is established with the agent through the RMI Adaptor and all 
+ MBeans registered with the MBean server are listed in the left side tree.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-3><a name="viewing mbean attributes1"></a>9.4.5.1.1 
+ Viewing MBean Attributes </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>The MBeans registered with the Multi-Protocol 
+ agent are grouped according to the Domains and listed under the root domain 
+ in the tree. The attributes and the operations of an MBean are listed 
+ as nodes. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Click the <i>Attributes</i> node. The attributes 
+ of the MBean are displayed on the right frame. If the MBean is a scalar, 
+ the attributes and their corresponding values are listed on the right 
+ frame. In case the MBean is of tabular data type, the table is displayed 
+ on the right frame. The index columns are highlighted. </p>
+
+<p class=Sub-topic3-content>Values of attributes having Read-Write access 
+ are displayed in editable format. Their values can be changed directly. 
+ Enter the new value for the attribute and click <i><b>Submit </b></i>button. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>New rows can be added to table MBeans using 
+ the <b><i>Add Row </i></b>button. Select a row in the table and click 
+ the <b><i>Modify Row</i> </b>button or<b> <i>Delete Row </i></b>button 
+ to modify or delete the row. If an attribute's value is of type array, 
+ a button is displayed and on clicking the button, all the values are listed 
+ in a separate pop-up dialog. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>In order to view only a few MBeans from the 
+ list displayed in the tree, you can use the <a href="j_jmx_test_agent.html#filtering mbeans">Filter 
+ MBean</a> option. Here, you can filter the MBeans based on the Object 
+ name of the MBeans. Follow the steps given below to filter the MBeans:</p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<ol>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Enter the 
+ Filter condition at the top of the MBean tree. (The filter condition must 
+ resemble the format of the MBean's object name <span style="font-weight: bold;"><B>Domain:key=value.</B></span>)</p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Click the 
+ <span style="font-weight: bold;"><B>Requery</B></span> button at the bottom of 
+ the tree. </p></li>
+			</ol>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic3-content>All MBeans with object names satisfying the 
+ filter condition specified are listed in the tree. To view all the MBeans, 
+ enter the filter condition as <b>*:*</b>.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-3><a name="performing operations on mbeans1"></a>9.4.5.1.2 
+ Performing Operations on MBeans </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>To view the operations available for an MBean, 
+ click the <i>Operations </i>node for the MBean from the tree. All operations 
+ associated with the MBean are displayed as buttons in the right frame. 
+ Click the button to perform the operation.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>If the operation is a <i>GET operation,</i> 
+ the value retrieved is displayed in a pop-up dialog. If the operation 
+ is a <i>SET operation, </i>the dialog appears with a text field to enter 
+ the new value. Specify the value and click OK. This performs the SET operation. 
+ Other operations such as Start service, Stop service, etc., are performed 
+ when the operation button is clicked. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>You can also register/unregister an MBean using 
+ the <i><a href="j_jmx_test_agent.html#register/unregister mbean">Settings 
+ -&gt; Register/Unregister MBean</a></i> option. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-3><a name="viewing notifications sent by the agent1"></a>9.4.5.1.3 
+ Viewing Notifications Sent by the Agent </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Notifications are unsolicited messages sent 
+ by the agent to the managers when it encounters some critical events. 
+ Some of the critical events that trigger&nbsp; notifications are registering/ 
+ de-registering an MBean, performing SET on some MBean attribute (only 
+ when the JMX Notification on SET option is enabled in the JMX Compiler 
+ UI), etc.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Some services such as timer service (used to 
+ send predefined notifications at specified date and time) and monitor 
+ service (used to send notifications when the monitored attribute reaches 
+ a threshold value) also trigger notifications depending upon their configurations. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic3-content>Notifications sent by the Multi-Protocol agent 
+ can be viewed through the RMI Adaptor. Follow the steps given below to 
+ view notifications using MBean Browser.</p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<ol>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>Select View 
+ -&gt; Notifications menu option.</p></li>
+				
+				<li class=kadov-p-CNumbered><p class=Numbered>A dialog 
+ is displayed with the list of notifications.</p></li>
+			</ol>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic3-content>All the notifications sent by the agent are 
+ displayed in table format containing the following information: Sequence 
+ number, Type of Notification, Source from which the notification was received, 
+ Time stamp, Notification Message, and additional User data, if any. The 
+ <b><i>Remarks</i></b> button at the bottom of the table can be used to 
+ view detailed information pertaining to a notification. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="testing using client apis1"></a>9.4.5.2 Using 
+ Client APIs</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The RMI Adaptor acts as a server and exposes 
+ the agent information. In order to access and manipulate this information,&nbsp; 
+ WebNMS Agent Toolkit provides client-side APIs. The RMI Client APIs can 
+ be used by Java Managers to connect to the agent and access its information 
+ through the RMI Adaptor. These APIs make the task of MBean management 
+ easier. They also support remote notifications allowing you to view the 
+ notifications sent by the agent.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The <b><i>RMIClient </i></b>API is present 
+ in the <b><i>com.adventnet.adaptors.clients.rmi </i></b>package. This 
+ class extends the <b><i>com.adventnet.adaptors.clients.AbstractClient 
+ </i></b>and implements the <b><i>com.adventnet.adaptors.clients </i></b>interface. 
+ This interface is a common interface to be implemented by all connector 
+ clients. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This <b><i>RMIClient </i></b>API has methods 
+ that allow you to&nbsp; do the following: </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Connect to the 
+ agent using the RMI Adaptor</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Query MBeans registered 
+ with the MBean server</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Get MBean attributes</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Set MBean attributes</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Listen to remote 
+ notifications</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Please refer to the Javadocs for more information 
+ on each method of <i>RMIClient</i> API. WebNMS MBean Browser is also built 
+ using these APIs. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The remote notifications can be viewed through 
+ the client-side APIs by implementing the <i>NotificationListenerInterface</i>. 
+ A client-side application, which implements NotificationListener, can 
+ register to the MBeans in the MBean Server of the Multi-Protocol agent 
+ using the addNotificationListener. This hides the complexity involved 
+ in handling remote notifications and allows you to view the notifications.</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

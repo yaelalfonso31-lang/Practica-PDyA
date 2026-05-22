@@ -1,0 +1,575 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>j_general_faq</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=windows-1252">
+  <meta name="Author" content="Karen Emma Mercy">
+  <meta name="date" content="06 9, 2003 12:42:23 PM">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="4175">
+  <meta name="layout-width" content="629">
+<!--(Links)=========================================================-->
+  <link rel="stylesheet" href="../adventnet1_ns.css">
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+  </script><!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style>
+  <style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+p.whs2 {font-weight: bold;}
+p.whs3 {text-align: right; font-weight: bold;}
+p.whs4 {font-weight: normal;}
+-->
+  </style>
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+  </script>
+  <style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+  </style>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whmsg.js"></script>
+  <script type="text/javascript" language="javascript" src="../whver.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whproxy.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whutils.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whtopic.js"></script><!--(Body)==========================================================-->
+</head>
+<body>
+<table class="navigator" border="0" width="100%">
+  <tbody>
+    <tr>
+      <td class="navigator" align="right">
+      <a href="http://www.webnms.com" target="_blank"><img
+ src="../nav_home.jpg" border="0"></a><a
+ href="../installation/j_general_troubleshoot.html"><img
+ src="../nav_prev.jpg" border="0"></a>
+      <a href="../release_notes/j_release_notes.html"><img
+ src="../nav_next.jpg" border="0"></a></td>
+    </tr>
+  </tbody>
+</table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Installation Guide\nFAQ of Installation and Startup");
+addAvenueInfo("Untitled","installation/j_general_troubleshoot.html","release_notes/j_release_notes.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><a name="questions"></a>FAQ - Installation and Startup</h1>
+<ol>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#1ig">What
+is an Agent?</a> </p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#2ig">What
+are the tools provided by WebNMS Agent Toolkit? Can each tool function
+as a separate application? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#3ig">What
+are the different types of agent developed using Agent Toolkit?</a> </p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#4ig">What
+are the basic steps involved in developing an agent? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#5ig">What
+Operating systems does it run on? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#6ig">What
+are the areas of Management where the Agent Toolkit Java Edition agent
+is best suited? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#7ig">What
+are the Hardware and Software requirements for running the Agent
+Toolkit Java Edition? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#8ig">What
+are the technologies used by the Agent Toolkit Java Edition</a>?</p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#9ig">What
+are the JDK versions supported by the Agent Toolkit Java Edition? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#10ig">How
+do I choose which type of Agent is best suited for my application? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#11ig">What
+are the standards to which the Agent Toolkit complies ? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#12ig">What
+third party tools are bundled with your product? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#13ig">Does
+your agent support Thread ? 0r Is your agent thread safe ? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#14ig">Does
+your agent supports database ? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#15ig">Is
+there any tool bundled with your product, to install a patch? Does the
+latest patch include the bug fixes done in previous patches?</a> </p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#16ig">Is
+there any difference between the evaluation version and the permanent
+version of the Java Agent Toolkit? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#17ig">Is
+code merging supported in your toolkit? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#18ig">I
+know that WebNMS has both C and Java products. When would I, as a
+developer of an SNMP agent for a Network Interface Card (NIC), choose
+one over the other?</a> </p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#19ig">Using
+Agent Toolkit can I manage special devices other than SNMP standard
+devices like switch and router ? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#20ig">How
+does your toollkit help us rapidly develop, test and deploy Agents ? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#21ig">Can
+an agent have multiple clients (e.g., EMS + direct SNMP monitoring
+access)? </a></p>
+  </li>
+  <li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered" style="font-weight: bold;"><a href="#22ig">How
+do you run the Agent Toolkit using Visual Cafe? </a></p>
+  </li>
+</ol>
+<!--(HR)============================================================-->
+<hr class="whs1" align="center" color="#000000">
+<p>&nbsp;</p>
+<p class="whs2"><a name="1ig"></a>1. What is an Agent?</p>
+<p>&nbsp;</p>
+<p>Network management system contains two primary elements: a manager
+and agents. The Manager is the console through which the network
+administrator performs network management functions. Agents are the
+entities that interface to the actual device being managed. Bridges,
+Hubs, Routers or network servers are examples of managed devices that
+contain managed objects.</p>
+<p>&nbsp;</p>
+<p>These managed objects might be hardware, configuration parameters,
+performance statistics, and so on, that directly relate to the current
+operation of the device in question.</p>
+<p>&nbsp;</p>
+<p class="whs3" align="right"><a href="#1ig">Questions</a></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="2ig"></a>2. What are the tools provided by
+WebNMS Agent Toolkit? Can each tool function as a separate application?
+</p>
+<p>&nbsp;</p>
+<p>The tools provided by WebNMS Agent Toolkit are as follows: </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">MIB Editor: This tool is used to create, edit
+and instrument MIB files. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">JMX Compiler: This tool generates stub files
+for building Multi-Protocol Agent taking the MIB file as input. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">MIB Compiler: This tool generates stub files
+for building SNMP agents taking the MIB file as input. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">SNMP V3 Agent Configuration Tool: This tool
+can be used for configuring USM user tables and VACM entries for SNMPV3
+agent </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">MIB Browser: This tool is used to view and
+operate on data available through an SNMP agent in a managed device. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">MBean Browser: This tool is used for testing
+JMX compliant agent using various protocols such as RMI, CORBA and
+HTTP. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">TL1 Browser: This tool allows the user to view
+and operate on data available through a TL1 agent in a managed device. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">TL1 Message Builder: This tool can be used for
+defining the TL1CommandSet (.tcs file) for a TL1 agent. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">TL1 Compiler: This tool that can be used to
+develop a TL1 agent. It takes the tcs file as input and generates code
+for it to form a TL1 agent. </p>
+  </li>
+</ul>
+<p>Yes. Each tool can function as a separate application. You can use
+the .bat/.sh file to load each application separately. </p>
+<p>&nbsp;</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="3ig"></a>3. What are the different types of
+agent developed using Agent Toolkit? </p>
+<p>&nbsp;</p>
+<p>The WebNMS Agent Toolkit allows you to develop SNMP Agent, JMX
+Compliant agent and a TL1 agent.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="4ig"></a>4. What are the basic steps involved
+in developing an agent? </p>
+<p>&nbsp;</p>
+<p>The basic steps involved in developing an agent are as follows: </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Define the MIB/TCS file using MIB Editor/TL1
+Message Builder. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Load the MIB/TCS file defined or an existing
+MIB/TCS file into the MIB Compiler/JMX Compiler/TL1 Compiler. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Generate source files by choosing the
+appropriate options in the Compiler. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Instrument the Stub files. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Compile stub files. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Start Agent. </p>
+  </li>
+</ul>
+<p class="Bulletted" style="text-align: right; font-weight: bold;"
+ align="right"><span style="font-weight: bold;"><b><a href="#1ig">Questions</a></b></span></p>
+<p class="whs2"><a name="5ig"></a>5. What Operating systems does it run
+on? </p>
+<p>&nbsp;</p>
+<p>Since the product is developed in Java it is platform independent.
+You can use the product in any Operating System with the JDK port of
+that particular OS. On our part we have tested the product in
+Windows95, Windows98, Windows NT, Windows 2000, Linux and Solaris.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p><span style="font-weight: bold;"><b><a name="6ig"></a>6. What are
+the areas of Management where the Agent Toolkit Java Edition agent is
+best suited?</b></span> </p>
+<p>&nbsp;</p>
+<p>This product is well suited for the following market segments : </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Application management </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">OEM vendors </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Enterprises </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">System management </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Middleware ISV's </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Service Providers </p>
+  </li>
+</ul>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="7ig"></a>7. What are the Hardware and Software
+requirements for running the Agent Toolkit Java Edition? </p>
+<p>&nbsp;</p>
+<p>To know about the minimum hardware and software requirements for
+running the Toolkit, please refer to the topic System requirements.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="8ig"></a>8. What are the technologies used by
+the Agent Toolkit Java Edition?</p>
+<p>&nbsp;</p>
+<p>The technologies used by the Agent Toolkit Java Edition are : </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">JMX &nbsp;</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">XML </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">SNMP </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">HTTP </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">TL1 </p>
+  </li>
+</ul>
+<p>To know more about each of these technologies, please refer to the
+Technology Overview section. </p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="9ig"></a>9. What are the JDK versions
+supported by the Agent Toolkit Java Edition?</p>
+<p>&nbsp;</p>
+<p>The toolkit supports the following JDK version : </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Runtime Agent: Version 1.6 and higher. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Tools in Agent Toolkit Version 1.6 and higher.</p>
+  </li>
+</ul>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p class="whs2"><a name="10ig"></a>10. How do I choose which type of
+Agent is best suited for my application? </p>
+<p>&nbsp;</p>
+<p>The Agent which is best suited for your application depends upon the
+protocol support which you want to provide for the management of the
+agent. Please refer to the topic Agent Toolkit Java Edition
+Architecture, to know more.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="11ig"></a>11. What are the standards to which
+the Agent Toolkit complies ? </p>
+<p>&nbsp;</p>
+<p>Please refer to the topic Standards Compliance in each Building the
+Agent section to know about the standards supported by the toolkit.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="12ig"></a>12. What third party tools are
+bundled with your product? </p>
+<p>&nbsp;</p>
+<p>Please refer to the topic Third party tools to know about the Third
+party tools bundled with the product.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="13ig"></a>13. Does your agent support Thread ?
+0r Is your agent thread safe ? </p>
+<p>&nbsp;</p>
+<p>Yes, the java agent supports multi-threaded processing and is thread
+safe.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="14ig"></a>14. Does your agent supports
+database ? </p>
+<p>&nbsp;</p>
+<p>Yes, the toolkit provides database support for storing the data and
+accessing this database table. For more information on Database
+support, please refer to the topic Supported Storage Types.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="15ig"></a>15. Is there any tool bundled with
+your product, to install a patch? Does the latest patch include the bug
+fixes done in previous patches? </p>
+<p>&nbsp;</p>
+<p>The tool "Update Manager" , bundled with the toolkit, is used for
+updating patches/service packs to the base version of the product.
+Please refer the topic Update Manger to know more about using the tool.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="16ig"></a>16. Is there any difference between
+the evaluation version and the permanent version of the Java Agent
+Toolkit? </p>
+<p>&nbsp;</p>
+<p>No, the evaluation version and permanent version are the same.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="17ig"></a>17. Is code merging supported in
+your toolkit? </p>
+<p>&nbsp;</p>
+<p>Yes, code merging is supported to merge two different versions of
+java files. Please refer the topic Code Merging to know more about this
+feature.</p>
+<p class="whs3" align="right"><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="18ig"></a>18. I know that WebNMS has both C
+and Java products. When would I, as a developer of an SNMP agent for a
+Network Interface Card (NIC), choose one over the other? </p>
+<p>&nbsp;</p>
+<p class="whs4">The C agent has less footprint, will execute faster and
+the end customer will not be required to install a JVM on their server
+to use the agent, but has some porting issues.The Java agent needs JVM
+on the target platform but has less porting issues. </p>
+<p class="whs4">&nbsp;</p>
+<p class="whs2"><span style="font-weight: normal;">Architecture wise,
+both WebNMS C agent and Java agent follow the same modular approach. So
+the choice will be based on where the agent is going to reside. For
+example, if the agent runs on Linux and makes JNI calls to NIC , then
+Java could be preferred. If the agent is intend to run in the card,
+then JVM could not be affordable, hence C agent.</span> </p>
+<p class="whs3" align="right"><span><b><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="19ig"></a>19. Using Agent Toolkit can I manage
+special devices other than SNMP standard devices like switch and router
+? </p>
+<p>&nbsp;</p>
+<p class="whs4">To manage special line, network, dial, etc. you have to
+define your own enterprise MIB or you have to find out some standard
+MIBs if they are available. To write new enterprise MIB use our MIB
+Editor Tool. Once MIB is ready then you can use MIB Compiler for the
+code generation . During agent instrumentation you have to modify the
+generated code to retrieve data from your device. </p>
+<p class="whs4">&nbsp;</p>
+<p class="whs2"><span style="font-weight: normal;">Please refer to the
+Tutorials topic in each "Building the Agent" section of the help
+documentation to know more.</span> </p>
+<p class="whs3" align="right"><span><b><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="20ig"></a>20. How does your toolkit help us
+rapidly develop, test and deploy Agents ? </p>
+<p>&nbsp;</p>
+<p>Our product provides more powerful and intuitive visual development
+and test tools for developing the Agent of your choice. Since our
+product has all types of tools required for agent development, the
+agent deployment will be much easier.</p>
+<p class="whs3" align="right"><span><b><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="21ig"></a>21. Can an agent have multiple
+clients (e.g., EMS + direct SNMP monitoring access)? </p>
+<p>&nbsp;</p>
+<p>Yes, any number of Manager can access the Agents. There is no
+restriction as to how many managers can access an agent.</p>
+<p class="whs3" align="right"><span><b><span style="font-weight: bold;"><b><a
+ href="#1ig">Questions</a></b></span></b></span></p>
+<p>&nbsp;</p>
+<p class="whs2"><a name="22ig"></a>22.How do you run the Agent Toolkit
+using Visual Cafe? </p>
+<p>&nbsp;</p>
+<p>Edit &lt; Visual Cafe's Installation Directory &gt;/bin/sc.ini and
+modify the CLASSPATH value as given below </p>
+<p>CLASSPATH =&lt;the&gt;;%CLASSPATH%</p>
+<p class="whs3" align="right"><a href="#1ig">Questions</a></p>
+<p class="whs3" align="right">&nbsp;</p>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table class="navigator" border="0" width="100%">
+  <tbody>
+    <tr>
+      <td class="navigator" align="right">
+      <a href="http://www.webnms.com" target="_blank"><img
+ src="../nav_home.jpg" border="0"></a><a
+ href="../installation/j_general_troubleshoot.html"><img
+ src="../nav_prev.jpg" border="0"></a>
+      <a href="../release_notes/j_release_notes.html"><img
+ src="../nav_next.jpg" border="0"></a></td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<hr size="1" width="100%"> <font color="#666666" face="arial,helvetica"
+ size="-1"> Copyright © 2009, <a href="http://www.zohocorp.com"
+ target="_blank">ZOHO Corp.</a> All Rights Reserved.</font>
+</body>
+</html>

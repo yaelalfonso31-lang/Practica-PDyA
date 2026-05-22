@@ -1,0 +1,310 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_atk_workwith_editor</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1027>
+<meta name=layout-width content=684>
+<meta name=date content="07 9, 2003 11:02:09 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+table.whs1 {border-spacing: 0px;}
+col.whs2 {width: 333px;}
+col.whs3 {width: 84px;}
+col.whs4 {width: 305px;}
+th.whs5 {width: 333px;}
+th.whs6 {width: 84px;}
+th.whs7 {width: 305px;}
+col.whs8 {width: 302px;}
+col.whs9 {width: 132px;}
+col.whs10 {width: 286px;}
+th.whs11 {width: 302px;}
+th.whs12 {width: 132px;}
+th.whs13 {width: 286px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/j_atk_experience.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/j_atk_workwith_compiler.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Quick Tour\nAgent Toolkit Java Edition Overview\nWorking with Editor Tools ");
+addAvenueInfo("Untitled","quick_tour/j_atk_experience.html","quick_tour/j_atk_workwith_compiler.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Working with Editor Tools </h1>
+
+<p>&nbsp;</p>
+
+<p>The Editor tools bundled with Agent Toolkit are:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MIB Editor&nbsp;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TL1 Message Builder.</p></li>
+</ul>
+
+<p>These tools are utilized for creating the input messages required for 
+ developing an agent. MIB (Management Information Base) are the input messages 
+ needed for a Multi-Protocol or SNMP Agent and TCS (TL1 Command Set) are 
+ the input messages needed for a TL1 Agent.&nbsp; Have a look at the explanation 
+ provided below that will help you work with the editor tools.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1>MIB Editor</p>
+
+<p>&nbsp;</p>
+
+<p>Defining a MIB involves lot of syntax, conformance&nbsp; to SMIV1 and 
+ SMIV2 specifications and ASN.1 rules. Hence, creating a standard MIB File 
+ in a text editor, is a tedious process and usually leads to the following 
+ errors:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Non-conformable to 
+ SMIVI and SMIV2 specifications</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Non-conformable to 
+ ASN.1 rules</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Syntax errors</p></li>
+</ul>
+
+<p>To overcome the above problem and to make agent development easy and 
+ simple, the toolkit provides an intuitive visual development tool, the 
+ MIB Editor. It is a&nbsp;tool used to create and modify SNMP MIB definitions. 
+ This tool has an easy-to-use wizard interface through which the various 
+ constructs conforming to SMIV1 and SMIV2 specifications and ASN.1 rules 
+ can be created.&nbsp; Advanced knowledge on MIB is not required to run 
+ this tool.</p>
+
+<p>&nbsp;</p>
+
+<p>The following table gives you the input that goes into the MIB Editor, 
+ the output you receive from it and where the output is used in the agent 
+ development process:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+<col class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<th class="whs5">Input </th>
+<th class="whs6">Output </th>
+<th class="whs7">Output Utilization </th></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=333>
+<p>Object properties such as Object Type, name, syntax, access, status, 
+ description, textual convention etc.</td>
+<td colspan=1
+	rowspan=1
+	width=84>
+<p text-align:
+	center;>MIB File</td>
+<td colspan=1
+	rowspan=1
+	width=305>
+<p>The MIB File is used in the development of Multi-Protocol and SNMP Agents.</td></tr>
+</table>
+
+&nbsp; 
+
+<p>Please refer the topic &quot;<a href="../../snmp_agent/snmp/j_snmp_definemib.html">4.0 
+ Defining a MIB</a>&quot; available in Building SNMP Agents section, to 
+ know more about using the MIB Editor tool.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=TL1></a>TL1 Message Builder</p>
+
+<p>&nbsp;</p>
+
+<p>In TL1, every operation to be performed on a network element is defined 
+ as a TL1 message. The rules for defining a TL1 message is defined in GR-831 
+ standard. </p>
+
+<p>&nbsp;</p>
+
+<p>The TL1 Editor is an intuitive visual development tool used to create 
+ and modify TL1 Command Set and Data Set definitions in the XML format. 
+ TL1 Command Set (TCS) is a file containing definitions of management information 
+ so that a Network Element (NE) can be remotely monitored, configured and&nbsp; 
+ controlled. The TL1 Data Set definition file will have possible values 
+ for each input message defined in TCS. </p>
+
+<p>&nbsp;</p>
+
+<p>The following table gives you the input that goes into the TL1MessageBuilder, 
+ the output you receive from it and where the output is used in the agent 
+ development process:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+<col class="whs8">
+<col class="whs9">
+<col class="whs10">
+
+<tr>
+<th class="whs11">Input </th>
+<th class="whs12">Output </th>
+<th class="whs13">Output Utilization</th></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=302>
+<p>Command Code,&nbsp;Access Identifier Block, Message Payload Block etc.</td>
+<td colspan=1
+	rowspan=1
+	width=132>
+<p>TL1 Command Set File, TL1 Data Set File&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=286>
+<p>The TL1 Command set and Data set files are used in the development of&nbsp; 
+ Standalone TL1 Agents</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Please refer the topic &quot;<a href="../../tl1_agent/tl1/j_tl1_createtcs.html">4.0 
+ Defining a TCS File</a>&quot;&nbsp;available in Building TL1 Agents section, 
+ to know more about using the TL1 Message Builder.</p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/j_atk_experience.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/j_atk_workwith_compiler.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

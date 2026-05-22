@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: ProcessTable.xml,v 1.2 2009/08/26 04:29:19 babji Exp $ -->
+<table>
+    <row>
+        <column name="processID"  value="1" ></column>
+        <column name="processModuleName"  value="processModuleName not initialized" ></column>
+        <column name="processPriority"  value="1" ></column>
+        <column name="processBasePriority"  value="1" ></column>
+        <column name="processNumOfThreads"  value="1" ></column>
+        <column name="processAppType"  value="processAppType not initialized" ></column>
+        <column name="processFullPath"  value="processFullPath not initialized" ></column>
+        <column name="processKill"  value="1" ></column>
+    </row>
+</table>

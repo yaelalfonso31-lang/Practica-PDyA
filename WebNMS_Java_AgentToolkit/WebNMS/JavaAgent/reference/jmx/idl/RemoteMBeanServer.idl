@@ -1,0 +1,408 @@
+module com{
+module adventnet{
+module adaptors{
+module corba{
+module server
+{
+
+	typedef sequence<string> stringSeq;	
+	typedef sequence<octet> byteCodeObject ;	
+	typedef sequence<byteCodeObject> byteCodeObjectList ;
+
+    //exception handling...
+	exception CorbaMBeanException	
+    {               
+		byteCodeObject CorbaException ; 
+        string ExceptionString ;
+    } ; 
+
+    exception CorbaAuthenticationException      
+	{              
+		string ExceptionString ; 
+    } ;
+    exception CorbaAttributeNotFoundException      
+	{              
+		string ExceptionString ; 
+    } ;
+ 
+    exception CorbaInstanceNotFoundException       
+	{              
+		string ExceptionString ;
+    } ;
+    
+    exception CorbaListenerNotFoundException       
+	{              
+		string ExceptionString ;
+    } ;
+	
+	exception CorbaReflectionException		
+	{ 
+		byteCodeObject CorbaException ; 
+		string ExceptionString ; 
+	} ;
+	
+	exception CorbaDeserializeException		
+	{ 
+		byteCodeObject CorbaException ; 
+		string ExceptionString ; 
+	} ;	
+	
+	exception CorbaInstanceAlreadyExistsException
+	{              
+		string ExceptionString ;
+    } ;
+
+	exception CorbaMBeanRegistrationException
+    {               
+		byteCodeObject CorbaException ; 
+        string ExceptionString ;
+    } ; 
+
+	exception CorbaNotCompliantMBeanException
+	{              
+		string ExceptionString ;
+    } ;
+	
+	exception CorbaIntrospectionException
+	{              
+		string ExceptionString ;
+    } ;
+
+
+	exception CorbaInvalidAttributeValueException
+	{              
+		string ExceptionString ;
+    } ;
+
+
+	exception CorbaJavaException
+	{              
+		string ExceptionString ;
+    } ;
+
+
+	interface NotificationListener
+	{
+		void handleNotification (				
+				in byteCodeObject notification,
+				in byteCodeObject handback);
+	
+	};
+	
+	interface NotificationFilter
+	{
+		boolean isNotificationEnabled( in byteCodeObject notification);
+	};
+	
+	
+	interface RemoteMBeanServer
+	{               
+      							
+						
+		byteCodeObject getAdaptorObjectName ();
+		
+		
+		string getAdaptorVersion ();	
+		
+		
+		void addNotificationListener(
+					in byteCodeObject name,
+                    in NotificationListener listener,
+                    in NotificationFilter filter,
+                    in byteCodeObject handback)
+                    
+			raises( CorbaInstanceNotFoundException,
+					CorbaDeserializeException );
+		
+				
+		void addNotificationListener2(
+					in byteCodeObject name,
+                    in byteCodeObject listener,
+                    in NotificationFilter filter,
+                    in byteCodeObject handback)
+                    
+			raises( CorbaInstanceNotFoundException,
+					CorbaDeserializeException );										
+		
+		
+		byteCodeObject createMBean(
+					in string className,
+                    in byteCodeObject name)
+
+			raises( CorbaReflectionException,
+					CorbaInstanceAlreadyExistsException,
+					CorbaMBeanRegistrationException,
+					CorbaMBeanException,
+					CorbaNotCompliantMBeanException,
+					CorbaDeserializeException );										
+
+
+		byteCodeObject createMBean2(
+					in string className,
+                    in byteCodeObject name,
+					in byteCodeObject params,
+					in byteCodeObject signature
+					)
+
+			raises( CorbaReflectionException,
+					CorbaInstanceAlreadyExistsException,
+					CorbaMBeanRegistrationException,
+					CorbaMBeanException,
+					CorbaNotCompliantMBeanException,
+					CorbaDeserializeException );										
+
+
+		byteCodeObject createMBean3(
+					in string className,
+                    in byteCodeObject name,
+					in byteCodeObject loaderName
+					)
+
+			raises( CorbaReflectionException,
+					CorbaInstanceAlreadyExistsException,
+					CorbaMBeanRegistrationException,
+					CorbaMBeanException,
+					CorbaNotCompliantMBeanException,
+					CorbaInstanceNotFoundException,
+					CorbaDeserializeException );										
+
+
+		byteCodeObject createMBean4(
+					in string className,
+                    in byteCodeObject name,
+					in byteCodeObject loaderName,
+					in byteCodeObject params,
+					in byteCodeObject signature
+					)
+
+			raises( CorbaReflectionException,
+					CorbaInstanceAlreadyExistsException,
+					CorbaMBeanRegistrationException,
+					CorbaMBeanException,
+					CorbaNotCompliantMBeanException,
+					CorbaInstanceNotFoundException,
+					CorbaDeserializeException );										
+
+		
+		byteCodeObject getAttribute(					
+                    in byteCodeObject name,
+					in string attr
+					)
+
+			raises( CorbaReflectionException,						
+					CorbaInstanceNotFoundException,
+					CorbaMBeanException, 
+					CorbaAttributeNotFoundException,
+					CorbaDeserializeException );										
+
+
+		byteCodeObject getAttributes(					
+                    in byteCodeObject name,
+					in byteCodeObject attrs
+					)
+
+			raises( CorbaReflectionException,						
+					CorbaInstanceNotFoundException,
+					CorbaDeserializeException );
+
+
+		string getDefaultDomain();
+
+
+		byteCodeObject getMBeanCount();
+
+
+
+		byteCodeObject getMBeanInfo(					
+                    in byteCodeObject name					
+					)
+
+			raises( CorbaReflectionException,						
+					CorbaInstanceNotFoundException,
+					CorbaIntrospectionException,
+					CorbaDeserializeException );
+		
+
+		
+		byteCodeObject getObjectInstance(					
+                    in byteCodeObject name					
+					)
+
+			raises( CorbaInstanceNotFoundException,					
+					CorbaDeserializeException );
+		
+
+
+		byteCodeObject instantiate(					
+                    in string className
+					)
+
+			raises( CorbaReflectionException,					
+					CorbaMBeanException);										
+
+
+
+		byteCodeObject instantiate2(					
+                    in string className,
+					in byteCodeObject params,
+					in byteCodeObject signature
+					)
+
+			raises( CorbaReflectionException,					
+					CorbaMBeanException );	
+		
+
+
+		byteCodeObject instantiate3(					
+                    in string className,
+					in byteCodeObject loaderName
+					)
+
+			raises( CorbaReflectionException,					
+					CorbaMBeanException,			
+					CorbaInstanceNotFoundException);	
+
+		
+
+		byteCodeObject instantiate4(					
+                    in string className,
+					in byteCodeObject loaderName,
+					in byteCodeObject params,
+					in byteCodeObject signature
+					)
+
+			raises( CorbaReflectionException,					
+					CorbaMBeanException,			
+					CorbaInstanceNotFoundException);	
+				
+
+		byteCodeObject invoke(					
+					in byteCodeObject name,
+                    in string actionName,				
+					in byteCodeObject params,
+					in byteCodeObject signature
+					)
+
+			raises( CorbaReflectionException,					
+					CorbaMBeanException,			
+					CorbaInstanceNotFoundException,		
+					CorbaDeserializeException );	
+		
+
+		boolean isRegistered(in byteCodeObject name)
+
+			raises( CorbaDeserializeException );
+			
+		boolean isAuthenticationEnabled();
+			
+		void authenticate(in byteCodeObject usercontext)
+			raises(CorbaAuthenticationException);
+			
+		boolean isInstanceOf(
+					in byteCodeObject name,
+					in string className
+					)		
+
+			raises( CorbaInstanceNotFoundException,		
+					CorbaDeserializeException );		
+
+		
+		byteCodeObject queryMBeans(
+					in byteCodeObject name, 
+					in byteCodeObject query
+					)
+
+			raises( CorbaDeserializeException );	
+
+
+		byteCodeObject queryNames(
+					in byteCodeObject name, 
+					in byteCodeObject query
+					)
+
+			raises( CorbaDeserializeException );	
+		
+
+
+		byteCodeObject registerMBean(					
+					in string className,                    
+					in byteCodeObject name
+					)
+
+			raises( CorbaInstanceAlreadyExistsException,
+					CorbaMBeanRegistrationException,					
+					CorbaNotCompliantMBeanException,					
+					CorbaDeserializeException );										
+
+		byteCodeObject registerAsModelMBean(					
+					in byteCodeObject className,                    
+					in string xmlFileName,
+					in byteCodeObject name
+					)
+
+			raises( CorbaInstanceAlreadyExistsException,
+					CorbaMBeanRegistrationException,					
+					CorbaNotCompliantMBeanException,					
+					CorbaDeserializeException );		
+
+                           
+		
+		void removeNotificationListener(
+					in byteCodeObject name,
+                    in NotificationListener listener)                    
+                    
+			raises( CorbaInstanceNotFoundException,
+					CorbaListenerNotFoundException,
+					CorbaDeserializeException );				
+
+
+		void removeNotificationListener2(
+					in byteCodeObject name,
+                    in byteCodeObject listener)                    
+                    
+			raises( CorbaInstanceNotFoundException,
+					CorbaListenerNotFoundException,
+					CorbaDeserializeException );				
+
+
+		
+		void setAttribute(
+					in byteCodeObject name,
+                    in byteCodeObject attr)                    
+                    
+			raises( CorbaInstanceNotFoundException,
+					CorbaAttributeNotFoundException,
+					CorbaInvalidAttributeValueException,
+					CorbaReflectionException,					
+					CorbaMBeanException,			
+					CorbaDeserializeException );				
+
+
+
+		byteCodeObject setAttributes(
+					in byteCodeObject name,
+                    in byteCodeObject attrs)                    
+                    
+			raises( CorbaInstanceNotFoundException,					
+					CorbaReflectionException,										
+					CorbaDeserializeException );				
+
+	
+
+		void unregisterMBean(
+					in byteCodeObject name)                    
+                    
+			raises( CorbaInstanceNotFoundException,					
+					CorbaMBeanRegistrationException,
+					CorbaDeserializeException );				
+
+				
+
+    };                                       
+
+};
+
+};
+};
+};
+};

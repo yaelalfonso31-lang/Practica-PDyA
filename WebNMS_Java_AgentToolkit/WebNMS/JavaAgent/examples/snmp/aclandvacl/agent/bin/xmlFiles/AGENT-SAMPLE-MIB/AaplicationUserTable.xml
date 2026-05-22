@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: AaplicationUserTable.xml,v 1.3 2009/08/26 04:29:04 babji Exp $ -->
+<Table>
+    <row>
+        <column name="aaplicationID"  value="1" ></column>
+        <column name="aaplicationUserId"  value="1" ></column>
+        <column name="aaplicationUserName"  value="aaplicationUserName not initialized" ></column>
+        <column name="aaplictionUserTableStatus"  value="1" ></column>
+    </row>
+</Table>

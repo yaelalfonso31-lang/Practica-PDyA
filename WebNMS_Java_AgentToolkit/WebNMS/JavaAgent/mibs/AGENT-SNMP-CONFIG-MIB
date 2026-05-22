@@ -1,0 +1,1089 @@
+
+-- File Name : AGENT-SNMP-CONFIG-MIB
+-- Date      : Fri Feb 12 15:50:39 IST 2010
+-- Author    : WebNMS Agent Toolkit Java Edition - MIB Editor 6
+
+
+
+AGENT-SNMP-CONFIG-MIB	DEFINITIONS ::= BEGIN
+	IMPORTS
+		InetAddressType, InetAddress
+			FROM INET-ADDRESS-MIB
+		DisplayString, RowStatus
+			FROM SNMPv2-TC
+		DisplayString
+			FROM RFC1213-MIB
+		products, ProtocolOperStatus
+			FROM AGENT-CONFIG-MIB
+		OBJECT-TYPE, Integer32, IpAddress, TimeTicks, Counter32, Unsigned32, Counter64, NOTIFICATION-TYPE, MODULE-IDENTITY, TEXTUAL-CONVENTION, enterprises
+			FROM SNMPv2-SMI;
+
+	internet	OBJECT IDENTIFIER
+		::=  {  dod  1  }
+
+	private	OBJECT IDENTIFIER
+		::=  {  internet  4  }
+
+	enterprises	OBJECT IDENTIFIER
+		::=  {  private  1  }
+
+	javaagent	OBJECT IDENTIFIER
+		::=  {  products  3  }
+
+	snmp	OBJECT IDENTIFIER
+		::=  {  javaagent  1  }
+
+	snmpAgentInfo	OBJECT IDENTIFIER
+		::=  {  snmp  1  }
+
+	agentConfiguration	OBJECT IDENTIFIER
+		::=  {  snmp  2  }
+
+	notificationGroup	OBJECT IDENTIFIER
+		::=  {  snmp  3  }
+
+	oidBasedSubAgentLinkUpandlinkDownNotification	OBJECT IDENTIFIER
+		::=  {  snmp  4  }
+
+	contextBasedSubAgentLinkUpandLinkDownTraps	OBJECT IDENTIFIER
+		::=  {  snmp  5  }
+
+	instanceBasedSubAgentLinkUpandLinkDownNotification	OBJECT IDENTIFIER
+		::=  {  snmp  6  }
+
+	snmpAgentVersion	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The higher SNMP version supported by the SNMP agent (adapter).
+	  	 The supported SNMP versions are SNMPv1,SNMPv2c and SNMPv3 ."
+		DEFVAL			{ "SNMPv1" }
+		::=  {  snmpAgentInfo  1  }
+
+	snmpAgentIpAddress	OBJECT-TYPE	
+		SYNTAX			IpAddress
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"IP address used by the SNMP agent (adapter) to receive
+			 and send requests and responses."
+		DEFVAL			{ '7F000001'h }
+		::=  {  snmpAgentInfo  2  }
+
+	snmpAgentPortNumer	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Port number used by the SNMP agent (adapter) to receive and
+		send requests and responses."
+		DEFVAL			{ 161 }
+		::=  {  snmpAgentInfo  3  }
+
+	snmpAgentUpTime	OBJECT-TYPE	
+		SYNTAX			TimeTicks
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"SNMP agent(adapter) up time in hundredths second."
+		::=  {  snmpAgentInfo  4  }
+
+	snmpAgentOperStatus	OBJECT-TYPE	
+		SYNTAX			ProtocolOperStatus
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"SNMP agent status, if it is one (1) it means SNMP agent
+		(adapter) is running. If it is zero (0) it means SNMP agent
+		(adapter) is not running."
+		::=  {  snmpAgentInfo  5  }
+
+	v1v2AuthenticationTables	OBJECT IDENTIFIER
+		::=  {  agentConfiguration  1  }
+
+	trapTables	OBJECT IDENTIFIER
+		::=  {  agentConfiguration  2  }
+
+	subAgentTables	OBJECT IDENTIFIER
+		::=  {  agentConfiguration  3  }
+
+	notificationLogTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  NotificationLogEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The notificationLogTable stores information of the traps sent
+		 from the Agent."
+		::=  { notificationGroup  1 }
+
+	notificationLogEntry	OBJECT-TYPE
+		SYNTAX		NotificationLogEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Row Description"
+		INDEX		{  reqID  }
+		::=  { notificationLogTable 1 }
+
+	NotificationLogEntry  ::=  SEQUENCE {
+		reqID  Integer32,
+		notificationVersion  Integer32,
+		notificationUpTime  TimeTicks,
+		notificationOID  OBJECT IDENTIFIER,
+		notificationVarBindsCount  Integer32
+		}
+
+
+	reqID	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Index column of the Table that stores the request ID of the Trap."
+		::=  {  notificationLogEntry  1  }
+
+
+	notificationVersion	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"It specifies the Version of the Trap ."
+		::=  {  notificationLogEntry  2  }
+
+
+	notificationUpTime	OBJECT-TYPE	
+		SYNTAX			TimeTicks
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The Agent's value of SysUpTime, when the trap was generated."
+		::=  {  notificationLogEntry  3  }
+
+
+	notificationOID	OBJECT-TYPE	
+		SYNTAX			OBJECT IDENTIFIER
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the version is of v1 type then the notification OID will be
+		 the enterprise OID else the notification OID will be the
+		 snmpTrapOID."
+		::=  {  notificationLogEntry  4  }
+
+
+	notificationVarBindsCount	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The Number of varbinds  present in the Trap. If the version is
+		 of v2 type, then subtract 2 from the total number of varbinds.
+		 Since the first and second varbind represents the sysuptime and
+		 snmpTrapOID for v2 trap type."
+		::=  {  notificationLogEntry  5  }
+
+	notificationVarBindTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  NotificationVarBindEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The Varbind Table stores information of the varbind values
+		present in the Trap PDU."
+		::=  { notificationGroup  2 }
+
+	notificationVarBindEntry	OBJECT-TYPE
+		SYNTAX		NotificationVarBindEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The Varbind Table stores information of the varbind values
+		present in the Trap PDU."
+		INDEX		{  reqID, notificationVarBindIndex  }
+		::=  { notificationVarBindTable 1 }
+
+	NotificationVarBindEntry  ::=  SEQUENCE {
+		notificationVarBindIndex  Integer32,
+		notificationVarBindOID  OBJECT IDENTIFIER,
+		notificationVarBindType  DisplayString,
+		notificationCounter32Value  Counter32,
+		notificationUnsigned32Value  Unsigned32,
+		notificationTimeTicksValue  TimeTicks,
+		notificationInteger32Value  Integer32,
+		notificationOctetStringValue  OCTET STRING,
+		notificationIPAddressValue  IpAddress,
+		notificationOIDValue  OBJECT IDENTIFIER,
+		notificationCounter64Value  Counter64
+		}
+
+
+	notificationVarBindIndex	OBJECT-TYPE	
+		SYNTAX			Integer32  ( -2147483648 .. 2147483647  ) 
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"This column creates rows as per the number of Varbinds
+			 present in the notificationLogVarbinds of the previous
+			 table."
+		::=  {  notificationVarBindEntry  1  }
+
+
+	notificationVarBindOID	OBJECT-TYPE	
+		SYNTAX			OBJECT IDENTIFIER
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"The OID which is present in the Trap PDU will be filled
+			 in this column ."
+		::=  {  notificationVarBindEntry  2  }
+
+
+	notificationVarBindType	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Type of the Varbind sent as a Notification."
+		::=  {  notificationVarBindEntry  3  }
+
+
+	notificationCounter32Value	OBJECT-TYPE	
+		SYNTAX			Counter32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the trap is sent for a Counter32 value, this particular
+		column gets filled. Else shows a NULL value."
+		::=  {  notificationVarBindEntry  4  }
+
+
+	notificationUnsigned32Value	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"if the trap is sent for a Unsigned32 value, this particular
+		column gets filled. Else shows a NULL value."
+		::=  {  notificationVarBindEntry  5  }
+
+
+	notificationTimeTicksValue	OBJECT-TYPE	
+		SYNTAX			TimeTicks
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the trap is sent for a TimeTicks value, this particular
+		column gets filled. Else shows a NULL value."
+		::=  {  notificationVarBindEntry  6  }
+
+
+	notificationInteger32Value	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the trap is sent for a Integer32 value, this particular
+		column gets filled. Else shows a NULL value."
+		::=  {  notificationVarBindEntry  7  }
+
+
+	notificationOctetStringValue	OBJECT-TYPE	
+		SYNTAX			OCTET STRING
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the trap is sent for a OctetString value, this
+			particular column gets filled. Else showsa NULL value."
+		::=  {  notificationVarBindEntry  8  }
+
+
+	notificationIPAddressValue	OBJECT-TYPE	
+		SYNTAX			IpAddress
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the trap is sent for a IP Address type, this particular
+		column gets filled. Else shows a NULL value."
+		::=  {  notificationVarBindEntry  9  }
+
+
+	notificationOIDValue	OBJECT-TYPE	
+		SYNTAX			OBJECT IDENTIFIER
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the trap is sent for a OID value, this particular
+		column gets filled. Else shows a NULL value."
+		::=  {  notificationVarBindEntry  10  }
+
+
+	notificationCounter64Value	OBJECT-TYPE	
+		SYNTAX			Counter64
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the trap is sent for a Counter64 value, this particular
+		column gets filled. Else shows a NULL value."
+		::=  {  notificationVarBindEntry  11  }
+
+	notificationMessage	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"This scalar leaf node would be present as one of the varbinds in the Trap to hold the notification message."
+		::=  {  notificationGroup  3  }
+
+	oidBasedSubAgentLinkUpNotification	NOTIFICATION-TYPE
+		OBJECTS			{ proxyOid, proxyPortNumber, proxyHost }
+		STATUS			current
+		DESCRIPTION		"Heartbeat Notification: This Trap will be sent when the
+		 	 SubAgent is started and the Row Status value is active."
+		::=  {  oidBasedSubAgentLinkUpandlinkDownNotification  1  }
+
+	oidBasedSubAgentLinkDownNotification	NOTIFICATION-TYPE
+		OBJECTS			{ proxyHost, proxyOid, proxyPortNumber }
+		STATUS			current
+		DESCRIPTION		"Heartbeat Notification: This Trap will be sent when the
+			 SubAgent is stopped and the Row Status value is
+			 notInService"
+		::=  {  oidBasedSubAgentLinkUpandlinkDownNotification  2  }
+
+	contextBasedSubAgentLinkUpNotification	NOTIFICATION-TYPE
+		OBJECTS			{ proxyContextOid, proxyContextName, proxyContextPortNumber, proxyContextHost }
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  contextBasedSubAgentLinkUpandLinkDownTraps  1  }
+
+	contextBasedSubAGentLinkDownNotification	NOTIFICATION-TYPE
+		OBJECTS			{ proxyContextHost, proxyContextName, proxyContextOid, proxyContextPortNumber }
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  contextBasedSubAgentLinkUpandLinkDownTraps  2  }
+
+	instanceBasedSubAgentLinkUpNotification	NOTIFICATION-TYPE
+		OBJECTS			{ proxyInsHost, proxyInsPortNumber, proxyEntryInstance, proxyEntryOid }
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  instanceBasedSubAgentLinkUpandLinkDownNotification  1  }
+
+	instanceBasedSubAgentLinkDownTraps	NOTIFICATION-TYPE
+		OBJECTS			{ proxyEntryInstance, proxyEntryOid, proxyInsHost, proxyInsPortNumber }
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  instanceBasedSubAgentLinkUpandLinkDownNotification  2  }
+
+	aclTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  AclEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"The table maintains  a set of authentication parameters like
+		 community and its maximum access. It also has facility	for
+		 specifying the manager list for access control. This table
+		 will be referred by the v1/v2c agent for authentication of
+		 any incoming request."
+		::=  { v1v2AuthenticationTables  1 }
+
+	aclEntry	OBJECT-TYPE
+		SYNTAX		AclEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each entry in this table describes one valid authentication
+		 property."
+		INDEX		{  aclCommunity  }
+		::=  { aclTable 1 }
+
+	AclEntry  ::=  SEQUENCE {
+		aclCommunity  DisplayString,
+		aclAccess  Integer32,
+		aclManagers  DisplayString,
+		aclStatus  RowStatus
+		}
+
+
+	aclCommunity	OBJECT-TYPE	
+		SYNTAX			DisplayString  ( SIZE ( 0 .. 255  ) ) 
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Community string used by the manager to communicate with the
+		 agent."
+		DEFVAL			{ "public" }
+		::=  {  aclEntry  1  }
+
+
+	aclAccess	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The maximum access allowed for the corresponding
+			 community."
+		DEFVAL			{ 3 }
+		::=  {  aclEntry  2  }
+
+
+	aclManagers	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"This variable has the managers list allowed for specified
+		access with specified community. The format of the string
+		is 'managerName1;managerName2.....' with a  list of manager
+		IpAddress/name corresponding to each additional information
+		separated via ';' as the delimiter between any two managers.
+		The default value is '0:0:0:0' which states access for all
+		managers for the corresponding community."
+		::=  {  aclEntry  3  }
+
+
+	aclStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		::=  {  aclEntry  4  }
+
+	vaclTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  VaclEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This table furnishes the View Based Access Control
+			 Entries for the SNMP Version 1 and Version 2 Agents
+			 (V1/V2C Agents)."
+		::=  { v1v2AuthenticationTables  2 }
+
+	vaclEntry	OBJECT-TYPE
+		SYNTAX		VaclEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each Entry is based upon the Community and its allowed
+			 views for the View Based Access Control."
+		INDEX		{  aclCommunity  }
+		::=  { vaclTable 1 }
+
+	VaclEntry  ::=  SEQUENCE {
+		vaclmibViews  DisplayString,
+		vaclviewStatus  RowStatus
+		}
+
+
+	vaclmibViews	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"This column represents the Mib View or Views furnished for
+		the corresponding communities. More Mib Views can be set by
+		giving a ';' as a separator."
+		::=  {  vaclEntry  1  }
+
+
+	vaclviewStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The Status of the View Set."
+		::=  {  vaclEntry  2  }
+
+	v1v2TrapForwardingTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  V1v2TrapForwardingEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This table maintains the SNMP v1 and v2c managers information
+		 like manager IP address, port number,community, time out,
+		 retires, etc which are used in trap generation.  Timeout and
+		 retires are used in the case of SNMPv2c INFORM."
+		::=  { trapTables  1 }
+
+	v1v2TrapForwardingEntry	OBJECT-TYPE
+		SYNTAX		V1v2TrapForwardingEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each entry in this table refers one manager information who
+		 is registered to receive traps	fromt the agent."
+		INDEX		{  v1v2ManagerHostType, v1v2ManagerHost, v1v2ManagerPort  }
+		::=  { v1v2TrapForwardingTable 1 }
+
+	V1v2TrapForwardingEntry  ::=  SEQUENCE {
+		v1v2ManagerHostType  InetAddressType,
+		v1v2ManagerHost  InetAddress,
+		v1v2ManagerPort  Integer32,
+		v1v2ManagerVersion  Integer32,
+		v1v2ManagerCommunity  DisplayString,
+		v1v2ManagerTimeOut  Unsigned32,
+		v1v2ManagerRetries  Unsigned32,
+		v1v2ManagerStatus  RowStatus
+		}
+
+
+	v1v2ManagerHostType	OBJECT-TYPE	
+		SYNTAX			InetAddressType
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"The InetAddressType for the manager host."
+		DEFVAL			{ 1 }
+		::=  {  v1v2TrapForwardingEntry  1  }
+
+
+	v1v2ManagerHost	OBJECT-TYPE	
+		SYNTAX			InetAddress
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"InetAddress where the manager is listening to receive traps
+		 from the agent."
+		DEFVAL			{ '7F000001'h }
+		::=  {  v1v2TrapForwardingEntry  2  }
+
+
+	v1v2ManagerPort	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"The port at which manager is listening for the traps from the
+		 agent."
+		DEFVAL			{ 162 }
+		::=  {  v1v2TrapForwardingEntry  3  }
+
+
+	v1v2ManagerVersion	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  v1v2TrapForwardingEntry  4  }
+
+
+	v1v2ManagerCommunity	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The community used by the agent to send trap or inform to this
+		 manager."
+		DEFVAL			{ "public" }
+		::=  {  v1v2TrapForwardingEntry  5  }
+
+
+	v1v2ManagerTimeOut	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The  time out value in seconds for SNMPv2c INFORM."
+		DEFVAL			{ 5 }
+		::=  {  v1v2TrapForwardingEntry  6  }
+
+
+	v1v2ManagerRetries	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The number of retries in the case of SNMPV2c INFORM."
+		DEFVAL			{ 0 }
+		::=  {  v1v2TrapForwardingEntry  7  }
+
+
+	v1v2ManagerStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The status of this conceptual row.Until instances of all
+		 corresponding columns are appropriately configured, the value
+		 of the corresponding instance of the usmUserStatus column is
+		 'notReady'"
+		::=  {  v1v2TrapForwardingEntry  8  }
+
+	v3TrapForwardingTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  V3TrapForwardingEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This table maintains the SNMP v3 managers information like
+		 manager InetAddress, port number, user name,security model,
+		 context name, community, time out,retires, etc which are
+		 used in trap generation.
+ 		 Timeout and retires are used in the case of INFORM."
+		::=  { trapTables  2 }
+
+	v3TrapForwardingEntry	OBJECT-TYPE
+		SYNTAX		V3TrapForwardingEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Each entry in this table refers one SNMPv3 manager who will
+		 listen for TRAP or INFORM."
+		INDEX		{  v3ManagerHostType, v3ManagerHost, v3ManagerPort  }
+		::=  { v3TrapForwardingTable 1 }
+
+	V3TrapForwardingEntry  ::=  SEQUENCE {
+		v3ManagerHostType  InetAddressType,
+		v3ManagerHost  InetAddress,
+		v3ManagerPort  Integer32,
+		v3ManagerVersion  Integer32,
+		v3ManagerCommunity  DisplayString,
+		v3ManagerUserName  DisplayString,
+		v3ManagerUserSecModel  Unsigned32,
+		v3ManagerUserSecLevel  Integer32,
+		v3ManagerUserContextName  DisplayString,
+		v3ManagerTimeOut  Unsigned32,
+		v3ManagerRetries  Unsigned32,
+		v3ManagerStatus  RowStatus
+		}
+
+
+	v3ManagerHostType	OBJECT-TYPE	
+		SYNTAX			InetAddressType
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"The InetAddressType for the manager host."
+		DEFVAL			{ 1 }
+		::=  {  v3TrapForwardingEntry  1  }
+
+
+	v3ManagerHost	OBJECT-TYPE	
+		SYNTAX			InetAddress
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"The InetAddress where the manager is  listening for TRAPS or
+		 INFORMS."
+		DEFVAL			{ '7F000001'h }
+		::=  {  v3TrapForwardingEntry  2  }
+
+
+	v3ManagerPort	OBJECT-TYPE	
+		SYNTAX			Integer32  ( 0 .. 4294967295  ) 
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"The UDP port at which manager is listening for TRAPS or
+		 INFORMS."
+		DEFVAL			{ 162 }
+		::=  {  v3TrapForwardingEntry  3  }
+
+
+	v3ManagerVersion	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  v3TrapForwardingEntry  4  }
+
+
+	v3ManagerCommunity	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The community string used by the agent when sending SNMP v1/v2c
+		 TRAPS or INFORMS to the manager.It used to support backward
+		 compatability,i.e. without any change in the table,user can
+		 send both SNMPv1 and v2c TARPS and INFORMS."
+		DEFVAL			{ "public" }
+		::=  {  v3TrapForwardingEntry  5  }
+
+
+	v3ManagerUserName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"This user name is same  as in USM MIB RFC 2574."
+		REFERENCE		"RFC 2574 USM table ."
+		::=  {  v3TrapForwardingEntry  6  }
+
+
+	v3ManagerUserSecModel	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"This security model value is same as in USM table of USM MIB
+		 RFC2574."
+		REFERENCE		"RFC 2574 USM table"
+		DEFVAL			{ 3 }
+		::=  {  v3TrapForwardingEntry  7  }
+
+
+	v3ManagerUserSecLevel	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  v3TrapForwardingEntry  8  }
+
+
+	v3ManagerUserContextName	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"This context name is  same as in VacmAccessTable of VACM
+		MIB RFC2575."
+		REFERENCE		"RFC 2575"
+		::=  {  v3TrapForwardingEntry  9  }
+
+
+	v3ManagerTimeOut	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The  time out value in seconds for INFORM request."
+		DEFVAL			{ 5 }
+		::=  {  v3TrapForwardingEntry  10  }
+
+
+	v3ManagerRetries	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The number of retries  for a failed INFORM reqeust."
+		DEFVAL			{ 0 }
+		::=  {  v3TrapForwardingEntry  11  }
+
+
+	v3ManagerStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The status of this conceptual row.Until instances of all
+		 corresponding columns are appropriately configured, the
+		 value of the corresponding instance of the usmUserStatus
+		 column is 'notReady'"
+		::=  {  v3TrapForwardingEntry  12  }
+
+	enableSubAgentlinkUporlinkDownTraps	OBJECT-TYPE	
+		SYNTAX			INTEGER  { enabled ( 1 ) , disabled ( 2 ) } 
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"If the value is 1 then the subAgentLinkUp and subAgentLinkDown
+	         traps are send by SubAgentPoller else it will not send the trap."
+		DEFVAL			{ enabled }
+		::=  {  subAgentTables  1  }
+
+	proxyTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ProxyEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Which mib-branch is being proxied."
+		::=  { subAgentTables  2 }
+
+	proxyEntry	OBJECT-TYPE
+		SYNTAX		ProxyEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This macro documents the column that uniquely describes each row."
+		INDEX		{  proxyOid  }
+		::=  { proxyTable 1 }
+
+	ProxyEntry  ::=  SEQUENCE {
+		proxyOid  OBJECT IDENTIFIER,
+		proxyHost  DisplayString,
+		proxyPortNumber  Unsigned32,
+		proxyVersion  Integer32,
+		proxyCommunity  DisplayString,
+		proxyTimeout  Unsigned32,
+		proxyRetries  Unsigned32,
+		proxyRowStatus  RowStatus
+		}
+
+
+	proxyOid	OBJECT-TYPE	
+		SYNTAX			OBJECT IDENTIFIER
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"oid to be proxied"
+		::=  {  proxyEntry  1  }
+
+
+	proxyHost	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Real Agent to whom the request is sent."
+		::=  {  proxyEntry  2  }
+
+
+	proxyPortNumber	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Real Agent's Port number."
+		::=  {  proxyEntry  3  }
+
+
+	proxyVersion	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  proxyEntry  4  }
+
+
+	proxyCommunity	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Real Agent community to whom the request is sent."
+		::=  {  proxyEntry  5  }
+
+
+	proxyTimeout	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"How long we wait for the timeout from the subagent."
+		::=  {  proxyEntry  6  }
+
+
+	proxyRetries	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  proxyEntry  7  }
+
+
+	proxyRowStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		::=  {  proxyEntry  8  }
+
+	contextBasedProxyTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  ContextBasedProxyEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Which mib-branch is being proxied."
+		::=  { subAgentTables  3 }
+
+	contextBasedProxyEntry	OBJECT-TYPE
+		SYNTAX		ContextBasedProxyEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This macro documents the column that uniquely describes
+		each row."
+		INDEX		{  proxyContextOid, proxyContextName  }
+		::=  { contextBasedProxyTable 1 }
+
+	ContextBasedProxyEntry  ::=  SEQUENCE {
+		proxyContextOid  OBJECT IDENTIFIER,
+		proxyContextName  DisplayString,
+		proxyContextHost  DisplayString,
+		proxyContextPortNumber  Unsigned32,
+		proxyContextVersion  Integer32,
+		proxyContextCommunity  DisplayString,
+		proxyContextTimeout  Unsigned32,
+		proxyContextRetries  Unsigned32,
+		proxyContextRowStatus  RowStatus
+		}
+
+
+	proxyContextOid	OBJECT-TYPE	
+		SYNTAX			OBJECT IDENTIFIER
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"oid to be proxied"
+		::=  {  contextBasedProxyEntry  1  }
+
+
+	proxyContextName	OBJECT-TYPE	
+		SYNTAX			DisplayString  ( SIZE ( 0 .. 255  ) ) 
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"If the master agent incoming community matches this community
+		 then request will be proxied to this subagent entry."
+		::=  {  contextBasedProxyEntry  2  }
+
+
+	proxyContextHost	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Real Agent to whom the request is sent."
+		::=  {  contextBasedProxyEntry  3  }
+
+
+	proxyContextPortNumber	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Real Agent's Port number."
+		::=  {  contextBasedProxyEntry  4  }
+
+
+	proxyContextVersion	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  contextBasedProxyEntry  5  }
+
+
+	proxyContextCommunity	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  contextBasedProxyEntry  6  }
+
+
+	proxyContextTimeout	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"How long we wait for the timeout from the subagent."
+		::=  {  contextBasedProxyEntry  7  }
+
+
+	proxyContextRetries	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  contextBasedProxyEntry  8  }
+
+
+	proxyContextRowStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		::=  {  contextBasedProxyEntry  9  }
+
+	instanceBasedProxyTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  InstanceBasedProxyEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"Which mib-branch is being proxied."
+		::=  { subAgentTables  4 }
+
+	instanceBasedProxyEntry	OBJECT-TYPE
+		SYNTAX		InstanceBasedProxyEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This macro documents the column that uniquely describes each
+		 row."
+		INDEX		{  proxyEntryOid, proxyEntryInstance  }
+		::=  { instanceBasedProxyTable 1 }
+
+	InstanceBasedProxyEntry  ::=  SEQUENCE {
+		proxyEntryOid  OBJECT IDENTIFIER,
+		proxyEntryInstance  OBJECT IDENTIFIER,
+		proxyInsHost  DisplayString,
+		proxyInsPortNumber  Unsigned32,
+		proxyInsVersion  Integer32,
+		proxyInsCommunity  DisplayString,
+		proxyInsTimeout  Unsigned32,
+		proxyInsRetries  Unsigned32,
+		proxyInsRowStatus  RowStatus
+		}
+
+
+	proxyEntryOid	OBJECT-TYPE	
+		SYNTAX			OBJECT IDENTIFIER
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"oid to be proxied"
+		::=  {  instanceBasedProxyEntry  1  }
+
+
+	proxyEntryInstance	OBJECT-TYPE	
+		SYNTAX			OBJECT IDENTIFIER
+		MAX-ACCESS		read-only
+		STATUS			current
+		DESCRIPTION		"Instance value for SNMP table level proxy."
+		::=  {  instanceBasedProxyEntry  2  }
+
+
+	proxyInsHost	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Proxy Agent name to whom the request is sent."
+		::=  {  instanceBasedProxyEntry  3  }
+
+
+	proxyInsPortNumber	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Real Agent's Port number."
+		::=  {  instanceBasedProxyEntry  4  }
+
+
+	proxyInsVersion	OBJECT-TYPE	
+		SYNTAX			Integer32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  instanceBasedProxyEntry  5  }
+
+
+	proxyInsCommunity	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Proxy Agent community to whom the request is sent."
+		::=  {  instanceBasedProxyEntry  6  }
+
+
+	proxyInsTimeout	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"How long we wait for the timeout from the subagent."
+		::=  {  instanceBasedProxyEntry  7  }
+
+
+	proxyInsRetries	OBJECT-TYPE	
+		SYNTAX			Unsigned32
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"Description"
+		::=  {  instanceBasedProxyEntry  8  }
+
+
+	proxyInsRowStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		::=  {  instanceBasedProxyEntry  9  }
+
+	trapFilteringTable	OBJECT-TYPE
+		SYNTAX		SEQUENCE  OF  TrapFilteringEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"This table maintains each sub agent information like subagent
+		InetAddress, port number, community, etc. they are allowed to
+		send traps to the master agent. This table is used if PROXY is
+		configurd."
+		::=  { subAgentTables  5 }
+
+	trapFilteringEntry	OBJECT-TYPE
+		SYNTAX		TrapFilteringEntry
+		MAX-ACCESS	not-accessible
+		STATUS		current
+		DESCRIPTION	"An entry of this table corresponds to one subagent who is
+		 allowed to send trap to the master agent."
+		INDEX		{  agentHostType, agentHost, agentTrapPortNumber  }
+		::=  { trapFilteringTable 1 }
+
+	TrapFilteringEntry  ::=  SEQUENCE {
+		agentHostType  InetAddressType,
+		agentHost  InetAddress,
+		agentTrapPortNumber  Unsigned32,
+		agentCommunity  DisplayString,
+		agentStatus  RowStatus
+		}
+
+
+	agentHostType	OBJECT-TYPE	
+		SYNTAX			InetAddressType
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Sub agent Inet address type: IPv4 (1) or IPv6 (2)."
+		DEFVAL			{ 1 }
+		::=  {  trapFilteringEntry  1  }
+
+
+	agentHost	OBJECT-TYPE	
+		SYNTAX			InetAddress
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Sub agent InetAddress."
+		DEFVAL			{ '7F000001'h }
+		::=  {  trapFilteringEntry  2  }
+
+
+	agentTrapPortNumber	OBJECT-TYPE	
+		SYNTAX			Unsigned32  ( 0 .. 4294967295  ) 
+		MAX-ACCESS		not-accessible
+		STATUS			current
+		DESCRIPTION		"Sub agent port number addres."
+		DEFVAL			{ 161 }
+		::=  {  trapFilteringEntry  3  }
+
+
+	agentCommunity	OBJECT-TYPE	
+		SYNTAX			DisplayString
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The community string used by the subagent to send
+		traps to the master agent."
+		DEFVAL			{ "public" }
+		::=  {  trapFilteringEntry  4  }
+
+
+	agentStatus	OBJECT-TYPE	
+		SYNTAX			RowStatus
+		MAX-ACCESS		read-create
+		STATUS			current
+		DESCRIPTION		"The status of this conceptual row.Until instances of all
+		 corresponding columns are appropriately configured, the value
+		 of the	corresponding instance of the usmUserStatus column is
+		 'notReady'"
+		::=  {  trapFilteringEntry  5  }
+
+END

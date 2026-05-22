@@ -1,0 +1,770 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Creating a Simple TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=date content="10 26, 2004 12:16:37 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=4879>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_createdataset.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_testing.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Creating a Simple TL1 Agent");
+addTocInfo("Creating a Simple TL1 Agent\nCreating a New Project and Loading the TCS");
+addTocInfo("Creating a Simple TL1 Agent\nConfiguring the Project");
+addTocInfo("Creating a Simple TL1 Agent\nConfiguring the Project\nConfiguring General Settings");
+addTocInfo("Creating a Simple TL1 Agent\nConfiguring the Project\nConfiguring Code Generation Settings");
+addTocInfo("Creating a Simple TL1 Agent\nConfiguring the Project\nConfiguring Security Settings");
+addTocInfo("Creating a Simple TL1 Agent\nGenerating Code for the TCS Using TL1 Compiler ");
+addTocInfo("Creating a Simple TL1 Agent\nCompiling the Generated Code");
+addTocInfo("Creating a Simple TL1 Agent\nStarting and Stopping the Agent");
+addTocInfo("Creating a Simple TL1 Agent\nSaving the Project");
+addAvenueInfo("Untitled","tl1/j_tl1_createdataset.html","tl1/j_tl1_testing.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>6.0 Creating a Simple TL1 Agent</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p class=Removing-Bullet-Number><a href="#create%20new">6.1 Creating a 
+ New Project and Loading the TCS in TL1 Compiler</a>. </p>
+
+<p class=Removing-Bullet-Number><a href="#configure">6.2 Configuring the 
+ Project</a>. </p>
+
+<p class=Removing-Bullet-Number><a href="#code%20gen">6.3 Generating Code 
+ for the TCS Using TL1 Compiler</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#compile">6.4 Compiling the Generated 
+ Code</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#startstop">6.5 Starting and Stopping 
+ the Agent</a> </p>
+
+<p class=Removing-Bullet-Number><a href="#save%20project1">6.6 Saving the 
+ Project</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1>6.0 Creating Simple TL1 Agent- An Overview </p>
+
+<p>&nbsp;</p>
+
+<p>Following are the steps involved in building a TL1 Agent using the WebNMS 
+ Agent Toolkit.</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Creating</B></span> 
+ a TL1 Command Set <span style="font-weight: bold;"><B>(TCS)</B></span> file and 
+ the corresponding <span style="font-weight: bold;"><B>Data Set</B></span> (dat) 
+ file using <span style="font-weight: bold;"><B>TL1MessageBuilder</B></span></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Generating 
+ Code</B></span> for the TCS file using <span style="font-weight: bold;"><B>TL1 
+ Compiler</B></span></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Compiling</B></span> 
+ the Code using <span style="font-weight: bold;"><B>TL1 Compiler</B></span></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Testing</B></span> 
+ the TL1 agent using <span style="font-weight: bold;"><B>TL1 Browser</B></span></p></li>
+</ol>
+
+<p class=Sub-topic-1><a name="create new"></a>6.1 Creating a New Project 
+ and Loading the TCS </p>
+
+<p>&nbsp;</p>
+
+<p>Follow the steps given below to <b>create a new project</b> for a standalone 
+ TL1 Agent. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Start</B></span> 
+ the TL1 Compiler by executing the <span style="font-weight: bold;"><B>TL1Compiler.bat/ 
+ TL1Compiler.sh</B></span> file available inside the&nbsp;<b>&lt;Agent Toolkit 
+ Home&gt;</b><span style="font-weight: bold;"><B>/bin</B></span> directory.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Choose the <span style="font-weight: bold;"><B>File&gt;&gt;New 
+ Project</B></span> option from the <span style="font-weight: bold;"><B>File Menu</B></span> 
+ or using the shortcut key <span style="font-weight: bold;"><B>CTRL+SHIFT+N</B></span>&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Enter the details of 
+ the <span style="font-weight: bold;"><B>Workspace, Project Name,</B></span> and 
+ the directory of the project in the <span style="font-weight: bold;"><B>Project 
+ Settings</B></span> Dialog Box.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold;"><B>OK</B></span> 
+ after entering the details.</p></li>
+</ol>
+
+<p>A new project is now created.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: You can either add to <b>Existing 
+ workspace </b>or <b>Create New workspace</b>. Adding a project in existing 
+ workspace lists all the previously created projects in that particular 
+ workspace on the left frame. </td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Follow the steps given below to <b>load a TCS </b>for the project created 
+ above.</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>TCS&gt;&gt;Load 
+ TCS File</B></span> from the <span style="font-weight: bold;"><B>Menu Bar</B></span>.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Choose the <span style="font-weight: bold;"><B>tl1sample.tcs</B></span> 
+ file from the<b>&lt;Agent Toolkit Home&gt;</b><span style="font-weight: bold;"><B>/tcs</B></span> 
+ directory.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Click the <span style="font-weight: bold;"><B>Load 
+ TCS</B></span> button after selecting the TCS file. The TCS file will be loaded 
+ to the TL1 Compiler. You can <span style="font-weight: bold;"><B>view the 
+ TCS file tree</B></span> in the <span style="font-weight: bold;"><B>TCS View</B></span> 
+ of the Workspace panel.</p></li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>:You can also <b>load multiple 
+ TCS </b>in the TL1 Compiler following the above steps. You can generate 
+ code for all the loaded TCS using the TL1 Compiler.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=configure></a>6.2&nbsp; Configuring the Project</p>
+
+<p>&nbsp;</p>
+
+<p>You can configure the various project settings such as the <b>General 
+ settings</b>,<b> Code Generation Settings </b>and <b>Security Settings, 
+ </b>from the TL1 Compiler UI as explained in the following sections. These 
+ settings have to be configured according to your requirements before code 
+ generation.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>:You can skip this section and 
+ go to &quot;<a href="#code%20gen">Generating Code for the TCS Using TL1 
+ Compiler&quot;</a>section if you wish to build the Agent with default 
+ settings.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="general configure"></a>6.2.1 Configuring 
+ General Settings</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps below to configure the General 
+ Settings of the project</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose<span style="font-weight: bold;"><B> 
+ Project &gt;&gt; Settings</B></span> from the <span style="font-weight: bold;"><B>Menu 
+ Bar</B></span> or using the shortcut key <span style="font-weight: bold;"><B>CNTRL+SHIFT+S.</B></span> 
+ A Dialog Box will appear with Settings tree on the left frame of the box.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose the node <span 
+ style="font-weight: bold;"><B>General</B></span> from the <span style="font-weight: bold;"><B>Settings</B></span> 
+ tree. Here, the various General settings can be configured.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>Following options are available in the General 
+ settings.</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Craft 
+ Interface</b>: TL1 managed devices can be managed both locally by craft 
+ interface and remotely over any transportation protocol by an OSS.&nbsp;Craft 
+ enables the user to have contact with the agent through STD I/O methodology 
+ and it follows TL1 Transport provider framework.&nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">TCP/IP 
+ Interface</b>: If this option is selected, then the TL1 agent has TCP/IP 
+ interface on startup. This option is selected by default </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Self-Monitoring</b>: 
+ Selecting this option enables the self monitoring feature in the TL1 Agent.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Built-In-Commands</b>: 
+ Selecting this option adds the Built-in Commands support in the TL1Agent. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">TCP 
+ Port Number</b>: The TCP Port option is used to specify the port at which 
+ the TL1 agent is running. By default, the TL1 agent runs at default port 
+ number <b>9099</b>. Users can specify the port number where they want 
+ the agent to be started. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Keep 
+ Alive Timeout</b>: Specify the keep alive time for the TL1 Agent in seconds. 
+ The default value specified is 900 seconds. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Debug 
+ Level</b>: When the agent is running, it will generate debug information 
+ to know about the agent processing. There are seven levels of debug statements 
+ provided in the debug options of the TL1 Compiler.&nbsp; Each of these 
+ option is explained below: <b><br>
+		<br>
+		Disabled </b>(0) : The log messages do not get stored in the text 
+ file when this option is chosen.<b><br>
+		<br>
+		Fatal</b> (1) : Fatal level indicates that the application has 
+ encountered a severe error that may make the system unstable. These errors 
+ need to be attended to immediately. When this level is chosen, only critical 
+ messages such as details on Agent crash, Authentication errors, Agent 
+ already open in another session,&nbsp; etc., get stored in the log file.<b><br>
+		<br>
+		Error </b>(2) : Error level indicates that an error has occurred 
+ and the application cannot handle the request as designed. This may be 
+ automatically corrected during execution or the application should be 
+ capable of handling those situations when a similar request comes again. 
+ Selecting this level will store all the Error and Exception messages in 
+ the log file along with the fatal messages.<b><br>
+		<br>
+		Warn </b>(3) : Warning messages indicate that the application has 
+ met with an expected error. All Warning messages get stored in the log 
+ file when debug level is Warn. Log messages corresponding to log levels 
+ 1 and 2 are also stored in the log file.<b><br>
+		<br>
+		Info </b>(4) : The Info level does not signify the occurrence of 
+ any error but logs all important events. Any information that might be 
+ required for reference gets stored in the log file under this info level.<b><br>
+		<br>
+		Debug </b>(5) : On choosing this log level, the application moves 
+ into the debug mode. It is used for generating debugging information and 
+ should not be used in general cases.<b><br>
+		<br>
+		Trace </b>(6) : In this mode, the application logs every activity 
+ from entering a method to exiting and thus selecting this level may affect 
+ performance. The Trace level should be used only to solve any complex 
+ problem.<br>
+		Default Debug level is 5(<i>Debug)</i>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Asynchronous 
+ Message Processing: </b>The TL1 Agent usually handles one request at a 
+ time. Selecting this option of Asynchronous Message Processing mode allows 
+ the agent to handle more than one request simultaneously using multiple 
+ threads.<b style="font-weight: bold;"><br>
+		<br>
+		Number of Threads: </b>This option is enabled only when the Asynchronous 
+ mode is selected. It specifies the number of messages an agent can handle 
+ simultaneously in this mode. By default, the number of threads is configured 
+ as 5. You&nbsp; can specify any other value. The <b>maximum&nbsp; number 
+ of requests</b> the agent can handle is 20.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2><a name="code configure"></a>6.2.2 Configuring Code 
+ Generation Settings</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Before configuring Code Generation Settings, 
+ add the TCS or the Node for which code is to be generated by Right-Clicking 
+ on any node of the TCS in the TL1 Tree of the TCS view panel. You will 
+ find the following options. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>i. Add Whole Node: Selecting this option adds 
+ the whole TCS for code generation code will be generated for all the nodes 
+ in the TCS.</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">ii.Add Selected 
+ Node</b>: By default, code will be generated for the whole TCS file. Selecting 
+ this option, generates code only for the selected nodes displayed in the 
+ &quot;Selected nodes&quot; panel of&nbsp; the TCS View tab.&nbsp; For 
+ example,&nbsp; if AGENT-SAMPLE-MIB.tcs&nbsp; is loaded and the GET command 
+ is added to the selected nodes list, this option generates code only for 
+ the GET command of the AGENT-SAMPLE-MIB.tcs file.</p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs3">
+		<col class="whs4">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs5">
+		<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs8">
+		<p><b style="font-weight: bold;">Note</b>: To remove a node from 
+ the selected nodes panel, select the node to be removed and right-click 
+ it. Then choose the <b>Remove Node&nbsp;</b> from the pop-up menu. It 
+ is also possible to <b>generate source for more than one TCS </b>file 
+ using the selected node option.</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>After selecting and adding the Nodes for which 
+ code is to be generated, follow the steps below to configure the Code 
+ Generation Settings of the project. </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>Project 
+ &gt;&gt; Settings</B></span> from the <span style="font-weight: bold;"><B>Menu 
+ Bar</B></span> or using the shortcut key<span style="font-weight: bold;"><B> 
+ CNTRL+SHIFT+S.</B></span> A Dialog Box appears with Settings tree on the left 
+ frame of the box.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose the node <span 
+ style="font-weight: bold;"><B>Code Generation</B></span> from the <span style="font-weight: bold;"><B>Settings</B></span> 
+ tree. Here, the various Code Generation settings can be configured.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Following options are available in the Code 
+ Generation Settings. </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Generate 
+ Source</b> <b><br>
+		Merge with previous stub files</b>: On regenerating the code, new 
+ stub files are created. Thus the instrumentation added to the stub files 
+ gets overwritten. In order to avoid this, select the <b>Merge with previous 
+ stub files</b> option. Now, the new stub files are generated with the 
+ instrumentation from the previous stub files. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Agent 
+ Name</b> <br>
+		The Agent Name provided in the Code Generation panel of <b>Project 
+ &gt;&gt; Settings </b>option refers to the Main File Name. The default 
+ name is <b>WebNMSTL1Agent.java</b>. You can specify any other name 
+ other than the default name provided. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Package 
+ Name</b>: The Package Name option provided in the Code Generation panel 
+ of <b>Project &gt;&gt; Settings </b>menu is taken as the package name 
+ for the generated Java files. The default package name provided is <b>com.myCompany.myPackage</b>. 
+ You can specify any other name other than the default name provided. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2><a name="security configure"></a>6.2.3 Configuring 
+ Security Settings</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The various security views and their details 
+ can be configured in the Security Settings. Follow the steps below to 
+ configure the TL1 Security-related Settings of the project. </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>Project 
+ &gt;&gt; Settings</B></span> from the <span style="font-weight: bold;"><B>Menu 
+ Bar</B></span> or type <span style="font-weight: bold;"><B>CNTRL+SHIFT+S.</B></span> 
+ A Dialog Box will appear with Settings tree on the left frame of the box.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose the node <span 
+ style="font-weight: bold;"><B>Security</B></span>&nbsp; from the <span style="font-weight: bold;"><B>Settings</B></span> 
+ tree. Here, the various Security-related settings can be configured.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Following options are available in the Security 
+ settings.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Enable 
+ Security</b>: If you do not require security for your project, do not 
+ enable this option. If this option is enabled, User Security gets enabled 
+ by default. It is mandatory, if security is enabled. The other securities 
+ namely Command, Channel, Operation, and resource can be enabled here if 
+ required. By default Security is enabled. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Log 
+ File Size</b>: This is the size of the log file in <b>Number of Records</b> 
+ which logs the security-related information. Default Log File size is 
+ <b>60</b>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Security 
+ View</b>: For the securities enabled in the Security Block, the corresponding 
+ security view can be selected here, and the values for its parameters 
+ can be added and modified from the table below the Security View. By default 
+ User Security View is enabled.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-1><a name="code gen"></a>6.3&nbsp; Generating Code for 
+ the TCS Using TL1 Compiler </p>
+
+<p>&nbsp;</p>
+
+<p>Please follow the steps given below to generate the code for any&nbsp; 
+ loaded TCS. Before following the steps given below, load the <b>tl1sample.tcs&nbsp;</b> 
+ with the default project settings. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>After loading the TCS 
+ file and configuring the Project, generate the code by choosing the <span 
+ style="font-weight: bold;"><B>Build &gt;&gt; Generate Source</B></span> option 
+ in the <span style="font-weight: bold;"><B>Menu Bar</B></span>. You can also 
+ use the Generate Source icon from the <span style="font-weight: bold;"><B>Toolbar.</B></span> 
+ <br>
+	<br>
+	This generates the stub files in the destination project directory&nbsp;<b>&lt;Agent 
+ Toolkit Home&gt;</b><span style="font-weight: bold;"><B>/tl1projects/&lt;Your 
+ Project&gt;/agent /src/com/myCompany/myPackage</B></span>. The status of code 
+ generation can be seen in the bottom most part of the tool. The message 
+ <span style="font-weight: bold;"><B>&quot;Code generation succeeded&quot;</B></span> 
+ means that the code has been generated successfully without any errors. 
+ If the message <span style="font-weight: bold;"><B>&quot;Code generation 
+ failed&quot;</B></span> is received, it means that some errors have occurred 
+ during code generation.&nbsp; The generated files can be viewed in the<span 
+ style="font-weight: bold;"><B> FileView</B></span> tab. The stub files that are 
+ generated during the code generation will be listed in the Debug Window. 
+ </p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=compile></a>6.4&nbsp; Compiling the Generated 
+ Code</p>
+
+<p>&nbsp;</p>
+
+<p>After generating the code for the loaded TCS file(s), the next stage 
+ in agent development is compiling the source code. You can instrument 
+ the source code according to your requirements before compilation. This 
+ example shows how to compile the source code without any instrumentation. 
+ You can compile your project either from the UI or from the Command prompt 
+ as explained in the following sections.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="compil ui"></a>6.4.1 Compiling the Code from 
+ the TL1 Compiler UI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to compile the 
+ generated code using the TL1 Compiler UI. </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>After generating 
+ the source code, compile the code by choosing the <span style="font-weight: bold;"><B>Build 
+ &gt;&gt; Compile Source</B></span> from the <span style="font-weight: bold;"><B>File 
+ Menu</B></span> or click Compile source icon in the toolbar. You can also 
+ use the&nbsp;<span style="font-weight: bold;"><B>CTRL + M</B></span> shortcut 
+ key to compile the project.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>This compiles the source files and puts them 
+ in the&nbsp;&nbsp;&lt;Agent Toolkit Home&gt;/tl1projects/&lt;Your Project&gt;/agent</p>
+
+<p class=Sub-topic2-Content>/bin/com/myCompany/myPackage directory. On 
+ successful compilation, the status &quot;Compilation Succeeded&quot; can 
+ be seen in the bottom most part of the tool. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="compile line1"></a>6.4.2 Compiling the Code 
+ from the Command Line.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can also compile the source from the command 
+ prompt. Please follow the steps given below to compile the source files 
+ from the command prompt.</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Open a command prompt/terminal.&nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Go to the&nbsp;<b>&lt;Agent 
+ Toolkit Home&gt;</b><span style="font-weight: bold;"><B>/tl1projetcs/&lt;YourProject&gt;/ 
+ agent/bin</B></span></p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Set the class path. 
+ For this<span style="font-weight: bold;"><B> run.sh/run.bat</B></span> can be 
+ used. If linux execute &quot;. run.sh&quot; if Windows &quot;run.bat&quot;&nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Then, execute the 
+ following command&nbsp;<br>
+		javac -d . ../src/*.java --&gt; Linux&nbsp;<br>
+		javac -d . ..\src\*.java --&gt; Windows&nbsp;<br>
+		<br>
+		The above command will compile all the files under src directory 
+ and if the compilation is successful, the compiled class files can be 
+ found under <span style="font-weight: bold;"><B>tl1projects/&lt;Yourproject&gt;/agent/bin/com/myCompany/myPackage</B></span> 
+ directory.&nbsp; Now all the files have been compiled and the Agent can 
+ be started.</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>Please note that you can also compile individual 
+ files, if any modification is done on a particular file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=startstop></a>6.5 Starting and Stopping the 
+ Agent</p>
+
+<p>&nbsp;</p>
+
+<p>After successfully compiling the Agent, you can start the Agent either 
+ from the TL1 Compiler UI or from the Command prompt as explained in the 
+ following sections. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=startstopui1></a>6.5.1 Starting and Stopping 
+ from the TL1 Compiler UI</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can start and stop the Agent from the TL1 
+ Compiler UI by clicking the <b>Buid &gt;&gt; Start Agent </b>and<b>Build&gt;&gt; 
+ Stop Agent </b>option in the <b>menu bar</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="startstop cl1"></a>6.5.2 Starting and Stopping 
+ from the Commmand Line </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to start and stop 
+ the Agent from the command prompt. </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Open a command prompt/ 
+ terminal.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Go to the&nbsp;<b>&lt;Agent 
+ Toolkit Home&gt;</b><span style="font-weight: bold;"><B>/tl1projetcs/&lt;YourProject&gt;/agent/bin/ 
+ com/myCompany/myPackage</B></span> directory where the compiled files are 
+ available.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Execute the Run.bat/Run.sh 
+ command. In the console it can be seen that TL1 Server is started on 9099. 
+ You will find the following details at the end of the execution of the 
+ above command <span style="font-weight: bold;"><B>TL1 Server started on 9099</B></span> 
+ This means that the Agent has been successfully started on port 9099. 
+ </p></li>
+	</ol>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+		<col class="whs3">
+		<col class="whs4">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs5">
+		<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs8">
+		<p><b style="font-weight: bold;">Note</b>: For Testing the TL1 
+ Agent created in this chapter, please refer to the next chapter on &quot;<b>Testing 
+ the TL1 Agent</b>&quot;.</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name="save project1"></a>6.6 Saving the Project</p>
+
+<p>&nbsp;</p>
+
+<p>To save the Project, select <b>Save Project </b>option from the <b>File 
+ menu</b> or use the shortcut key&nbsp; <b>CTRL+SHIFT+V</b>. </p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_createdataset.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_testing.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

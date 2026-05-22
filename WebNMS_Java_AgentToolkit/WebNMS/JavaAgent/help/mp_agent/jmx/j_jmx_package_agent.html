@@ -1,0 +1,271 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>packaging_jmx_agent</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=windows-1252">
+  <meta name="Author" content="agent-support">
+  <meta name="date" content="07 8, 2003 9:40:57 AM">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="1103">
+  <meta name="layout-width" content="622">
+<!--(Links)=========================================================-->
+  <link rel="stylesheet" href="../adventnet1_ns.css">
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+  </script>
+  <style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+p.whs2 {font-family: Arial, Helvetica;}
+-->
+  </style>
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+  </script>
+  <style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+  </style>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whmsg.js"></script>
+  <script type="text/javascript" language="javascript" src="../whver.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whproxy.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whutils.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whtopic.js"></script><!--(Body)==========================================================-->
+</head>
+<body>
+<table class="navigator" border="0" width="100%">
+  <tbody>
+    <tr>
+      <td class="navigator" align="right">
+      <a href="http://www.webnms.com" target="_blank"><img
+ src="../nav_home.jpg" border="0"></a><a
+ href="../jmx/j_jmx_custom_adaptors.html"><img src="../nav_prev.jpg"
+ border="0"></a>
+      <a href="../jmx/docs/j_jmxtutor_index.html"><img
+ src="../nav_next.jpg" border="0"></a></td>
+    </tr>
+  </tbody>
+</table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Packaging the Multi-Protocol Agent ");
+addAvenueInfo("Untitled","jmx/j_jmx_custom_adaptors.html","jmx/docs/j_jmxtutor_index.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>23.0 Packaging the Multi-Protocol agent</h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr class="whs1" align="left" color="#000000">
+<p>23 1 <a href="#overview">Overview</a></p>
+<p>23.2 <a
+ href="#jars%20required%20for%20packaging%20the%20jmx%20agent">Jars
+Required for Packaging the Multi-Protocol agent</a></p>
+<p>23.3 <a href="#running%20the%20agent%20in%20any%20environment">Package
+Agent</a> </p>
+<!--(HR)============================================================-->
+<hr class="whs1" align="left" color="#000000">
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="overview"></a>23.1 Overview</p>
+<p>&nbsp;</p>
+<p>Once the Multi-Protocol agent is deployed, it is ready for
+packaging. Please follow the steps given in this section to know how to
+package a Multi-Protocol agent.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a
+ name="jars required for packaging the jmx agent"></a>23.2 Jars
+Required for Packaging the Multi-Protocol agent</p>
+<p>&nbsp;</p>
+<p>The jars required for packaging a Multi-Protocol agent are given
+below: </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><b style="font-weight: bold;">For
+Multi-Protocol Agent (in general)</b></p>
+  </li>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">The compiled class files generated by
+the JMX Compiler in the output directory.</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">crimson.jar</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">jaxp.jar</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">xalan.jar</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetAgentRuntimeUtilities.jar</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetJmxAgent.jar</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetAgentUtilities.jar</p>
+    </li>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetLogging.jar</p>
+    </li>
+  </ul>
+</ul>
+<p>Along with these, the following jars should be available for the
+multi-protocol agent to run in the below said adaptors: </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><b style="font-weight: bold;">For SNMP Adaptor</b></p>
+  </li>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetSnmp.jar</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetSnmpAgent.jar</p>
+    </li>
+  </ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><b style="font-weight: bold;">For TL1 Adaptor</b></p>
+  </li>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetTL1.jar</p>
+    </li>
+  </ul>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetTL1Agent.jar</p>
+    </li>
+  </ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><b style="font-weight: bold;">For HTML Adaptor</b></p>
+  </li>
+  <ul>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">servlet.jar</p>
+    </li>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">webserver.jar</p>
+    </li>
+    <li class="kadov-p-CSub-level-Bullet">
+      <p class="Sub-level-Bullet">AdventNetAgentWCF.jar</p>
+    </li>
+  </ul>
+</ul>
+<p class="Sub-topic-1"><a name="running the agent in any environment"></a>23.3
+Running the Agent in Any Environment</p>
+<p>&nbsp;</p>
+<p class="whs2">The option <b><i>Package Agent</i>&nbsp;</b> in <b><i>Build
+Menu </i></b>of the JMX Compiler, when selected , </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">copies the required jars for running the agent
+from <b>&lt;Agent Toolkit Home&gt;<i>/jars </i></b>directory to the <b><i>./jmxprojects/&lt;projectName&gt;/agent/bin/jars</i></b>
+directory.&nbsp;</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">creates a mibs folder under <b><i>./jmxprojects/&lt;projectName&gt;&nbsp;
+    </i></b>and copies the MIB file used in the project.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">creates an external files folder under <i><b>./jmxprojects/&lt;projectName&gt;
+    </b></i>and copies any external files used in the project.</p>
+  </li>
+</ul>
+<p>This makes the agent self-contained and it can be used as an
+independent project. </p>
+<p>&nbsp;</p>
+&nbsp;
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table class="navigator" border="0" width="100%">
+  <tbody>
+    <tr>
+      <td class="navigator" align="right">
+      <a href="http://www.webnms.com" target="_blank"><img
+ src="../nav_home.jpg" border="0"></a><a
+ href="../jmx/j_jmx_custom_adaptors.html"><img src="../nav_prev.jpg"
+ border="0"></a>
+      <a href="../jmx/docs/j_jmxtutor_index.html"><img
+ src="../nav_next.jpg" border="0"></a></td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<hr size="1" width="100%"> <font color="#666666" face="arial,helvetica"
+ size="-1"> Copyright © 2009, <a href="http://www.zohocorp.com"
+ target="_blank">ZOHO Corp.</a> All Rights Reserved.</font>
+</body>
+</html>

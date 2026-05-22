@@ -1,0 +1,488 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Packaging an Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="10 19, 2004 6:50:36 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2884>
+<meta name=layout-width content=630>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+table.whs2 {x-cell-content-align: top; border-spacing: 0; border-spacing: 0px;}
+col.whs3 {width: 100%;}
+tr.whs4 {x-cell-content-align: top;}
+td.whs5 {width: 100%; border-left-width: 1px; border-left-color: #000000; border-left-style: Solid; border-top-style: Solid; border-top-color: #000000; border-top-width: 1px; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_embedjvm.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_mpa.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Packaging and Starting Agent as a Service");
+addTocInfo("Packaging and Starting Agent as a Service\nJars required for Packaging an SNMP Agent");
+addTocInfo("Packaging and Starting Agent as a Service\nRunning the Agent in Any Environment");
+addTocInfo("Packaging and Starting Agent as a Service\nPackaging the Agent as a Service");
+addTocInfo("Packaging and Starting Agent as a Service\nPackaging the Agent as a Service\nInstalling the Service");
+addTocInfo("Packaging and Starting Agent as a Service\nPackaging the Agent as a Service\nStarting the Agent as a Windows Service");
+addTocInfo("Packaging and Starting Agent as a Service\nPackaging the Agent as a Service\nUninstalling the Service");
+addTocInfo("Packaging and Starting Agent as a Service\nPackaging the Agent as a Service\nTesting the Agent Started as a  Service");
+addTocInfo("Packaging and Starting Agent as a Service\nPackaging the Agent as a Service\nEvent Logging");
+addAvenueInfo("Untitled","snmp/j_snmp_embedjvm.html","snmp/j_snmp_mpa.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>26.0 Packaging and Starting Agent as a Service</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>26.1 <a href="#overview">Overview</a> </p>
+
+<p>26.2 <a href="#jarsreqd">Jars Required for Packaging an SNMP Agent.</a> 
+ </p>
+
+<p>26.3 <a href="#copyagentlib">Running the Agent in any Environment</a> 
+ </p>
+
+<p>26.4 <a href="#ntservice">Packaging the Agent as an NT Service</a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;26.4.1 
+ <a href="#install">Installing the Service</a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;26.4.2 
+ <a href="#start_service">Starting the Agent as a &nbsp;Windows 
+ Service</a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;26.4.3 
+ <a href="#uninstall">Uninstalling the Service</a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;26.4.4 
+ <a href="#testing">Testing the Agent Started as a &nbsp;Service</a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;26.4.5 
+ <a href="#event_logging">Event Logging</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>26.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Once the agent is deployed, it is ready for packaging. Please follow 
+ the steps given in this section to know how to package an SNMP agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=jarsreqd></a>26.2 Jars required for Packaging 
+ an SNMP Agent</p>
+
+<p>&nbsp;</p>
+
+<p>To package an SNMP Agent, the following jars are required under the 
+ &lt;<b><i>Agent Toolkit Home&gt;</i></b><b><i>/jars </i></b>directory:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The compiled class 
+ files generated by the MIB Compiler in the output (bin) directory.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetSnmp.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetSnmpAgent.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetAgentRuntimeUtilities.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetAgentUtilities.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetLogging.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>XML-related-jars [When 
+ XML Storage option is chosen for Scalars and Tables in MIB Compiler UI]</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>crimson.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>jaxp.jar</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>xalan.jar</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name=copyagentlib></a>26.3 Running the Agent in 
+ Any Environment</p>
+
+<p>&nbsp;</p>
+
+<p>The Agent packaged and deployed can be run provided the above-said jars 
+ are available in the &lt;<b><i>Agent Toolkit Home&gt;</i></b><b><i>/jars 
+ </i></b>directory. To run the Agent <i>in any environment,</i> these jars 
+ need to be placed under the specified Agent's directory. For this purpose, 
+ a <b>Package Agent</b> option is provided using which all the jars are 
+ copied to the Agent directory. </p>
+
+<p>&nbsp;</p>
+
+<p>To enable the same, </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select the <span style="font-weight: bold;"><B>Build</B></span> 
+ menu from the menu bar of MIB Compiler UI. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold;"><B>Package 
+ Agent</B></span> option to avail the facility. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The <span style="font-weight: bold;"><B>jars</B></span> 
+ directory is copied under the &lt;<b><i>Agent Toolkit Home&gt;</i></b><span 
+ style="font-style: italic; font-weight: bold;"><I><B>/snmpprojects/projectname/agent</B></I></span> 
+ directory with the required jars. &nbsp; </p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=ntservice></a>26.4 Packaging the Agent as 
+ a Service</p>
+
+<p>&nbsp;</p>
+
+<p>Agent Toolkit supports configuring the developed Agent as a service. 
+ By installing this service, WebNMS Agent gets started automatically in 
+ the specified port. You need not start the agent every time you log into 
+ the system. The steps to be followed in configuring the agent as service 
+ are as follows:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=install></a>26.4.1 Installing the Service</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Before moving into installation steps, let 
+ us see how any application can be run using Javaservice.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>JavaService can be used to run any Java class 
+ as a Service in Windows. It can start the service using the standard static 
+ void main(String[] args) method, or any other static method that takes 
+ a String[] as its only parameter. In its simplest incarnation JavaService 
+ will simply terminate the JVM to stop the service, but you can optionally 
+ have it call another static method inside the JVM. If JavaService calls 
+ another method it will wait either until both the start and the stop methods 
+ have returned or until a 30 second timeout has expired before terminating 
+ the JVM. JavaService can also optionally redirect the System.out and/or 
+ the System.err streams into a file. &nbsp;</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The JavaService executable has no dependencies 
+ on any files or directories. This was intentional so that it could easily 
+ be used with any Java software. Additionally, it does not have a dependency 
+ on the name JavaService.exe. This means that you can, and probably should, 
+ rename it to something more appropriate. This can be quite useful when 
+ checking the Task Manager to see how much CPU time a particular service 
+ is using, or how many threads it has created. Instead of seeing multiple 
+ entries for JavaService.exe you see a unique entry for each renamed version 
+ of the executable. Follow these instructions to use JavaService with your 
+ Java application:</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Copy JavaService.exe 
+ packaged with Agent Toolkit ( in &lt;Agent Toolkit Home&gt;/subagents/NTutils 
+ directory )into a directory appropriate for your application.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>You can optionally 
+ rename JavaService.exe to something more appropriate.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Start a command prompt 
+ and change to the directory where the JavaService.exe is located.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Type 'JavaService.exe 
+ -install' followed by the proper parameters, as described below. Be sure 
+ to use quotation marks around parameters with spaces (italics signify 
+ an application-dependent value):</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><span style="font-style: italic; font-weight: bold;"><I><B>service_name:</B></I></span> 
+ The name that you want to use for this service. This is what the service 
+ will show up as in the service control manager.<br>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-style: italic; font-weight: bold;"><I><B>jvm_library:</B></I></span> 
+ The location of the jvm.dll file that you want to use as your Java Virtual 
+ Machine. For Sun's Java 2 SDK, this is usually {JDK_HOME}\jre\bin\classic\jvm.dll 
+ or {JDK_HOME}\jre\bin\hotspot\jvm.dll.<br>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-style: italic; font-weight: bold;"><I><B>jvm_option:</B></I></span> 
+ &nbsp;Specify 
+ any necessary parameters to pass to the JVM upon invocation. These may 
+ include parameters such as &quot;-Djava.class.path=&quot; to specify a 
+ classpath . Any parameters that you need to use when invoking the java.exe 
+ command tool should be specified here. There is no limit to the number 
+ of parameters specified.</p>
+
+<p class=Sub-topic2-Content>For example,<br>&nbsp;</p>
+
+<p class=Sub-topic2-Content>-Djava.class.path=&lt;JavaAgent Home&gt;\snmpprojects\myproject\agent\bin;(also 
+ give all the required jars in class path).<br>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-style: italic; font-weight: bold;"><I><B>-start 
+ start_class:</B></I></span> The name of the class that you wish to use when starting 
+ the service. This must be the fully qualified class name.</p>
+
+<p class=Sub-topic2-Content>For example,</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>-start com.myCompany.myPackage.WebNMSSnmpAgent</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-style: italic; font-weight: bold;"><I><B>-out 
+ out_log_file (optional):</B></I></span> A file into which System.out will be redirected. 
+ If this parameter is not specified, System.out will not be redirected.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-style: italic; font-weight: bold;"><I><B>-err 
+ err_log_file (optional):</B></I></span> A file into which System.err will be redirected. 
+ If this parameter is not specified, System.err will not be redirected.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-style: italic; font-weight: bold;"><I><B>-current 
+ current_dir:</B></I></span> A directory to use as the current working directory 
+ for the service. If this parameter is specified, all relative paths in 
+ the service will be relative to relative to the specified directory.</p>
+
+<p class=Sub-topic2-Content>For example,</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>-current &lt;JavaAgent Home&gt;\JavaAgent\snmpprojects\myproject\agent\bin</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-style: italic; font-weight: bold;"><I><B>-path 
+ extra_path (optional):</B></I></span> An addition to the path for the service. 
+ The specified path will be appended to the system path before the service 
+ is started. This can be used to specify where additional DLLs that native 
+ libraries are dependent upon can be found. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs3">
+	
+	<tr valign="top" class="whs4">
+	<td width="100%" class="whs5">
+	<p class=Code
+		style="font-style: italic;">//A simple example might look like 
+ the following</p>
+	<p class=Sub-topic2-Content>&nbsp;</p>
+	<p class=Code>C:\users\name\service\bin&gt;JavaService.exe -install 
+ &quot;AgentService&quot; c:\JDK\jdk1.3.1_02\jre\bin\hotspot\jvm.dll <br>
+	-Djava.class.path=&lt;JavaAgent Home&gt;\snmpprojects\myproject\agent\bin;(also 
+ append the required jars here) -start com.myCompany.myPackage.WebNMSSnmpAgent 
+ -out c:\user\js.out -err c:\user\js.err -current &lt;JavaAgent Home&gt;\snmpprojects\myproject\agent\bin</td></tr>
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+</ol>
+
+<p class=Sub-topic-2><a name=start_service></a>26.4.2 Starting the Agent 
+ as a Windows Service</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Once the service is installed, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Go to Control Panel 
+ -&gt; Services menu in your Explorer. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>&quot;Start&quot; 
+ WebNMS Agent Service from the list. Your agent will be started at the 
+ port which was configured while generating the sources. &nbsp;</p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2><a name=uninstall></a>26.4.3 Uninstalling the Service</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Start a command prompt 
+ and change to the directory where the JavaService.exe is located. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Type 'JavaService.exe 
+ -uninstall' followed by the name of the service. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2><a name=testing></a>26.4.4 Testing the Agent Started 
+ as a &nbsp;Service</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can test the service Agent by sending queries 
+ to the Agent. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load the MIB (using 
+ which the Agent was created) in MIB Browser application. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Send a GET request 
+ to the Agent. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The agent has to 
+ respond with the values.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name=event_logging></a>26.4.5 Event Logging</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content>JavaService logs both informational events 
+ and errors into the Application portion of the NT Event Log. Informational 
+ messages include a message when the service is started and one when it 
+ is stopped. Error messages may be logged because of a configuration problem 
+ or other system error. If you are having trouble getting JavaService to 
+ run your application, you should first check the Application portion of 
+ the Event Log to see if any errors were reported. Additionally you can 
+ check the redirected System.err file, as any Java exceptions will be written 
+ there by the Virtual Machine.</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_embedjvm.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_mpa.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

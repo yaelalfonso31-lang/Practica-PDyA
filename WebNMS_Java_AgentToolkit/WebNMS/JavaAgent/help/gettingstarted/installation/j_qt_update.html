@@ -1,0 +1,386 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_qt_update</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=FrontPage.Editor.Document>
+<meta name=date content="10 4, 2004 4:00:43 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=3736>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.whs1 {text-align: center;}
+img_whs2 {border-style: none; border: none; width: 500px; height: 525px; float: none;}
+p.whs3 {font-weight: bold;}
+ul.whs4 {list-style: disc;}
+img_whs5 {border-style: none; border: none; width: 425px; height: 425px; float: none;}
+img_whs6 {border-style: none; border: none; width: 500px; height: 438px; float: none;}
+img_whs7 {border-style: none; border: none; width: 425px; height: 353px; float: none;}
+p.whs8 {font-weight: normal;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../installation/j_qt_licence.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../installation/j_gt_using_tools.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Installation Guide\nUsing Update Manager");
+addAvenueInfo("Untitled","installation/j_qt_licence.html","installation/j_gt_using_tools.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Using Update Manager </h1>
+
+<p>&nbsp;</p>
+
+<p>The Update Manager is a tool which is used for installing the service 
+ packs (.ppm file) over a product. The service pack may contain certain 
+ bug fixes and new feature additions for a particular release version of 
+ the product. The service pack can be classified to be either an ordinary 
+ without referring to any context of the product (Non - Context based) 
+ or it may be context based. This document explains about how to use the 
+ Update manager for installation of Software upgrades in WebNMS products. 
+ It can be also used by products developed over these products.</p>
+
+<p>&nbsp;</p>
+
+<p>Context based patch implies that the patch will have the consolidated 
+ upgrades for all the different components of the same product. The same 
+ patch can be used for updating any context of the product. The Update 
+ manager also provides a feature for having Mandatory context and Optional 
+ contexts. The Mandatory context can also be called compulsory context 
+ and will not be displayed at the time of installation. An Optional context 
+ is some additional upgrades, but is not absolutely necessary for the product 
+ to function.</p>
+
+<p>&nbsp;</p>
+
+<p>The Update Manager also has some useful validation incorporated. This 
+ validation includes compatibility checks. If a service pack is not compatible 
+ ie., service pack of one product is installed in other product , or service 
+ pack of one product version installed in other version, then update manager 
+ will not allow the user to install these types of service packs. </p>
+
+<p>&nbsp;</p>
+
+<p>To open the Update Manager tool run the <span style="font-weight: bold;"><B>UpdateManager.bat/sh</B></span> 
+ file present in the &lt;Agent Toolkit Home&gt;/bin directory. It can also 
+ be opened using launcher by running <span style="font-weight: bold;"><B>Agent 
+ Toolkit.bat</B></span> file available at &lt;Agent Toolkit &nbsp;Home&gt; 
+ directory where the Update Manager can be chosen by selecting <span style="font-weight: bold;"><B>Options-&gt;Update 
+ Manager </B></span>or choosing the icon <span style="font-weight: bold;"><B>Update 
+ Manager</B></span> from the tools bar. The Update manager UI lists the different 
+ versions of &nbsp;service 
+ pack installed for this product. The details of each of the service packs 
+ can be viewed by selecting the corresponding item in the list and clicking 
+ the details button. </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs1"><img src="../images/update_install.jpg" x-maintain-ratio="TRUE" width="500px" height="525px" border="0" class="img_whs2"></p>
+
+<p>&nbsp;</p>
+
+<p>The Update manager can be operated in two modes i.e., UI and non-UI 
+ mode. For starting the update manager in command line or non-UI mode, 
+ there are two ways.</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;&nbsp;&nbsp;1. 
+ Run the UpdateManager.bat/sh file with <span style="font-weight: bold;"><B>-c</B></span> 
+ as a command line argument.</p>
+
+<p>&nbsp;&nbsp;&nbsp;2. 
+ The user has to edit the script file ie., UpdateManager.bat or UpdateManager.sh 
+ depending on the OS. The change required is very simple, just an addition 
+ of one more argument -c (<span style="font-weight: bold;"><B>%JAVA_HOME%\bin\java 
+ -Xmx100m com.adventnet.tools.update.installer.UpdateManager &nbsp;-u 
+ conf -c</B></span>).</p>
+
+<p>&nbsp;</p>
+
+<p class="whs3">Update Manager UI</p>
+
+<p>&nbsp;</p>
+
+<p>The main features of the Update Manager UI are: </p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>To install the patch.</p></li>
+	
+	<li class=kadov-p><p>To view Installed Service pack details</p></li>
+	
+	<li class=kadov-p><p>To Uninstall a installed Service pack.</p></li>
+</ul>
+
+<p class="whs3">To Install the Service Pack</p>
+
+<p>&nbsp;</p>
+
+<p>During the installation of a patch, the corresponding files related 
+ to bug fixes are updated inside the product installation directory according 
+ to the respective file locations. </p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>Click the Install button to start installation 
+ procedure. The installation wizard will pop up.</p></li>
+</ul>
+
+<p align="center" class="whs1"><img src="../images/update_details.jpg" x-maintain-ratio="TRUE" width="425px" height="425px" border="0" class="img_whs5"></p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>Use the browse button to give the service pack 
+ file (.ppm). Once this file is given, the View Readme button will get 
+ enabled. Only compatible service pack file will be opened.</p></li>
+	
+	<li class=kadov-p><p>On clicking the View Readme button the readme 
+ file related to this service pack is displayed in a seperate window.</p></li>
+	
+	<li class=kadov-p><p>On clicking the next button the various optional 
+ contexts available are displayed for selection. The user can select the 
+ context required and click install button.</p></li>
+	
+	<li class=kadov-p><p>When install button is clicked a new panel is 
+ displayed giving details of service patch and progress in installation.</p></li>
+</ul>
+
+<p>The tool will intimate the user on completion of the installation process.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs3">To View Installed Service Pack Details</p>
+
+<p>&nbsp;</p>
+
+<p>The installed service packs are listed in the main window of the Update 
+ manager.</p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>The details can be viewed by selecting the service 
+ pack version and clicking the Details button. The following screen will 
+ be shown.</p></li>
+</ul>
+
+<p align="center" class="whs1"><img src="../images/update_readme.jpg" x-maintain-ratio="TRUE" width="500px" height="438px" border="0" class="img_whs6"></p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>A dialog pops-up displaying the General details 
+ about the patch in a tab. It contains the patch name, description, installed 
+ size and installation time.</p></li>
+	
+	<li class=kadov-p><p>The installation log messages are shown below 
+ these details.</p></li>
+	
+	<li class=kadov-p><p>The other tab displays the README related to this 
+ Service pack.</p></li>
+	
+	<li class=kadov-p><p>The details can also be viewed by double clicking 
+ the required service pack version.</p></li>
+</ul>
+
+<p class="whs3">To Uninstall a Service Pack</p>
+
+<p>&nbsp;</p>
+
+<p>To uninstall the service pack:</p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>Select the version from the list shown. Then click 
+ on the Uninstall button. The following screen will be shown.</p></li>
+</ul>
+
+<p align="center" class="whs1"><img src="../images/update_uninstall.jpg" x-maintain-ratio="TRUE" width="425px" height="353px" border="0" class="img_whs7"></p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>This will bring up a dialog, which shows the service 
+ pack to be uninstalled. It also lists all the related service packs that 
+ will be uninstalled.</p></li>
+	
+	<li class=kadov-p><p>On clicking the Uninstall button the status screen 
+ is displayed, which shows the progress in uninstallation.</p></li>
+</ul>
+
+<p class="whs3">Update Manager in Command Line</p>
+
+<p>&nbsp;</p>
+
+<p>The main features of the Update Manager command line are:</p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>To install the patch through command line.</p></li>
+	
+	<li class=kadov-p><p>To uninstall a service pack using command line.</p></li>
+</ul>
+
+<p class="whs3">To Install the Patch through Command Line</p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p>On invoking the update manager in command line 
+ mode, it will as the user to select a option.</p></li>
+	
+	<li class=kadov-p><p>For installation enter i and press enter.</p></li>
+	
+	<li class=kadov-p><p>The update manager will prompt for Service pack 
+ file name. Here enter the full path of the .ppm file.</p></li>
+	
+	<li class=kadov-p><p>If Optional contexts are available in the Service 
+ pack the Update manager will ask the user wether he/she wants to install 
+ them. On selecting to install the optional context, the list of contexts 
+ is printed in the console. Now one can select the contexts required.</p></li>
+</ul>
+
+<p>Now the Update Manager will start the installation process.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs3">To Uninstall a Service Pack using Command 
+ Line</p>
+
+<ul type="disc" class="whs4">
+	
+	<li class=kadov-p><p class="whs8">On invoking the update 
+ manager in command line mode, it will ask the user to select an option.</p></li>
+	
+	<li class=kadov-p><p class="whs8">For installation 
+ enter u and press enter.</p></li>
+	
+	<li class=kadov-p><p class="whs8">The tool will request 
+ to user to select the version to Uninstall. Here the user will have to 
+ enter the serial number of the version to be uninstalled. </p></li>
+</ul>
+
+<p>Now the Update Manager will start the Uninstallation process. &nbsp;&nbsp;</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../installation/j_qt_licence.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../installation/j_gt_using_tools.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

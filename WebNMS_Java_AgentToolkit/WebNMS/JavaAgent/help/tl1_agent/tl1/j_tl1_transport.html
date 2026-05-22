@@ -1,0 +1,320 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=date content="07 7, 2003 5:25:50 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1855>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 851px;}
+td.whs4 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_security.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_multiprotocol.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Transport Provider Interface");
+addTocInfo("Transport Provider Interface\nSteps Involved in Plugging in your own Protocol ");
+addTocInfo("Transport Provider Interface\nRunning the Example");
+addAvenueInfo("Untitled","tl1/j_tl1_security.html","tl1/j_tl1_multiprotocol.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>18.0 Transport Provider Interface</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>18.1 <a href="#over">Overview of Transport Provider Interface</a> </p>
+
+<p>18.2 <a href="#adv">The Transport Provider Interface Advantage </a></p>
+
+<p>18.3 <a href="#steps">Steps Involved in Plugging in Your Own Protocol</a></p>
+
+<p>18.4 <a href="#running">Running the Example</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=over></a>18.1 Overview of Transport Provider 
+ Interface </p>
+
+<p>&nbsp;</p>
+
+<p>TL1 Agent of the WebNMS Agent Toolkit Java Edition provides TCP/IP as 
+ a default protocol implementation for communication between manager and 
+ an agent. Sometimes, situations may arise when developers may want to 
+ implement other protocols of communication such as IPX, HTTP, UDP, Serial 
+ port etc between the TL1 Manager and the TL1 device. The Transport Provider 
+ Interface which addresses the above problem. </p>
+
+<p>&nbsp;</p>
+
+<p>The Transport Provider Interface allows the user to plug-in their own 
+ transport protocol, thereby allowing developers to implement any protocol 
+ of their choice for TL1 communication. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=adv></a>18.2 The Transport Provider Interface 
+ Advantage </p>
+
+<p>&nbsp;</p>
+
+<p>The TL1 Transport Provider is responsible for all communication between 
+ the TL1 Manager and Agent and uses the configured protocol to do so. So, 
+ it essentially acts as a bridge between the TL1 Agent and the underlying 
+ transport protocol used. </p>
+
+<p>&nbsp;</p>
+
+<p>The advantage of using this approach is that the TL1 Agent need not 
+ be aware of the underlying protocol used and the user can virtually run 
+ TL1 over anything. For using a particular transport protocol, the user 
+ has to implement that protocol and plug-in (or register) with the TL1 
+ Transport Provider. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=steps></a>18.3 Steps Involved in Plugging 
+ in your own Protocol </p>
+
+<p>&nbsp;</p>
+
+<p>The following are steps involved in plugging-in your own Transport Protocol 
+ using the Transport Provider Framework. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold;"><B>Implementing 
+ TL1ServerTransportProvider Interface for server side implementation.</B></span> 
+ <br>
+	<br>
+	This interface has the following methods:<span style="font-weight: bold;"><B><br>
+	i. open()</B></span><br>
+	Initializes the Transport session over which the data is sent/received. 
+ <span style="font-weight: bold;"><B><br>
+	<br>
+	ii. start()</B></span> <br>
+	This interface method should be used for creating instances of client 
+ session (TL1Session) with their corresponding TL1TransportProvider framework 
+ and it should be updated in TL1ServerSession's <span style="font-weight: bold;"><B>addTL1Session(..)</B></span> 
+ method. <span style="font-weight: bold;"><B><br>
+	<br>
+	iii. close()</B></span> <br>
+	Closes the transport interface after communication is over. <br>
+	<br>
+	Please refer Java Docs for TL1ServerTransportProvider interface details.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Implementing TL1TransportProvider 
+ interface for providing a transport connection between the TL1 Manager 
+ and TL1 Agent. <br>
+	<br>
+	This interface has the following methods :<br>
+	<br>
+	i. <span style="font-weight: bold;"><B>open()</B></span> - Opens the session 
+ over which the data is sent/received <br>
+	ii. <span style="font-weight: bold;"><B>read()</B></span> - Receive data from 
+ the peer over the transport interface. <br>
+	iii. <span style="font-weight: bold;"><B>write()</B></span> - Send data to 
+ the server over the TCP server socket interface. <br>
+	iv. <span style="font-weight: bold;"><B>close()</B></span> - Closes the transport 
+ interface after communication is over. <br>
+	<br>
+	Please refer Java Docs for TL1TransportProvider interface details.</p></li>
+</ol>
+
+<p class=Sub-topic-1>Instantiating and starting the TL1 API Thread </p>
+
+<p>&nbsp;</p>
+
+<p>We have to instantiate and start the TL1API thread that monitors all 
+ the TL1 sessions registered to it. To communicate with TL1 entities, we 
+ need to instantiate the TL1ServerSession class. The TL1ServerSession class 
+ is used to instantiate TL1Session for communicating with other TL1 Manager. 
+ The following is a sample code snippet for plugging-in TCP transport provider.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>TL1API api = new TL1API();</p>
+<p class=Code>TL1ServerSession server = null; </p>
+<p class=Code>server = new TL1ServerSession(api); </p>
+<p class=Code>/* Setting transport provider name */</p>
+<p class=Code>server.setSessionClassifier(&quot;TCP&quot;); </p>
+<p class=Code>/**</p>
+<p class=Code>*TL1Client interface needs to be implemented to receive and 
+ process the TL1Message from the TL1Agent.This is mainly used in asynchronous 
+ mode of message transfer. The TL1Session invokes the callback(...) method 
+ upon succesfully receiving the TL1Message from the TL1Agent. So instance 
+ of TL1Agent is registered with TL1Sesion for callback.</p>
+<p class=Code>*/</p>
+<p class=Code>server.addTL1Client(tl1Agent); </p>
+<p class=Code>TcpServerTransportImpl serverTransportImpl = new TcpServerTransportImpl();</p>
+<p class=Code>server.setTL1ServerTransportProvider(serverTransportImpl); 
+ </p>
+<p class=Code>/* Creating paramter hashtable, this hashtable will be used 
+ in opening server session */</p>
+<p class=Code>Hashtable parameters = new Hashtable();</p>
+<p class=Code>parameters.put(&quot;PORT&quot;,&quot;9999&quot;); </p>
+<p class=Code>/* Opens server session using the parameters */</p>
+<p class=Code>server.open(parameters); </p>
+<p class=Code>/* Starts server session, this will create TL1Session once 
+ accepts client's connection request. */</p>
+<p class=Code>server.start();</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>A sample plugging example for plugging in TCP protocol is available 
+ in the <span style="font-weight: bold;"><B>&lt;A</B></span><span style="font-weight: bold; font-style: italic;"><I><B>gent 
+ Toolkit Home&gt;/examples/tl1/transport</B></I></span> directory. Also the Craft 
+ Interface support in the TL1 Agent is made possible through the Transport 
+ Provider framework. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=running></a>18.4 Running the Example</p>
+
+<p>&nbsp;</p>
+
+<p>An example is available in the <span style="font-weight: bold; font-style: italic;"><I><B>&lt;Agent 
+ Toolkit Home&gt;/examples/tl1/transport</B></I></span> directory, which explains 
+ how you can plug-in your own transport protocol. The following <span style="font-weight: bold;"><B>Readme.html</B></span> 
+ file explains the steps involved in using TCP as the transport communication</p>
+
+<p>&nbsp;</p>
+
+<p><a href="../../../examples/tl1/transport/readme.html">Readme.html</a></p>
+
+<p>&nbsp;</p>
+
+<p>The implementations involved in plugging-in TCP as Transport Protocol, 
+ by using Transport Provider Framework, have already been done and the 
+ implemented files are available in the <span style="font-weight: bold; font-style: italic;"><I><B>&lt;Agent 
+ Toolkit Home&gt;/examples/tl1/transport/src</B></I></span> directory. Details 
+ about running the example are available in the<span style="font-weight: bold;"><B> 
+ Readme.html</B></span> file mentioned above. </p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_security.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_multiprotocol.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

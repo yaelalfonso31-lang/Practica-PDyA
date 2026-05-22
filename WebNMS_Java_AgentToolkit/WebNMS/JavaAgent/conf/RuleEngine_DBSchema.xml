@@ -1,0 +1,1312 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!--DOCTYPE data-dictionary PUBLIC "-//AdventNet , Inc.//DTD Data Dictionary 1.0//EN" "http://www.adventnet.com/products/persistence/data-dictionary.dtd"-->
+
+<?xml-stylesheet type="text/xsl" href="./data-dictionary-transform.xsl"?>
+
+<!--DOCTYPE data-dictionary SYSTEM "data-dictionary.dtd" -->
+
+<data-dictionary name="RuleEngine">
+    <description>Database schema for Rule Eninge Component in Agent Toolkit 6.0.0</description>
+    <!--Configuration Tables-->
+    <!--Base Tables-->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- Start Agent Table Definition -->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+	<table name="AGENT_TABLE">
+		<description>This table is used to get the Agent Name to which the Rules are going to perform.</description>
+		<columns>
+			<column name="AGENTID">
+				<data-type>BIGINT</data-type>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+				<unique>true</unique>
+			</column>
+			<column name="AGENTNAME">
+				<data-type>VARCHAR</data-type>
+				<max-size>50</max-size>
+				<default-value>AdventNetSnmpAgent</default-value>
+				<nullable>false</nullable>
+			</column>
+			<column name="TYPEID">
+				<data-type>ENUM</data-type>
+				<max-size>2</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="AgentID_PK">
+			<primary-key-column>AGENTID</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "TYPEID_FK" reference-table-name = "TYPE_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>TYPEID</fk-local-column>
+				        <fk-reference-column>TYPEID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- End Agent Definition -->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+	<table name="SNMP_AGENT_DESCRIPTION_TABLE">
+		<description>This table is used to get the SNMP Specific details of theAgent</description>
+		<columns>
+			<column name="AGENTID">
+				<data-type>BIGINT</data-type>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+				<unique>true</unique>
+			</column>
+			<column name="ACCESSTYPE">
+				<data-type>INT</data-type>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+				<unique>true</unique>
+			</column>
+			<column name="VERSION">
+				<data-type>INT</data-type>
+				<description>Version of the Agent</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="HOSTNAME">
+				<data-type>VARCHAR</data-type>
+				<description>Host name of the Agent. such as name or ip address</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="PORT">
+				<data-type>INT</data-type>
+				<description>Agent Port</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="COMMUNITY">
+				<data-type>VARCHAR</data-type>
+				<description>Community of the Agent, For V3 Agent, Context Name should be stored</description>
+				<max-size>50</max-size>
+				<default-value>public</default-value>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="AgentID_PK">
+			<primary-key-column>AGENTID</primary-key-column>
+		</primary-key>
+		<primary-key name="ACCESSTYPE_PK">
+			<primary-key-column>ACCESSTYPE</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "AGENTID_FK" reference-table-name = "AGENT_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>AGENTID</fk-local-column>
+				        <fk-reference-column>AGENTID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="SNMP_V3_AGENT_DESCRIPTION_TABLE">
+	    <description>This table is used to get the Agent Details to perform the actions, to get the values of the MibObjects etc.,</description>
+	    <columns>
+		    <column name="AGENTID">
+			    <data-type>BIGINT</data-type>
+			    <description>Unique ID for the Agent, got from the Agent Table</description>
+			    <max-size>25</max-size>
+			    <nullable>false</nullable>
+			    <unique>true</unique>
+		    </column>
+		    <column name="ACCESSTYPE">
+		    	<data-type>INT</data-type>
+		   	 <max-size>25</max-size>
+		    	<nullable>false</nullable>
+		    	<unique>true</unique>
+		    </column>
+		    <column name="CONTEXTNAME">
+				<data-type>VARCHAR</data-type>
+				<description>Community of the Agent, For V3 Agent, Context Name should be stored</description>
+				<max-size>50</max-size>
+				<default-value>public</default-value>
+				<nullable>false</nullable>
+		    </column>
+		    <column name="USERNAME">
+			    <data-type>VARCHAR</data-type>
+			    <description>This user name is used to get the values from the Agent, if it is V3 Agent</description>
+			    <max-size>50</max-size>
+			    <default-value>AdventNet</default-value>
+			    <nullable>false</nullable>
+		    </column>
+		    <column name="SECURITYLEVEL">
+			    <data-type>INT</data-type>
+			    <description>Security Level used for the V3 Agent</description>
+			    <max-size>10</max-size>
+			    <default-value>3</default-value>
+			    <nullable>false</nullable>
+		    </column>
+		    <column name="AUTHPROTOCOL">
+			    <data-type>VARCHAR</data-type>
+			    <max-size>50</max-size>
+			    <default-value>MD5</default-value>
+			    <nullable>false</nullable>
+		    </column>
+		    <column name="AUTHPASSWORD">
+			    <data-type>VARCHAR</data-type>
+			    <max-size>50</max-size>
+			    <default-value>priv</default-value>
+			    <nullable>false</nullable>
+		    </column>
+		    <column name="PRIVPROTOCOL">
+			    <data-type>VARCHAR</data-type>
+			    <max-size>50</max-size>
+			    <default-value>MD5</default-value>
+			    <nullable>false</nullable>
+		    </column>
+		    <column name="PRIVPASSWORD">
+			    <data-type>VARCHAR</data-type>
+			    <max-size>50</max-size>
+			    <default-value>priv</default-value>
+			    <nullable>false</nullable>
+		    </column>
+		    <column name="ENGINEID">
+			    <data-type>VARCHAR</data-type>
+			    <max-size>50</max-size>
+			    <default-value>127.0.0.1x8001</default-value>
+			    <nullable>false</nullable>
+		    </column>
+	    </columns>
+	    <primary-key name="AgentID_PK">
+	        <primary-key-column>AGENTID</primary-key-column>
+	    </primary-key>
+	    <primary-key name="AccessType_PK">
+	        <primary-key-column>ACCESSTYPE</primary-key-column>
+	    </primary-key>
+		<foreign-keys >
+			<foreign-key name = "AGENTID_FK" reference-table-name = "AGENT_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>AGENTID</fk-local-column>
+				        <fk-reference-column>AGENTID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="EMAIL_SERVER_SETTINGS_TABLE">
+		<description>This table is used to get the Server Settings to send the emails to different ids.</description>
+		<columns>
+			<column name="SERVERID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID for the Settings Table</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="SERVERNAME">
+				<data-type>VARCHAR</data-type>
+				<description>Name of the Server</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="PORT">
+				<data-type>INT</data-type>
+				<description>Port for sending out the emails</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="SETTINGSID_PK">
+		    <primary-key-column>SERVERID</primary-key-column>
+		</primary-key>
+	</table>
+	<table name="RULESET_TABLE">
+		<description>This table is used to get the RuleSet details such as Version, Status etc., </description>
+		<columns>
+			<column name="RULESETID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the RuleSet</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="NAME">
+				<data-type>VARCHAR</data-type>
+				<description>Name of the RuleSet</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VERSION">
+				<data-type>VARCHAR</data-type>
+				<description>Version of the RULESET</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="AUTHOR">
+				<data-type>VARCHAR</data-type>
+				<description>Author of the RuleSet</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="DESCRIPTION">
+				<data-type>TEXT</data-type>
+				<description>Description of the RULESET</description>
+				<max-size>-</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="STATUS">
+				<data-type>INT</data-type>
+				<description>Status of the RULESET which is enabled or disabled</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+				<allowed-values>
+					<value>0 (disabled) or 1 (enabled) </value>
+				</allowed-values>
+			</column>
+			</columns>
+			<primary-key name="RuleSetID_PK">
+				<primary-key-column>RULESETID</primary-key-column>
+			</primary-key>
+	</table>
+	<table name="AGENT_RULESET_TABLE">
+	    <description>This table is used to get the corresponding RuleSet for the specified Agent. The Combination of Agent_ID and RuleSet_ID should be unique</description>
+	    <columns>
+		    <column name="AGENTID">
+			    <data-type>BIGINT</data-type>
+			    <description>Unique ID got from the Agent Table</description>
+			    <max-size>25</max-size>
+			    <nullable>false</nullable>
+		    </column>
+		    <column name="RULESETID">
+			    <data-type>BIGINT</data-type>
+			    <description>Unique ID got from the RuleSet Table</description>
+			    <max-size>50</max-size>
+			    <nullable>false</nullable>
+		    </column>
+	    </columns>
+		<primary-key name="Agent_ID_PK">
+		    <primary-key-column>AGENTID</primary-key-column>
+		</primary-key>
+		<primary-key name="RuleSetID_PK">
+		    <primary-key-column>RULESETID</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "AGENT_ID_FK" reference-table-name = "AGENT_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>AGENTID</fk-local-column>
+				        <fk-reference-column>AGENTID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name = "RULESETID_FK" reference-table-name = "RULESET_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>RULESETID</fk-local-column>
+				        <fk-reference-column>RULESETID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="RULE_TABLE">
+		<description>This table is used to get the Rules Details such as conditions, actions, status etc., for the specified Rules.</description>
+		<columns>
+			<column name="RULEID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Rule</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="EXPRESSIONID">
+				<data-type>BIGINT</data-type>
+				<description>ID for the EXPRESSION</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="ACTIONSETID">
+				<data-type>BIGINT</data-type>
+				<description>ID for the ActionSET</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="NAME">
+				<data-type>VARCHAR</data-type>
+				<description>Name of the Defined Rule</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="POLLINGINTERVAL">
+				<data-type>BIGINT</data-type>
+				<description>Time Interval to poll the data</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="DESCRIPTION">
+				<data-type>TEXT</data-type>
+				<description>Description of the RULESET</description>
+				<max-size>-</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="STATUS">
+				<data-type>INT</data-type>
+				<description>Status of the RULESET which is enabled or disabled</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+				<allowed-values>
+					<value>0 (disabled) or 1 (enabled) </value>
+				</allowed-values>
+			</column>
+		</columns>
+		<primary-key name="RuleID_PK">
+			<primary-key-column>RULEID</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "EXPRESSIONID_FK" reference-table-name = "EXPRESSION">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>EXPRESSIONID</fk-local-column>
+				        <fk-reference-column>EXPRESSIONID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name = "ACTIONSETID_FK" reference-table-name = "ACTIONSET_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>ACTIONSETID</fk-local-column>
+				        <fk-reference-column>ACTIONSETID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="RULESET_RULE_RELATION_TABLE">
+	   <description>This table is used to get the Rules for the Specified RuleSet. The combination of Rule_ID and RuleSet_ID should be unique</description>
+	   <columns>
+		   <column name="RULESETID">
+			   <data-type>BIGINT</data-type>
+			   <description>Unique ID got from the RuleSet Table</description>
+			   <max-size>25</max-size>
+			   <nullable>false</nullable>
+		   </column>
+		   <column name="RULEID">
+			   <data-type>BIGINT</data-type>
+			   <description>Unique ID got from the Rules Table </description>
+			   <max-size>25</max-size>
+			   <nullable>false</nullable>
+		   </column>
+	   </columns>
+	   <primary-key name="RuleSetID_PK">
+		   <primary-key-column>RULESETID</primary-key-column>
+	   </primary-key>
+	   <primary-key name="RuleID_PK">
+		   <primary-key-column>RULEID</primary-key-column>
+	   </primary-key>
+	   <foreign-keys >
+			<foreign-key name = "RULESETID" reference-table-name = "RULESET_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>RULESETID</fk-local-column>
+				        <fk-reference-column>RULESETID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name = "RULEID_FK" reference-table-name = "RULE_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>RULEID</fk-local-column>
+				        <fk-reference-column>RULEID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+   </table>
+<!--   <table name="ConditionSET Table">
+	   <description>This table is used to get the Conditions for specific ConditionSET ID. The combination of ConditionSETID and ConditionID should be unique.</description>
+	   <columns>
+		   <column name="CONDITIONSET_ID">
+			   <data-type>BIGINT</data-type>
+			   <description>Unique ID assigned for the CONDITIONSET </description>
+			   <max-size>25</max-size>
+			   <nullable>false</nullable>
+		   </column>
+		   <column name="CONDITION_ID">
+			   <data-type>BIGINT</data-type>
+			   <description>Unique ID of Condition got from the Condition Table.</description>
+			   <max-size>25</max-size>
+			   <nullable>false</nullable>
+		   </column>
+		   <column name="CONDITION_ORDER">
+			   <data-type>INT</data-type>
+			   <description>Order of the Condition to be executed</description>
+			   <max-size>10</max-size>
+			   <nullable>false</nullable>
+		   </column>
+		   <column name="RELATION">
+			   <data-type>VARCHAR</data-type>
+			   <description>Relation between one conditon and the other</description>
+			   <max-size>25</max-size>
+			   <nullable>flase</nullable>
+		   </column>
+		   </columns>
+	   <primary-key name="ConditionSET_PK">
+		   <primary-key-column>CONDITIONSET_ID</primary-key-column>
+	   </primary-key>
+	   <primary-key name="Condition_PK">
+		   <primary-key-column>CONDITION_ID</primary-key-column>
+	   </primary-key>
+   </table>
+	<table name="Condition Table">
+		<description>This table is used to get the conditions based on the ConditionSet which we got from the RulesTable.</description>
+		<columns>
+			<column name="CONDITION_ID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID of Condition got from the Condition Table.</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="LHS">
+				<data-type>INT</data-type>
+				<description>Left Hand Side DataSET to be specified</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="COMPARATOR">
+				<data-type>VARCHAR</data-type>
+				<description>Comparator of the condition such as '==', '!=' etc.,</description>
+				<max-size>15</max-size>
+				<nullable>false</nullable>
+			</column>
+		<column name="RHS">
+			<data-type>INT</data-type>
+			<description>Right Hand Side DataSET to be specified</description>
+			<max-size>10</max-size>
+			<nullable>false</nullable>
+		</column>
+		</columns>
+		<primary-key name="Condition_PK">
+			<primary-key-column>CONDITION_ID</primary-key-column>
+		</primary-key>
+	</table>
+	-->
+	<table name="EXPRESSION">
+		<columns>
+			<column name="EXPRESSIONID">
+				<data-type>BIGINT</data-type>
+				<max-size>30</max-size>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>EXPRESSIONID</generator-name>
+				</uniquevalue-generation>
+			</column>
+			<column name="NAME">
+				<data-type>VARCHAR</data-type>
+				<max-size>150</max-size>
+				<nullable>true</nullable>
+				<unique>true</unique>
+			</column>
+		</columns>
+		<primary-key name="Expressions_PK">
+			<primary-key-column>EXPRESSIONID</primary-key-column>
+		</primary-key>
+	</table>
+
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- Start ComposedExpression Definition -->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<table name="COMPOSEDEXPRESSION">
+		<columns>
+			<column name="BOOLEANEXPID">
+				<data-type>BIGINT</data-type>
+				<max-size>30</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="RIGHTBOOLEANEXPID">
+				<data-type>BIGINT</data-type>
+				<max-size>30</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="OPERATOR">
+				<data-type>VARCHAR</data-type>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="LEFTBOOLEANEXPID">
+				<data-type>BIGINT</data-type>
+				<max-size>30</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ExpressionComposed_PK">
+			<primary-key-column>BOOLEANEXPID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="ExpressionComposed_FK1" reference-table-name="EXPRESSION" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>BOOLEANEXPID</fk-local-column>
+						<fk-reference-column>BOOLEANEXPID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+			<foreign-key name="ExpressionComposed_FK2" reference-table-name="EXPRESSION" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>RIGHTBOOLEANEXPID</fk-local-column>
+						<fk-reference-column>BOOLEANEXPID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+			<foreign-key name="ExpressionComposed_FK3" reference-table-name="EXPRESSION" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>LEFTBOOLEANEXPID</fk-local-column>
+						<fk-reference-column>BOOLEANEXPID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+
+		</foreign-keys>
+	</table>
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- End ComposedExpression Definition -->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- Start  Expressions Definition -->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- End  Expressions Definition -->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- Start BooleanExpressionOperatorExpression Definition -->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<table name="EOE">
+		<columns>
+			<column name="BOOLEANEXPID">
+				<data-type>BIGINT</data-type>
+				<max-size>30</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="LEFTEXPID">
+				<data-type>BIGINT</data-type>
+				<max-size>30</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="OPERATOR">
+				<data-type>VARCHAR</data-type>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="RIGHTEXPID">
+				<data-type>BIGINT</data-type>
+				<max-size>30</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="EOE_PK">
+			<primary-key-column>BOOLEANEXPID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="EOE_FK1" reference-table-name="EXPRESSION" isbidirectional="true">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>BOOLEANEXPID</fk-local-column>
+						<fk-reference-column>EXPRESSIONID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+			<foreign-key name="EOE_FK2" reference-table-name="DATA_TABLE" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>LEFTEXPID</fk-local-column>
+						<fk-reference-column>DATAID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+			<foreign-key name="EOE_FK3" reference-table-name="DATA_TABLE" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>RIGHTEXPID</fk-local-column>
+						<fk-reference-column>DATAID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+	<!-- End BooleanExpressionOperatorExpression Definition -->
+	<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+
+	<table name="ACTION_TABLE">
+		<description>This table is used to get the Table Name where the details of the Actions be present.</description>
+		<columns>
+			<column name="ACTIONID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the ACTION </description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="DATALISTID">
+				<data-type>BIGINT</data-type>
+				<description>Data list ID, from which we can get the data</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TYPEID">
+				<data-type>ENUM</data-type>
+				<description>This field contains the enum type which maps the table name where we can get the details of the Action.</description>
+				<max-size>2</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="ISMACROALLOWED">
+				<data-type>INT</data-type>
+				<description>Using this field, we can either parse the macro or not</description>
+				<max-size>1</max-size>
+				<default-value>1</default-value>
+				<allowed-values>
+					<value>( 0 false | 1 true ) </value>
+				</allowed-values>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="Action_PK">
+			<primary-key-column>ACTIONID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="DATALISTID_FK" reference-table-name="DATA_LIST_TABLE" >
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>DATALISTID</fk-local-column>
+						<fk-reference-column>DATALISTID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name="TYPE_ID_FK" reference-table-name="TypeTableName Table" >
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>TYPEID</fk-local-column>
+						<fk-reference-column>TYPEID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+
+	<table name="ACTIONSET_TABLE">
+		<description>This table is used to get the Actions for specific ActionSET ID. The combination of ActionSETID and ActionID should be unique.</description>
+		<columns>
+			<column name="ACTIONSETID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the ACTIONSET </description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="ACTIONID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID of Action got from the Action Table.</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ActionSET_PK">
+			<primary-key-column>ACTIONSETID</primary-key-column>
+		</primary-key>
+		<primary-key name="Action_PK">
+			<primary-key-column>ACTIONID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="ACTION_ID_FK" reference-table-name="ACTION_TABLE" >
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>ACTIONID</fk-local-column>
+						<fk-reference-column>ACTIONID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="DATA_TABLE">
+		<description>This table is used to get the table name where we can get the details of the data.</description>
+		<columns>
+			<column name="DATAID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the DATA</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TYPEID">
+				<data-type>ENUM</data-type>
+				<description>This field is the name of the Table where we can get the details of the Data.</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="DATA_PK">
+			<primary-key-column>DATAID</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "TYPE_ID_FK" reference-table-name = "TYPE_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>TYPEID</fk-local-column>
+				        <fk-reference-column>TYPEID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="MACRO_TABLE">
+		<description>This table is used to get the Data ID for specified MACRO ID.</description>
+		<columns>
+			<column name="MACROID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the DATASET</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="MACRONAME">
+				<data-type>VARCHAR</data-type>
+				<description>Name of the Macro</description>
+				<max-size>50</max-size>
+				<unique>true</unique>
+				<nullable>false</nullable>
+			</column>
+			<column name="DATAID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID of DATA_ID got from the DATA Table.</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="MACRO_PK">
+			<primary-key-column>MACRONAME</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "DATA_ID_FK" reference-table-name = "DATA_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>DATAID</fk-local-column>
+				        <fk-reference-column>DATAID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="DATA_LIST_TABLE">
+		<description>This table is used to get the Data Id for specified Data List ID. The combination DATALIST_ID and DATA_ID should be unique</description>
+		<columns>
+			<column name="DATALISTID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the DATASET</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="DATAID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID of DATA_ID got from the DATA Table.</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="DATALIST_PK">
+			<primary-key-column>DATALISTID</primary-key-column>
+		</primary-key>
+		<primary-key name="DATA_PK">
+			<primary-key-column>DATAID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="DATAID_FK" reference-table-name="DATA_TABLE" >
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>DATAID</fk-local-column>
+						<fk-reference-column>DATAID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="SNMP_DATA_TABLE">
+		<description>This table is used to get the details of the Data.</description>
+		<columns>
+			<column name="DATAID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the DATA</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="GROUPNAME">
+				<data-type>VARCHAR</data-type>
+				<description>For ex: OID.</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="SUBID">
+				<data-type>INT</data-type>
+				<description>For ex: OID.</description>
+				<max-size>3</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="INSTANCE">
+				<data-type>VARCHAR</data-type>
+				<description>.1, .0, ALL etc.,</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="DATA_PK">
+			<primary-key-column>DATAID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="DATA_ID_FK" reference-table-name="DATA_TABLE" >
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>DATAID</fk-local-column>
+						<fk-reference-column>DATAID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="CONSTANT_DATA_TABLE">
+		<description>This table is used to get the Contant values.</description>
+		<columns>
+			<column name="DATAID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the data</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VALUE">
+				<data-type>VARCHAR</data-type>
+				<description>Constant Value</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TYPEID">
+				<data-type>ENUM</data-type>
+				<description>Type of the constant. For ex java.lang.Integer </description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="OID">
+				<data-type>VARCHAR</data-type>
+				<description>Type of the constant. For ex java.lang.Integer </description>
+				<max-size>250</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="DATA_PK">
+			<primary-key-column>DATAID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="DATA_ID_FK" reference-table-name="DATA_TABLE" >
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>DATAID</fk-local-column>
+						<fk-reference-column>DATAID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name="TYPE_ID_FK" reference-table-name="TYPE_TABLE" >
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>TYPEID</fk-local-column>
+						<fk-reference-column>TYPEID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="EMAIL_ADDRESS_TABLE">
+		<description>This table is used to get the Email Address.</description>
+		<columns>
+			<column name="EMAILID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Email Address</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="EMAILADDR">
+				<data-type>VARCHAR</data-type>
+				<description>Email Address </description>
+				<max-size>250</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="EMAIL_ID_PK">
+			<primary-key-column>EMAILID</primary-key-column>
+		</primary-key>
+	</table>
+	<table name="EMAIL_ACTION_TABLE">
+		<description>This table is used to get the details of the Email Action.</description>
+		<columns>
+			<column name="ACTIONID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Action</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="SERVERID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the server settings</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="EMAILID">
+				<data-type>BIGINT</data-type>
+				<description>Email Address got from the Email Address Table based on the Email ID</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="SUBJECT">
+				<data-type>VARCHAR</data-type>
+				<description>Subject of the Message</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="MESSAGEBODY">
+				<data-type>TEXT</data-type>
+				<description>Content of the mail</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ACTION_PK">
+			<primary-key-column>ACTIONID</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "ACTION_ID_FK" reference-table-name = "ACTION_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>ACTIONID</fk-local-column>
+				        <fk-reference-column>ACTIONID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name = "FROM_FK" reference-table-name = "EMAIL_ADDRESS_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>EMAILID</fk-local-column>
+				        <fk-reference-column>EMAILID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name = "SERVER_ID_FK" reference-table-name = "EMAIL_SERVER_SETTINGS_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>SERVERID</fk-local-column>
+				        <fk-reference-column>SERVERID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="EMAIL_ACTION_RELATION_TABLE">
+		<description>This table is used to get the Email Address.</description>
+		<columns>
+			<column name="EMAILID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Email Address</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="ACTIONID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Action</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="RECIPIENTTYPE">
+				<data-type>INT</data-type>
+				<description>The field gives whether the email id is belongs to Cc, To or Bcc. </description>
+				<max-size>5</max-size>
+				<allowed-values>
+					<value>1 (To) or 2 (CC) or 3 (BCC) </value>
+				</allowed-values>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="EMAIL_ID_PK">
+			<primary-key-column>EMAILID</primary-key-column>
+		</primary-key>
+		<primary-key name="ACTION_ID_PK">
+			<primary-key-column>ACTIONID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="ACTION_ID_FK" reference-table-name="ACTION_TABLE">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>ACTIONID</fk-local-column>
+						<fk-reference-column>ACTIONID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name="EMAIL_ID_FK" reference-table-name="EMAIL_ADDRESS_TABLE">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>EMAILID</fk-local-column>
+						<fk-reference-column>EMAILID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="SNMP_SET_ACTION_TABLE">
+		<description>This table is used to get the details of the SET Action.</description>
+		<columns>
+			<column name="ACTIONID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Action</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VERSION">
+				<data-type>ENUM</data-type>
+				<description>Version the set request</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="OID">
+				<data-type>VARCHAR</data-type>
+				<description>This field is the source of the data to be set. For ex: OID.</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="SUBID">
+				<data-type>INT</data-type>
+				<description>This field is the source of the data to be set. For ex: OID.</description>
+				<max-size>3</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TYPEID">
+				<data-type>ENUM</data-type>
+				<description>Data Type of the OID</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VALUE">
+				<data-type>VARCHAR</data-type>
+				<description>This field gives the value to be set for the specified OID. or may be another OID, from that we can get the value and set it</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="INSTANCE">
+				<data-type>VARCHAR</data-type>
+				<description>For ex : .1, .0, ALL</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ACTION_PK">
+			<primary-key-column>ACTIONID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="ACTION_ID_FK" reference-table-name="ACTION_TABLE">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>ACTIONID</fk-local-column>
+						<fk-reference-column>ACTIONID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name="TYPE_ID_FK" reference-table-name="TYPE_TABLE">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>TYPEID</fk-local-column>
+						<fk-reference-column>TYPEID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="SNMP_TRAP_ACTION_TABLE">
+		<description>This table is used to get the details of the Trap Action. The combination of ACTION_ID and TFTABLE_ID should be unique</description>
+		<columns>
+			<column name="ACTIONID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Action</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TFTABLEID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Manager in the Trap Forwarding Table</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TRAPOID">
+				<data-type>VARCHAR</data-type>
+				<description>Trap OID</description>
+				<max-size>250</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TYPEID">
+				<data-type>ENUM</data-type>
+				<description>Name of the table can be got using the Type ID</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ACTION_PK">
+			<primary-key-column>ACTIONID</primary-key-column>
+		</primary-key>
+		<primary-key name="TFTABLE_ID_PK">
+			<primary-key-column>TFTABLEID</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "TFTABLE_ID_FK" reference-table-name = "TRAP_FORWARDING_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>TFTABLEID</fk-local-column>
+				        <fk-reference-column>TFTABLEID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+			<foreign-key name = "TYPE_ID_FK" reference-table-name = "TYPE_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>TYPEID</fk-local-column>
+				        <fk-reference-column>TYPEID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="TRAP_FORWARDING_TABLE">
+		<description>This table is used to get the details of the Manager.</description>
+		<columns>
+			<column name="TFTABLEID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Manger in the Trap Forwarding Table</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="MANAGERHOSTTYPE">
+				<data-type>INT</data-type>
+				<description>Manger Host type to which the trap is going to sent.</description>
+				<max-size>5</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="MANAGERHOST">
+				<data-type>VARCHAR</data-type>
+				<description>Manger Host to which the trap is going to sent.</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="MANAGERPORT">
+				<data-type>INT</data-type>
+				<description>Manager Port to which the trap is going to sent.</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>
+<!--			<column name="VERSION">
+				<data-type>INT</data-type>
+				<description>Version of the Trap to be sent.</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="COMMUNITY/CONTEXTNAME">
+				<data-type>VARCHAR</data-type>
+				<description>Community/ContextName for the Trap to be sent.</description>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TIMEOUT">
+				<data-type>INT</data-type>
+				<description>Timeout value for the Trap in milliseconds.</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="RETRIES">
+				<data-type>INT</data-type>
+				<description>Retries for the Trap.</description>
+				<max-size>10</max-size>
+				<nullable>false</nullable>
+			</column>-->
+		</columns>
+		<primary-key name="TFTABLE_PK">
+			<primary-key-column>TFTABLEID</primary-key-column>
+		</primary-key>
+	</table>
+	<table name="V3_TRAP_FORWARDING_TABLE">
+		<description>This table is used to get the V3 details of the Manager.</description>
+		<columns>
+			<column name="TFTABLEID">
+				<data-type>BIGINT</data-type>
+				<description>Unique ID assigned for the Manger in the Trap Forwarding Table</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="USERNAME">
+				<data-type>VARCHAR</data-type>
+				<description>This column is optional. It is used only when the version is V3.</description>
+				<max-size>50</max-size>
+				<default-value>None</default-value>
+			<nullable>false</nullable>
+			</column>
+			<column name="SECURITYMODEL">
+				<data-type>INT</data-type>
+				<description>Security Model Required for the V3 Trap.</description>
+				<max-size>10</max-size>
+				<default-value>3</default-value>
+				<nullable>false</nullable>
+			</column>
+			<column name="SECURITYLEVEL">
+				<data-type>INT</data-type>
+				<description>Security Level Required for the V3 Trap.</description>
+				<max-size>10</max-size>
+				<default-value>0</default-value>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="TFTABLE_PK">
+			<primary-key-column>TFTABLEID</primary-key-column>
+		</primary-key>
+		<foreign-keys >
+			<foreign-key name = "TFTABLE_ID_FK" reference-table-name = "TRAP_FORWARDING_TABLE">
+				<fk-columns>
+				    <fk-column>
+				        <fk-local-column>TFTABLEID</fk-local-column>
+				        <fk-reference-column>TFTABLEID</fk-reference-column>
+				    </fk-column>
+				</fk-columns>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	<table name="TYPE_TABLE">
+		<description>This table is used to get the Various Table Name as well as the data types.</description>
+		<columns>
+			<column name="TYPEID">
+				<data-type>ENUM</data-type>
+				<description>Unique ID assigned for the Table Name/DataType</description>
+				<max-size>25</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TABLENAME">
+				<data-type>VARCHAR</data-type>
+				<description>This column consists of the Table Name or the Data type.</description>
+				<max-size>50</max-size>
+				<default-value>None</default-value>
+			<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="TYPE_ID_PK">
+			<primary-key-column>TYPEID</primary-key-column>
+		</primary-key>
+	</table>
+</data-dictionary>

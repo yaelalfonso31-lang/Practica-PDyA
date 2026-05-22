@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: IpRouteTable.xml,v 1.2 2009/08/26 04:29:09 babji Exp $ -->
+<table>
+    <row>
+        <column name="ipRouteDest"  value="192.168.1.158" ></column>
+        <column name="ipRouteIfIndex"  value="1" ></column>
+        <column name="ipRouteMetric1"  value="1" ></column>
+        <column name="ipRouteMetric2"  value="1" ></column>
+        <column name="ipRouteMetric3"  value="1" ></column>
+        <column name="ipRouteMetric4"  value="1" ></column>
+        <column name="ipRouteNextHop"  value="192.168.1.158" ></column>
+        <column name="ipRouteType"  value="1" ></column>
+        <column name="ipRouteProto"  value="1" ></column>
+        <column name="ipRouteAge"  value="1" ></column>
+        <column name="ipRouteMask"  value="192.168.1.158" ></column>
+        <column name="ipRouteMetric5"  value="1" ></column>
+        <column name="ipRouteInfo"  value=".1.3.6.1.2.1" ></column>
+    </row>
+</table>

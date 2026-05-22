@@ -1,0 +1,12 @@
+<RuleEngineFactoryConfiguration>
+<!-- $Id: ruleenginefactory.xml,v 1.3 2009/08/26 04:29:10 babji Exp $ -->
+	<Action>com.adventnet.ruleengine.framework.impl.ActionImpl</Action>
+	<ComposedExpression>com.adventnet.ruleengine.framework.impl.ComposedExpressionImpl</ComposedExpression>
+	<DataCollector>com.adventnet.ruleengine.snmp.impl.SnmpDataCollector</DataCollector>
+	<EmailAction>com.adventnet.ruleengine.framework.impl.EmailActionImpl</EmailAction>
+	<Expression>com.adventnet.ruleengine.framework.impl.ExpressionImpl</Expression>
+	<Rule>com.adventnet.ruleengine.framework.impl.RuleImpl</Rule>
+	<RuleEngine>com.adventnet.ruleengine.framework.impl.RuleEngineImpl</RuleEngine>
+	<PersistenceHandler>com.adventnet.ruleengine.framework.persistence.xml.XMLPersistenceHandler</PersistenceHandler>
+	<Macro>com.adventnet.ruleengine.framework.impl.MacroImpl</Macro>
+</RuleEngineFactoryConfiguration>

@@ -1,0 +1,110 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="GENERATOR"
+ content="Mozilla/4.78 [en] (X11; U; Linux 2.4.7-10 i686) [Netscape]">
+  <title></title>
+</head>
+<body>
+<center><b><font size="+1">Example on JMX Client and Heartbeat</font></b></center>
+<p><br>
+<br>
+</p>
+<p><b>Contents:</b> </p>
+<ul>
+  <li> <a href="#Introduction">Introduction</a></li>
+  <li> <a href="#Overview">Overview</a></li>
+  <li> <a href="#Getting%20Started%20:">Getting Started</a></li>
+  <ul>
+    <li> <a href="#Compilation">Compilation</a></li>
+    <li> <a href="#Running%20the%20Agent">Running</a></li>
+    <li> <a href="#Testing">Testing</a></li>
+  </ul>
+</ul>
+<a name="Introduction"></a><b>Introduction</b>
+<p>This is a simple example to illustrate the usage of JMX <b>Client
+API for
+connectors</b> and the <b>heartbeat support</b> provided in WebNMS JMX
+agent <br>
+__________________________________________________________________________________________________________________________
+</p>
+<p><a name="Overview"></a><b>Overview</b> </p>
+<p>The server has a DynamicMBean registered with it. The server '<i>DynamicJmxAgent</i>'
+has 2 adaptors (RMI/CORBA) registered with the MBeanServer. Thus the <i>AgentSystemInstrument
+</i>dynamic mbean can be managed by RMI / CORBA. </p>
+<p>The client main file '<i>DynamicJmxClient</i>' talks to the server
+using RMI / CORBA. It does gets/sets on the attributes of the <i>AgentSystemInstrument</i>
+dynamic mbean. It also invokes a method in the mbean using the client
+api. <br>
+&nbsp; </p>
+<p><b><u>Heart beat support</u></b> </p>
+<p>The client class in this example (DynamixJmxClient.java) has extra
+code added in order to register for heart beat events with the client
+API. The extra code added for heartbeat mechanism will be present
+between the tags </p>
+<p>//Added for heartbeat - start <br>
+//Added for heartbeat - end </p>
+<p>__________________________________________________________________________________________________________________________
+</p>
+<p><a name="Getting Started :"></a><b>Getting Started :</b> </p>
+<p><b><u>Source files</u></b> </p>
+<p>Following are the source files , </p>
+<ul>
+  <li> DynamicSimpleClass.java</li>
+  <li> DynamicJmxAgent.java</li>
+  <li> DynamicJmxClient.java</li>
+</ul>
+<a name="Compilation"></a><b><u>Compilation</u></b>
+<p>For compilation go to <b><i>WebNMS/JavaAgent/examples/jmx/client</i></b>
+directory in the command prompt and type </p>
+<p>compile *.java [Windows] or <br>
+sh compile sh *.java [Linux/Solaris] </p>
+<p>This compiles the source files in the respective directory. </p>
+<p><a name="Running the Agent"></a><b><u>Running the Agent</u></b> </p>
+<p>To start the agent, go to <b><i>WebNMS/JavaAgent/examples/jmx/client</i></b>
+directory in the command prompt and </p>
+<p>1. Run the<b> startAgent.bat</b> or <b>startAgent.sh</b> from the
+command prompt </p>
+<p>&nbsp;By default, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (a) the
+RMI
+Connector Server will be started at port 1099 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (b) the
+CORBA
+Connector Server will be started at port 1050 </p>
+<p>2. Run the <b>startClient.bat -P [RMI / IIOP] or startClient.sh -P
+[RMI / IIOP] </b>from the command prompt, you can see the results
+displayed in
+the console. </p>
+<p><a name="Testing"></a><b><u>Testing</u></b> </p>
+<ul>
+  <li> Start the agent in examples\jmx\client directory using the
+startAgent.bat/sh</li>
+  <li> Start the client (default RMI client in the example) using the
+startClient.bat/sh . The client can be changed by just changing the
+protocol and port (in DynamicJmxClient.java)</li>
+  <li> Now, shutdown the agent by closing the console. The client api
+detects the JMX connector (RMI) failure and triggers HeartBeatEvent.
+Here DynamixJmxClient is the HeartBeatListener and prints the following
+sample message :</li>
+  <br>
+&nbsp;
+  <p>&nbsp; <br>
+&nbsp; <br>
+&nbsp; </p>
+  <p>******************** <br>
+Connector host = localhost <br>
+Connector port = 1099 <br>
+Connector type = RMI <br>
+Connector is down ! </p>
+  <p>********************</p>
+</ul>
+__________________________________________________________________________________________________________________________
+<p><img src="../../../images/logo_small.jpg" nosave="" width="234"
+ height="72"> <br>
+Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved. </p>
+<br>
+</body>
+</html>

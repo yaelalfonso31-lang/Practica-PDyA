@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: DiskTable.xml,v 1.2 2009/08/26 04:29:19 babji Exp $ -->
+<table>
+    <row>
+        <column name="diskName"  value="diskName not initialized" ></column>
+        <column name="diskType"  value="diskType not initialized" ></column>
+        <column name="sectorPerCluster"  value="1" ></column>
+        <column name="bytesPerSector"  value="1" ></column>
+        <column name="totalSpaceinBytes"  value="1" ></column>
+        <column name="freeSpaceinBytes"  value="1" ></column>
+    </row>
+</table>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: UdpTable.xml,v 1.2 2009/08/26 04:29:09 babji Exp $ -->
+<table>
+    <row>
+        <column name="udpLocalAddress"  value="192.168.1.158" ></column>
+        <column name="udpLocalPort"  value="1" ></column>
+    </row>
+</table>

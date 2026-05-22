@@ -1,0 +1,265 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>agent_architecture</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 7, 2003 11:39:56 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1818>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+p.whs2 {text-align: center;}
+img_whs3 {border-style: none; width: 280px; height: 439px;}
+p.whs4 {text-align: center; font-weight: bold;}
+img_whs5 {border-style: none; width: 275px; height: 461px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/about_agenttoolkit.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/agent_features.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Quick Tour\nAgent Architecture ");
+addAvenueInfo("Untitled","quick_tour/about_agenttoolkit.html","quick_tour/agent_features.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Agent Architecture </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Agent Architecture - An Overview">Agent 
+ Architecture - An Overview</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Single Agent Architecture">Single 
+ Agent Architecture</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Distributed Agent Architecture">Distributed 
+ Agent Architecture</a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="Agent Architecture - An Overview"></a>Agent 
+ Architecture - An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS Agent Toolkit Java Edition enables the user to build high performance, 
+ cross-platform agents for various type of application considering the 
+ key factor that different protocols are best suited for different needs. 
+ For example, SNMP is best suited for performance management and TL1 is 
+ best for fault management. That is performance monitoring applications 
+ can use SNMP agents and fault management applications can use TL1 agents.</p>
+
+<p>&nbsp;</p>
+
+<p>This section explains the different agent architectures, single agent 
+ and distributed agents (master-subagent)&nbsp; architecture, supported 
+ by the WebNMS Agent Toolkit Java Edition.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="Single Agent Architecture"></a>Single Agent 
+ Architecture</p>
+
+<p>&nbsp;</p>
+
+<p>Single agent architecture is preferable, when you are looking to build 
+ an agent to manage an : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>application running 
+ in a single JVM,</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>application running 
+ in a single pc (system),</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>embedded application.</p></li>
+</ul>
+
+<p>The agent access to the application data (instrumentation), could be 
+ any one of the following : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>direct API call .</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>proprietary protocol 
+ between the agent and the application.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>direct access to the 
+ database, text files used by the application</p></li>
+</ul>
+
+<p>Agent Toolkit provides all the above ways of instrumentation. The compilers 
+ has high degree of control and flexibility to generate stub files to achieve 
+ any of the above means of instrumentation. </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/singleagent_arch.jpg" &lt;/p width="280px" height="439px" border="0" class="img_whs3"> </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs4">Fig.1- Single Agent Architecture</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic-1><a NAME="Distributed Agent Architecture"></a>Distributed 
+ Agent Architecture</p>
+
+<p>&nbsp;</p>
+
+<p>Distributed agent (master - sub agent) architecture is preferable, when 
+ you are looking to build an agent to manage a distributed application 
+ where each of its components may be present in the same system or distributed 
+ across the network. In such distributed environment, each component may 
+ be treated as a separate agent (sub agent). However there should be a 
+ single gateway for managing the entire application , this would be the 
+ master agent.</p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/multi_agentarch.jpg" &lt;/p width="275px" height="461px" border="0" class="img_whs5"> </p>
+
+<p align="center" class="whs4">Fig.2 Distributed Agent Architecture </p>
+
+<p align="center" class="whs2">&nbsp; </p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/about_agenttoolkit.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/agent_features.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<!-- File Name : ShoppingCartMibModule - CMD SET -->
+<!-- Date      : Fri Jun 14 19:30:34 GMT+05:30 2002 -->
+<!-- Author    : AgentToolkit Java Edition 5.0(Beta) -->
+
+<TL1MESSAGE-COMMANDSET VERSION="1.0">
+	<INPUT-MESSAGE CMD-VERB="GET">
+
+		<CMD-MODIFIER VALUE="SHOPPINGCARTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="petName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="SCALAR" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-group-scalar"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="group" TYPE="STRING"/>
+				<PARAM NAME="scalar" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="scalar" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting scalar value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="SET">
+
+		<CMD-MODIFIER VALUE="SHOPPINGCARTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="petName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="SCALAR" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-group-scalar"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="group" TYPE="STRING"/>
+				<PARAM NAME="scalar" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="scalarValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="scalar" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting scalar value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="GETALL">
+
+		<CMD-MODIFIER VALUE="SHOPPINGCARTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="petName" TYPE="STRING"  />
+				<PARAM NAME="unitCost" TYPE="STRING"  />
+				<PARAM NAME="quantity" TYPE="STRING"  />
+				<PARAM NAME="listPrice" TYPE="STRING"  />
+				<PARAM NAME="rowStatus" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="CREATE">
+
+		<CMD-MODIFIER VALUE="SHOPPINGCARTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="petName" TYPE="STRING"  />
+				<PARAM NAME="unitCost" TYPE="STRING"  />
+				<PARAM NAME="quantity" TYPE="STRING"  />
+				<PARAM NAME="listPrice" TYPE="STRING"  />
+				<PARAM NAME="rowStatus" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="DELETE">
+
+		<CMD-MODIFIER VALUE="SHOPPINGCARTTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="petName" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+
+
+<AUTONOMOUS-MESSAGE CMD-VERB="REPT">
+	<CMD-MODIFIER VALUE="outOfStockNotification" TYPE="CRITICAL">
+		<DESCIPTION>
+		This notification is for identify the threshold codition of item count
+		</DESCIPTION>
+	</CMD-MODIFIER>
+
+	<RESPONSE-BLOCK TYPE="QUOTE">
+	<PARAM NAME="objName" TYPE="STRING" NAME_EQ_VAL="true" />
+	</RESPONSE-BLOCK>
+
+</AUTONOMOUS-MESSAGE>
+</TL1MESSAGE-COMMANDSET>

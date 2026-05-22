@@ -1,0 +1,1038 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_tablehdlg</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=6220>
+<meta name=layout-width content=725>
+<meta name=date content="10 28, 2004 8:05:45 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+p.whs2 {text-align: center;}
+img_whs3 {width: 447px; height: 237px;}
+table.whs4 {border-spacing: 0px;}
+col.whs5 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_instrumentation.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_auth.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("SNMP Table Handling in Generated Code");
+addTocInfo("SNMP Table Handling in Generated Code\nStoring the Tabular Data");
+addTocInfo("SNMP Table Handling in Generated Code\nStoring the Tabular Data\nAgent Table Model");
+addTocInfo("SNMP Table Handling in Generated Code\nStoring the Tabular Data\nYour Own Storage Model");
+addTocInfo("SNMP Table Handling in Generated Code\nInitializing Tables at Start-Up");
+addTocInfo("SNMP Table Handling in Generated Code\nInitializing Tables at Start-Up\ncreateAndAddEntry method");
+addTocInfo("SNMP Table Handling in Generated Code\nInitializing Tables at Start-Up\nsetTableVector method");
+addTocInfo("SNMP Table Handling in Generated Code\nIndex Handling");
+addTocInfo("SNMP Table Handling in Generated Code\nIndex Handling\nSupported Syntax Types in Index");
+addTocInfo("SNMP Table Handling in Generated Code\nIndex Handling\nTypes of Indexing");
+addAvenueInfo("Untitled","snmp/j_snmp_instrumentation.html","snmp/j_snmp_auth.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.0 SNMP Table Handling in Generated Code </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><a href="#overview">9.1 Overview</a><a href="#storedata"><br>
+9.2 Storing the Tabular Data</a> </p>
+
+<p><a href="#tablestartup">9.3 Initializing Tables at Start-Up</a> </p>
+
+<p><a href="#indexhdlg">9.4 Index Handling</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>9.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>This section describes the code generated for tables using different 
+ storage models. Firstly, it is required to know how the data of a table 
+ are stored in the agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=storedata></a>9.2 Storing the Tabular Data</p>
+
+<p>&nbsp;</p>
+
+<p>The data given in tables can be stored in two formats, either in Agent 
+ Table Model or in Your Own Storage Model. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=agenttablemodel></a>9.2.1 Agent Table Model</p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Agent Table Model is the default storage model 
+ provided by Agent Toolkit. As per this storage model, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For every row in 
+ the table, an <i>xxxEntry</i> object gets created.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The xxxEntry object 
+ stores the values of all the columns of that single row.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>This xxxEntry object 
+ has getter and setter methods for getting and setting the value of a particular 
+ column.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>It also stores 
+ the instance OID of the row as an int array. Instance OID is nothing but 
+ the index value of a table that identifies a particular row.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>All the xxxEntry 
+ objects are then put into an AgentTableModel.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The ' AgentTableModel 
+ ' internally stores all the xxxEntry objects in a vector sorted by their 
+ instance.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The figure given below illustrates how the 
+ data are stored in AgentTableModel.</p>
+
+<ul>
+	
+	<p align="center" class="whs2"><img src="images/j_snmp_agenttable_model.jpg" width="447px" height="237px" border="0" class="img_whs3"></p>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">9.2.1.1 Methods 
+ Generated for Agent Table Model</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Request Handler file has the following 
+ lines generated for a table. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">For Getting an 
+ xxxEntry from Agent Table Model</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following method is called. This would 
+ return the xxxEntry corresponding to the specified instance. </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>tModelComplete.get(inst); </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">For Getting the 
+ First Entry from Agent Table Model</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following method is called. This would 
+ return the xxxEntry corresponding to the first row (instance oid) in the 
+ table. </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>tModelComplete.getFirstEntry();</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">For Getting the 
+ Next xxxEntry from Agent Table Model</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To get the xxxEntry corresponding to the instance 
+ oid immediately after the specified instance oid (inst), the following 
+ method is called. </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>tModelComplete.getNext(inst);</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">For Creating 
+ a New Entry in the Agent Table Model</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For creating a new entry in the Agent Table 
+ Model, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>A new instance 
+ of the xxxEntry object is to be created.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The instance OID 
+ ( i.e., the index in dotted OID format ) is set in the xxxEntry object 
+ by calling <b>xxxEntry.setInstanceOid(instance);</b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The values of other 
+ columns are also set in the xxxEntry object by calling the respective 
+ setter methods.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The above created 
+ xxxEntry object is added to the AgentTableModel.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The 4 steps given above are repeated for all 
+ the rows in the Table. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">For Adding the 
+ Row to the Agent Table Model</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>A row is added to the Agent Table Model by 
+ calling this method. </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>tModelComplete.addRow(entry);</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-2><a NAME=ownstorage></a>9.2.2 User Storage Model</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Sometimes, you may prefer to have other storage 
+ mechanisms than using the default Agent Table Model. Agent Toolkit also 
+ provides an option to implement your own storage model. To acheive this, 
+ storage model for tables can be selected as &quot;User Storage&quot;. 
+ </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the given steps to select 'User Storage' 
+ for tables from the MIB Compiler UI while generating the agent code,</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-style: italic;"><I>Project-&gt;Settings</I></span> 
+ from menu bar. The Settings dialog will pop up.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-style: italic;"><I>Source 
+ Generation-&gt; Storage Model</I></span> node from the tree in the left frame 
+ of the Settings dialog.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>To select User Storage 
+ Model for tables, select 'User Storage' option from the combo box.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered
+										style="text-align: justify;">To 
+ select the option for individual tables, select the corresponding table 
+ from the list in right panel and choose 'User Storage' option from the 
+ combo-box provided.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Generate the source.</p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>This generates a XXXTableModelListener class 
+ for each table selected using the User Storage option. This class implements 
+ the com.adventnet.utils.agent.TableModelListenerExt interface. All the 
+ methods that you want to instrument will be listed in this generated file. 
+ You can plug-in your implementation here. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">If 'User Storage' is used for tables, 
+ then in the generated agent code (like XXXRequestHandler class), XXXTableModelListener 
+ instance will be used instead of the Agent Table Model instance.</p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>//To return the entry for the given instance oid </p>
+	<p class=Code-Level-1>public com.adventnet.utils.agent.TableEntry get(int[] 
+ inst); </p>
+	<p class=Code>This method gets called when there is a GET request for 
+ the table. The request is sent with the instance oid and on identifying 
+ the instance, the value is returned for that entry. If no such instance 
+ exists or for an invalid entry, a NULL value is returned. </td></tr>
+	
+	<tr>
+	<td colspan=1
+		rowspan=1
+		width=851>
+	<p class=Code>//To return the next entry for the given instance oid 
+ </p>
+	<p class=Code-Level-1
+		style="font-weight: bold; font-style: italic;">public com.adventnet.utils.agent.TableEntry 
+ getNext(int[] inst); </p>
+	<p class=Code>This method gets called when there is a get next request 
+ for an instance oid value. In that case the agent searches for the next 
+ immediate instance and returns the value of that instance. A NULL value 
+ is returned if no such instance exists. </td></tr>
+	
+	<tr>
+	<td colspan=1
+		rowspan=1
+		width=851>
+	<p class=Code>//To return the first entry </p>
+	<p class=Code-Level-1
+		style="font-weight: bold; font-style: italic;">public com.adventnet.utils.agent.TableEntry 
+ getFirstEntry(); </p>
+	<p class=Code>This method gets called when there is a getnext request 
+ for the table without any instance oid. </td></tr>
+	
+	<tr>
+	<td colspan=1
+		rowspan=1
+		width=851>
+	<p class=Code>//This method will be called when any entry is to be 
+ added </p>
+	<p class=Code-Level-1
+		style="font-weight: bold; font-style: italic;">public void addRow(com.adventnet.utils.agent.TableEntry 
+ entry) </p>
+	<p class=Code-Level-1
+		style="font-weight: bold; font-style: italic;">throws Exception; 
+ </p>
+	<p class=Code>This method gets called when there is a SET request that 
+ adds a new row to the table, which has the row status. </td></tr>
+	
+	<tr>
+	<td colspan=1
+		rowspan=1
+		width=851>
+	<p class=Code>//This method will be called when any entry is to be 
+ deleted </p>
+	<p class=Code-Level-1
+		style="font-weight: bold; font-style: italic;">public void deleteRow(int[] 
+ inst) throws Exception; </p>
+	<p class=Code>This method gets called when there is a SET request to 
+ delete a particular row in the table that is already existing in the table 
+ </td></tr>
+	
+	<tr>
+	<td colspan=1
+		rowspan=1
+		width=851>
+	<p class=Code>//To set the vector of TableEntry objects </p>
+	<p class=Code-Level-1
+		style="font-weight: bold; font-style: italic;">public void setTableElements(Vector 
+ tableElements); </p>
+	<p class=Code>This method gets called when you want to set the table 
+ vector elements. </td></tr>
+	
+	<tr>
+	<td colspan=1
+		rowspan=1
+		width=851>
+	<p class=Code>//To get the vector of TableEntry objects </p>
+	<p class=Code-Level-1
+		style="font-weight: bold; font-style: italic;">public Vector getTableElements(); 
+ </p>
+	<p class=Code>This method gets called when you want to get the vector 
+ entry objects.</td></tr>
+	
+	<tr>
+	<td colspan=1
+		rowspan=1
+		width=851>
+	<p class=Code>// To modify the rows in the table</p>
+	<p class=Code-Level-1
+		style="font-weight: bold; font-style: italic;">public void modifyRow(String 
+ instance,Hashtable list,Vector indexList)</p>
+	<p class=Code>This method gets called during the set request for the 
+ table. If the row denoted by 'instance' string is already present in the 
+ table, that row should be modified using the incoming values. If the row 
+ does'nt exist, new row should be created using the incoming arguments</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-1><a NAME=tablestartup></a>9.3 Initializing Tables Before 
+ Agent Start-Up</p>
+
+<p>&nbsp;</p>
+
+<p>Any Table is initialized with the default values provided on Agent start-up. 
+ The default values for a Table do not get generated unless the <i>&quot;Initialize 
+ with Default Values&quot;</i> is checked in the MIB Compiler 
+ UI. (<i>Project -&gt; Settings menu -&gt; General</i> Category). </p>
+
+<p>Instead of having the default values, if you prefer your Agent to be 
+ started with a Table holding the values you require, the following methods 
+ can be utilized. But please note when you instrument the code for the 
+ Tables to have specific values, the Agent should be restarted for the 
+ changes to take effect. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=createandAdd></a>9.3.1 createAndAddEntry Method</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To create a row in the Table, the following 
+ methods can be used. </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>createAndAddXXXEntry 
+ or</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>createAndAddNewXXXEntry</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">createAndAddXXXEntry</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Using this method will add an entry to the 
+ Table with the Instance. The method takes all the column values and its 
+ instances as inputs and creates the row. The method name and the parameters 
+ used will differ according to the Tables used. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example : The code for creating and adding 
+ a new entry in the AapplicationTable of AGENT-SAMPLE-MIB is given below. 
+ </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>aaplicationTableListener.createAndAddAaplicationEntry(new 
+ String (&quot;.1&quot;), new Integer(1), &quot;agenttoolkit&quot;, &quot;5.0&quot;, 
+ &quot;6/10/2002&quot;, new Integer(1));<br>
+	aaplicationTableListener.createAndAddAaplicationEntry(new String (&quot;.2&quot;), 
+ new Integer(2), &quot;windows&quot;, &quot;2000&quot;, &quot;5/5/2000&quot;, 
+ new Integer(1));</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>This code should be included in the initSnmpExtension 
+ Nodes generated in the Main file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">createAndAddNewXXXEntry</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This method is used to create a new entry to 
+ the table without specifying the instance. It accepts all the column values 
+ as inputs. To create an instance the <a href="#createInstance">createInstance</a> 
+ method is called. When the instance value is created and the values for 
+ the columns exist, the <a href="#createandAdd">createandAddEntry</a> method 
+ is called. This creates a new entry in the Table. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example : The code for creating and adding 
+ a new entry in the AapplicationTable of AGENT-SAMPLE-MIB is given below. 
+ </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>aaplicationTableListener.createAndAddNewAaplicationEntry(new 
+ Integer(1), &quot;agenttoolkit&quot;, &quot;5.0&quot;, &quot;6/10/2002&quot;, 
+ new Integer(1));<br>
+	aaplicationTableListener.createAndAddNewAaplicationEntry(new Integer(2), 
+ &quot;windows&quot;, &quot;2000&quot;, &quot;5/5/2000&quot;, new Integer(1)); 
+ </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>This code should be included in the initSnmpExtension 
+ Nodes generated in the Main file. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><a NAME=createInstance></a><b>createInstanceForEntry</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This method is used for creating an instance 
+ for a Table by taking the index values as inputs. Once the instance is 
+ defined, they are given as inputs along with the columnar values and used 
+ for creating an entry. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For example : The code for creating an instance 
+ in the AapplicationTable of AGENT-SAMPLE-MIB is given below. This method 
+ gets generated by default in the AapplicationTableRequestHandler file. 
+ </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code><b style="font-weight: bold;"><i style="font-style: italic;">/* 
+ This Method is for creating the Instance OID for the AapplicationTable.*/</i></b> 
+ </p>
+	<p class=Code><i style="font-style: italic;">public String createInstanceForAaplicationEntry(Integer&nbsp;</i><br>
+	valueForAaplicationID) {</p>
+	<p class=Code><i style="font-style: italic;">int [] inst = null;<br>
+	int [] ins = null;<br>
+	int insInt = valueForAaplicationID.intValue();<br>
+	ins = new int[] {insInt};<br>
+	inst = utils.addIntArrays(inst, ins);<br>
+	return utils.intArrayToString((int[])inst);<br>
+	}</i></td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-2><a NAME=settablevector></a>9.3.2 setTableVector Method</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The setTableVector(Vector) method in xxxRequestHandler 
+ enables you to set your own Vector to the Agent. But make sure of the 
+ following : </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The Vector contains 
+ elements of xxxEntry type.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The INSTANCE should 
+ be SET using setInstanceOID() in the entries (xxxEntry) in the Vector 
+ e.g.,</p></li>
+	</ul>
+</ol>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>Vector aapVec = new Vector(); </p>
+	<p class=Code
+		style="font-weight: bold;">//Here the entry is created newly. </p>
+	<p class=Code>AaplicationEntry aapEntry1 = new AaplicationEntry(); 
+ </p>
+	<p class=Code>try{ </p>
+	<p class=Code-Level-1>aapEntry1.setInstanceOID(new int[]{1}); </p>
+	<p class=Code-Level-1>aapEntry1.setAaplicationID(new Integer(1)); </p>
+	<p class=Code-Level-1>aapEntry1.setAaplicationName(&quot;agenttoolkit&quot;); 
+ </p>
+	<p class=Code-Level-1>aapEntry1.setAaplicationVersion(&quot;5.0&quot;); 
+ </p>
+	<p class=Code-Level-1>aapEntry1.setAaplicationInstallDate(&quot;6/10/2002&quot;); 
+ </p>
+	<p class=Code-Level-1>aapEntry1.setAaplictionTablestatus(new Integer(1)); 
+ </p>
+	<p class=Code>}catch(Exception e){ </p>
+	<p class=Code-Level-1>e.printStackTrace(); </p>
+	<p class=Code>} </p>
+	<p class=Code>aapVec.addElement(aapEntry1); </p>
+	<p class=Code
+		style="font-weight: bold;">//Here the entry is got from the getAaplicationEntryInstance 
+ which will be generated </p>
+	<p class=Code
+		style="font-weight: bold;">//in the Agent Main File. </p>
+	<p class=Code>AaplicationEntry aapEntry2 = getAaplicationEntryInstance(); 
+ </p>
+	<p class=Code>try{ </p>
+	<p class=Code-Level-1>aapEntry2.setInstanceOID(new int[]{2}); </p>
+	<p class=Code-Level-1>aapEntry2.setAaplicationID(new Integer(2)); </p>
+	<p class=Code-Level-1>aapEntry2.setAaplicationName(&quot;windows&quot;); 
+ </p>
+	<p class=Code-Level-1>aapEntry2.setAaplicationVersion(&quot;2000professional&quot;); 
+ </p>
+	<p class=Code-Level-1>aapEntry2.setAaplicationInstallDate(&quot;5/5/2000&quot;); 
+ </p>
+	<p class=Code-Level-1>aapEntry2.setAaplictionTablestatus(new Integer(1)); 
+ </p>
+	<p class=Code>}catch(Exception e1){ </p>
+	<p class=Code-Level-1>e1.printStackTrace(); </p>
+	<p class=Code>} </p>
+	<p class=Code>aapVec.addElement(aapEntry2); </p>
+	<p class=Code>aaplicationTableListener.setTableVector(aapVec); </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>These codes have to be added in the initSnmpExtensionNodes 
+ method of the Agent Main file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=indexhdlg></a>9.4 Index Handling</p>
+
+<p>&nbsp;</p>
+
+<p>Any Table should have an Index column defined in it. Each row of a Table 
+ is identified by its index value. There are various types of Indexing 
+ and this topic provides the details of the supported syntax types in indexes 
+ and the types of Indexing. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=syntaxsupport></a>9.4.1 Supported Syntax Types 
+ in Index</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>An Index in a Table can have only the following 
+ types of Syntax :-</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>INTEGER</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>OCTET STRING</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>DISPLAY STRING</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>UNSIGNED32</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT IDENTIFIER</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>TIMETICKS</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>IPADDRESS</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>NETWORKADDRESS</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>OPAQUE.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>COUNTER32</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2><a NAME=typesofindex></a>9.4.2 Types of Indexing</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>An Index of a Table may belong to the category 
+ of&nbsp; : Single Index, Multiple Index, Implied Index or External Index. 
+ To know what exactly each index means and how they can be defined in the 
+ MIB , please refer to <b>Adding a Table</b> topic in Defining a MB section.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">9.4.2.1 Single 
+ Index </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For a Table having single index column, the 
+ code gets generated as given below. Assume that the code is generated 
+ for ifTable of RFC1213 MIB in requestProcessing Methods. ifTable maintains 
+ a single index column namely, ifIndex whose syntax type is Integer, </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>int [] inst = AgentUtil.getInstance(oid,ifTableOidRep.length 
+ + 1); </p>
+	<p class=Code>entry = (IfEntry )tModelComplete.get(inst); </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>For any Table, the resolve Index method is 
+ called. All the SET requests for the Table reaches the Resolve Index method 
+ wherein the requests from the Manager are first checked whether such an 
+ Instance exists. If a matching instance does not exist then an error is 
+ thrown or a new entry is created. The code for resolving index resolves 
+ the value of the indices from the instance oid given. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">9.4.2.2 Multiple 
+ Index</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When it comes to a Table having Multiple Index, 
+ the code is generated in the same manner. The only change in Multiple 
+ Index is that while resolving the Index, the instance and its syntax type 
+ are verified. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">9.4.2.3 External 
+ Index </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When a Table has an external index column, 
+ then the request for that particular Table should first check if such 
+ an index column exists in the Base Table. The presence of external index 
+ value is checked by the code generated as follows in the respective Table's 
+ Request Handler File, (say for a Table having its first index syntax as 
+ Integer) </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>if(!agentName.checkExternalAaplicationID((Integer )indexVar[0].getVarObject())){</p>
+	<p class=Code>AgentUtil.throwNoSuchInstance();</p>
+	<p class=Code>}</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>In this code, the agentName is the reference 
+ of the SNMP Agent Main file generated for the MIB and the indexVar[1] 
+ is the value of the external index from the request Varbind. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The checking for the value present in the External 
+ Table is done using the checkExternalXXX method in the Agent Main file 
+ as, </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>public boolean checkExternalXXX(Integer value){ </p>
+	<p class=Code>Vector vec = XXXTableListener.getTableVector(); </p>
+	<p class=Code>return checkExternalIndex(vec, value); </p>
+	<p class=Code-Level-1>}</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>When the entry reaches the Agent with the instance 
+ oid value, the resolve index method gets called in the XXXRequestHandler 
+ file. The method for the same is,</p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code
+		style="font-weight: bold;">// Resolving the Index </p>
+	<p class=Code>indexVar = AgentUtil.resolveIndex(inst,type);</p>
+	<p class=Code>if(indexVar == null){</p>
+	<p class=Code>AgentUtil.throwWrongValue(pe.getVersion());</p>
+	<p class=Code>}</p>
+	<p class=Code>int req = node.getSubId();</p>
+	<p class=Code>switch(req){</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>Based on the instance type, the index is resolved.&nbsp; 
+ If the index value is null or if no such instance exists, an error is 
+ thrown after resolving the index. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">9.4.2.4 Implied 
+ Index</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>A Table having an Implied index column is similar 
+ to a Table having Multiple index columns. The code gets generated similar 
+ to other Tables. But while resolving the Index, the API call that gets 
+ called is, </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td width=851>
+	<p class=Code><i style="font-style: italic;">resolveIndex(int[] inst, 
+ byte[] type, boolean[] isImplied)</i></td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content>If isImplied is set to &quot;false&quot;, then 
+ the Index is resolved taking into consideration the length of the instance. 
+ If set to &quot;true&quot;, then it is handled in the manner as any Table 
+ that has multiple Index columns is handled. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Example</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For better understanding of all indexes please 
+ go through the example available in <b><i>&lt;Agent Toolkit Home&gt;/examples/snmp/tablehandling/tables</i></b> 
+ directory. The information in <a href="../../../examples/snmp/tablehandling/tables/readme.html">readme.html</a> 
+ will help you run the example.</p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_instrumentation.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_auth.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

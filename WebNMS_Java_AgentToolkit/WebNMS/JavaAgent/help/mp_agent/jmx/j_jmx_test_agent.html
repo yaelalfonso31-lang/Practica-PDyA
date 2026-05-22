@@ -1,0 +1,963 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>test_jmx_agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 10, 2003 9:13:18 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=8940>
+<meta name=layout-width content=2042>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+col.whs2 {width: 44px;}
+col.whs3 {width: 792px;}
+td.whs4 {width: 44px;}
+p.whs5 {text-align: center;}
+img_whs6 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs7 {width: 792px;}
+img_whs8 {border-style: none; width: 747px; height: 546px;}
+img_whs9 {border-style: none; width: 750px; height: 523px;}
+img_whs10 {border-style: none; width: 27px; height: 23px;}
+img_whs11 {border-style: none; width: 655px; height: 194px;}
+img_whs12 {border-style: none; width: 645px; height: 261px;}
+img_whs13 {border-style: none; width: 1011px; height: 697px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_agent_configure.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_instru.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Testing the Multi-Protocol Agent");
+addTocInfo("Testing the Multi-Protocol Agent\nSNMP Testing using MIB Browser");
+addTocInfo("Testing the Multi-Protocol Agent\nConfiguring  MIB Browser ");
+addTocInfo("Testing the Multi-Protocol Agent\nRMI/CORBA/HTTP Testing using MBean Browser");
+addTocInfo("Testing the Multi-Protocol Agent\n Configuring MBean Browser ");
+addTocInfo("Testing the Multi-Protocol Agent\n TL1 Testing using TL1 Browser");
+addTocInfo("Testing the Multi-Protocol Agent\nSample TL1 Commands");
+addTocInfo("Testing the Multi-Protocol Agent\nConfiguring TL1 Browser");
+addTocInfo("Testing the Multi-Protocol Agent\nHTML Testing using Web Browser");
+addAvenueInfo("Untitled","jmx/j_jmx_agent_configure.html","jmx/j_jmx_instru.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>6.0 Testing Multi-Protocol agent</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>6.1 <a href="#overview">Overview</a></p>
+
+<p>6.2 <a href="#snmp_testing">SNMP Testing using MIB Browser</a></p>
+
+<p>6.3 <a href="#testing%20mibbrowser">Configuring MIB Browser</a></p>
+
+<p>6.4 <a href="#rmi-corba-tl1-testing">RMI/CORBA/HTTP Testing using MBean 
+ Browser</a></p>
+
+<p>6.5 <a href="##testing%20mbeanbrowser">Configuring MBean Browser</a></p>
+
+<p>6.6 <a href="#tl1%20testing">TL1 Testing using TL1 Browser</a></p>
+
+<p>6.7 <a href="#sample%20cmds">Sample TL1 Commands</a></p>
+
+<p>6.8 <a href="#configuring%20tl1%20browser">Configuring TL1 Browser</a></p>
+
+<p>6.9 <a href="#html%20testing">HTML Testing using HTML Browser</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>6.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>This section explains the steps involved in testing the Multi-Protocol 
+ agent using various adaptors. It is assumed&nbsp; that a Multi-Protocol 
+ agent is created using AGENT-SAMPLE-MIB following the steps given in the 
+ topic <i>Creating a Simple Multi-Protocol agent</i> <i>using JMX Compiler 
+ </i>and the Multi-Protocol agent is started at the following port numbers 
+ : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>HTML Adaptor - 8030</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>SNMP Adaptor - 8001</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>RMI Adaptor - 1099</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Corba Adaptor - 1050</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Http Adaptor - 8050</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TL1 Adaptor -9099</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=snmp_testing></a>6.2 SNMP Testing using MIB 
+ Browser</p>
+
+<p>&nbsp;</p>
+
+<p>To test the agent in SNMP Adaptor, </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the MIB Browser&nbsp; 
+ by selecting the <b><i>Tools -&gt; MIB Browser</i></b> option from the 
+ Menu bar or by selecting the MIB Browser icon. Now, the MIB Browser opens 
+ with&nbsp; the AGENT-SAMPLE-MIB&nbsp; loaded in it.</p></li>
+</ul>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs4">
+		<p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs7">
+		<p><b style="font-weight: bold;">Note</b>: The MIB Browser can 
+ also be started .from the Launcher or by executing the MibBrowser.bat/ 
+ MibBrowser.sh from the <span style="font-weight: bold;"><B>&lt;Agent Toolkit 
+ Home&gt;/</B></span><b><i>bin </i></b>directory</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Expand the AGENT-SAMPLE-MIB 
+ tree. Select the enterprises node and do a query by selecting <i>Operations 
+ -&gt; GET</i> or clicking on the GET icon. Now, you should see the agent 
+ responding with the default values as shown in the screen shot&nbsp; given 
+ below:</p></li>
+	
+	<p align="center" class="whs5"><img src="images/test-agent-mibbrowser.jpg" width="747px" height="546px" border="0" class="img_whs8"> </p>
+</ul>
+
+<p>To know more about the SNMP operations that can be performed on the 
+ agent, please refer to the topic, &quot; <b>Testing the Agent</b>&quot;, 
+ under the section <i>Building SNMP Agents</i>. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="testing mibbrowser"></a>6.3 Configuring&nbsp; 
+ MIB Browser </p>
+
+<p>&nbsp;</p>
+
+<p>Please refer the topic &quot;Testing the SNMP Agent&quot;: in the Building 
+ SNMP Agents Section to know more about using MIB Browser and its configurations. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=rmi-corba-tl1-testing></a>6.4 RMI/CORBA/HTTP 
+ Testing using MBean Browser</p>
+
+<p>&nbsp;</p>
+
+<p>To test the agent using the RMI Connector / CORBA Connector or HTTP 
+ Connector,</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the MBean Browser 
+ by selecting the <b><i>Tools -&gt; MBean Browser</i></b> option from the 
+ Menu bar or by selecting the MBean Browser icon from the status bar.&nbsp; 
+ </p></li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+<col class="whs3">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs4">
+<p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs7">
+<p><b style="font-weight: bold;">Note</b>: The MBean Browser can also be 
+ started from the Launcher or by executing the MBean Browser.bat/MBean 
+ Browser.sh from the <b><i>&lt;Agent Toolkit Home&gt;/bin </i></b>directory. 
+ </td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select &quot;<b>RMI 
+ Client</b> &quot; in the remote browser and click &quot;connect&quot; 
+ button. It gets connected to the Multi-Protocol agent using the RMI protocol.&nbsp; 
+ You can see the MBeans in a tree structure in the left hand frame of the 
+ MBean Browser.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>To access the attributes 
+ and to invoke operations on MBeans, select the nodes from the tree. Click 
+ to view the attributes displayed in the right frame. To modify the values, 
+ simply overwrite the old value with the new one in the attribute panel 
+ displayed&nbsp; or else click&nbsp;operations and perform a set command.<br>
+	<br>
+	For example, select Operations for type=AgentSystemInstrumentExt. Select 
+ the operation, setAgentDescr and specify the value as simpleJMXAgent.Click 
+ <i>OK</i> button. You will find the modified value as shown in the screen 
+ shot below.</p></li>
+</ul>
+
+<p align="center" class="whs5"><img src="images/simple_agent_rmi.jpg" width="750px" height="523px" border="0" class="img_whs9"> </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select &quot;<b>CORBA 
+ Client</b> &quot; in the MBean browser and click &quot;connect&quot; button.&nbsp; 
+ It gets connected to the JMX server using the IIOP protocol.&nbsp; It 
+ should display the changes made above.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>For HTTP, select&nbsp; 
+ <b>HTTP Client</b> in the MBean Browser and click &quot;connect&quot; 
+ button. It gets connected to the JMX server using the HTTP protocol.&nbsp; 
+ Access the attributes and invoke operations on MBeans by selecting nodes 
+ from the tree.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Using MBean Browser, 
+ you can also perform the following services on the Multi-Protocol agent 
+ through RMI/CORBA/HTTP:</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Register/Unregister 
+ an MBean from the MBean tree structure, using <i>Settings -&gt; Register/Unregister<b> 
+ </b></i>option.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Discover 
+ WebNMS Multi-Protocol agents in the network, using&nbsp; <i>Settings -&gt; 
+ Discovery Service</i> option.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Poll 
+ the agent at specified intervals to know the status of the connector, 
+ using <i>Settings -&gt; Heartbeat Service</i>.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Change 
+ the client settings,&nbsp; using <i>Settings -&gt; Client Settings</i> 
+ option.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ <i>View -&gt; Notifications</i> to view the messages sent by the agent 
+ to the manager.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a name="#testing mbeanbrowser"></a>6.5 Configuring 
+ MBean Browser </p>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS MBean Browser is a Manager application which enables the 
+ user to access a Multi-Protocol agent's MBeans and use the provided services 
+ through the RMI / CORBA/ HTTP protocol adaptor or connector. To accomplish 
+ this, the Multi-Protocol agent must be started which instantiates the 
+ different adaptors/connectors at their specified port numbers. </p>
+
+<p>&nbsp;</p>
+
+<p>The MBean Browser uses the client side API provided for accessing the 
+ MBeans through the connectors (RMI Adaptor or CORBA Adaptor) at the server 
+ side. The default hostname and the ports are: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Corba - localhost:1050 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>RMI - localhost:1099 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>HTTP - localhost:8050</p></li>
+</ul>
+
+<p>Once the MBean Browser establishes connection with a particular adaptor 
+ or connector, access to all the MBeans registered with the MBean server 
+ is provided through the respective connectors. The Remote Object Browser 
+ supports the MBean Tree View by listing all the MBeans registered with 
+ the MBean Server in a tree structure. </p>
+
+<p>&nbsp;</p>
+
+<p>This section explains how to work with the test tool - MBean Browser. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="connect/disconnect"></a>6.5.1 Connect/Disconnect 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To connect or disconnect to the server, do 
+ the following steps: </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the client 
+ through which you would like to connect to the server, from the Client 
+ Menu&nbsp; or from the Toolbar bar icon. You can opt for the client of 
+ your choice from the three options&nbsp; provided. The options are RMI, 
+ CORBA and HTTP client.&nbsp; Icons are also provided for the same. You 
+ can connect to only one protocol at a time.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>On choosing the 
+ client, choose <i>Operations -&gt; Connect </i>from the Menu bar or from 
+ the toolbar icon. Once the connection is established with the server, 
+ you will get the message &quot;Connection&nbsp; established with &lt;server 
+ name&gt; at port &lt;port number&gt; in localhost &quot; in the Status 
+ bar.</p></li>
+	</ul>
+</ul>
+
+<ol>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs4">
+		<p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs7">
+		<p><b style="font-weight: bold;">Note</b>: Make sure the agent 
+ is running at the required port before trying to establish a connection 
+ with the server from MBean Browser.</td></tr>
+		</table>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>All the MBeans 
+ registered with the MBean server, will be listed in the left-hand side 
+ tree structure. The MBeans are grouped according to the Domains and listed 
+ under the root domain.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To disconnect the 
+ established connection, select <i style="font-weight: bold;">Operations 
+ -&gt; Disconnect</i> from the Menu bar or from the toolbar icon.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To connect through 
+ a different client,&nbsp; you have to first disconnect the existing connection, 
+ select the client and get connected to the server.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2><a name="configuring discovery service"></a>6.5.2 
+ Configuring Discovery Service</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To discover the 
+ Multi-Protocol agents in a network, from MBean Browser, select the option 
+ <i><span style="font-weight: bold;"><B>Settings -&gt; Discovery</B></span>. T</i>his 
+ will display the Discovery Service Panel . Here, the default multicast 
+ group for adventNet discovery service is 225.225.225.255 and multicast 
+ port is 8222. You can change this to any other IP Address and Port number. 
+ Also, specify the Timeout value within which the discovery client has 
+ to discover the Multi-Protocol agent.</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the Start button to discover the Multi-Protocol agents running in the 
+ network, which has implemented the discovery service with the same multicast 
+ group and port.</p></li>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name="configuring heart beat mechanism"></a>6.5.3 
+ Configuring Heart Beat Mechanism</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>In a client-server architecture, the connection 
+ between these two entities is indispensable for any transaction to be 
+ performed. The heart beat mechanism determines the existence of such connection 
+ through constant monitoring action. <br>
+&nbsp; <br>
+The RMI/ CORBA/ HTTP client (Manager) is connected to the server (Agent) 
+ through the respective connectors. If the server is down or the agent 
+ to which the client is connecting is not running at the specified port 
+ due to some reason, the manager does not know the status of the agent 
+ and keeps sending queries and waits for the reply for a particular time 
+ interval. If there is no response even after the specified time interval 
+ it throws an error message. <br>
+<br>
+To avoid this delay, the manager can poll the agent at specified intervals, 
+ to know the status of the connector. This is done using the Heart Beat 
+ Service.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Select <i><span style="font-weight: bold;"><B>Operations 
+ -&gt; Heartbeat Service</B></span>. </i>This&nbsp; displays the Heart Beat 
+ Settings dialog.</p>
+
+<p class=Sub-topic2-Content>In order to start the Heart Beat service select 
+ the <i>Enable Heartbeat</i> option.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Specify the time interval (in seconds) at which 
+ the manager has to poll the agent as Heartbeat rate and click OK.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This will enable the Heartbeat service in the 
+ manager. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="register/unregister mbean"></a>6.5.4 Register/Unregister 
+ MBean</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Register/Unregister service allows the 
+ user to Register or Unregister an MBean with the MBeanServer through the 
+ MBean Browser. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <i>Settings 
+ -&gt; Register/Unregister</i> option which will display the corresponding 
+ panel to enter the values. The various fields that are to be entered by 
+ the user to register/unregister an MBean are listed below:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Action</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>DomainName</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Keys</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>ClassName</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>XML 
+ FileName ( optional)</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>ClassLoader. 
+ ( optional)</p></li>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The mandatory fields to register the MBean 
+ are DomainName , Key/Value Pairs, ClassName. </p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">DomainName</b> 
+ :The DomainName is the domain under which the MBean has to be registered.&nbsp; 
+ For example, Adaptors, Services, JMImplementations etc Keys: The DomainName 
+ and the Key/Value Pairs together form the ObjectName.&nbsp; For example, 
+ type=AgentSystemInstrument ClassName :The ClassName is the name of the 
+ class of the MBean. This class should be in the CLASSPATH for the MBean 
+ to get registered or else, the MBean does not get registered. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">XML File Name</b> 
+ : Defining this field is optional. The XML FileName has to be specified 
+ in the case of registering a ModelMBean. The XML File Name path should 
+ be specified in relation with the JMX server. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Class Loader</b> 
+ : Defining this field is optional. If the ClassLoader is not specified, 
+ the default Java ClassLoader is used to register the MBean with the MBeanServer. 
+ If the classloader is explicitly said, then that ClassLoader is used to 
+ register the MBean. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">UnRegister </b>:To 
+ UnRegister the MBean from the MBeanServer, it is enough to specify the 
+ ObjectName of the MBean.(i.e) the DomainName and the Key/Values pair of 
+ the MBean. </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells>
+		<col class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs4">
+		<p align="center" class="whs5"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs7">
+		<p><b style="font-weight: bold;">Note</b>: The XML FileName has 
+ to be specified in the case of registering a ModelMBean</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name="configuring client settings"></a>6.5.5 Configuring 
+ Client Settings</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The settings for the client can be specified 
+ using the option <i>Settings -&gt; Client Settings</i> .&nbsp; This will 
+ display the following user interface with the default values. Please enter 
+ the values for the various fields before trying to connect to the agent. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Client</b> :&nbsp; 
+ Select the Client through which you would like to connect to the server 
+ RMI/ CORBA/ HTTP. <b><br>
+Host Name</b> : Specify the host name of the Multi-Protocol agent. <b><br>
+Port Number </b>: Specify the port number where the Multi-Protocol agent 
+ is running. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="filtering mbeans"></a>6.5.6 Filtering MBeans 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When MBean Browser is connected to a server, 
+ all MBeans registered with the server are listed in the MBean tree view. 
+ The Filter Service helps the user view only those MBeans that satisfy 
+ a given filter condition ( Filter pattern). </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Syntax for Filter pattern according to 
+ JMX Specifications is given below:</p>
+
+<p class=Sub-topic2-Content>&lt;DomainName&gt;:&lt;key&gt;=&lt;value&gt; 
+ <br>
+<br>
+*is used to denote any character sequence, including an empty one <br>
+?&nbsp;&nbsp;&nbsp; is used to denote a single character <br>
+&nbsp; <br>
+Enter the Filter Pattern in the space provided above the MBean tree on 
+ the left side of the browser. Now, only those MBeans which have DomainName, 
+ Key and Value matching those in the Filter pattern will be displayed in 
+ the tree view . <br>
+&nbsp; <br>
+For example,</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To view the list of all MBeans present in the 
+ domain JMImplementation, the syntax to be given in the Filter MBean is 
+ : <br>
+&nbsp; <b><br>
+JMImplementation:* or *Implementation:*</b> <br>
+&nbsp; <br>
+To view particular MBeans of the domain JMImplementation having key and 
+ value as type and XXX respectively, the syntax to be followed for the 
+ Filter Pattern is : <br>
+&nbsp; <b><br>
+*Implementation:type=XXX&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </b>(or)<b> <br>
+JMImplementation:type=XXX</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name="view notifications"></a>6.5.7 View Notifications</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Management applications need to react to a 
+ state change or to a specific condition when it occurs in an underlying 
+ resource. XMOJO JMX implementation supports JMX Notification Model which 
+ allows MBeans to broadcast such management events, which are called notifications. 
+ </p>
+
+&nbsp; 
+
+<p class=Sub-topic2-Content>Select the <i>View -&gt; Notification</i> option 
+ to view the notification details generated by the agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="tl1 testing"></a>6.6 TL1 Testing using TL1 
+ Browser</p>
+
+<p>&nbsp;</p>
+
+<p>To test the agent using TL1Adaptor, follow the steps given below: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the TL1 Browser&nbsp; 
+ by selecting the <b><i>Tools -&gt; TL1 Browser</i></b> option from the 
+ Menu bar or by selecting the TL1 Browser icon from the status bar.&nbsp; 
+ Now, the Browser is started.</p></li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells>
+<col class="whs2">
+<col class="whs3">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs4">
+<p align="center" class="whs5"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs7">
+<p><b style="font-weight: bold;">Note</b>:The TL1 Browser can also be started 
+ from the Launcher <b>or</b> by executing the TL1Browser.bat/ TL1Browser.sh 
+ from the <b><i>&lt;Agent Toolkit Home&gt;/bin </i></b>directory.</td></tr>
+</table>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Load command set file 
+ and corresponding data set file, which is under &lt;projectName&gt;/agent/src/com/myCompany/myPackage 
+ directory by selecting <b><i>File -&gt; Load</i></b> option or&nbsp;load 
+ icon.&nbsp; A dialog prompts with the default command set and data set 
+ file. Select the Add option to browse and select the <b><i>AGENT-SAMPLE-MIB.tcs</i></b> 
+ file and <b><i>AGENT-SAMPLE-MIB.dat</i></b>&nbsp; file .&nbsp; Click OK 
+ to add it to the TL1 tree.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Choose <b><i>Operations 
+ -&gt; Connect</i></b>option in the Menu Bar.&nbsp; Enter the Host Name 
+ and Port Number where the agent is running in the dialog box that appears. 
+ By default&nbsp; the host name will be <i><b>localhost</b> </i>and port 
+ number will be <i><b>9099</b></i>. Click OK. Now,&nbsp; you will be connected 
+ to the Agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The next step is to 
+ Authenticate into the TL1 Agent . To do this, load the <b><i>tl1security.tcs</i></b> 
+ file using the <b><i>File -&gt; Load </i></b>option. Select the&nbsp; 
+ command ACT-USER&nbsp; in the TL1 Security tree. The default user name 
+ and password for the Administrator are &quot;root&quot; and &quot;public&quot; 
+ respectively.&nbsp;&nbsp; Hence, select <b><i>ACT-USER</i></b> command 
+ and specify the user name as <b>root</b> in the AID block and the password 
+ (PID) <b>public</b> in the MPB block.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>After entering the 
+ user name and password values send the input message by selecting the 
+ <img src="images/tl1_send_icon.jpg" width="27px" height="23px" border="0" class="img_whs10"> in the toolbar<font style="font-size: medium;"
+										size=4> </font>or by selecting 
+ <b><i>Operations -&gt; Send</i></b>&nbsp; from the menu bar.&nbsp; Now,&nbsp; 
+ you will be authenticated into the TL1 Agent. The following autonomous 
+ message will be sent by the Agent to notify the completion of authentication.</p></li>
+</ul>
+
+<ul>
+	
+	<p align="center" class="whs5"><img src="images/test_agent_tl1_authenticate.jpg" width="655px" height="194px" border="0" class="img_whs11"> </p>
+</ul>
+
+<p>Select AGENT-SAMPLE-MIB.tcs , expand the tree and select the node, for 
+ example <i><b>AGENT_SAMPLE_MIB-AgentSystem</b></i> under GET-SCALAR group. 
+ Do a query by selecting the&nbsp;<img src="images/tl1_send_icon.jpg" width="27px" height="23px" border="0" class="img_whs10">&nbsp; icon or by selecting 
+ <b><i>Operations -&gt; Send</i></b>&nbsp; from the menu bar. You will 
+ find the response from the agent displayed in the response block as shown 
+ below.</p>
+
+<ul>
+	
+	<p align="center" class="whs5"><img src="images/simple_agent_tl1.jpg" width="645px" height="261px" border="0" class="img_whs12"> </p>
+</ul>
+
+<p>Here, the agent responds with the default values specified .&nbsp; You 
+ can repeat this operation with other commands listed in the TCS tree. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="sample cmds"></a>6.7 Sample TL1 Commands</p>
+
+<p>&nbsp;</p>
+
+<p>Few example TL1 Commands used for querying the MIB have been given under 
+ for better understanding, </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>GET-SCALAR::AGENT_SAMPLE_MIB-AgentSystem-agentLocation:1::; 
+ <br>
+	This will get the value for agentLocation. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>GET-SCALAR::AGENT_SAMPLE_MIB-AgentSystem:1::;<br>
+	This will get the values of all the child nodes under the AgentSystem 
+ group. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>GET-ADISKTABLE::AGENT_SAMPLE_MIB-AdiskTable-adiskCapacity:2::3;<br>
+	This will give instance 3 for column adiskCapacity.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>GETALL-ADISKTABLE::AGENT_SAMPLE_MIB-AdiskTable:3::;<br>
+	This will give all the rows in the adiskTable. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>GETALL-ADISKTABLE::AGENT_SAMPLE_MIB-AdiskTable:4::3;<br>
+	This will give the 3rd row in the adiskTable. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>GETALL-ADISKTABLE::AGENT_SAMPLE_MIB-AdiskTable:5::3,5;<br>
+	This will give the rows 3 to 5 in the adiskTable. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>SET-SCALAR::AGENT_SAMPLE_MIB-AgentSystem-agentName:6::agent;<br>
+	This will set the value &quot;agent&quot; for agentName. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>SET-ADISKTABLE::AGENT_SAMPLE_MIB-AdiskTable 
+ adiskCapacity:7::1:240;<br>
+	This will set the value 240 for the 1st instance of adiskCapacity. 
+ If a table has multiple indices, they can be specified seperated by comma. 
+ Eg) ....:1,2:Team; </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>CREATE-ADISKTABLE::AGENT_SAMPLE_MIB-AdiskTable:8::1,Name,10,4,6;<br>
+	This will create a row for adiskTable with the given values. Note that 
+ the index is given as one of the values. Here 1 is the index. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>DELETE-ADISKTABLE::AGENT_SAMPLE_MIB-AdiskTable:9::1;<br>
+	This will delete the row with instance 1 in the adiskTable. </p></li>
+</ol>
+
+<p>Thus, <b>GET </b>is used to get the value of a node.<b><br>
+ &nbsp;&nbsp;&nbsp;SET 
+ </b>is used to modify the value of a node in a table or a scalar group.<b><br>
+ &nbsp;&nbsp;&nbsp;CREATE 
+ </b>is used to create a row in the table and<b><br>
+ &nbsp;&nbsp;&nbsp;DELETE 
+ </b>is used to delete a row in the table. </p>
+
+<p>&nbsp;</p>
+
+<p>The Access Identifier specifies the MIB name, group name and the node 
+ name separated by hyphen. The Message Payload block contains the message 
+ - Instance, Value to be set etc.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="configuring tl1 browser"></a>6.8 Configuring 
+ TL1 Browser</p>
+
+<p>&nbsp;</p>
+
+<p>Please refer the topic <a href="../../tl1_agent/tl1/j_tl1_testing.html#Configuring%20TL1%20Browser%20Settings"
+							style="x-text-underline: off;
+									x-text-overline: off;
+									x-text-line-through: off;
+									/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">Configuring 
+ TL1 Browser Settings</a> in the Building TL1 Agents section to know more 
+ about using TL1 Browser and its configurations. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="html testing"></a>6.9 HTML Testing using 
+ Web Browser</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the Web Browser 
+ by selecting <b><i>Tools -&gt; Web Browser</i></b> . This opens the HTML 
+ Browser with URL: <b><i>http://localhost:8030. </i></b>You will find the 
+ MBeans listed in a tree structure in LHS frame.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The MBeans are grouped 
+ under different domains. Select a Domain name, for example <b><i>AppMBeans</i></b>, 
+ which displays the MBeans in the selected domain .&nbsp; Select the MBean 
+ whose attribute you want to view and the related page gets displayed in 
+ the main frame as shown in the screen-shot below.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The attributes of the 
+ selected MBean are listed in table format with the following information: 
+ Attribute Name, Attribute Type, Attribute Access, Attribute Value, and 
+ Attribute Description. Values of Read-Write attributes are presented in 
+ editable text field.</p></li>
+</ul>
+
+<p align="center" class="whs5"><img src="images/simple_jmx_html1.jpg" width="1011px" height="697px" border="0" class="img_whs13"> </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Attributes of Tabular 
+ data type are displayed as a Table. New rows can be added using the <b><i>New 
+ Row</i></b> button at the bottom of the page. The <b><i>Delete</i></b> 
+ button can be used to delete a row from the table. In case the the attribute 
+ value is of type array then a link is provided in the attribute value 
+ column and on clicking the link,&nbsp; the values are listed in a separate 
+ page.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The dynamic HTML pages 
+ also allow you to perform operations on MBeans. If operations can be performed 
+ on an MBean, then the <b><i>Operations</i></b> button is displayed at 
+ the right-top corner of the the MBean attribute page. Clicking this button&nbsp; 
+ lists the operations that can be performed on the MBean. Selecting an 
+ operation displays the following information pertaining to the MBean operation:</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Operation 
+ Name: The name of the MBean operation.</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Return 
+ Type: The data type of the value returned after performing the operation.</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Description: 
+ Short description about the operation.</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Apart from these, SET 
+ operations are provided with text fields to specify the attribute values. 
+ </p></li>
+</ul>
+
+&nbsp; 
+
+<br>&nbsp; 
+ 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_agent_configure.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_instru.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

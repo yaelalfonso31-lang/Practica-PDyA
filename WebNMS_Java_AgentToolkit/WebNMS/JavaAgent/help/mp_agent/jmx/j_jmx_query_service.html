@@ -1,0 +1,255 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>query_service</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1173>
+<meta name=layout-width content=684>
+<meta name=date content="07 3, 2003 9:29:07 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+ul.whs2 {list-style: disc;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_monitor_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_timer_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Using Query Service");
+addAvenueInfo("Untitled","jmx/j_jmx_monitor_service.html","jmx/j_jmx_timer_service.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>19.0 Using Query Expressions</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>19.1 <a href="#overview">Query Expressions : An Overview</a> </p>
+
+<p>19.2 <a href="#classes and interfaces defined">Classes and Interfaces 
+ Defined for Developing Query Expressions</a> </p>
+
+<p>19.3 <a href="#some examples">Example</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>19.1 Query Expressions : An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>The MBeans registered with the MBean server can be retrieved using queryMBeans 
+ method.&nbsp; Using Object name you can filter the MBeans according to 
+ its type. Using Query expression you can further filter the MBeans according 
+ to its attribute values.</p>
+
+<p>&nbsp;</p>
+
+<p>A Query expression is the user-defined criteria for filtering MBeans 
+ based on the attribute values. If query method does not find any MBean 
+ with the given condition and/or if MBeans do not satisfy the given query 
+ expression, the returned set will not contain any element. Querying and 
+ filtering are actually performed by the MBean server itself, not by a 
+ separate MBean. </p>
+
+<p>For example, a filter could select all the MBeans whose object name 
+ contains &quot;MyMBeans&quot; while a Query Expression in tandem with 
+ the filter would get all the MBeans whose ObjectName contains &quot;MyMBeans&quot; 
+ and attribute named color is equal to &quot;red&quot;. The result of a 
+ query operation is a list of MBean object names, which can then be used 
+ in other management requests. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="classes and interfaces defined"></a>19.2 
+ Classes and Interfaces Defined for Developing Query Expressions</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b><i>QueryExp</i></b> 
+ interface identifies objects that are complete query expressions. These 
+ objects can be used in a query or composed to form more complex queries.<br>
+	<br>
+	The <b><i>ValueExp</i></b> and <b><i>StringValueExp</i></b> interfaces 
+ identify objects that represent numeric and string values, respectively, 
+ for placing constraints on attribute values.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b><i>AttributeValueExp</i></b> 
+ interface identifies objects that represent the attribute involved in 
+ a constraint.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b><i>Query class</i></b> 
+ supports the construction of the query. It contains static methods that 
+ return the appropriate QueryExp and ValueExp objects.</p></li>
+</ul>
+
+<p>In practice, users do not instantiate the ValueExp and QueryExp implementation 
+ classes directly. Instead, they rely on the methods of the Query class 
+ to return the values and expressions, composing them together to form 
+ the final query expression. The methods of the MBeanServer interface that 
+ perform queries are:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">queryMBeans(ObjectName name, QueryExp query)</i></b> 
+ - Returns a Set containing object instances (object name and class name 
+ pairs) for MBeans matching the name and query.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">queryNames(ObjectName name, QueryExp query)</i></b> 
+ - Returns a Set containing object names for&nbsp; MBeans matching the 
+ name and query.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME="some examples"></a>19.3 An Example</p>
+
+<p>&nbsp;</p>
+
+<p>Let us assume an agent is generated for AGENT-SAMPLE-MIB with default 
+ settings given in JMX Compiler. The object name of agentSystem would be 
+ WebNMSJMXAgent:type=AgentSystemInstrumentExt. </p>
+
+<p>&nbsp;</p>
+
+<p>To filter the MBeans which has an attribute &quot;AgentAvailMemory&quot; 
+ where the attribute value is equal to 1000 :</p>
+
+<ul type="disc" class="whs2">
+	
+	<li class=kadov-P><p>For the first constraint, define an AttributeValueExp 
+ as follows :<br>
+	AttributeValueExp at1 = Query.attr(&quot;AgentAvailMemory&quot;);<br>
+	It takes care of filtering the mbeans which has an attribute &quot;AgentAvailMemory&quot;. 
+ Here it is WebNMSJMXAgent:type =AgentSystemInstrumentExt. <br>&nbsp;</p></li>
+	
+	<li class=kadov-P><p>For the second constraint, define an ValueExp 
+ as follows :<br>
+	ValueExp v1 = Query.value(1000); <br>
+	Using the above expressions, QueryExp is defined as follows: <br>
+	QueryExp exp1 = Query.eq(at1,v1); <br>
+	ObjectName objectName = new ObjectName(&quot;*:*&quot;); <br>
+	Set set = server.queryMBeans(objectName, exp1) </p></li>
+</ul>
+
+<p>This set will contain the MBean of agentSystem.<br>
+<br>
+In case of more condition statements, composition of calls can be constructed 
+ by&nbsp;arbitrary nesting of constraints, as follows :<br>
+QueryExp exp = Query.and(Query.gt(Query.attr(&quot;age&quot;),Query.value(5)), 
+ Query.match(Query.attr(&quot;name&quot;), Query.value(&quot;Smith&quot;))); 
+ </p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_monitor_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_timer_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

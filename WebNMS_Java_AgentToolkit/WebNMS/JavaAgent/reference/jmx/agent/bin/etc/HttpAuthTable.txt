@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Table>
+	<row>
+		<column name="user" value="jmx" ></column>
+		<column name="password" value="root" ></column>
+	</row>
+</Table>

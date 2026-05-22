@@ -1,0 +1,689 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Self monitoring</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=3452>
+<meta name=layout-width content=923>
+<meta name=date content="05 30, 2003 7:02:49 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {width: 100%; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+table.whs2 {width: 100%; x-border-left: #000000 table-solid; x-border-top: #000000 table-solid; x-border-right: #000000 table-solid; x-border-bottom: #000000 table-solid; border-collapse: separate;}
+table.whs3 {width: 904px; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate;}
+td.whs4 {width: 894px;}
+div.whs5 {text-align: right;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><b style="font-weight: bold;"><font style="color: #000000;"
+										color=#000000><font style="font-family: Arial, Helvetica;"
+															face=arial>9.3.3.3 
+ Self-Monitoring </font></font></b></h1>
+
+<p>&nbsp;</p>
+
+<p><font style="font-size: x-small;"
+		size=2>9.3.3.3.1</font><a href="#what"><font style="font-size: x-small;"
+													size=2>&nbsp; What 
+ is Self-Monitoring?</font><font style="font-family: Arial, Helvetica;"
+								face=arial> </font></a><font style="font-size: x-small; font-family: Arial, Helvetica;"
+															size=2
+															face=arial><br>
+9.3.3.3.2<a href="#enable">&nbsp; Enabling Self-Monitoring</a></font><font 
+ style="font-family: Arial, Helvetica;"
+	face=arial> </font><font style="font-size: x-small; font-family: Arial, Helvetica;"
+							size=2
+							face=arial><br>
+9.3.3.3.3&nbsp; <a href="#param">Parameters that can be Monitored</a></font><font 
+ style="font-family: Arial, Helvetica;"
+	face=arial> </font><font style="font-size: x-small;"
+							size=2><br>
+9.3.3.3.4&nbsp; <a href="#using">Using Self-Monitoring Commands</a></font><font 
+ style="font-family: Arial, Helvetica;"
+	face=arial> </font></p>
+
+
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs1">
+
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=what></a><font style="font-size: medium; font-family: Arial;"
+											size=4
+											face=arial><b>9.3.3.3.1&nbsp; 
+ What is Self-Monitoring?</b></font></p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Self-Monitoring enables the TL1 Agent to monitor the 
+ Agent details such as the number of requests received, number of responses 
+ and autonomous messages sent, etc. The Agent details are automatically 
+ updated and monitored by the TL1 Agent and their values can be retrieved 
+ whenever you require by sending the appropriate input&nbsp; messages.</font> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME=enable></a><b><font style="font-size: medium; font-family: Arial;"
+								size=4
+								face=arial>9.3.3.3.2&nbsp; Enabling Self-Monitoring</font></b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Follow the steps given below to enable the Self-Monitoring. 
+ Please note that you have to enable Self-Monitoring before code generation.</font> 
+ <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>
+<ol>
+	
+	<li class=kadov-p><i style="font-style: italic;"><font style="font-family: 'Courier New', Courier;"
+															face="courier new">In 
+ the <b>JMX Compiler</b>, choose <b>Project &gt;&gt; Settings </b>from 
+ the <b>Menu Bar</b> or using the shortcut key <b>CNTRL+SHIFT+S</b>.&nbsp;</font></i> 
+ <i><font style="font-family: 'Courier New', Courier;"
+			face="courier new"><br>
+	A Dialog Box will appear with <b>Settings </b>tree on the left frame 
+ of the box.&nbsp;</font></i></li>
+	
+	<li class=kadov-p><i style="font-style: italic;"><font style="font-family: 'Courier New', Courier;"
+															face="courier new">Choose 
+ the node <b>General</b> under the <b>TL1 Adaptor</b> from the Settings 
+ tree.&nbsp;</font></i> <i><font style="font-family: 'Courier New', Courier;"
+								face="courier new"><br>
+	Here, you can <b>enable </b>or <b>disable </b>Self Monitoring support.&nbsp;</font></i>&nbsp;</li>
+</ol></td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p><a NAME=param></a><b><font style="font-size: medium; font-family: Arial;"
+								size=4
+								face=arial>9.3.3.3.3&nbsp; Parameters That 
+ Can Be Monitored</font></b> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Self Monitoring feature allows the JMX-TL1 Agent 
+ to monitor the following agent parameter details:</font> </p>
+
+<ul>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Input Request Received</font></li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Autonomous Messages Sent</font></li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Acknowledgement Messages Sent</font></li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Delayed Activation Messages</font></li>
+	
+	<li class=kadov-p><font style="font-family: Arial, Helvetica;"
+							face=arial>Output Responses</font></li>
+</ul>
+
+<font style="font-family: Arial, Helvetica;"
+		face=arial>These parameters are automatically updated and monitored 
+ by the JMX-TL1 Agent and their values can be retrieved whenever you require 
+ by sending the appropriate input command messages.</font> 
+
+<p>&nbsp;</p>
+
+<p><a NAME=using></a><font style="font-size: medium; font-family: Arial;"
+							size=4
+							face=arial><b>9.3.3.3.4&nbsp; Using Self-Monitoring 
+ Commands</b></font> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Following are the commands that are available for Self-Monitoring 
+ of the JMX-TL1 Agent. These commands are available in the <b>tl1builtincommands.tcs</b> 
+ file. Before testing the examples for Self-Monitoring commands, make sure 
+ you do the following.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>
+<ol>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><font style="font-size: small; font-family: 'Courier New';"
+							size=3
+							face="courier new"><i style="font-style: italic;">Run 
+ a Multi-Protocol TL1 Agent at a specified Port.&nbsp;</i> </font></li>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><font style="font-size: small; font-family: 'Courier New';"
+							size=3
+							face="courier new"><i style="font-style: italic;">Connect 
+ to the Agent using the TL1Browser.&nbsp;</i> </font></li>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><font style="font-size: small; font-family: 'Courier New';"
+							size=3
+							face="courier new"><i style="font-style: italic;">Load 
+ the TCS for which the Agent was created, <b>tl1security.tcs</b>, and <b>tl1builtincommands.tcs 
+ </b>in the TL1Browser.&nbsp;</i> </font></li>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><font style="font-size: small; font-family: 'Courier New';"
+							size=3
+							face="courier new"><i style="font-style: italic;">Expand 
+ the <b>tl1security.tcs</b> tree and select <b>ACT-USER </b>command.&nbsp;</i> 
+ </font></li>
+	
+	<li class=kadov-p><font style="font-size: small; font-family: 'Courier New';"
+							size=3
+							face="courier new"><i style="font-style: italic;">Authenticate 
+ into the TL1 Agent by sending the&nbsp; Input command <b>&quot;ACT-USER::root:1::public;&quot;</b>.&nbsp;</i> 
+ <i><br>
+	Here, the user is the &quot;root&quot; ( the administrator) and the 
+ password is &quot;public&quot;.&nbsp;</i> <i><br>
+	After executing the above command successfully, you can start using 
+ the Self Monitoring commands that are available in the <b>tl1builtincommands.tcs 
+ </b>as explained in the following sections.</i></font>&nbsp;</li>
+</ol></td></tr>
+</table>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>1.&nbsp; Command for 
+ Getting Count of Input Requests Received</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This Self-Monitoring command gets the count of the number 
+ of Input Request messages that were received by&nbsp; the Agent from the 
+ Clients.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Syntax of the Input Command is as follows</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-MSGIN:::&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Request: GET-SM-MSGIN:::11::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost <br>
+&lt;CR&gt; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt; <br>
+&lt;LF&gt;M&nbsp; 11 COMPLD&lt;CR&gt; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=4&quot;&lt;CR&gt; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>2. Command for Getting 
+ the Count of Autonomous Messages Sent</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This Self-Monitoring command gets the count of the number 
+ of Autonomous Messages sent by the Agent.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Syntax of the Input Command is as follows</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-ALRMSENT:::&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g.Request: GET-SM-ALRMSENT:::12::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="904" border="1" bordercolor="#000000" class="whs3">
+
+<tr>
+<td class="whs4">&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost <br>
+&lt;CR&gt; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt; <br>
+&lt;LF&gt;M&nbsp; 12 COMPLD&lt;CR&gt; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=1&quot;&lt;CR&gt; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>3. Acknowledgement Messages 
+ Sent</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This Self-Monitoring command gets the count of the number 
+ of&nbsp; Acknowledgement Messages sent by the Agent for the request messages 
+ received from the Clients.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Syntax of the Input Command is as follows:</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-MSGACK:::&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Request: GET-SM-MSGACK:::13::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost <br>
+&lt;CR&gt; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt; <br>
+&lt;LF&gt;M&nbsp; 13 COMPLD&lt;CR&gt; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=3&quot;&lt;CR&gt; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>4. Delayed Activation 
+ Messages</font></b> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This Self-Monitoring command gets the count of the number 
+ of&nbsp; the number of input request messages that are pending (i.e. delayed 
+ activation messages) which requires processing to send responses at a 
+ later stage. In other words This Self-Monitoring command gets the count 
+ of the number of Delay activation messages that are to be processed and 
+ responded to the Client at a later stage.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Syntax of the Input Command is as follows</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-MSGDA:::&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g.Request: GET-SM-MSGDA:::14::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost <br>
+&lt;CR&gt; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt; <br>
+&lt;LF&gt;M&nbsp; 14 COMPLD&lt;CR&gt; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=7&quot;&lt;CR&gt; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>5. Output Responses.</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This Self-Monitoring command gets the count of the number 
+ of number of Output Response Messages that have been sent by the Agent.</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Syntax of the Input Command for getting the value 
+ of this parameter is as follows</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-MSGOUT::&lt;CommandcompletionCode&gt;:&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g.Request: GET-SM-MSGOUT::COMPLD:15::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost <br>
+&lt;CR&gt; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt; <br>
+&lt;LF&gt;M&nbsp; 15 COMPLD&lt;CR&gt; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=6&quot;&lt;CR&gt; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The above input command gets and displays the count 
+ of the number of Output Response Messages that were processed and sent 
+ successfully.</font> </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following is the syntax for the Input Command for 
+ getting and displaying the count of the number of Output Messages for 
+ the input messages that were partially completed.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-MSGOUT::PRTL:&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g.Request: GET-SM-MSGOUT::PRTL:17::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost <br>
+&lt;CR&gt; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt; <br>
+&lt;LF&gt;M&nbsp; 17 COMPLD&lt;CR&gt; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=2&quot;&lt;CR&gt; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following is the syntax for the Input Command for 
+ getting and displaying the count of the number of Input Messages that 
+ were denied&nbsp; successful execution.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-MSGOUT::DENY:&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g.Request: GET-SM-MSGOUT::DENY:17::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost&nbsp; <br>
+&lt;CR&gt; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt; <br>
+&lt;LF&gt;M&nbsp; 17 COMPLD&lt;CR&gt; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=1&quot;&lt;CR&gt; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following is the syntax for the Input Command for 
+ getting and displaying the count of the number of Output Messages that 
+ were sent for the input retrieve commands that were sent to retrieve from 
+ the NE.</font> </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-MSGOUT::RTRV:&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><b style="font-weight: bold;">e.g. Request: GET-SM-MSGOUT::RTRV:20::;</b>.</font> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost&nbsp; <br>
+&lt;CR&gt;&nbsp; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt;&nbsp; 
+ <br>
+&lt;LF&gt;M&nbsp; 20 COMPLD&lt;CR&gt;&nbsp; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=6&quot;&lt;CR&gt;&nbsp; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following is the syntax for the Input Command for 
+ getting and displaying the count of the number of Output Messages that 
+ were delayed&nbsp; processing and queued up in the processing queue.</font> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>GET-SM-MSGOUT::DELAY:&lt;CTAG&gt;::;</font></b> 
+ </p>
+
+<p><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+										face=arial>e.g. Request: GET-SM-MSGOUT::DELAY:11::;</font></b> 
+ </p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The Response Message for the above input command will 
+ appear as shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs2">
+
+<tr>
+<td>&nbsp;
+<br><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i style="font-style: italic;">Response Message 
+ Received From :localhost&nbsp; <br>
+&lt;CR&gt;&nbsp; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; Source 02-02-14 16:20:58&lt;CR&gt;&nbsp; 
+ <br>
+&lt;LF&gt;M&nbsp; 11 COMPLD&lt;CR&gt;&nbsp; <br>
+&lt;LF&gt;&nbsp;&nbsp; &quot;COUNT=3&quot;&lt;CR&gt;&nbsp; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+
+<div align="right" class="whs5">
+&nbsp;
+</div>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

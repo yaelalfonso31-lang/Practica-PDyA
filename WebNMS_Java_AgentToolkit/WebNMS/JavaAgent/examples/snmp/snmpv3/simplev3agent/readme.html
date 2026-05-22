@@ -1,0 +1,212 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="Author"
+ content="AdventNet Agent Toolkit (Java Edition) 4.2 release">
+  <meta name="GENERATOR"
+ content="Mozilla/4.76 [en] (WinNT; U) [Netscape]">
+  <title>Readme for the a SimpleV3Agent</title>
+</head>
+<body>
+<center>
+<h2><b>Example of a Simple SNMP v3 agent</b></h2>
+</center>
+<p><b><u>Introduction</u>:</b></p>
+<p>This explains an example Agent configured as an SNMP Version 3
+Agent.
+It is configured for three users, a single user for each security level.</p>
+<p><b><u>Overview</u>:</b></p>
+<p>In this example we have defined an Agent for the "AGENT-SAMPLE-MIB".
+There
+are the three users configured various security levels. The user
+configuration
+are as described below,<br>
+</p>
+<table width="100%" border="1" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td bgcolor="#ccffff" valign="top">User Name<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Security Level<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Auth Protocol<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Priv Protocol<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Auth Password<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Priv Password<br>
+      </td>
+      <td bgcolor="#ccffff" valign="top">Context Name<br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">noAuthUser<br>
+      </td>
+      <td valign="top">NOAUTH_NOPRIV<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">noAuth<br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">authUser<br>
+      </td>
+      <td valign="top">AUTH_NOPRIV<br>
+      </td>
+      <td valign="top">MD5<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">authUser<br>
+      </td>
+      <td valign="top">-<br>
+      </td>
+      <td valign="top">auth<br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">privUser<br>
+      </td>
+      <td valign="top">AUTH_PRIV</td>
+      <td valign="top">MD5<br>
+      </td>
+      <td valign="top">CBC-DES<br>
+      </td>
+      <td valign="top">privUser </td>
+      <td valign="top">privUser<br>
+      </td>
+      <td valign="top">priv<br>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p><br>
+The example Agent will get started with the above three users with
+Views such
+as,<br>
+<br>
+</p>
+<table width="100%" border="1" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td rowspan="1" colspan="1" bgcolor="#ccffff" valign="top">User
+Name </td>
+      <td rowspan="1" colspan="1" bgcolor="#ccffff" valign="top">ContextName
+
+      </td>
+      <td rowspan="1" colspan="1" bgcolor="#ccffff" valign="top">SecurityName
+
+      </td>
+      <td rowspan="1" colspan="1" bgcolor="#ccffff" valign="top">GroupName
+
+      </td>
+      <td rowspan="1" colspan="1" bgcolor="#ccffff" valign="top">View
+Name <br>
+      </td>
+      <td rowspan="1" colspan="1" align="center" bgcolor="#ccffff"
+ valign="top">View (INCLUDED)</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+      <td valign="top">noAuthUser<br>
+      </td>
+      <td valign="top">noAuth</td>
+      <td valign="top">noAuthUser </td>
+      <td valign="top">noAuthGrp </td>
+      <td valign="top">noAuthView </td>
+      <td rowspan="1" colspan="1" width="150" align="center"
+ valign="middle"><b>.1.3.6</b><br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">authUser<br>
+      </td>
+      <td valign="top">auth<br>
+      </td>
+      <td valign="top">authUser </td>
+      <td valign="top">authGrp </td>
+      <td valign="top">authView </td>
+      <td rowspan="1" colspan="1" align="center" valign="middle"><b>&nbsp;.1.3.6</b>
+      <br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">privUser<br>
+      </td>
+      <td valign="top">priv<br>
+      </td>
+      <td valign="top">privUser</td>
+      <td valign="top">privGrp<i>&nbsp;</i> </td>
+      <td valign="top">privView </td>
+      <td rowspan="1" colspan="1" align="center" valign="middle"><b>.1.3.6</b><b></b></td>
+    </tr>
+  </tbody>
+</table>
+<p></p>
+<p></p>
+These entries are storage files present in the "<i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmpv3\simplev3agent\agent\bin\conf\</i>"
+directory.<br>
+<br>
+The USM Table details are stored in <i>UsmUserTable.xml<br>
+</i>The VacmAccessTable details are stored in <i>VacmAccessTable.xml</i><i>
+<br>
+</i>The VacmContextTable details are stored in <i>VacmContextTable.xml</i><i>
+<br>
+</i>The VacmSecurityToGroupTable details are stored in <i>VacmSecurityToGroupTable.xml</i><i>
+<br>
+</i>The VacmViewTreeFamilyTable details are stored in <i>VacmViewTreeFamily</i><i>Table.xml</i><i>
+</i><br>
+<p><b><u>Source files</u>:</b><br>
+&nbsp;</p>
+<ul>
+  <li>SimpleV3Agent.java</li>
+  <ul>
+    <li>Main file which extends SnmpAgent.</li>
+    <li>Instantiates the PduRequestHandler used for dispatching the
+varbinds</li>
+  </ul>
+</ul>
+<ul>
+  <li>Entry \ Instrument files and the RequestHandler files to handle
+the
+requests<br>
+  </li>
+</ul>
+<p><br>
+<b><u>Compilation</u>:</b></p>
+<p>1. Go to the respective directory:</p>
+<p>&nbsp;&nbsp; "<i>&lt;Installation Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\snmpv3\simplev3agent\agent\bin</i>"
+to
+compile the source.</p>
+<p>2. Compile the source by executing,</p>
+<p>&nbsp;&nbsp; <i>sh compile.sh </i>(for Linux users) OR<br>
+&nbsp;&nbsp; <i>compile </i>(for Windows Users)</p>
+<p><b><u>Starting the Agent</u>:</b></p>
+<p>1. Goto the <i>"</i><i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmpv3\simplev3agent\agent\bin"
+</i>directory and execute,</p>
+<p>&nbsp;&nbsp; <i>sh run.sh &lt;options&gt;</i>(OR)<br>
+&nbsp;&nbsp; <i>run &lt;options&gt;</i></p>
+<p>where, <i>&lt;options&gt;</i> specify the options in which you run
+the
+Agent.<br>
+&nbsp;</p>
+<p><img src="../../../../images/logo_small.jpg" nosave=""
+ alt="AdventNet oval logo" width="234" height="72"><br>
+Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.<br>
+&nbsp;</p>
+<br>
+</body>
+</html>

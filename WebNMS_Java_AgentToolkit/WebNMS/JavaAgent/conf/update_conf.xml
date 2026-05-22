@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<properties>
+<property name="ProductName" value="WebNMS Agent Toolkit Java Edition"/>
+<property name="SubProductName" value="JAGENT"/>
+<property name="ProductVersion" value="6.0.3"/>
+<property name="HelpXmlFilePath" value="help/updatehelp.xml"/>
+<property name="HelpHtmlFilePath" value="help/updatehelp.html"/>
+<!--Specify the Font here -->
+<property name="Font" value="Arial Black"/>
+<!--Specify the Language here -->
+<property name="Language" value="en"/>
+<!--Specify the Country here -->
+<property name="Country" value="US"/>
+<!--Specify the properties file here -->
+<property name="PropertiesFileName" value="conf/UpdateManagerResources_en_US"/>
+</properties>

@@ -1,0 +1,435 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2426>
+<meta name=layout-width content=737>
+<meta name=date content="05 12, 2003 10:57:15 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px;}
+col.whs3 {width: 851px;}
+ol.whs4 {list-style: decimal;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+p.whs7 {text-align: center;}
+img_whs8 {border: none; width: 42px; height: 42px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Security in TL1 Agent\nSecurity Log");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>17.5 Security Log</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p class=Removing-Bullet-Number>17.5.1 <a href="#what security log">What 
+ is Security Log?</a> </p>
+
+<p class=Removing-Bullet-Number>17.5.2 <a href="#events log">Events Recorded 
+ by the Security Log</a> </p>
+
+<p class=Removing-Bullet-Number>17.5.3 <a href="#record format">Record&nbsp; 
+ Format of Security Log</a> </p>
+
+<p class=Removing-Bullet-Number>17.5.4 <a href="#log file size">Configuring 
+ Size of&nbsp; Security Log File</a> </p>
+
+<p class=Removing-Bullet-Number>17.5.5 <a href="#command secu log">Commands 
+ for Security Log Feature</a> </p>
+
+<p class=Removing-Bullet-Number>17.5.6 <a href="#secu log auton msg">Autonomous 
+ Messages for Security Log</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="what security log"></a>17.5.1 What is Security 
+ Log? </p>
+
+<p>&nbsp;</p>
+
+<p>Security log provides tools to establish an audit trail. If a security 
+ breach is suspected, an audit trail may be used to investigate whether/how 
+ the breach has occurred.</p>
+
+<p>&nbsp;</p>
+
+<p>The security log feature provides adequate capabilities to investigate 
+ unauthorized activities after they occur so that proper remedial action 
+ can be taken. This feature supports to generate security logs and&nbsp; 
+ reports that help to establish audit trails. </p>
+
+<p>The security log has a circular recording mechanism (i.e., oldest record 
+ overwritten by newest when the log file is full), and the administrator&nbsp; 
+ has the capability to retrieve, print, copy, and upload the security log 
+ (typically to some OS or some other facility for long-term storage). </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="events log"></a>17.5.2 Events Recorded by 
+ the Security Log </p>
+
+<p>&nbsp;</p>
+
+<p>The Security log records the following information or events </p>
+
+<ol>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>It will record invalid 
+ user authentication attempts and the alarms/alerts generated due to the 
+ invalid authentication attempts - EIUA</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>It will record any unauthorized 
+ attempt to access resources, data, transactions, and initiate any process. 
+ - EURA</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>It will record the details 
+ of the changes made in a user's security profiles and attributes. - EUSP</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>It will record the details 
+ of changes made in security profiles and attributes associated with a 
+ channel or port. - ECSP</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>It will record the details 
+ of changes made in access rights associated with resources (i.e., privileges 
+ required of a user and a channel/port to access a resource) - ERSP</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>It will record the details 
+ of changes made in the NE/NS security configuration - ESCC</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>It will record creation 
+ and modification of NE/NS resources performed via standard operations 
+ and maintenance procedures. (This does not address creations and modifications 
+ carried offline.) - ECMR</p></li>
+</ol>
+
+<p class=Sub-topic-1><a NAME="record format"></a>17.5.3 Record Format of 
+ Security Log</p>
+
+<p>&nbsp;</p>
+
+<p>For each recorded event, the record in the security log includes at 
+ least the following</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Date and time of event 
+ </p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>User identification including 
+ associated terminal, port, network address, or communication device</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Type of event</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Names of resources accessed</p></li>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Success or failure of 
+ the event.</p></li>
+</ol>
+
+<p>The Security Log record maintains a circular buffer for the log messages. 
+ If the number of records is greater than UPSLG , an autonomous message 
+ will be sent to administrator.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="log file size"></a>17.5.4 Configuring Size 
+ of&nbsp; Security Log File </p>
+
+<p>&nbsp;</p>
+
+<p>Follow the steps given below to configure the size of the Security Log 
+ </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>In the TL1Compiler, choose 
+ Project&gt;&gt;Settings from the MenuBar or using the shortcut key CNTRL+SHIFT+S.&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>A Dialog Box will appear 
+ with Settings tree on the left frame of the box.&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Choose the node Security 
+ from the Settings tree.&nbsp;<br>
+	<br>
+	Here you will find the option &quot;Log File Size&quot; using which 
+ you can modify the size in Number of Records of the Security Log File. 
+ The default size is 60 Records</p></li>
+</ol>
+
+<p class=Sub-topic-1><a NAME="command secu log"></a>17.5.5 Commands for 
+ Security Log Feature</p>
+
+<p>&nbsp;</p>
+
+<p>The following input messages are implemented for the security feature. 
+ </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">ALW-LOG-SECU 
+ </b>: This command can be used by the administrator to allow or permit 
+ the NE/NS to resume recording, in the security log, the events that have 
+ been inhibited using the INH-LOG-SECU command. <b><br>
+	e.g. Request: ALW-LOG-SECU:::1::EIUA;</b> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">INH-LOG-SECU</b>: 
+ This command can be used by the administrator to inhibit the NE/NS from 
+ recording specified events in the security log. The events specified herein 
+ must be from LOGEVENT, i.e., the list of events that are normally recorded 
+ in the security log. To annul this inhibition command message and reinstate 
+ the normal condition, the command ALLOW-LOG-SECURITY can be used. <b><br>
+	e.g. Request: INH-LOG-SECU:::1::EIUA;</b> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">RTRV-ATTR-SECULOG</b>:This 
+ command is used by an appropriate administrator to retrieve the following 
+ attributes associated with the security log: <br>
+	i. The list of events that, upon their occurrence, are to be recorded 
+ in the securitylog (i.e., events that are specified for logging, if they 
+ occur)<br>
+	ii.The WARN message<br>
+	iii.The value of UPSLG <b><br>
+	<br>
+	e.g. Request: RTRV-ATTR-SECULOG:::1:;</b> <br>
+	e.g. Response for the request </p></li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 border="1" bordercolor="#000000" x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width=851>
+<p class=Code>Source 02-01-15 14:09:57 </p>
+<p class=Code>M&nbsp; 1 COMPLD </p>
+<p class=Code>&quot;:60,NOTICE: This is a private computer system. </p>
+<p class=Code>Unauthorised access or use may lead to prosecution\&quot;,\&quot;ECSP 
+ ERSP ECMR EIUA EUSP ESCC</p>
+<p class=Code>EURA\&quot;&quot;</p>
+<p class=Code>;</td></tr>
+</table>
+
+<ol start="4" type="1" class="whs4">
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">RTRV-AUDIT-SECULOG</b>: 
+ This command can be used by the administrator to selectively retrieve 
+ various records from the security log (primarily, for audit purposes). 
+ <b><br>
+	e.g. Request: RTRV-AUDIT-SECULOG:::4::CID=TCP;</b> <b><br>
+	e.g. Response for the request</b> </p></li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 border="1" bordercolor="#000000" x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width=851>
+<p class=Code>deviranir 2002-08-06 18:04:17</p>
+<p class=Code>M 4 COMPLD</p>
+<p class=Code>&quot;:\&quot;2002-8-6 15:59:23\&quot;:LOGEVENT=EIUA,STATUS=NO,CID=TCP,UID=root&quot;</p>
+<p class=Code>&quot;:\&quot;2002-8-6 15:59:24\&quot;:LOGEVENT=EIUA,STATUS=NO,CID=TCP,UID=root&quot;</p>
+<p class=Code>&quot;:\&quot;2002-8-6 15:59:24\&quot;:LOGEVENT=EIUA,STATUS=NO,CID=TCP,UID=root&quot;</p>
+<p class=Code>;</td></tr>
+</table>
+
+&nbsp; 
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">RSC, UID </b>and 
+ <b>LOGEVENT</b> are the other parameters of the MPB of this command. They 
+ can be specified in any order.</p>
+
+<ol start="5" type="1" class="whs4">
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">SET-ATTR-SECULOG</b>:This 
+ command can be used by the administrator to set the attributes associated 
+ with security-related alarms (e.g., severity of alarm, alarm type, text 
+ of the alarm message, type of notification, and routing details). <br>
+	e.g Requests: <br>
+	i.&nbsp; SET-ATTR-SECULOG:::1::UPSLG=5; <br>
+	ii. SET-ATTR-SECULOG:::1::WARN=&quot;Unauthorized access or use may 
+ lead to prosecution&quot;; </p></li>
+</ol>
+
+<p class=Sub-topic-1><a NAME="secu log auton msg"></a>17.5.6 Autonomous 
+ Messages for Security Log</p>
+
+<p>&nbsp;</p>
+
+<p>Following are the Security Log related Autonomous Messages that are 
+ generated by the TL1 Agent. These autonomous messages are sent only to 
+ the Administrator users. </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Security 
+ log overflow is 90 percent full</b>: This Autonomous Message will be sent 
+ when the security log file is 90 percent of its size full. An example 
+ is shown below. </p></li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 border="1" bordercolor="#000000" x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width=851>
+<p class=Code>&nbsp; Source 02-01-15 14:30:59 </p>
+<p class=Code>** 1 REPT ALM SECU </p>
+<p class=Code>&quot;SECURITY LOG:CR,LOGBUFR90-SECULOG&quot; ;</td></tr>
+</table>
+
+<ol start="2" type="1" class="whs4">
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><b style="font-weight: bold;">Security 
+ log overflow is full</b>: This Autonomous Message will be sent when the 
+ security log file is completely full. An example is shown below.</p></li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 border="1" bordercolor="#000000" x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width=851>
+<p class=Code>Source 02-01-15 14:28:09 </p>
+<p class=Code>** 2 REPT ALM SECU </p>
+<p class=Code>&quot;SECURITY LOG:CR,LOGBUFROVFL-SECULOG&quot;;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 border="1" bordercolor="#000000" x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=44>
+<p align="center" class="whs7"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+<td colspan=1
+	rowspan=1
+	width=792>
+<p><b style="font-weight: bold;">Note</b>: When the Security Log file is 
+ full, the record entries in the beginning will get overwritten.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body></html>

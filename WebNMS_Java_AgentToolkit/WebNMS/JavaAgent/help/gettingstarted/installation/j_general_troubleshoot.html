@@ -1,0 +1,313 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_general_faq</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content="Karen Emma Mercy">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1474>
+<meta name=layout-width content=765>
+<meta name=date content="05 24, 2004 8:55:41 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../installation/j_gt_using_tools.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../installation/j_general_faq.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Installation Guide\nTrouble Shooting at Startup ");
+addAvenueInfo("Untitled","installation/j_gt_using_tools.html","installation/j_general_faq.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Trouble Shooting at Startup </h1>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1>Out of environment space</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b><i>Reason:</i></b> 
+ This error message is thrown while starting batch files present in the 
+ <b><i><span style="font-weight: normal;">&lt;Agent</span><span style="font-weight: bold;"> 
+ <B></B></span><span style="font-weight: normal;">Toolkit Home&gt;/bin</span> 
+ </i></b>directory. Problem with the Windows' environment variable settings 
+ causes this error. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Solution:</i></b> Modify the properties of 
+ your DOS prompt (right click on the title bar of the DOS prompt window, 
+ select properties,choose memory tab, in that increase the value of the 
+ initial environment field (preferably 4096)). </p></li>
+</ul>
+
+<p class=Sub-topic-1>Too many parameters</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Reason:</i></b> This error arises due to problem 
+ with the Windows' PATH variable which doesn't accept paths which include 
+ space in their names (e.g., c:\program files) </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Solution: </i></b>Modify the path variable 
+ to a DOS compatible one (ie., c:\program files can be changed to c:\progra~1 
+ ).</p></li>
+</ul>
+
+<p class=Sub-topic-1>MS-Dos window starts and closes immediately</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b><i>Reason: </i></b>While 
+ starting a batch file the MS-Dos window appears and is closed immediately. 
+ This occurs when&nbsp;JAVA_HOME is not set correctly in the setenv.bat 
+ file present in the &lt;<b style="font-weight: normal;"><i style="font-weight: normal;">Agent 
+ Toolkit Home&gt;/bin</i></b> directory. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Solution: </i></b>Please verify if&nbsp;JAVA_HOME 
+ is set correctly in the setenv.bat file.&nbsp;The jdk version and the 
+ drive in which you have&nbsp;installed jdk should be the same as that 
+ specified in the file. If not,&nbsp;modify the JAVA_HOME variable and 
+ save the file and restart the tool. </p></li>
+</ul>
+
+<p class=Sub-topic-1>Graphics configuration error </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Reason: </i></b>This problem occurs if the 
+ monitor is configured for 16 colors mode. Swing /awt components of JDK 
+ requires at least 256 colors to run.<br>
+	Error Message : Exception in thread &quot;main&quot; java.lang.ExceptionInInitializerError: 
+ java.lang.RuntimeException: </p></li>
+</ul>
+
+<p class=Sub-topic3-content>Unable to create a suitable default GraphicsConfiguration. 
+ Try changing your Display Settings. <br>
+at sun.awt.Win32GraphicsDevice.getDefaultPix (Native Method) <br>
+at sun.awt.Win32GraphicsDevice.getDefaultConfiguration(Win32GraphicsDevice.java:137) 
+ <br>
+at sun.awt.windows.WToolkit.resetG(WToolkit.java:87) <br>
+at sun.awt.windows.WToolkit.&lt;clinit&gt;(WToolkit.java:77) <br>
+at java.lang.Class.forName0(Native Method) <br>
+at java.lang.Class.forName(Class.java:120)<br>
+at java.awt.Toolkit$2.run(Toolkit.java:512)<br>
+at java.security.AccessController.doPrivileged(Native Method)<br>
+at java.awt.Toolkit.getDefaultToolkit(Toolkit.java:503)</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Solution: 
+ </b>Change the monitor configurations to 256 colors or install the Agent 
+ Toolkit in a monitor which supports at least 256 colors. </p></li>
+</ul>
+
+<p class=Sub-topic-1><a name="javac not recognised"></a>javac not recogonized 
+ as an internal or external command</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Reason: </i></b>The PATH variable is not set 
+ properly. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Soulition: </i></b>Set the PATH variable if 
+ you want to be able to conveniently run the SDK executables (javac.exe, 
+ java.exe, javadoc.exe,&nbsp;etc.) from any directory without having to 
+ type the full path of the command. If you don't set the PATH variable, 
+ you need to specify the full path to the executable every time you run 
+ it, such as: C:&gt; \jdk1.2.2\bin\javac MyClass.java <br>
+	It's useful to set the PATH permanently so it will persist after rebooting.&nbsp; 
+ To set the PATH permanently, add the full path of the jdk1.2.2\bin directory 
+ to the PATH variable. Typically this full path looks something like C:\jdk1.2.2\bin. 
+ Set the PATH as follows, according to whether you are on Windows NT or 
+ Windows 95/98. </p></li>
+</ul>
+
+<p><b style="font-weight: bold;">Windows NT - To set the PATH permanently:</b></p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Start the Control Panel, 
+ select System, select Environment, and look for &quot;Path&quot; in the 
+ User Variables and System Variables. If you're not sure where to add the 
+ path, add it to the right end of the &quot;Path&quot; in the User Variables. 
+ A typical value for PATH is:&nbsp; C:\jdk1.2.2\bin</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Click &quot;Set&quot;, 
+ &quot;OK&quot; or &quot;Apply&quot;.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The new path takes effect 
+ in each new Command Prompt window you open after setting the PATH variable.</p></li>
+</ol>
+
+<p><b style="font-weight: bold;">Windows 98 and Windows 95 - To set the 
+ PATH permanently,</b></p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Open the AUTOEXEC.BAT 
+ file and add or change the PATH statement as follows:</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Start the system editor. 
+ Choose &quot;Start&quot;, &quot;Run&quot; and enter sysedit, then click 
+ OK. The system editor starts up with several windows showing. Go to the 
+ window that is displaying AUTOEXEC.BAT.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Look for the PATH statement. 
+ (If you don't have one, add one.) If you're not sure where to add the 
+ path, add it to the right end of the PATH. For example, in the following 
+ PATH statement, we have added the bin directory at the right end:</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>PATH C:\WINDOWS; C:\WINDOWS\COMMAND;C:\JDK1.2.2\BIN</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>To make the path take 
+ effect in the current Command Prompt window, execute the following: C:&gt; 
+ c:\autoexec.bat</p></li>
+</ol>
+
+<p>To find out the current value of your PATH, to see if it took effect, 
+ at the command prompt, type:&nbsp; C:&gt; path</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1>java.lang.NullPointerException -- com.adventnet.tools.license.LicensingKey.getDays</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Reason: </i></b>The exception has been noticed 
+ with jdk1.4 or j2sdk1.4.0 if Agent Toolkit installation PATH has got space 
+ in their directory names. This is caused because of a bug in jdk1.4 where 
+ getting a resource (a file here) is not possible under this circumstance.&nbsp; 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;"><i 
+ style="font-style: italic;">Solution: </i></b>Please install the Toolkit 
+ in a PATH, which does not have space and try running the application.</p></li>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../installation/j_gt_using_tools.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../installation/j_general_faq.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

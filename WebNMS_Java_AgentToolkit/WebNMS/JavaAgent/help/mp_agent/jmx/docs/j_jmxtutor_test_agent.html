@@ -1,0 +1,854 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Running and Testing the Application</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=12046>
+<meta name=layout-width content=1751>
+<meta name=date content="10 25, 2004 12:30:29 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+p.whs2 {text-align: center;}
+img_whs3 {width: 617px; height: 361px; border-style: none;}
+img_whs4 {width: 342px; height: 330px; border-style: none;}
+img_whs5 {width: 638px; height: 530px; border-style: none;}
+img_whs6 {width: 471px; height: 352px; border-style: none;}
+img_whs7 {width: 800px; height: 415px;}
+img_whs8 {width: 810px; height: 504px;}
+img_whs9 {width: 805px; height: 594px; border-style: none;}
+img_whs10 {width: 887px; height: 553px; border-style: none;}
+img_whs11 {width: 888px; height: 557px; border-style: none;}
+img_whs12 {width: 790px; height: 551px; border-style: none;}
+img_whs13 {width: 813px; height: 566px; border-style: none;}
+img_whs14 {width: 814px; height: 565px; border-style: none;}
+img_whs15 {width: 837px; height: 598px; border-style: none;}
+img_whs16 {width: 839px; height: 606px; border-style: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Tutorials\nRunning and Testing the Application ");
+addTocInfo("Tutorials\nRunning and Testing the Application \nStarting the Agent and Application");
+addTocInfo("Tutorials\nRunning and Testing the Application \nTesting the Agent");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Running and Testing the Application</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#test - introduction">Introduction</a> 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#test agent- Starting the Agent">Starting 
+ the Agent and Application</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#Testing">Testing 
+ the Agent</a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="test - introduction"></a>Introduction</p>
+
+<p>&nbsp;</p>
+
+<p>This section of the tutorial deals with Starting the Agent and the Shopping 
+ Cart Application and testing the Agent using the Manager tools bundled 
+ with Agent Toolkit. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="test agent- Starting the Agent"></a>Starting 
+ the Agent and Application</p>
+
+<p>&nbsp;</p>
+
+<p>Please follow the steps given below to run the Agent.&nbsp; This will 
+ also start the Shopping Cart Application.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Go to &lt;<b><i>Agent 
+ Toolkit Home&gt;</i></b><b>/reference/jmx/agent/bin</b> directory from 
+ the command prompt.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Set the JAVA_HOME path 
+ in the run.bat/sh file</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Now execute <b>run.bat/.sh</b> 
+ file.</p></li>
+	
+	<li class=kadov-p
+		class=kadov-p>This will start the Agent at the default port numbers 
+ specified below.</li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Once the Agent is started, 
+ the Shoppping Cart application UI also gets opened.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The different adaptors 
+ gets started in Multi-Protocol agent at the default port numbers listed 
+ below:</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>SNMP 
+ Adaptor&nbsp; - 8001</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>RMI 
+ Adaptor&nbsp;&nbsp; - 1099</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>CORBA 
+ Adaptor - 1050</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>HTTP 
+ Adaptor&nbsp; - 8050</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>TL1 
+ Adaptor - 9099</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1
+	NAME="testing the agent"><a name=Testing></a>Testing the Agent</p>
+
+<p>&nbsp;</p>
+
+<p>The Multi-Protocol agent is now running at the port numbers specified 
+ above.&nbsp; The Shopping cart application is started and you can find 
+ the UI of the Shopping Cart Application displayed, as shown below: </p>
+
+<p>&nbsp;</p>
+
+<p>As seen in the above image, you will find the <i>Item count</i> which 
+ refers to the Total number of items ordered and the <i>Total Price</i> 
+ which refers to the total price of the items ordered. The UI will have 
+ all the details about the items sold and the rice of each item items.&nbsp; 
+ To order an item, click on the <i><b>Add</b></i> button which displays 
+ a Pop Up window with a Combo Box listing the Pets that are available in 
+ the shop. Specifying the Pet and the Quantity required , a row can be 
+ added. On adding a Item, the Item count and Total Price columns will get 
+ updated.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><font style="font-family: Arial, Helvetica;"
+															face=arial>Say 
+ for example, you add an entry in the Shopping Cart application as follows 
+ and click OK,</font></p></li>
+</ul>
+
+<ul>
+	
+	<p align="center" class="whs2"><img src="addpet.jpg" width="617px" height="361px" border="0" class="img_whs3"> </p>
+</ul>
+
+<p>The entry gets added as below in the UI.</p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="parrotadd.jpg" width="342px" height="330px" border="0" class="img_whs4"> </p>
+
+<p>&nbsp;</p>
+
+<p>Now in the Agent side, if you are going to do a query for the ShoppingCartTable 
+ in the ShoppingCartMib at any point of time, the value that is available 
+ in the Application will be received from the Agent.&nbsp; As this is a 
+ Multiprotocol Agent you can access the Agent or the Application which 
+ are coupled, by means of the supported protocols (SNMP, HTTP, RMI, CORBA, 
+ TL1, HTML).&nbsp;&nbsp; &nbsp; </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>SNMP Testing</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Shopping Cart Agent can be managed through 
+ SNMP Manager using the <b>MIB Browser</b> tool. This application creates 
+ a Manager environment. </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to <b><i>&lt;</i></b><b><i>Agent 
+ Toolkit Home&gt;</i></b><b><i>/bin</i></b> directory and start the MIB 
+ Browser application using <b>MibBrowser.bat/.sh</b> file.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load the <b>ShoppingCartMib.mib</b> 
+ from <b><i>&lt;</i></b><b><i>Agent Toolkit Home&gt;</i></b><b><i>/mibs</i></b> 
+ directory either using the <i>Load MIB Module</i> toolbar icon or <i>File 
+ -&gt; Load MIB</i> menu bar.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>A Load MIB Dialog 
+ opens up wherein you have to go to the URL using the <i>Browse </i>button. 
+ Various Load options are available. Let us leave them to be with the default 
+ settings.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click <b>OK</b> 
+ and the MIB gets loaded.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start querying 
+ the following groups :</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>ShoppingCartTable</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>shoppingCartSummary</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The tables can 
+ be queried by doing a GET&nbsp; /&nbsp; GET_NEXT/SET request.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The Scalars can 
+ be queried with GET / GET-NEXT requests alone as they are read-only variables.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>You can find the 
+ Agent responding with the values present in the shopping cart. For example, 
+ you add an entry using the Shopping Cart application UI for Pet Name &quot;Parrot&quot; 
+ and quantity ordered as 1.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>On querying the 
+ Table columns from the MIB Browser, the following results gets displayed 
+ :</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>PetName 
+ : Parrot</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Unit 
+ Price : $20</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Quantity 
+ : 1</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The scalar group 
+ responds with total Item Count as 1 and Price 20.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>You can also add/modify/delete 
+ entries from the Manager (MIB browser ) . The UI application gets updated 
+ with these values.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Say, if the pet 
+ &quot;dog&quot; needs to be purchased, the ascii values of d-o-g has to 
+ be given as an instance in the MIB Browser object field and a Multivarbind 
+ request has to be sent to the Table column. This will add a row and the 
+ Shopping Cart Application UI also gets updated with these values. The 
+ screenshot given below depicts the scenario :</p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<p align="center" class="whs2"><font style="font-size: small; font-family: Arial;"
+							size=3
+							face=arial><img src="mibbrowser.jpg" width="638px" height="530px" border="0" class="img_whs5"> <br>
+	&nbsp; </font></p>
+	
+	<p align="center" class="whs2"><font style="font-size: small; font-family: Arial;"
+							size=3
+							face=arial><img src="dogadd.jpg" width="471px" height="352px" border="0" class="img_whs6"> </font></p>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Even if the row 
+ is deleted or modified in the Shopping Cart Application , the values are 
+ removed/modified accordingly when queried from MIB Browser. This happens 
+ vice versa also.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>On Updating a row (Modifying the Quantity of 
+ a Pet that is required) or adding a row (ordering one more Pet that is 
+ available in the Shop) or deleting a Pet requirement, through the Agent, 
+ you will find that the Application gets updated with the requests. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Thus, the Agent can be coupled easily with 
+ any of the Application data&nbsp; which in turn can be remotely accessed 
+ and managed. To know more about the UserStorageModel instrumentation part 
+ have a look at the <b>Instrumenting Tables</b> section. This will give 
+ you a clear idea about how to couple your Application and the Generated 
+ Agent.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To know more on Testing the Agent using MIB 
+ Browser, please refer to<span style="font-style: italic;"> <I><b style="font-weight: normal; font-style: italic;">Testing 
+ the Agent</b></I></span> section in <b>Building SNMP Agents</b> of Product 
+ Help documentation. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME="rmi testing"></a>RMI/CORBA/HTTP Testing</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Shopping Cart application can be managed 
+ through the RMI /CORBA/HTTP using MBean Browser.</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to <b><i>&lt;</i></b><b><i>Agent 
+ Toolkit Home&gt;</i></b><b><i>/bin</i></b> directory and start the MBean 
+ Browser application using MBeanBrowser.bat/.sh file</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select &quot;RMI 
+ Client&quot; in the MBean browser and click <i style="font-weight: bold;"><span 
+ style="font-weight: bold;"><B>Operations -&gt; Connect</B></span><span style="font-weight: normal;">.</span></i>&nbsp; 
+ It gets connected to the Multi-Protocol agent using the RMI protocol. 
+ You can see the MBeans defined in the ShoppingCartMibModule listed in 
+ the left hand frame of the remote browser.&nbsp; The MBeans are listed 
+ under the domain name <i>ShoppingCartAgent</i>.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The following operations can be performed :</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">GET/SET Scalar 
+ Attributes</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can GET and SET scalar attribute values 
+ if the attribute is of type read-write.&nbsp; For read only attributes, 
+ you can only get the values. In the Shopping Cart application, the scalar 
+ attributes <i>TotalItemcount</i> and <i>TotalPrice</i> are read only attributes 
+ and hence their values cannot be modified.&nbsp;&nbsp; To access the Scalar 
+ attributes of the application, </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <i>Attributes</i> 
+ for type=ShoppingCartSummaryInstrument. When this query is made, the Agent 
+ will fetch the value available with the application. You can also get 
+ the attribute values by selecting <i>Operations</i> for type=ShoppingCartSummaryInstrument.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">GET Table values</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Now, let us assume that we have ordered one 
+ quantity of each item using the Shopping Cart Application UI.&nbsp; On 
+ the Agent side, if you are going to do a query for the ShoppingCartTable 
+ at any point of time, the value that is available in the Application will 
+ be received from the Agent. </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To access the table 
+ values,&nbsp; select <i>Attributes</i> for <i>type=ShoppingCartTable. 
+ </i>You will now find the values displayed as shown in the screen-shot 
+ below.&nbsp; You can also get the attribute values by selecting <i>Operations</i> 
+ for type=ShoppingCartTable.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Add / Modify / Delete Row</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The customer can also place an order through 
+ the Manager application (MBean Browser) by adding an entry using the <i 
+ style="font-weight: bold;">Add Row</i> option . The Modify Row option 
+ can be used to modify an existing entry.&nbsp; The <i style="font-weight: bold;">Delete 
+ Row</i> option can be used to delete an existing item added by the user. 
+ These changes will get reflected in the ShoppingCartTable. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Similarly you can access the value available 
+ in the application and add entries by selecting <b>CORBA/HTTP</b> client 
+ from the Client Menu. For example, access the scalar attribute values 
+ <i>TotalItemCount </i>and <i>TotalPrice</i> using HTTP client. You will 
+ find the values displayed as shown in the screen-shot below: </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><img src="corba_scalar_add.jpg" width="800px" height="415px" border="0" class="img_whs7"> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME="tl1 testing"></a>TL1 Testing</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Shopping Cart application can be managed 
+ through the TL1 Adaptor using&nbsp; <b>TL1 Browser.</b>&nbsp; </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to <b><i>&lt;</i></b><b><i>Agent 
+ Toolkit Home&gt;</i></b><b><i>/bin</i></b> directory and start the TL1 
+ Browser application using TL1Browser.bat/.sh file . To test the agent 
+ using TL1Adaptor, follow the steps given below:</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Load&nbsp; ShoppingCartMibModule.tcs 
+ file&nbsp; which is under the <b><i>tcs</i></b> directory by selecting 
+ <i>File -&gt; Load</i> option . A dialog prompts for command set and data 
+ set file.&nbsp; Select the Add option to browse and select the ShoppingCartMibModule.tcs 
+ file and ShoppingCartMibModule.dat file from the<b><i>&lt;</i></b><b><i>Agent 
+ Toolkit Home&gt;</i></b><b><i>/tcs d</i></b>irectory.&nbsp; Click O.K 
+ to add it to the TL1 tree.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&gt;Choose <i>Operations 
+ -&gt; Connect</i> option in the Menu Bar.&nbsp; Enter the Host Name and 
+ Port Number where the agent is running in the dialog box that appears. 
+ Click OK. Now,&nbsp; you will be connected to the Agent.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The next step is 
+ to Authenticate into the TL1 Agent . To do this, load<b><i> tl1security.tcs</i></b> 
+ file as specified above from the <b><i>&lt;</i></b><b><i>Agent Toolkit 
+ Home&gt;</i></b><b><i>/tcs </i></b>directory to login to the TL1 Agent.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the command 
+ <b>ACT-USER</b>&nbsp; in the TL1 Security tree. The default user name 
+ and password for the Administrator are <b>root</b> and <b>public</b> respectively.&nbsp;&nbsp; 
+ Hence, select ACT-USER command and specify the user name as root in the 
+ AID block and the password (PID) public in the MPB block.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>After entering 
+ the user name and password values send the input message by selecting 
+ the&nbsp;toolbar icon or by selecting <i>Operations -&gt;Send&nbsp;</i> 
+ from the menu bar.&nbsp; Now,&nbsp; you will be authenticated into the 
+ TL1 Agent. The following autonomous message will be sent by the Agent 
+ to notify the completion of authentication.</p></li>
+	</ul>
+</ul>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><img src="tl1_add_security.jpg" width="810px" height="504px" border="0" class="img_whs8"> </p>
+
+<p>&nbsp; </p>
+
+<p class=Sub-topic2-Content>Now, select ShoppingCartMibModule.tcs file 
+ and expand the tree . The following operations can be performed on the 
+ ShoppingCartAgent using TL1 Browser.</p>
+
+<ul>
+	
+	<li class=kadov-p
+		class=kadov-p><b style="font-weight: bold;">Get Request for a Scalar 
+ Object<br>
+	<br>
+	T</b>o get the scalar values, select the command SHOPPINGCARTMIBMODULE-ShoppingCartSummary 
+ listed in the tcs tree.&nbsp; Now, send the input message by selecting 
+ the&nbsp;toolbar icon or by selecting <i>Operations -&gt;Send&nbsp;</i> 
+ from the menu bar.&nbsp; You will find the response from the agent as 
+ shown in the screen-shot below:</li>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p
+		class=kadov-p><span style="font-weight: bold;"><B>Get Request for 
+ a column object in the Table</B></span></li>
+</ul>
+
+<p class=Sub-topic2-Content><img src="tl1_scalar.jpg" width="805px" height="594px" border="0" class="img_whs9"> </p>
+
+&nbsp;
+
+<br>&nbsp; 
+ 
+
+<p class=Sub-topic2-Content>To query a table object &quot;unitCost&quot; 
+ of the &quot;ShoppingCartTable&quot; for a given PetName (index),</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Select the object, SHOPPINGCARTMIBMODULE-ShoppingCartTable-unitCost 
+ from the Get Command of the TL1 tree.&nbsp; To find the unit Cost of Fish, 
+ specify the Index value as &quot;Fish&quot;&nbsp; in the Value field of 
+ the Message Payload block. Now, press the icon or choose the <i>Operations 
+ -&gt; Send </i>from the menu bar. You will now find the index value added 
+ to the Input Message block.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Agent sends a response message with the 
+ unit Cost of Fish as shown in the screen shot below.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><img src="tl1_getcolumn.jpg" width="887px" height="553px" border="0" class="img_whs10"></p>
+
+<ul>
+	
+	<li class=kadov-p><p><b style="font-weight: bold;">Set Table Values</b> 
+ To send a set command for a table column object, &quot;quantity&quot; 
+ of &quot;ShoppingCartTable&quot; for a given PetName (index),<br>
+	<br>
+	Select the object, SHOPPINGCARTMIBMODULE-ShoppingCartTable-quantity 
+ from the Set Command of the TL1 tree. To change the quantity of fish ordered, 
+ specify the index value and the value to be set in the Value field of 
+ the message payload block as shown in screen-shot below. Now, press the 
+ send icon or choose the <i>Operations -&gt; Send </i>from the menu bar. 
+ <br>
+	<br>
+	You will now find the index value and the set value added to the InputMessage.&nbsp; 
+ The Agent sends a response message with the set value as shown in the 
+ screen shot below. </p></li>
+</ul>
+
+<p class=Sub-topic2-Content><img src="tl1_settable.jpg" width="888px" height="557px" border="0" class="img_whs11"></p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted>
+	<p class=Bulletted><b style="font-weight: bold;">Get All rows from 
+ the Table</b><br>
+	<br>
+	Select the object SHOPPINGCARTMIBMODULE-ShoppingCartTable from the 
+ GetALL Command of the TCS file . Now, press the send icon or choose the 
+ <i>Operations -&gt; Send</i> from the menu bar. The Agent sends a response 
+ message with the values for all the rows of the table as is currently 
+ available with the application, as shown in the screen-shot below : </p>
+	
+	<p>&nbsp;</p>
+	
+	<p class=Bulletted><img src="tl1_getall.jpg" width="790px" height="551px" border="0" class="img_whs12"></p>
+	</li>
+</ul>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Create 
+ a new row</b><br>
+	<br>
+	To create a new row in the ShoppingCartTable,<br>
+	<br>
+	Select the table object, SHOPPINGCARTMIBMODULE-ShoppingCartTable under 
+ the create command of the TL1 tree. In the message payload block, specify 
+ the index value of the new row to be created , for example, &quot;Parrot&quot; 
+ and the column values to be set in the new row separated by commas as 
+ shown in the screen-shot below.&nbsp; <b>Note :&nbsp;</b> Here, we assume 
+ that a row with index value &quot;Parrot&quot; does not already exist 
+ in the table.<br>
+	<br>
+	Press the send icon or choose the <i>Operations -&gt; Send</i> from 
+ the menu bar.&nbsp; You will now find the index value and the column values 
+ added to the InputMessage as shown in the screen-shot below. The Agent 
+ sends a response message for the new row created as seen in the response 
+ block.</p></li>
+</ul>
+
+<blockquote>
+<p><font style="font-size: small; font-family: Arial;"
+		size=3
+		face=arial><font style="font-size: small; font-family: Arial;"
+						size=3
+						face=arial><img src="tl1_createtable.jpg" width="813px" height="566px" border="0" class="img_whs13"></font></font></p>
+</blockquote>
+
+<ul>
+	
+	<li class="kadov-p-CBulletted<b"><p class="Bulletted<b"><span style="font-weight: bold;"><B>Delete 
+ a row from the table</B></span><br>
+	<br>
+	To delete an existing row, from the ShoppingCartTable,<br>
+	<br>
+	Select the Table object, SHOPPINGCARTMIBMODULE-ShoppingCartTable under 
+ the delete command of the TL1 tree.<br>
+	<br>
+	In the message payload block, specify the index value of the table 
+ row to be deleted , for example, Dog&nbsp;<br>
+	<br>
+	Press the send icon or choose the <i>Operations -&gt; Send</i> from 
+ the menu bar. You will now find the index value of the row to be deleted 
+ added to the Input Message block. The Agent sends a response message for 
+ the deleted row as shown in the screen shot below. You can repeat this 
+ operation for deleting any other row in the table by providing the correct 
+ index value of the row to be deleted.&nbsp;</p></li>
+</ul>
+
+<blockquote>
+<p><font style="font-size: small; font-family: Arial;"
+		size=3
+		face=arial><font style="font-size: small; font-family: Arial;"
+						size=3
+						face=arial><img src="tl1_deletetable.jpg" width="814px" height="565px" border="0" class="img_whs14"></font></font></p>
+</blockquote>
+
+<p class=Sub-topic-2><a NAME="html testing"></a>HTML Testing</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Shopping Cart application can be tested 
+ through the HTML Adaptor using&nbsp; any <b>Web Browser</b>&nbsp; for 
+ example Netscape, IE etc.</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the Browser 
+ and specify the URL as : <b><a href="http://localhost:8030">http://localhost:8030</a></b>. 
+ The HTTP Console Login page is displayed.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Specify the User 
+ name and password for authentication and select Login. The default User 
+ Name is <b>jmx</b> and password is <b>root.</b></p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>On successful authentication, 
+ the JSP Home page is displayed. It has a left side tree view in which 
+ all the MBeans are grouped under their respective domains. These are the 
+ domain names with which the MBeans are registered in the MBean server. 
+ Clicking a domain, the MBeans registered under this domain are listed 
+ in the left side tree.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select a Domain 
+ name, for example <b>ShoppingCartAgent</b>. MBeans in the selected domain 
+ are listed in a separate page.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>MBeans are grouped 
+ under different domains.&nbsp; Select the MBean whose attribute you want 
+ to view, for example <b>ShoppingCartTable</b>Attributes of tabular data 
+ type are displayed as a table .</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The following operations can be performed :</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Modify Row/Add 
+ Row/Delete Row</b> : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To modify a row, select the check box of the 
+ corresponding row and modify the value. For example, in the ShoppingCartTable, 
+ modify the quantity of Parrot purchased from 1 to 2 and select the <i>Save 
+ </i>button. The new values will be saved as shown in the screen-shot below:&nbsp; 
+ </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><img src="html_table_modify.jpg" width="837px" height="598px" border="0" class="img_whs15"> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>New rows can be added using the <i>New Row</i> 
+ button at the bottom of the page. The <i>Delete </i>button can be used 
+ to delete a row from the table. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Get Scalar Values</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The attributes of the selected scalar MBeans 
+ <b>ShoppingCartSummaryInstrument </b>are listed in table format with the 
+ following information: Attribute name, Attribute type, Attribute access, 
+ Attribute value,&nbsp; and Attribute Description. Values of Read-Write 
+ attributes are presented in editable text field. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><img src="http_scalar_modify.jpg" width="839px" height="606px" border="0" class="img_whs16"> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The JavaServer pages also allow you to perform 
+ operations on MBeans. If operations can be performed on an MBean, then 
+ the&nbsp;Operations button is displayed at the right-top corner of the 
+ the MBean attribute page. Clicking this button presents a page with the 
+ list of operations. Selecting an operations hyperlink displays the following 
+ information pertaining to the MBean operation: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Operation Name: 
+ The name of the MBean operation.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Description: Short 
+ description about the operation.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>Apart from these, SET operations are provided 
+ with text fields to specify the attribute values.&nbsp; Further chapters 
+ will discuss the implementation details of Scalar group and Tabular group. 
+ &nbsp; </p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

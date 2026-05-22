@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: UsmUserTable.xml,v 1.3 2009/08/26 04:29:10 babji Exp $ -->
+<Table>
+    <row>
+        <column name="usmUserSecurityName"  value="noAuthUser" ></column>
+        <column name="usmUserSecurityLevel"  value="0" ></column>
+        <column name="usmUserCloneFrom"  value=".0.0" ></column>
+        <column name="usmUserAuthProtocol"  value="NO_AUTH" ></column>
+        <column name="usmUserPrivProtocol"  value="NO_PRIV" ></column>
+        <column name="usmUserPublic"  value="757365725075626c6963" ></column>
+        <column name="usmUserAuthPassword"  value="" ></column>
+        <column name="usmUserAuthKey"  value="" ></column>
+        <column name="usmUserPrivPassword"  value="" ></column>
+        <column name="usmUserPrivKey"  value="" ></column>
+        <column name="usmUserStorageType"  value="3" ></column>
+        <column name="usmUserStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="usmUserSecurityName"  value="privUser" ></column>
+        <column name="usmUserSecurityLevel"  value="3" ></column>
+        <column name="usmUserCloneFrom"  value=".0.0" ></column>
+        <column name="usmUserAuthProtocol"  value="MD5_AUTH" ></column>
+        <column name="usmUserPrivProtocol"  value="CBC_DES" ></column>
+        <column name="usmUserPublic"  value="757365725075626c6963" ></column>
+        <column name="usmUserAuthPassword"  value="" ></column>
+        <column name="usmUserAuthKey"  value="ea 1c b2 28 7a 4e 80 dd 04 77 23 8c 8b 2c 4c cf" ></column>
+        <column name="usmUserPrivPassword"  value="" ></column>
+        <column name="usmUserPrivKey"  value="ea 1c b2 28 7a 4e 80 dd 04 77 23 8c 8b 2c 4c cf" ></column>
+        <column name="usmUserStorageType"  value="3" ></column>
+        <column name="usmUserStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="usmUserSecurityName"  value="authUser" ></column>
+        <column name="usmUserSecurityLevel"  value="1" ></column>
+        <column name="usmUserCloneFrom"  value=".0.0" ></column>
+        <column name="usmUserAuthProtocol"  value="MD5_AUTH" ></column>
+        <column name="usmUserPrivProtocol"  value="NO_PRIV" ></column>
+        <column name="usmUserPublic"  value="757365725075626c6963" ></column>
+        <column name="usmUserAuthPassword"  value="" ></column>
+        <column name="usmUserAuthKey"  value="f2 fc 4b d6 c2 d2 b9 44 f5 f0 3d 2f 0a 4b bd 01" ></column>
+        <column name="usmUserPrivPassword"  value="" ></column>
+        <column name="usmUserPrivKey"  value="" ></column>
+        <column name="usmUserStorageType"  value="3" ></column>
+        <column name="usmUserStatus"  value="1" ></column>
+    </row>
+</Table>

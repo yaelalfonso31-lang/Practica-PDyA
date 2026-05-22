@@ -1,0 +1,440 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>v3</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2417>
+<meta name=layout-width content=786>
+<meta name=date content="05 9, 2003 6:38:13 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+p.whs2 {text-align: right; font-family: Arial, Helvetica;}
+hr.whs3 {width: 100%; float: aligncenter;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("FAQ\nSNMPv3");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><a name=snmpv31></a>SNMPv3 FAQs </h1>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#1snmpv3">What 
+ is the primary goal of SNMPv3 ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#2v3">What are 
+ the security goals of SNMPv3 ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#3v3">What are 
+ the security levels of SNMPv3 ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#4v3">What are 
+ the third party packages available that can be used to download and test 
+ the v3agent with privacy support ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#5v3">Are those 
+ default template users (i.e. authUserMD5 etc) required in the USM user 
+ table in advance in order to add a new user to the USM user table?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#6v3">Is it 
+ possible to add a new user in the USM Table through remote configuration?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#7v3">I have 
+ developed an agent which is V3 enabled. Now, I want to add a new user 
+ and provide them views for the MIBs that I have in the agent. What do 
+ I do?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#8v3">I have 
+ developed a SNMPV3 agent without privacy support. But through SNMPv1 or 
+ V2 I am able to access whole MIB without any authentication. How can I 
+ prevent it from accessing the data (OR) How can I turn off the v1/v2 access 
+ in the v3 agent? (OR) How can I forbid the v2c browsering MIB ?I tried 
+ using v2c, it still could browser the MIB.</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#9v3">I got 
+ a user added in the USM user table. But, when I test the new user in the 
+ v3 manager, I do no get the required information from the v3 agent. What 
+ should I do?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#10v3">When 
+ I want use SNMPv3 and privacy. I install third party software, I wonder 
+ if these products are available in Europe ?</a> </p></li>
+</ol>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=1snmpv3></a>1. What is the primary 
+ goal of SNMPv3 ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The primary goal of SNMP version 3 (SNMPv3) is to define a secure version 
+ of the SNMP protocol. SNMPv3 provides a secure environment for the management 
+ of systems and networks. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=2v3></a>2. What are the security 
+ goals of SNMPv3 ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>SNMPv3 is designed to protect against: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Modification of Information 
+ - Protection against some unauthorized SNMP entity altering in-transit 
+ SNMP Messages generated on behalf&nbsp; of an authorized principal</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Masquerade - Protection 
+ against attempting management operations not authorized for some principal 
+ by assuming the identity of another principal that has the appropriate 
+ authorizations</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Message Stream Modification 
+ - Protection against messages getting&nbsp; maliciously re-ordered, delayed 
+ or replayed in order to effect unauthorized&nbsp; management operations)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Disclosure - Protection 
+ against eavesdropping on the exchanges between SNMP engines)</p></li>
+</ul>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=3v3></a>3. What are the security 
+ levels of SNMPv3 ?</b></p>
+
+<p>&nbsp;</p>
+
+<p>SNMPv3 provides the following three levels of security: </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>No Authentication and No privacy ( noAuthNoPriv)<br>
+Authentication but no Privacy (authNoPriv)<br>
+Authentication and Privacy (authPriv) </p>
+
+<p>&nbsp;</p>
+
+<p>A request can be made on behalf of a user with any one of the above 
+ security levels. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs3">
+
+
+<p><b style="font-weight: bold;"><a name=4v3></a>4. What are the third 
+ party packages available&nbsp; that can be used to download and test the&nbsp; 
+ v3agent with privacy support ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>You have to install JCE or Cryptix packages for encryption of v3 messages. 
+ Please refer to Configuring SNMP v3 Agent to know about the third party 
+ packages that are used to provide privacy support. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=5v3></a>5. Are those default template 
+ users (i.e. authUserMD5 etc) required in the USM user table in advance 
+ in order to add a new user to the USM user table?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes, the template users are required in order to add a new user to the 
+ USM user table from the remote (through snmp manager). But the template 
+ users need not be the same as defined by the Agent Toolkit.&nbsp; What 
+ is there are just examples. You can define your own template user (name, 
+ password etc) with view to the USM and VACM tables for the different security 
+ levels from the agent at startup or runtime through function calls.&nbsp; 
+ Please refer SNMPv3 in Building SNMP Agents section to add a new user 
+ through function call. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=6v3></a>6. Is it possible to add 
+ a new user in the USM Table through remote configuration?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes, it is possible to add a new user in the USM Table from the remote. 
+ For this, the template user for that security level&nbsp; must already 
+ exist in the USM and VACM tables.&nbsp; Please refer SNMPv3 in Building 
+ SNMP Agents section for more information. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=7v3></a>7. I have developed an 
+ agent which is V3 enabled&nbsp; Now, I want to add a new user and provide 
+ them views for the MIBs that I have in the agent. What do I do?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>To add a new user to the v3 agent, you have to configure the new user 
+ information in the USM and VACM tables. Please refer Configuring a SNMPv3 
+ Agent in Building SNMP Agents section of help documentation. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=8v3></a>8. I have developed a 
+ SNMPV3 agent without privacy support.&nbsp; But through SNMPv1 or V2 I 
+ am able to access whole MIB without any authentication. How can I&nbsp; 
+ prevent it from accessing&nbsp; the data (OR) How can I turn off the v1/v2 
+ access in the v3 agent? (OR) How can I forbid the v2c browsering MIB ?I 
+ tried using v2c, it still could browser the MIB.</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Please follow the steps given below to make a V3 Agent strictly V3: 
+ - </p>
+
+<p>1. After generating the agent, override the callback method of SNMP 
+ Agent by adding the following code in the Main File, </p>
+
+<p>/* User code starts here */<br>
+/**<br>
+* Overriding the callback of the SnmpAgent.<br>
+* This method will be called by the SnmpSession class . We check<br>
+* for the Pdu's version and if it is not V3, drop the PDU.<br>
+* else call the SnmpAgent's callback.<br>
+* @param sess - the SnmpSession which handles the request.<br>
+* @param pdu - the incoming request PDU<br>
+* @param reqid - the unique identifier for the request PDU maintained by<br>
+* the SnmpSession<br>
+* @return boolean indicating if the request is processed or not.<br>
+*/<br>
+public boolean callback(SnmpSession sess, SnmpPdu pdu,int reqid ){ </p>
+
+<p>if(pdu.getVersion &lt; SnmpAPI.SNMP_VERSION_3) </p>
+
+<p>{ </p>
+
+<p>System.out.println(&quot;Lower Version received ...dropping the PDU&quot;); 
+ </p>
+
+<p>;return false;<br>
+}<br>
+else<br>
+return super.callback(sess,pdu,reqid);<br>
+}<br>
+/* User code ends here */ </p>
+
+<p>Adding this method will drop the requests from v1 and v2c Managers. 
+ Save the file and compile it. Start the MIB Browser application and test 
+ the V3 agent by sending a v2c request. The request will be dropped. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=9v3></a>9. I got a user added 
+ in the USM user table. But, when I test the new user in the v3 manager, 
+ I do no get the required information from the v3 agent.&nbsp; What should 
+ I do?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>This is because the new user's read/write/notify view and other information 
+ are not provided. These information has to be added to the VACM Tables 
+ (VacmContextTable, VacmAccessTable, VacmSecurityToGroupTable and VacmViewTreeFamilyTable.) 
+ For more information about SNMPv3, USM and VACM tables please refer the 
+ relevant topics in our product help document. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><a name=10v3></a>10. When I want use SNMPv3 
+ and privacy. I install third part software, I wonder if these product 
+ is available &nbsp;in 
+ &nbsp;Europe 
+ ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>For privacy support, the Encryption packages that can be used are &quot;Cryptix&quot; 
+ and &quot;JCE&quot;. i.e.: - </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Cryptix 3.1.1<br>
+Cryptix 3.1.3<br>
+Cryptix 3.2<br>
+JCE 1.2<br>
+JCE 1.2.1 </p>
+
+<p>&nbsp;</p>
+
+<p>Encryption packages are bound by export restrictions. </p>
+
+<p>--- If JCE 1.2 or its implementations are used in developing application 
+ and applets it cannot be used outside of US and Canada.<br>
+--- JCE 1.2.1 does not have any export restrictions and it can be used 
+ in applications which can be distributed throughout the world.<br>
+--- The latest JDK version ( JDK 1.4 beta ) comes integrated with the JCE 
+ 1.2.1.<br>
+---- Cryptix package does not have any such export restrictions. </p>
+
+<p align="right" class="whs2"><span style="font-weight: bold;"><B><a href="#snmpv31">Questions</a></B></span></p>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body></html>

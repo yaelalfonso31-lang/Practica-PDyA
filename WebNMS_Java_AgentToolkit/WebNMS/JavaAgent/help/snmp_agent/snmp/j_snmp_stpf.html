@@ -1,0 +1,376 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_stpf</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1911>
+<meta name=layout-width content=666>
+<meta name=date content="10 19, 2004 6:47:01 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs2 {font-weight: bold;}
+table.whs3 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs4 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_singlejvm.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_jbuilder_6.0.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Plugging in other Transport Protocols");
+addAvenueInfo("Untitled","snmp/j_snmp_singlejvm.html","snmp/j_snmp_jbuilder_6.0.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>23.0 Plugging In Other Transport Protocols </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>23.1 <a href="#overview">Overview</a> </p>
+
+<p>23.2 <a href="#apiused">APIs Used for Plugging In Your Protocol</a> 
+ </p>
+
+<p>23.3 <a href="#stpf">Plugging the Protocol in SNMP Transport Provider 
+ Framework</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>23.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>SNMP standards define UDP to be used as the default protocol for communication. 
+ UDP, being a connectionless protocol, is most suitable for exchanging 
+ messages with smaller packet sizes and also where the Network Management 
+ System requires to do quick queries on a lot of devices.</p>
+
+<p>&nbsp;</p>
+
+<p>When the packet sizes are large like in the case of database retrievals 
+ and updates, TCP might be the preferred protocol. You might also want 
+ to choose your own protocol for implementation such as IPX, HTTP, TCP, 
+ Serial port communication, etc. You can also implement SSL below the SNMP 
+ for secured communication. </p>
+
+<p>&nbsp;</p>
+
+<p>To facilitate this, a new transport provider framework is provided, 
+ whereby you can plug in your own transport protocol. This enables you 
+ to implement the protocol of your choice for SNMP communication. The API 
+ implements UDP/IP as the default protocol implementation. Also,TCP/IP 
+ is provided as the reference implementation that uses the transport provider 
+ framework. </p>
+
+<p>&nbsp;</p>
+
+<p>The transport provider is responsible for all communication between 
+ the SNMP Manager and Agent and uses the configured protocol to do so. 
+ So, it essentially acts as a bridge between the SNMP API and the actual 
+ (underlying) transport protocol used. </p>
+
+<p>&nbsp;</p>
+
+<p>The advantage of using this approach is that the SNMP API need not be 
+ aware of the underlying protocol used and you can virtually run SNMP over 
+ anything. For using a particular protocol as the transport, you have to 
+ implement that protocol and plug in (or register) it with the SNMP transport 
+ provider. Two transport protocols can be registered with the provider 
+ at a time, i.e., you can use TCP and UDP protocols for communication at 
+ the same time. </p>
+
+<p>&nbsp;</p>
+
+<p>We have provided a reference implementation of SnmpAgent on TCP/IP protocol 
+ over the SNMP transport provider. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=apiused></a>23.2 APIs Used for Plugging In 
+ Your Protocol</p>
+
+<p>&nbsp;</p>
+
+<p>These interfaces are a part of the <b>com.adventnet.snmp.snmp2 package</b> 
+ and are used for plugging your protocol. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2">SnmpTransportProvider </p>
+
+<p>&nbsp;</p>
+
+<p>This interface provides the basic Input-Output (I/O) operations that 
+ can be expected by any transport protocol. It contains the following API 
+ methods (Please see the javadocs files for the exact syntax). </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>open() - Opens the 
+ transport interface through which the data is sent/received. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>close() - Closes the 
+ transport interface after communication is over. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>read() - Receives data 
+ from the peer through the transport interface. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>write() - Sends data 
+ to the peer through the transport interface. </p></li>
+</ul>
+
+<p class="whs2">ProtocolOptions </p>
+
+<p>&nbsp;</p>
+
+<p>This interface defines some parameters that have to be implemented by 
+ the user. It contains the following API method (Please see the javadocs 
+ files for the exact syntax) : </p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>getSessionId():</B></span> Returns a unique 
+ sessionId for each SnmpSession. This is used by the SnmpV3module and need 
+ not be implemented by those using Snmp V1 and Snmp V2. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2">SnmpTransportPacket </p>
+
+<p>&nbsp;</p>
+
+<p>This class contains the details of the ProtocolOptions, which is used 
+ by the SnmpAPI and the details of data, i.e., the SNMP message that is 
+ sent or received. This contains the following API methods (Please see 
+ the javadocs files for the exact syntax): </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>getProtocolOptions() 
+ - Returns the transport parameters set on the transport packet for sending/receiving 
+ messages. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>setProtocolOptions() 
+ - Sets the protocol options on the SnmpTransportPacket. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>getProtocolData() - 
+ Gets the SNMP message to be sent or received. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>setProtocolData() - 
+ Sets the protocol data on the SnmpTransportPacket. </p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=stpf></a>23.3 Plugging the Protocol in SNMP 
+ Transport Provider Framework</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Provide implementation of SnmpTransportProvider</b> 
+ for the protocol (default implementation class iscom.adventnet.snmp.snmp2.agent.AgentTcpTransportImpl 
+ ) - This class should provide the open(), close(), read(), and write() 
+ implementation required for TCP/IP communication. This can be used to 
+ set up the basic communication and transfer data between the SNMP entities.</p>
+
+<p>&nbsp;</p>
+
+<p>The transport provider option can be enabled in the SnmpAgent by setting 
+ the protocol as SnmpAgent.TRANSPORT_PROVIDER . The code looks like this 
+ : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">snmpagent.setProtocol(SnmpAgent.TRANSPORT_PROVIDER);</b> 
+ </p>
+
+<p>&nbsp; </p>
+
+<p>Similarly, to use the transport provider for SnmpTrapService, the code 
+ should look like this : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">snmptrapservice.setProtocol(SnmpAgent.TRANSPORT_PROVIDER);</b></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Provide implementation of ProtocolOptions&nbsp;</b> 
+ - This class should provide the necessary parameters needed for the protocol 
+ communication, e.g., the host, port, etc. in case of TCP/IP. In the case 
+ of V3 module, this class should contain the implementation for getSessionId(). 
+ This is used by the SNMP V3 module to uniquely identify each session connection 
+ between the SNMP entities. So, for TCP/IP, this can be a combination of 
+ the destination host and port.&nbsp; The default implementation class 
+ used by the SnmpAgent class is com.adventnet.snmp.snmp2.agent.AgentTcpProtocolOptionsImpl. 
+ If you wish to have your own implementation of this protocol options, 
+ you need to override the method createProtocolOptions in SnmpAgent.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs3">
+<col class="whs4">
+
+<tr>
+<td width=851>
+<p class=Code>public ProtocolOptions </p>
+<p class=Code-Level-1>createProtocolOptions(String remoteHost, int </p>
+<p class=Code-Level-1>remotePort, int localPort) </p>
+<p class=Code-Level-1>{ </p>
+<p class=Code-Level-2>return new MyProtocolOptions(remoteHost, </p>
+<p class=Code-Level-1>remotePort, localPort); </p>
+<p class=Code-Level-1>} </td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Similarly, for traps to be sent using the transport provider framework, 
+ the user needs to override the method createProtocolOptions in SnmpTrapService. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Provide a configuration file in the name snmpTransport.config, which 
+ contains the name of the implemented SnmpTransportProvider class file. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>To avail the reference TCP implementation, change the implementation 
+ class name in snmpTransport.config in the &lt;Agent Toolkit Home&gt;/jars/AdventNetSnmp.jar 
+ file from <b>com.adventnet.snmp.snmp2.TcpTransportImpl to com.adventnet.snmp.snmp2.agent.AgentTcpTransportImpl.</b>&nbsp; 
+ </p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_singlejvm.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_jbuilder_6.0.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

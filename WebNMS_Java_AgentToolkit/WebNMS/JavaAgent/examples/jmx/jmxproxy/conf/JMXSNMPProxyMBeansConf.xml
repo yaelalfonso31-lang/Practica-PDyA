@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: JMXSNMPProxyMBeansConf.xml,v 1.3 2009/08/26 04:29:02 babji Exp $ -->
+<MBeans>
+    <Archives></Archives>
+    <JMXProxyMBean Community="public"  SNMPVersion="v2c" Type="JMXSNMPProxyMBean"  Host="localhost"  ObjectName="AdventNetJMXAgent:type=SystemInstrument"  MBeanInfo="./examples/jmx/jmxproxy/conf/xml/mbeans/SystemInstrument.xml"  Port="161" ></JMXProxyMBean>
+    <JMXProxyMBean Community="public"  SNMPVersion="v2c" Type="JMXSNMPProxyMBean"  Host="localhost"  ObjectName="AdventNetJMXAgent:type=IfTable"  MBeanInfo="./examples/jmx/jmxproxy/conf/xml/mbeans/IfTable.xml"  IndexNames="IfIndex"  Port="161" ></JMXProxyMBean>
+</MBeans>

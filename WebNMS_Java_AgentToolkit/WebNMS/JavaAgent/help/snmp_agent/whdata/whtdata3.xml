@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<tocdata>
+<item name="Compatible J2ME CDC Specifications" url="snmp/snmpagent_j2mecdc.html#J2ME_compatible" />
+<item name="Developing the SNMP Agent" url="snmp/snmpagent_j2mecdc.html#develop" />
+<item name="Porting the Agent in J2ME CDC Environment" url="snmp/snmpagent_j2mecdc.html#port" />
+<item name="Testing the Agent" url="snmp/snmpagent_j2mecdc.html#test" />
+<item name="SNMP Agent Memory and CPU Requirement" url="snmp/snmpagent_j2mecdc.html#memory_cpu" />
+
+</tocdata>

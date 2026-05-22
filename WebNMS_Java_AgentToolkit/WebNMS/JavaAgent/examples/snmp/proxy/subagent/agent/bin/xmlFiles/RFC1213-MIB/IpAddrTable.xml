@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: IpAddrTable.xml,v 1.2 2009/08/26 04:29:09 babji Exp $ -->
+<table>
+    <row>
+        <column name="ipAdEntAddr"  value="192.168.1.158" ></column>
+        <column name="ipAdEntIfIndex"  value="1" ></column>
+        <column name="ipAdEntNetMask"  value="192.168.1.158" ></column>
+        <column name="ipAdEntBcastAddr"  value="1" ></column>
+        <column name="ipAdEntReasmMaxSize"  value="1" ></column>
+    </row>
+</table>

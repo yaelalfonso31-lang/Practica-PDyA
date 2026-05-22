@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: ProxyTable.xml,v 1.4 2009/08/26 04:29:06 babji Exp $ -->
+<Table>
+    <row>
+        <column name="proxyContextOid"  value=".1.3.6.1.2.1" ></column>
+        <column name="proxyContextName"  value="public" ></column>
+        <column name="proxyContextHost"  value="localhost" ></column>
+        <column name="proxyContextPortNumber"  value="8010" ></column>
+        <column name="proxyContextVersion"  value="2" ></column>
+        <column name="proxyContextCommunity"  value="public" ></column>
+        <column name="proxyContextTimeout"  value="4000" ></column>
+        <column name="proxyContextRetries"  value="0" ></column>
+        <column name="proxyContextRowStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="proxyContextOid"  value=".1.3.6.1.2.1.2" ></column>
+        <column name="proxyContextName"  value="auth" ></column>
+        <column name="proxyContextHost"  value="localhost" ></column>
+        <column name="proxyContextPortNumber"  value="8010" ></column>
+        <column name="proxyContextVersion"  value="2" ></column>
+        <column name="proxyContextCommunity"  value="public" ></column>
+        <column name="proxyContextTimeout"  value="4000" ></column>
+        <column name="proxyContextRetries"  value="0" ></column>
+        <column name="proxyContextRowStatus"  value="1" ></column>
+    </row>
+</Table>

@@ -1,0 +1,575 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>viewbased</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="05 24, 2004 8:32:06 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=3021>
+<meta name=layout-width content=852>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+col.whs9 {width: 851px;}
+td.whs10 {width: 851px;}
+ol.whs11 {list-style: decimal; list-style-type: decimal; list-style-position: outside; list-style-image: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_auth.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_traps.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Enabling Authorization in v1/v2c using VACL ");
+addTocInfo("Enabling Authorization in v1/v2c using VACL \nView-based Access Support in the Agent");
+addTocInfo("Enabling Authorization in v1/v2c using VACL \nDetails of MIB Views to Managers");
+addTocInfo("Enabling Authorization in v1/v2c using VACL \nAdding MIB Views for Communities");
+addTocInfo("Enabling Authorization in v1/v2c using VACL \nImplementing Your Own View Access");
+addAvenueInfo("Untitled","snmp/j_snmp_auth.html","snmp/j_snmp_traps.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>11.0 Enabling Authorization in SNMP v1/v2c using VACL</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p><a href="#overview">11.1 Overview</a> </p>
+
+<p><a href="#enablevacm">11.2 View Based Access Support in the Agent</a></p>
+
+<p><a href="#mgrdetails">11.3 Details of MIB Views to Managers</a></p>
+
+<p><a href="#addentry">11.4 Adding Mib View Access to Managers</a> </p>
+
+<p><a href="#ownvacl">11.5 Implementing your own View Access</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>11.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>For security reasons, it is valuable to restrict the access rights of 
+ some groups to only a subset of the Management information in the Management 
+ domain. To provide this capability, access to a community is via a <i>&quot;MIB 
+ view&quot; </i>which details a specific set of managed object types within 
+ that community. </p>
+
+<p>&nbsp;</p>
+
+<p>For example, for a given community,&nbsp; there will be one MIB view 
+ which provides access to all management information in that community, 
+ and often there will be other MIB views each of which contains some subset 
+ of the information.</p>
+
+<p>So, the access allowed for a group can be restricted in the desired 
+ manner by specifying its rights, in terms of the particular (subset) MIB 
+ view it can access. </p>
+
+<p>&nbsp;</p>
+
+<p>By implementing the<b> View-based access </b>feature, this requirement 
+ can be achieved. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: View-based access Control for 
+ v1/v2c Agents is given based on the Community specified in the aclTable.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=enablevacm></a>11.2 View-based Access Support 
+ in the Agent</p>
+
+<p>&nbsp;</p>
+
+<p>By default, v1/v2c Agents do not support View-based Access feature.</p>
+
+<p>&nbsp;</p>
+
+<p>The code that gets generated in the Main file on implementing View-based. 
+ Access is given below : - </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs9">
+
+<tr>
+<td width="851px" class="whs10">
+<p class=Code>Variables Declared for View Based Access are: </p>
+<p class=Code><i style="font-style: italic;"><b style="font-weight: bold;">// 
+ Vacl Support</b><br>
+private com.adventnet.snmp.snmp2.agent.VaclTable vaclTable = null;<br>
+<br>
+private com.adventnet.snmp.snmp2.agent.VaclTableRequestHandler vacl = null;</i></p>
+<p class=Code>Code generated for View-based Access control implementation 
+ :</p>
+<p class=Code><i style="font-style: italic;">vacl = new com.adventnet.snmp.snmp2.agent.VaclTable((SnmpAgent)this, 
+ &quot;ViewAccessControlTable.xml, &quot;xml&quot;);</i></td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=mgrdetails></a>11.3 Details of MIB Views to 
+ Managers</p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS Java Agent provides vaclTable (.1.3.6.1.4.1.2162.10.3.1.2.1.2) 
+ to store the information of Mib views and Community in the Agent side. 
+ The vaclTable present under <i>AGENT-SNMP-CONFIG-MIB -&gt; agentConfigurationGroup 
+ -&gt; v1v2Authentication</i> module has the following columns defined 
+ in it :</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">aclCommunity 
+ (external index)</b> - This column present in the aclTable acts as an 
+ external index column for the vaclTable. Any Manager entry is given MIB 
+ View Access, based on the community specified in the aclTable.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">vaclmibViews</b> 
+ - The scalar or table OID for which the particular community (specified 
+ earlier) is given view access</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">vaclviewStatus</b> 
+ - The RowStatus column with which rows or columns are added to the table.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name=addentry></a>11.4 Adding MIB Views for Communities</p>
+
+<p>&nbsp;</p>
+
+<p>Mib Views for a specified community can be specified in the vaclTable 
+ either : (1) Before Agent Start-Up or (2) During Run time. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>11.4.1 Before Agent Start-Up</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add Mib Views to a Community before Agent 
+ start-up, </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Using MIB Compiler 
+ UI</b> </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project-&gt; 
+ Settings menu</B></span> from the MIB Compiler UI. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>V1V2Authentication</B></span> 
+ Panel. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>vaclTable.</B></span> 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click <span style="font-weight: bold;"><B>Add</B></span> 
+ to add entries to the wizard. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Please note that 
+ the aclCommunity column in aclTable should have some entries before adding 
+ entries in vaclTable. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Using Text File 
+ / XML File / Runtime Memory</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The entries configured using MIB Compiler UI 
+ gets stored in the configuration file, ViewAccessControlTable.xml or <span 
+ style="font-weight: bold;"><B>ViewAccessControlTable.txt</B></span> gets under 
+ <b><i>&lt;Agent Toolkit Home&gt;/snmpprojects/projectname/agent/bin/conf 
+ </i></b>directory. To choose the type of storage, </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project-&gt;Settings 
+ menu</B></span> from the <span style="font-weight: bold;"><B>MIB Compiler UI.</B></span> 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>V1V2Authentication</B></span> 
+ Panel. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Choose <span style="font-weight: bold;"><B>vaclTable.</B></span> 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>From the <span 
+ style="font-weight: bold;"><B>Storage Type</B></span> combo box, select <span 
+ style="font-weight: bold;"><B>XML File or Text File or Runtime Memory</B></span> 
+ as you prefer. By default XML File is chosen. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>This file has to be edited for adding View 
+ Access to communities. The <b>ViewAccessControlTable.xml</b> given below 
+ has been edited for adding a new entry with Community &quot;private&quot; 
+ and&nbsp; mibViews &quot;.1.3.6.1.4.1&quot;. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>i style=&quot;font-style: italic;&quot;&gt;&lt;?xml version=&quot;1.0&quot; 
+ encoding=&quot;UTF-8&quot;?&gt; </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code><i style="font-style: italic;">&lt;Table&gt;<br>
+	&lt;row&gt;<br>
+	&lt;column name=&quot;aclCommunity&quot;&nbsp; value=&quot;public&quot; 
+ &gt;&lt;/column&gt;&nbsp;<br>
+	&lt;column name=&quot;vaclmibViews&quot;&nbsp; value=&quot;.1.3.6&quot; 
+ &gt;&lt;/column&gt;<br>
+	&lt;column name=&quot;vaclviewStatus&quot;&nbsp; value=&quot;1&quot; 
+ &gt;&lt;/column&gt;&nbsp;<br>
+	&lt;/row&gt;</i> </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code><b style="font-weight: bold;">&lt;row&gt;</b> <span style="font-weight: bold;"><B><br>
+	&lt;column name=&quot;aclCommunity&quot;&nbsp; value=&quot;private&quot; 
+ &gt;&lt;/column&gt;<br>
+	&lt;column name=&quot;vaclmibViews&quot;&nbsp; value=&quot;.1.3.6.1.4.1&quot; 
+ &gt;&lt;/column&gt;<br>
+	&lt;column name=&quot;vaclviewStatus&quot;&nbsp; value=&quot;1&quot; 
+ &gt;&lt;/column&gt;&nbsp;<br>
+	&lt;/row&gt;</B></span></p>
+	<p class=Code
+		style="font-weight: bold;">&lt;/Table&gt;</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>Please note that the Agent has to be re-started 
+ for the changes to take effect.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Run time&nbsp; memory can be used to store 
+ the Manager information in the Agent Memory . Using this option will not 
+ store the entries in text files or in xml files. After choosing the storage 
+ type,&nbsp; follow the steps given in adding entries &quot;From the Manager&quot; 
+ i.e During Runtime (11.4.2). Please note that once&nbsp; the Agent is 
+ killed, the entries added are removed from the memory. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Using API Calls</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Adding the code highlighted below in the Main 
+ file generated provides view access to the community xxx from the OID 
+ .1.3.6.1.4.1. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>vaclTable = new com.adventnet.snmp.snmp2.agent.VaclTable((SnmpAgent)this); 
+ </p>
+	<p class=Code>vaclTable.addVaclEntry(com.adventnet.snmp.snmp2.agent.VaclTableRequestHandler.createVaclEntry 
+ </p>
+	<p class=Code>(&quot;public&quot;, new String[]{&quot;.1.3.6&quot;})); 
+ </p>
+	<p class=Code>vaclTable.addVaclEntry(com.adventnet.snmp.snmp2.agent.VaclTableRequestHandler.createVaclEntry 
+ </p>
+	<p class=Code>(&quot;xxx&quot;, new String[]{&quot;.1.3.6.1.4.1&quot;}));</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-2><b style="font-weight: bold;">11.4.2 During Run Time</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">From the Manager</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add an entry to the vaclTable from the Manager, 
+ </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Load the AGENT-SNMP-CONFIG-MIB 
+ in MIB Browser.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <i>vaclTable</i> 
+ from the <i>v1v2AuthenticationTables</i> module of <i>agentConfiguration 
+ group</i>.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>By selecting the 
+ respective table and clicking SNMP Table icon in MIB Browser will open 
+ up a wizard wherein entries can be added to the vaclTable.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The entries added 
+ from remote get updated in the text/xml file.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Please note that 
+ it is possible to access the table from remote only if <b>&quot;Remote 
+ Configuration&quot;</b> is enabled in the v1v2Authentication Panel of 
+ Project -&gt; Settings menu in MIB Compiler UI.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>You can also enable 
+ &quot;Remote Configuration&quot; option using the following API call if 
+ it is not chosen before generation. </p></li>
+	</ol>
+</ul>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code
+		style="font-weight: bold;">// For Vacl Table Remote Configuration</p>
+	<p class=Code>vacl = new com.adventnet.snmp.snmp2.agent.VaclTableRequestHandler((SnmpAgent)this, 
+ vaclTable);</p>
+	<p class=Code>vacl.addRegistrationListener(hdlr); </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>This method has to be included in the <i>initSnmpExtensionNodes</i> 
+ method.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=ownvacl></a>11.5 Implementing Your Own View 
+ Access</p>
+
+<p>&nbsp;</p>
+
+<p>You can also define your own View Access to Managers instead of using 
+ the default View Based Access Control Table in AGENT-SNMP-CONFIG-MIB. 
+ For this purpose: -&nbsp;</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Define a similar vaclTable 
+ in your MIB using the OBJECT TYPE TABLE construct in MIB Editor. Please 
+ refer to &quot;Adding a Table&quot; in Creating a MIB section for using 
+ the construct.&nbsp; </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The OID structure of 
+ the newly defined table should be same as the vaclTable in AGENT-SNMP-CONFIG-MIB.txt 
+ after the enterprise level as .1.3.6.1.4.1.your enterpriseOID.&nbsp; .1.3.6.1.4.1.2345.10.3.1.2.2 
+ is a sample entry oid. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Add the following piece 
+ of code above the code for restartSnmpAgent in the Main file.</p></li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells class="whs2">
+<col class="whs9">
+
+<tr>
+<td width="851px" class="whs10">
+<p class=Code><i style="font-style: italic;">setRegisteredOid(java.lang.String 
+ oid)</i></td></tr>
+</table>
+
+<ol start="5" type="1" class="whs11">
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Now, compile the code 
+ and query the Agent with your defined community and check if it has view 
+ access.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>You will be able to receive 
+ the response. </p></li>
+</ol>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_auth.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_traps.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

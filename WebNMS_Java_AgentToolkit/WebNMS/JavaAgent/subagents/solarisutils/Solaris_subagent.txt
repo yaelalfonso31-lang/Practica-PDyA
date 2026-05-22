@@ -1,0 +1,38 @@
+Let me explain you the steps to be followed for
+creating solaris subagent using our tools.
+
+1. Generate command line agent or generate single bean from 
+Mib Compiler, its better if you generate agent as command 
+line agent.
+2. Compile the agent
+3. Make the jar ( from outsite using jar -cvf )
+no need to create any manifest file as this is not
+going to be loaded in the bean builder at all.
+4. Change the corresponding entries in the files
+
+sample-agent.rsrc
+sample-agent.reg
+RunSolsticeAgent.sh
+
+5. Dont forget to include the jar created from
+the generated classes in RunSlosticeAgent.sh
+file.
+
+6 Copy the following files in /etc/snmp/conf directory
+
+1. AdventNetSnmp.jar
+2. AdventNetSnmpAgent.jar
+3. <GENERATED JAR>
+4. sample-agent.rsrc
+5. sample-agent.reg
+6. RunSolsticeAgent.sh
+
+7. Goto /etc/rc3.d and execute
+S*snmpdx as follows
+(Where * represent a number)
+
+sh S*snmpdx stop ( For stoping the already
+running solaris master agent )
+sh S*snmpdx start ( To start the solaris
+master agent which will start AdventNet subagent).
+

@@ -1,0 +1,175 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>table_handling</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=509>
+<meta name=layout-width content=786>
+<meta name=date content="05 9, 2003 6:54:52 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.whs1 {text-align: right; font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("FAQ\nTable Handling ");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script><!--(Body)==========================================================-->
+
+
+<h1><a name=questions1></a>Table Handling FAQs </h1>
+
+<ol>
+	
+	<li class=kadov-P-CNumbered><p class=Numbered><a href="#th1">How can multiple parameter sets be done as an atomic transaction, so that clean rollback can be done if there is a failure? Can 
+ this work using SNMP?</a> </p></li>
+	
+	<li class=kadov-P-CNumbered><p class=Numbered><a href="#th2">What is Persistence Storage?</a> </p></li>
+</ol>
+
+
+<!--(HR)============================================================-->
+<hr 
+	color=#000000
+	align=center>
+
+
+<p>&nbsp;</p>
+
+<p><a name=th1><b></a>1. How can multiple parameter sets be done as an atomic transaction, so that clean rollback can be done if there is a failure?&nbsp; Can this work using SNMP?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>We do provide support for Atomicity. While processing 
+ a Multi Varbind SET request, if a SET request fails for a particular varbind 
+ after passing through a few varbinds, then in that case, the original 
+ values of the nodes will be set again. </p>
+
+<p align="right" class="whs1"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr 
+	color=#000000
+	align=center>
+
+
+<p><b><a name=th2></a>2. What is Persistence Storage?</b></p>
+
+<p>&nbsp;</p>
+
+<p>The Persistence storage of the Table entries stored 
+ in a&nbsp; Text&nbsp; File format is to avoid any loss of Data due to 
+ Agent Crash or any other&nbsp; accidental stopping of the Agent. The persistence 
+ storage table should be&nbsp; having all the entries that is available 
+ in the Agent during termination. </p>
+
+<p align="right" class="whs1"><a href="#questions1">Questions</a></p>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body></html>

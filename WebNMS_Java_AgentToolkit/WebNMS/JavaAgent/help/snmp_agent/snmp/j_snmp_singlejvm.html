@@ -1,0 +1,526 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_singlejvm</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2634>
+<meta name=layout-width content=685>
+<meta name=date content="10 20, 2004 6:24:21 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+table.whs2 {border-spacing: 0px;}
+col.whs3 {width: 851px;}
+ol.whs4 {list-style: decimal;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_logging.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_stpf.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Running Multiple Agents in a Single JVM ");
+addAvenueInfo("Untitled","snmp/j_snmp_logging.html","snmp/j_snmp_stpf.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>21.0 Running Multiple Agents in a Single JVM </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>21.1 <a href="#overview">Overview</a> </p>
+
+<p>21.2 <a href="#virtualip">Running Agents With Virtual IP Addresses in 
+ a Single JVM.</a> </p>
+
+<p>21.3 <a href="#virtualports">Running Agents With Multiple Ports in a 
+ Single JVM</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>21.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>As the name indicates, this section guides you through the steps involved 
+ in running Multiple Agents in a single JVM. Starting a JVM for each Agent 
+ accumulates a lot of resources. Hence, it is not preferred. For accessing 
+ Multiple Agents in a single JVM, each Agent should be configured with 
+ different ports or different virtual IP addresses. It is also possible 
+ to simulate a network using Multiple Agents.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=virtualip></a>21.2 Running Agents With Virtual 
+ IP Addresses in a Single JVM</p>
+
+<p>&nbsp;</p>
+
+<p>The first step towards running the Agent in Virtual IP addresses is 
+ to configure the virtual IP addresses.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=configvirtualip></a>21.2.1 Configuring Virtual 
+ IP Addresses</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This section explains how to configure Multiple 
+ IP Addresses in varied OS such as Linux, Solaris, Windows NT, and Windows 
+ 2000. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name=linux></a>In LINUX </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can use the &quot;linuxconf&quot; tool 
+ provided by Linux OS to configure virtual IP Addresses. </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>For setting multiple 
+ IP Addresses on an interface on a Linux system, you should have SUPER 
+ USER permission . </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Log in to SUPER USER 
+ and start the &quot;linuxconf&quot; tool after starting X-windows. ( just 
+ type linuxconf and press &quot;Enter&quot; ). The following tree will 
+ be displayed. </p></li>
+	</ol>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<col class="whs3">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>+ config </p>
+	<p class=Code-Level-1>+ NetWorking </p>
+	<p class=Code-Level-2>+ ServerTasks</p>
+	<p class=Code-Level-3>IP Aliases for virtual hosts </p>
+	<p class=Code>+ Control </td></tr>
+	</table>
+	
+	<ol start="3" type="1" class="whs4">
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter at IP Aliases 
+ for virtual hosts. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>From the two interfaces 
+ eth0 / lo, assign the Virtual IP Addresses for physical interface eth0. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>After completing 
+ the configuration, reboot your machine for the changes to take effect. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Upwards of 10,000 
+ interfaces can be configured this way. If you are configuring a lot of 
+ interfaces it may take some time to boot up. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>We recommend using 
+ two interface cards on your linux system, and using it as a router. Set 
+ the virtual interfaces up on the interface not connected to your LAN. 
+ From other systems on your LAN, you can set the linux system as the router 
+ to get to the newly configured networks. Solaris refers to these as logical 
+ interfaces. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name=solaris></a>In SOLARIS </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For Solaris you 
+ can use <span style="font-weight: bold;"><B>&quot;ifconfig&quot;</B></span> utility 
+ to setup logical interfaces. See the ifconfig main page for more details. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For making more 
+ aliases for an IP Address in Solaris, you should have the SUPER USER permission. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Log in to SUPER 
+ USER and use &quot;ifconfig&quot; to configure the physical interface 
+ with different logical interfaces. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">For example, </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>ifconfig hme0:1 132.253.154.0 netmask 255.255.255.0 
+ up </p>
+
+<p class=Sub-topic2-Content>ifconfig hme0:2 132.253.154.1 netmask 255.255.255.0 
+ up</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>After the configuration, check whether the 
+ driver for the Virtual IP Addresses is activated using ping. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name=windowsnt></a>In WINDOWS NT </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The steps involved in configuring virtual IP 
+ addresses in a Windows NT OS are as follows: </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold;"><B>&quot;Start&quot;</B></span> 
+ menu. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>This displays the 
+ <span style="font-weight: bold;"><B>&quot;Settings&quot;</B></span> option in 
+ it. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The <span style="font-weight: bold;"><B>&quot;Control 
+ Panel&quot;</B></span> in settings menu provides the Network details. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>From the network 
+ properties, choose <span style="font-weight: bold;"><B>&quot;Protocols Tab&quot;.</B></span> 
+ It lists various protocols used by the OS. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>TCP/IP</B></span> 
+ and view its properties. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The <span style="font-weight: bold;"><B>Properties</B></span> 
+ tab of the protocol has an <span style="font-weight: bold;"><B>&quot;Advanced&quot;</B></span> 
+ tab in it which on clicking, displays the IP Address of the machine. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The <span style="font-weight: bold;"><B>&quot;Add&quot;</B></span> 
+ option helps to add more IP addresses to the machine. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Specifying the IP 
+ Addresses here would help you start the Agents in various IP addresses. 
+ </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;"><a name=windows2000></a>In WINDOWS 2000 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Follow the steps given below to configure the 
+ IP Addresses in a Windows 2001 OS. </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click the <span style="font-weight: bold;"><B>Start</B></span> 
+ menu. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>This displays the 
+ <span style="font-weight: bold;"><B>Network and Dial-up connection</B></span> 
+ in the <span style="font-weight: bold;"><B>Control Panel.</B></span> </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The dial-up connection 
+ has a <span style="font-weight: bold;"><B>New Connection</B></span> facility 
+ and a <span style="font-weight: bold;"><B>Local Connection</B></span> option. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Selecting <span style="font-weight: bold;"><B>Local 
+ connection</B></span> option provides tabs that can be configured. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The <span style="font-weight: bold;"><B>Protocols</B></span> 
+ tab in that option displays the protocols configured for the machine. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Clicking <span style="font-weight: bold;"><B>TCP/IP's 
+ Advanced properties</B></span> provides an option for <span style="font-weight: bold;"><B>Adding.</B></span> 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>This <span style="font-weight: bold;"><B>Add</B></span> 
+ option helps to add more than one virtual IP address to the machine. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Activating the Agent in Virtual IP Address</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Say you have configured virtual IP Addresses 
+ and created an Agent using AGENT-SAMPLE-MIB. The Main File of the Agent 
+ has the following code for the agent param options. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<col class="whs3">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>public WebNMSSnmpAgent(String[] args){ </p>
+	<p class=Code-Level-1
+		style="font-weight: bold;">//this takes care of the options </p>
+	<p class=Code-Level-1>agentOptions = new AgentParamOptions( args); 
+ </p>
+	<p class=Code-Level-1>Thread th = new Thread(this); </p>
+	<p class=Code-Level-1>th.start(); </p>
+	<p class=Code-Level-1>} </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>On adding a similar code and specifying the 
+ entry for virtual IP addresses, the Agent gets started in virtual IP Addresses. 
+ </p>
+
+<p>&nbsp;</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<col class="whs3">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>public WebNMSSnmpAgent (String ipAddress, </p>
+	<p class=Code-Level-1>String[] args){ </p>
+	<p class=Code-Level-1>super (ipAddress); </p>
+	<p class=Code-Level-1
+		style="font-weight: bold;">//this takes care of the options </p>
+	<p class=Code-Level-1>agentOptions = new AgentParamOptions(args); </p>
+	<p class=Code-Level-1>Thread th = new Thread(this); </p>
+	<p class=Code-Level-1>th.start(); </p>
+	<p class=Code-Level-1>} </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>Please note that the following piece of code 
+ has to be included in the Main File (towards the end) to register the 
+ virtual IP Addresses. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<col class="whs3">
+	
+	<tr>
+	<td width=851>
+	<p class=Code>WebNMSSnmpAgent agent_sim3 = new </p>
+	<p class=Code>WebNMSSnmpAgent (&quot;192.168.200.1&quot;, args); 
+ </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>WebNMSSnmpAgent agent_sim4 = new </p>
+	<p class=Code>WebNMSSnmpAgent (&quot;192.168.200.2&quot;, args); 
+ </p>
+	<p class=Code>}</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-1><a NAME=virtualports></a>21.3 Running Agents With 
+ Multiple Ports in a Single JVM</p>
+
+<p>&nbsp;</p>
+
+<p>For the Agent to run in different ports, add the following piece of 
+ code in the Main File generated.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width=851>
+	<p class=Code>public WebNMSSnmpAgent(int port, String[] args){</p>
+<p class=Code-Level-1>super (port); <b><br>
+//this takes care of the options</b> <br>
+agentOptions = new AgentParamOptions(args); <br>
+Thread th = new Thread(this); <br>
+th.start(); <br>
+}</td></tr>
+</table>
+
+&nbsp; 
+
+<p>The following code should also be included towards the end of the main 
+ file for the Agent to run at different ports. </p>
+
+<p>Say you have an Agent created using AGENT-SAMPLE-MIB. To start it from 
+ the ports 8001, 8002 and 8003 include the following code in the Main file. 
+ </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width=851>
+<p class=Code>WebNMSSnmpAgent agent_sim = new AGENT_SAMPLE_MIB(8001, 
+ args); <br>
+WebNMSSnmpAgent agent_sim1 = new AGENT_SAMPLE_MIB(8002, args); <br>
+WebNMSSnmpAgent agent_sim2 = new AGENT_SAMPLE_MIB(8003, args);</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_logging.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_stpf.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

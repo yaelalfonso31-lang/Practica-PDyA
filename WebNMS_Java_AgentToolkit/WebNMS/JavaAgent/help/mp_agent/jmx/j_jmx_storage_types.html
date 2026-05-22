@@ -1,0 +1,379 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>storage_types</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 3, 2003 8:51:25 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1972>
+<meta name=layout-width content=629>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+ul.whs9 {list-style: disc;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_logging_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_tablemodellistener.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Supported Storage Types for MBeans");
+addAvenueInfo("Untitled","jmx/j_jmx_logging_service.html","jmx/j_jmx_tablemodellistener.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>12.0 Supported Storage Types for MBeans</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>12.1 <a href="#supported storage - overview">Supported Storage Types 
+ for MBeans : An Overview</a> </p>
+
+<p>12.2 <a href="#configuring storage">Configuring Storage Types for MBeans</a> 
+ </p>
+
+<p>12.3 <a href="#configuring database">Configuring a Database</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="supported storage - overview"></a>12.1 Supported 
+ Storage Types for MBeans : An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Data held by the Multi-Protocol agent may either be stored in Text files, 
+ or in XML files, or in databases or be retrieved from external applications 
+ using system calls or from internal applications. The storage options 
+ depend on the data held by the run time agent. The WebNMS Multi-Protocol 
+ agent supports to provide the following storage options for the data held 
+ by agent. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Text 
+ File</b> :&nbsp; Provides a text file for all the attributes of tabular 
+ MBeans at agent startup. When the agent is restarted, the agent API reads 
+ the data in the text file and stores all the data in memory. For Scalar 
+ MBeans, the text files are created for each attribute only after processing 
+ the request and not at agent startup.<br>
+	<br>
+	The text file is generated in the <b><i>&lt;Agent Toolkit Home&gt;/jmxprojects/projectname/agent/bin/fileToScalar</i></b> 
+ directory, only when a get/set is&nbsp; made on its value. This file will 
+ have the latest value of the scalar node and the agent will read the same 
+ when it is restarted. Entries can be modified or included in the text 
+ file during run time and these entries take effect only when the agent 
+ is restarted. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">XML 
+ File</b> : Provides a xml file for all the attributes of tabular MBeans 
+ at agent startup. When the agent is restarted, the agent API reads the 
+ data in the text file and stores all the data in memory. XML can be a 
+ persistent storage type only for Tabular MBeans.<br>
+	<br>
+	The XML file is generated in the <b><i>&lt;Agent Toolkit Home&gt;/jmxprojects</i></b><b><i>/projectname/agent/bin/xmlToVector</i></b> 
+ directory, at agent startup. This file will have the latest value of the 
+ tables node and the agent will read the same when it is restarted. Entries 
+ can be modified or included in the XML file during run time and these 
+ entries take effect only when the agent is restarted.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Database</b> 
+ : Provides storage in databases. Usually, databases are used to hold large 
+ volumes of data . In some cases, the data may also be dynamic in nature. 
+ If storage type in database is enabled,&nbsp; the agent API establishes 
+ the connection between agent and the database at agent startup.<br>
+	<br>
+	The Database name,&nbsp; URL, driver,&nbsp; user name, password, and 
+ table name can be specified in the Database Settings option provided in 
+ the JMX Compiler.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Runtime 
+ Memory</b> : Does not provide storage of data in text files, XML files, 
+ or databases.&nbsp; The entire data maintained by the agent will be stored 
+ in memory at agent startup.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">User 
+ Defined:&nbsp; </b>This option can be used if&nbsp; you wish to store 
+ the tabular data values in a different place and would like the table 
+ to respond only when the request reaches the Agent. This option makes 
+ use&nbsp; of the User Storage Model, wherein a JmxTableModelListener Interface 
+ is implemented. The interface, when initialized, calls the respective 
+ methods present in the interface. <br>
+	<br>
+	Please refer to the topic &quot;<a href="j_jmx_tablemodellistener.html">JMXTableModelListener</a>&quot; 
+ for more details. </p></li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: <font style="font-family: Arial, Helvetica;"
+												face=Arial>For non-tabular 
+ data, only Runtime Memory and Text File storage are supported.</font> 
+ </td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="configuring storage"></a>12.2 Configuring 
+ Storage Types for MBeans</p>
+
+<p>&nbsp;</p>
+
+<p>You can configure the required storage option for the MBean attributes 
+ using the JMX Compiler UI.&nbsp; Code is generated based on the options 
+ specified. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI </p>
+
+<ul type="disc" class="whs9">
+	
+	<ul type="disc" class="whs9">
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project 
+ -&gt; Settings</b> option. In the Settings Tree Structure, select <b>Source 
+ Code Generation -&gt; Storage Model</b>. This displays the dialog for 
+ the Storage Model on the right side.<b><br>
+		<br>
+		Storage Option for Tables</b></p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For tabular data, 
+ select the storage option from the list provided for <b>Tables</b>. This 
+ provides the specified storage type for all the tables present in the 
+ MIB. If storage is provided in Database, configure the database settings, 
+ using the Configure -&gt; Database option. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To customize the 
+ storage option for all or any of the Table nodes in the MIB, select <b>Node 
+ Storage Type. </b>From the tables listed in the MIB tree, select a table 
+ and define the storage type for that table.&nbsp;</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">For 
+ example</b>, you want to provide storage in Database for the adiskTable 
+ and storage&nbsp; in text file for all other tables in the AGNT-SAMPLE-MIB. 
+ To do this, select Text File option for Tables. Then, click adiskTable 
+ in the MIB tree and select Node Storage Type as Database. <b><br>
+		<br>
+		Storage Option for Scalars</b></p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For nontabular 
+ data, select the required storage option from the list specified for Scalars. 
+ This provides the specified storage type for all the scalars present in 
+ the MIB.</p></li>
+		
+		<li class=kadov-p-CBullettedTo><p class=BullettedTo
+											customize
+											the
+											storage
+											option
+											for
+											all
+											or
+											any
+											of
+											Scalar
+											nodes
+											in
+											MIB,
+											select
+											&lt;b>Node Storage Type. From 
+ the scalars listed in the MIB tree, select a scalar node and define its 
+ storage type.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>For example, you 
+ want to provide storage in text file for all scalar nodes in the MIB, 
+ except the node agentLocation in agentSystem of AGENT-SAMPLE-MIB.&nbsp; 
+ To do this select Text File option for Scalars. Then, click scalar node 
+ agentLocation in the MIB tree and select Node Storage Type as RAM. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a NAME="configuring database"></a>12.3 Configuring 
+ Database</p>
+
+<p>&nbsp;</p>
+
+<p>If storage in Database is provided for all or any of Tables of a MIB, 
+ the following Database parameters have to be provided to access the database.&nbsp; 
+ Select&nbsp; the <b><i>Database </i></b>option for configuring the following 
+ : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Database Name</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>url</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Driver</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>UserName</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Password</p></li>
+</ul>
+
+<p>For example, let us assume that we have to provide storage in Database 
+ for the adiskTable of the AGENT-SAMPLE-MIB.&nbsp; In order to proceed 
+ with this, do the following :</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Add the database file, 
+ (from an application which provides a ODBC driver) to the ODBC Data Source 
+ Administrator.&nbsp; Provide a unique name for the file as &quot;DatabaseTest&quot;. 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Once this is done,&nbsp; 
+ you have to associate this data source to the adiskTable object in the 
+ MIB file. In this case, the DATABASE-URL should be &quot;jdbc:odbc:DatabaseTest&quot;. 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Specify the Database 
+ driver name as &quot;sun.jdbc.odbc.JdbcOdbcDriver&quot;. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Specify a User Name and 
+ a Password. For Example, the User Name can be &quot;AdventNet&quot; and 
+ the Password can be &quot;adventnet&quot;. </p></li>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: The Database Name, URL, Driver, 
+ UserName,&nbsp; and Password must be the same for all the Tables,&nbsp; 
+ which provide database storage</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_logging_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_tablemodellistener.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

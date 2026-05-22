@@ -1,0 +1,29 @@
+# $Id: compile.sh,v 1.2 2009/08/26 04:29:02 babji Exp $
+#!/bin/sh
+
+if [ -z "${JAVA_HOME}" ] ; then
+        echo "ERROR: JAVA_HOME environment variable is not set." 
+        exit 1
+fi
+
+# Set the AgentToolkit HOME
+ATKT_HOME=../../..
+
+# Set your CLASSPATH 
+CLASSPATH=classes:$ATKT_HOME/jars/crimson.jar:$ATKT_HOME/jars/jaxp.jar:$ATKT_HOME/jars/xalan.jar:$ATKT_HOME/jars/AdventNetSnmpAgent.jar:$ATKT_HOME/jars/AdventNetSnmp.jar:$ATKT_HOME/jars/org.mortbay.jetty.jar:$ATKT_HOME/jars/servlet.jar:$ATKT_HOME/servlets:$ATKT_HOME/jars/AdventNetLogging.jar:$ATKT_HOME/jars/AdventNetAgentRuntimeUtilities.jar:$ATKT_HOME/jars/AdventNetJmxAgent.jar:$ATKT_HOME/jars/jasper.jar:$ATKT_HOME/jars/AdventNetAgentWCF.jar:$ATKT_HOME/jars/webserver.jar:
+
+export CLASSPATH
+
+# Set your PATH 
+PATH=$JAVA_HOME/bin/:$PATH
+export PATH 
+
+JAVA_COMPILER=NONE
+export JAVA_COMPILER
+
+
+# echo $CLASSPATH
+
+# Compile the files 
+echo "compiling source files:	 $*"
+$JAVA_HOME/bin/javac  -d classes $*

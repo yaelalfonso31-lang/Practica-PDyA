@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AdventNetLicense>
+   <!--Please do not edit this license file. Editing this file will make the license invalid.-->
+   <Users>
+      <UserInfo Name="Evaluation User" CompanyName="AdventNet" EmailID="licensing@adventnet.com" ACNTRL="NO" NoOfDays="45" LicenseType="Evaluation" Key="f1PVQTxllAaDQaSnGyaG1Taf3cfXfTTT3c3GSzKzu1PXfTRyJPbDuSKPdJ7yxRPTnP3DubT7GRb9KbDcfpa7SNDndNKSAPlTnua7xPJV">
+         <ID>ID</ID>
+      </UserInfo>
+   </Users>
+   <LicenseeDetails ID="ID">
+      <Product Name="AdventNet AgentToolkit - Java Edition" Version="6.0.0" Type="Standard" Category="OEM"/>
+      <Component Name="JMX">
+         <Properties Name="HTMLAdaptor" Value="true"/>
+         <Properties Name="HTTPConnector" Value="true"/>
+         <Properties Name="RMIConnector" Value="true"/>
+         <Properties Name="CorbaConnector" Value="true"/>
+      </Component>
+      <Component Name="SNMP">
+         <Properties Name="StandAloneSNMP" Value="true"/>
+         <Properties Name="SNMPAdaptor" Value="true"/>
+      </Component>
+      <Component Name="TL1">
+         <Properties Name="StandAloneTL1" Value="true"/>
+         <Properties Name="TL1Adaptor" Value="true"/>
+      </Component>
+   </LicenseeDetails>
+   <LicenseKey>vKR4Rj4HXGA1ltvKR41ltvNjLAGNX4o1ltvKR4Rj4HXGApMnovKR4pMnovNjLAGNX4opMnovKR4Rj4YvNNjPXQRjPvKR4Rj4YvNNjPjMrvKR4Rj4YvNNjPptthvKR4Rj4HXGAlMthxMSMgOGRXGNX4o0I0I6Nj848GgsX3XSsUs48yLjjt4NviAs4vn4Nv3GAdjdj</LicenseKey>
+</AdventNetLicense>
+

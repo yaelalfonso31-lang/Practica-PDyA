@@ -1,0 +1,414 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Failover Support for API Tables</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2921>
+<meta name=layout-width content=666>
+<meta name=date content="10 19, 2004 6:46:32 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+table.whs2 {border-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+p.whs5 {text-align: center;}
+img_whs6 {border: none; width: 42px; height: 42px; float: none;}
+col.whs7 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Failover Support for API Tables");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>22.0 Failover Support for API Tables</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>22.1 <a href="#overview">Overview</a> </p>
+
+<p>22.2 <a href="#loglevels">Enabling the Provision to Get API Table Info 
+ from the Main Agent</a> </p>
+
+<p>22.3 <a href="#updatingstandbyagent">Updating the API Table values in 
+ the Standby Agent</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>22.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>In the real time environment there is a lot of possibility for the Agent 
+ to crash. At this moment a Standby Agent can be made to run, reading the 
+ values from the Main Agent. The Standby Agent can also be made to run 
+ along with the Main Agent and periodical updation of data is done in the 
+ Standby Agent, in this case.&nbsp; This avoids loss of data. Transferring 
+ the MIB data to the Standby Agent is possible. To transfer the data of 
+ the API Tables (like Trap Forwarding Tables, Proxy Tables, Access Control 
+ Table etc.,) which keeps changing frequently during runtime is quite difficult.</p>
+
+<p>&nbsp;</p>
+
+<p>Agent Toolkit has a provision to get the API Table info from the Main 
+ Agent. For this purpose, a separate thread is started in the Agent and 
+ this thread takes the responsibility of updating the values of the API 
+ Tables in a Hash Table, within the Main Agent and also converting them 
+ to a byte array (serialized form)&nbsp; format. When the Main Agent crashes, 
+ the latest values of the API Tables are converted to a Byte Array (serialized 
+ form) and transferred to the Standby Agent. The Standby Agent de-serializes 
+ the data and stores it back in a Hash Table. Using the key (Table name) 
+ , the values are identified and updated in the respective tables. To know 
+ how this provision can be enabled and how the API Table information are 
+ converted to a byteArray, go through the topics following.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=loglevels></a>22.2 Enabling the Failover Support 
+ for API Tables</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p>To enable the Provision for getting the API Table Info, use the option 
+ available in MIB Compiler UI or the API calls.</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Using MIB Compiler UI</b></p>
+
+<ol>
+	
+	<li style="class=kadov-p-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Create a Project and 
+ Load a MIB.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Go to Project -&gt; Settings 
+ menu in the MIB Compiler UI.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Choose the General Panel.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Enable Generate Code 
+ to get APITablesInfo option. This enables the Provision.</p></li>
+</ol>
+
+<p><b style="font-weight: bold;">Using API Calls</b><br>
+<br>
+Enabling the UI option, generates the following code in the Main File of 
+ the Agent toward the end of&nbsp;the file. Adding this code in the generated 
+ Main file without enabling the UI option also enables the provision to 
+ get the api table information.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=44>
+<p align="center" class="whs5"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></td>
+<td colspan=1
+	rowspan=1
+	width=792>
+<p><b style="font-weight: bold;">Note</b>: By default View Based Access 
+ for v1/v2c Agents (vaclTable) is not implemented in the Agent. Hence, 
+ ensure whether the vaclTable implementation is made in the Agent before 
+ adding the code for transferring the details of vaclTable to the Hash 
+ Table. This can be checked in the viv2Authentication -&gt; vaclTable Panel 
+ in the MIB Compiler UI. (Project -&gt; Settings menu).</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs7">
+
+<tr>
+<td width=851>
+<p class=Code>/**</p>
+<p class=Code>* This method is to make avail of the Provision.</p>
+<p class=Code>* You have to call this method Periodically in a Separate 
+ Thread</p>
+<p class=Code>* and Update the Standby Agent, so as to avoid the API Table 
+ data.</p>
+<p class=Code>* You also have to instrument the Transferring portion of 
+ the</p>
+<p class=Code>* API Table details to the Standby Agent.</p>
+<p class=Code>*/ </p>
+<p class=Code>&nbsp;</p>
+<p class=Code>public void getAPITablesInfo(){</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>Hashtable apiTablesHash = null;</p>
+<p class=Code>boolean isAPIModified = false;</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>if (aclTable.isModified()){</p>
+<p class=Code>if (apiTablesHash == null){</p>
+<p class=Code>apiTablesHash = new Hashtable();</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>apiTablesHash.put(&quot;AclTable&quot;, aclTable.getTableVector());</p>
+<p class=Code>isAPIModified = true;</p>
+<p class=Code>aclTable.setModified(false);</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>if (vaclTable.isModified()){</p>
+<p class=Code>if (apiTablesHash == null){</p>
+<p class=Code>apiTablesHash = new Hashtable();</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>apiTablesHash.put(&quot;VaclTable&quot;, vaclTable.getTableVector());</p>
+<p class=Code>isAPIModified = true;</p>
+<p class=Code>vaclTable.setModified(false);</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>if (forwardingTable.isModified()){</p>
+<p class=Code>if (apiTablesHash == null){</p>
+<p class=Code>apiTablesHash = new Hashtable();</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>apiTablesHash.put(&quot;V1V2TrapForwardingTable&quot;, forwardingTable.getTableVector());</p>
+<p class=Code>isAPIModified = true;</p>
+<p class=Code>forwardingTable.setModified(false);</p>
+<p class=Code>} </p>
+<p class=Code>&nbsp;</p>
+<p class=Code>if (isAPIModified){</p>
+<p class=Code>retur n convertHashtableToByteArray(apiTablesHash);</p>
+<p class=Code-Level-1>}</p>
+<p class=Code-Level-2>return null; </p>
+<p class=Code>&nbsp;</p>
+<p class=Code>/**</p>
+<p class=Code>* This method is for Converting the API Tables Info Hashtable</p>
+<p class=Code>* in to a Byte[] format so that, it can be transferred easily.</p>
+<p class=Code>* @param apiHash - The Hashtable with the API table details.</p>
+<p class=Code>* @return - Byte[] format of the apiHash.</p>
+<p class=Code>*/</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>public byte[] convertHashtableToByteArray(Hashtable apiTablesHash){</p>
+<p class=Code>try{</p>
+<p class=Code>ByteArrayOutputStream byteOut = new ByteArrayOutputStream();</p>
+<p class=Code>ObjectOutputStream out = new ObjectOutputStream(byteOut);</p>
+<p class=Code>out.writeObject(apiTablesHash);</p>
+<p class=Code>out.flush();</p>
+<p class=Code>out.close();</p>
+<p class=Code>return byteOut.toByteArray();</p>
+<p class=Code>}</p>
+<p class=Code>catch(IOException ioe){</p>
+<p class=Code>System.out.println(&quot;Exception while writing&quot;);</p>
+<p class=Code>}</p>
+<p class=Code>return null;</p>
+<p class=Code>} </p>
+<p class=Code>&nbsp;&nbsp;</p>
+<p class=Code>class Updater implements Runnable{</p>
+<p class=Code>AdventNetSnmpAgent agentRef;</p>
+<p class=Code>public Updater(AdventNetSnmpAgent agent){</p>
+<p class=Code>agentRef = agent;</p>
+<p class=Code>}</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>public void run(){</p>
+<p class=Code>while(true){</p>
+<p class=Code>agentRef.getAPITablesInfo();</p>
+<p class=Code>try{</p>
+<p class=Code>Thread.sleep(5000);</p>
+<p class=Code>}catch(Exception e){</p>
+<p class=Code>e.printStackTrace();</p>
+<p class=Code>}</p>
+<p class=Code>}</p>
+<p class=Code>}</p>
+<p class=Code>}</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>As per these codes the Existing Agent keeps updating a Hash table with 
+ the API Table values&nbsp; periodically. Periodical updation is done only 
+ if the values of the API tables are modified. Else the method will be 
+ called but no updation is done in the Hash Table.</p>
+
+<p>&nbsp;</p>
+
+<p>On Agent crash, the Hash Table details are converted to a Byte Array 
+ (serialized format) and are made available to the Standby Agent. The byte 
+ Array details can be transferred to the standby Agent as you prefer. i.e., 
+ the transfer method or communication part purely lies on the hands of 
+ the user.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=updatingstandbyagent></a>22.3 Updating the 
+ API Table values in the Standby Agent</p>
+
+<p>&nbsp;</p>
+
+<p>The Standby Agent that receives the ByteArray converts it back to a 
+ Hash Table (de-serializes). The Hash Table information uses the key or 
+ the Table name for identification. Say for example : the key accessControlTable 
+ indicates that particular byteArray represents the values of the Acl Table. 
+ The values get updated accordingly. Similarly the keys for other tables 
+ like vaclTable and Trap Forwarding Tables are :</p>
+
+<p>&nbsp;</p>
+
+<p>The following method takes the values from the Hash table in the Standby 
+ Agent and updates it in the respective tables.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs7">
+
+<tr>
+<td width=851>
+<p class=Code>**</p>
+<p class=Code>* The method is for Converting the Hashtable in to a Byte[] 
+ format</p>
+<p class=Code>* at the Receiver side, The StandBy Agent.</p>
+<p class=Code>* @param apiTablesArr The byte[] with the API Tables info.</p>
+<p class=Code>* @return The Hashtable for the API Tables Info.</p>
+<p class=Code>*/</p>
+<p class=Code>&nbsp;</p>
+<p class=Code>public Hashtable convertByteArrayToHashtable(byte[] apiTablesArr){</p>
+<p class=Code>try{</p>
+<p class=Code>ByteArrayInputStream byteIn = new ByteArrayInputStream(apiTablesArr);</p>
+<p class=Code>ObjectInputStream ois = new ObjectInputStream(byteIn);</p>
+<p class=Code>return (Hashtable )ois.readObject();</p>
+<p class=Code>}catch(IOException ioe){</p>
+<p class=Code>System.out.println(&quot;Exception while creating the Input 
+ Stream&quot;);</p>
+<p class=Code>}catch(ClassNotFoundException cce){</p>
+<p class=Code>System.out.println(&quot;Exception while downcasting the 
+ byte array&quot;);</p>
+<p class=Code>}</p>
+<p class=Code>return null;</p>
+<p class=Code>}</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

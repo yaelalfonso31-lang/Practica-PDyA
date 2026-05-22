@@ -1,0 +1,285 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>appnotes</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=848>
+<meta name=layout-width content=684>
+<meta name=date content="07 9, 2003 2:23:39 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+table.whs1 {border-spacing: 0px;}
+col.whs2 {width: 274px;}
+th.whs3 {width: 274px;}
+p.whs4 {font-family: Arial, Helvetica;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Tutorials\nApplication Notes");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Application Notes</h1>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>This section of the tutorial, talks about the Shopping 
+ Cart application which we are trying to make it JMX manageable. The Shopping 
+ Cart application bundled along with the toolkit is present in &lt;<b><i>Agent 
+ Toolkit Home&gt;/reference/jmx</i></b> directory.</font> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+														face=arial>About 
+ Shopping Cart</font></b></p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial><i style="font-style: italic;">Shopping Cart</i> is 
+ basically an application used for ordering items in a shop. The items 
+ as per this reference implementation are &quot;Pets&quot;.&nbsp; Four 
+ pets namely : Parrot, Dog, Cat and fish are available in the shop and 
+ to place orders for these pets the Shopping Cart application can be used.</font> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>Treat yourself as a customer and the Shop Keeper has 
+ allowed you to place orders through this application. The Shopping Cart 
+ application gets started via the Agent. To know more about starting the 
+ Agent/application&nbsp; please go through &quot;Running and Testing the 
+ Application&quot;.</font> </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The first step toward Building the Agent is to define 
+ the resources required for the Agent. Based on the requirements the resources 
+ are identified as follows : -</font> </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><font style="font-family: Arial, Helvetica;"
+															face=arial>Pet 
+ Name.</font></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><font style="font-family: Arial, Helvetica;"
+															face=arial>Unit 
+ Price of the Pet.</font></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><font style="font-family: Arial, Helvetica;"
+															face=arial>Quantity 
+ of the Pets.</font></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><font style="font-family: Arial, Helvetica;"
+															face=arial>Total 
+ Amount of the Pet based on the Quantity.</font></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><font style="font-family: Arial, Helvetica;"
+															face=arial>Total 
+ Stock available for a Particular Pet.</font></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><font style="font-family: Arial, Helvetica;"
+															face=arial>Total 
+ Pets ordered.</font></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><font style="font-family: Arial, Helvetica;"
+															face=arial>Total 
+ Price for the Pets ordered.</font></p></li>
+</ul>
+
+<font style="font-family: Arial, Helvetica;"
+		face=arial>Having identified these details, grouping has to be 
+ done. They can be classified as follows :</font> 
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+														face=arial>Table</font></b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><font style="font-family: Arial, Helvetica;"
+		face=arial>The following details can be presented in the form of 
+ a Table as they have details related to a particular variable : <b>The 
+ Pet. </b>Hence the Pet Name can be made as the index column.</font> </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+<col class="whs2">
+<col class="whs2">
+<col class="whs2">
+<col class="whs2">
+<col class="whs2">
+
+<tr>
+<th colspan="1" rowspan="1" class="whs3">
+<p class="whs4">Pet Name.&nbsp;</th>
+<th colspan="1" rowspan="1" class="whs3">
+<p class="whs4">Unit Price of the Pet.</th>
+<th class="whs3">
+<p class="whs4">Quantity of the Pets.</th>
+<th class="whs3"><font style="font-family: Arial, Helvetica;"
+								face=arial>Total Amount of the Pet based 
+ on the Quantity.</font></th>
+<th class="whs3">
+<p class="whs4">Total Stock available for a Particular 
+ Pet.</th></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=274>
+<p>&nbsp;</td></tr>
+</table>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class=Sub-topic-1>Scalar Group </p>
+
+<p>&nbsp;</p>
+
+<p>The total amount of the pet based on the quantity ordered and total 
+ pets ordered can be represented as two scalar variables. </p>
+
+<p>Using these details the MIB Module is defined. </p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

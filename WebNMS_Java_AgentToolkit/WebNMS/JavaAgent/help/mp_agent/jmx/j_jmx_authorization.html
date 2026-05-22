@@ -1,0 +1,829 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>authorization</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 8, 2003 10:19:46 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=5123>
+<meta name=layout-width content=634>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+p.whs2 {text-align: center;}
+img_whs3 {border-style: none; border: medium none; width: 500px; height: 353px; float: none;}
+table.whs4 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px; border-spacing: 0px; border-spacing: 0px;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+td.whs7 {width: 44px;}
+img_whs8 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs9 {width: 792px;}
+col.whs10 {width: 851px;}
+td.whs11 {width: 851px;}
+col.whs12 {width: 55px;}
+col.whs13 {width: 213px;}
+col.whs14 {width: 163px;}
+col.whs15 {width: 307px;}
+th.whs16 {width: 55px;}
+th.whs17 {width: 213px;}
+th.whs18 {width: 163px;}
+th.whs19 {width: 307px;}
+td.whs20 {width: 55px;}
+td.whs21 {width: 213px;}
+td.whs22 {width: 163px;}
+td.whs23 {width: 307px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_adaptors.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_logging_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Enabling Authentication Support in Multi-Protocol Agent ");
+addTocInfo("Enabling Authentication Support in Multi-Protocol Agent \nArchitecture");
+addTocInfo("Enabling Authentication Support in Multi-Protocol Agent \nEnabling Authentication");
+addTocInfo("Enabling Authentication Support in Multi-Protocol Agent \nEnabling Authorization (View-Based Access)");
+addTocInfo("Enabling Authentication Support in Multi-Protocol Agent \nAuthorizing the request");
+addTocInfo("Enabling Authentication Support in Multi-Protocol Agent \nDefault Views Specified in the XML File");
+addTocInfo("Enabling Authentication Support in Multi-Protocol Agent \nConfiguring Views");
+addAvenueInfo("Untitled","jmx/j_jmx_adaptors.html","jmx/j_jmx_logging_service.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>10.0 Enabling Authentication Support in Multi-Protocol agent</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>10.1 <a href="#overview">An Overview</a> </p>
+
+<p>10.2 <a href="#view%20based%20-%20architecture"
+			style="font-size: 10pt;">Architecture</a> </p>
+
+<p>10.3 <a href="#enabling%20authentication">Enabling Authentication</a> 
+ </p>
+
+<p>10.4 <a href="#enabling%20authorization">Enabling Authorization</a> 
+ </p>
+
+<p>10.5 <a href="#authorizing%20the%20request">Authorizing the Request</a> 
+ </p>
+
+<p>10.6 <a href="#default%20views%20specified">Default Views Specified</a> 
+ </p>
+
+<p>10.7 <a href="#configuring%20views">Configuring Views</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>10.1 An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>A Multi-Protocol agent exposes critical information about the device 
+ or application being managed through its management interface. To ensure 
+ security to the system, a check has to be kept on the unauthorized people 
+ who try to access and modify such information by performing operations 
+ on it. </p>
+
+<p>&nbsp;</p>
+
+<p>Authentication mechanism helps you in restricting the users who can 
+ access the system. Authenticated users are configured with the help of 
+ a user name and password. </p>
+
+<p>&nbsp;</p>
+
+<p>Authorization mechanism enables you to curtail the access level of a 
+ user by allowing him to work with only a subset of the management information 
+ exposed by the agent. Thus, strict security from unauthorized person would 
+ be ensured, who would be denied permission to accessing information.</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="view based - architecture"></a>10.2 Architecture</p>
+
+<p>&nbsp;</p>
+
+<p>The Authentication service is implemented as a dynamic MBean. Authentication 
+ service MBean can be configured only if Authentication is enabled for 
+ at least one of them viz. RMI, CORBA. The parameters necessary for enabling 
+ authentication (user name and password) are gathered from the UI and written 
+ into an XML file named AuthInfo.xml found under <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;/jmxprojects/projectname/agent/bin/conf</B></span>. MD5 is 
+ an encryption mechanism for encrypting the password.</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/authservice.jpg" x-maintain-ratio="TRUE" width="500px" height="353px" border="0" class="img_whs3"> </p>
+
+<p class=Numbered>If authentication service is enabled and the authentication 
+ context is configured, any request originating from the client would be 
+ checked for authentication before being processed. The client can establish 
+ a connection with the server (MBean server of the agent) only on providing 
+ the user name and password of the context. When the client tries to establish 
+ connection with the server, the authenticate operation of the Authentication 
+ Service MBean registered with the MBean server is invoked. It prompts 
+ the client for the user name and password of the context. If the user 
+ name and password furnished on the client side match the ones available 
+ on the server side, the connection is established.</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="enabling authentication"></a>10.3 Enabling 
+ Authentication</p>
+
+<p>&nbsp;</p>
+
+<p>Each request that comes in is processed through the adaptor meant specifically 
+ to cater to the needs of the protocol in which the request is framed.</p>
+
+<p>&nbsp;</p>
+
+<p>The method for enabling/disabling authentication is present in each 
+ adaptor and it would be invoked at the outset. The Boolean variable used 
+ for the purpose could be set as true or false depending on whether authentication 
+ is enabled or not. If the feature is inactive, the query is directed to 
+ the MBean Server for undergoing the routine processing. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs7">
+<p align="center" class="whs2"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs8"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs9">
+<p><b style="font-weight: bold;">Note</b>: Authorization is enabled only 
+ if the Authentication is enabled. </td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Authentication can be enabled/disabled&nbsp; for all the adaptors supported 
+ by the Multi-Protocol agent. The following are the sections that can be 
+ referred to for details about authentication of the respective adaptors,</p>
+
+<p>&nbsp;</p>
+
+<p>1. <a href="j_jmx_snmpadptor_auth.html" style="x-text-underline: off;
+				x-text-overline: off;
+				x-text-line-through: off;
+				/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">Authentication 
+ and Authorization</a> section of SNMP Adaptor for SNMP Adaptors. </p>
+
+<p>2. <a href="j_jmx_html_auth.html" style="x-text-underline: off;
+				x-text-overline: off;
+				x-text-line-through: off;
+				/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">Authentication 
+ in HTML Adaptor</a> section of HTML Adaptor &nbsp;for 
+ HTML Adaptors.</p>
+
+<p>3. <b style="font-weight: normal;"><a href="j_jmx_http_auth.html" style="font-weight: normal;
+												x-text-underline: off;
+												x-text-overline: off;
+												x-text-line-through: off;
+												/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">Authentication 
+ in HTTP Connector</a> section of HTTP Connector &nbsp;for 
+ HTTP connector.</b></p>
+
+<p><b style="font-weight: normal;">4. </b><a href="../../tl1_agent/tl1/j_tl1_systemaccess.html"
+											style="font-style: normal;
+													x-text-underline: off;
+													x-text-overline: off;
+													x-text-line-through: off;
+													/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ ">System 
+ Access Control</a> section of Security in TL1 agent for TL1 Adaptors.</p>
+
+<p>&nbsp;</p>
+
+<p>Authentication for RMI and CORBA using JMX Compiler UI and API is explained 
+ below:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Authentication support can be enabled for a 
+ particular adaptor (RMI and CORBA ) which involves two steps as follows:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Enabling Authentication</p>
+
+&nbsp; 
+
+<p class=Sub-topic2-Content>&nbsp;1. 
+ Click <span style="font-weight: bold;"><B>Settings--&gt;Adaptor</B></span>.</p>
+
+<p class=Sub-topic2-Content>&nbsp;2. 
+ Select RMI/CORBA or both for which the authentication should be enabled.</p>
+
+<p class=Sub-topic2-Content>&nbsp;3. 
+ Select the check box labeled <span style="font-weight: bold;"><B>Enable Authentication</B></span>.</p>
+
+<p class=Sub-topic2-Content>&nbsp;4. 
+ Click <span style="font-weight: bold;"><B>OK</B></span> to finish configuration.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Adding Users</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>&nbsp;1. 
+ Click<span style="font-weight: bold;"><B> Settings--&gt;WebNMS Services</B></span>.</p>
+
+<p class=Sub-topic2-Content>&nbsp;2. 
+ Select <span style="font-weight: bold;"><B>Authentication</B></span> from the 
+ left panel.</p>
+
+<p class=Sub-topic2-Content>&nbsp;3. 
+ Click the <span style="font-weight: bold;"><B>Add</B></span> button. AuthenticationEntry 
+ dialog pops up.</p>
+
+<p class=Sub-topic2-Content>&nbsp;4. 
+ Enter the user name and password as applicable to the enabled adaptor(s).</p>
+
+<p class=Sub-topic2-Content>&nbsp;5. 
+ The adaptors enabled for authentication are reflected in the <span style="font-weight: bold;"><B>Choose 
+ Context</B></span> section. It can also be <br>
+enabled/ disabled here. &nbsp;&nbsp;</p>
+
+<p class=Sub-topic2-Content>&nbsp;6. 
+ Click <span style="font-weight: bold;"><B>OK</B></span> to finish configuration, 
+ which closes the AuthenticationEntry dialog.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-size: 12pt;"><b style="font-weight: bold;">Using API </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The authentication feature can be enabled by 
+ adding the following code to the registerAdventNetAdaptors() method in 
+ the agent's main file:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">RMI adaptor</b></p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>rmiadaptor.enableAuthentication(true);</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">CORBA adaptor</b></p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>corbaadaptor.enableAuthentication(true);</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><a name="enabling authorization"></a>10.4 
+ Enabling Authorization (View-Based Access)</b></p>
+
+<p>&nbsp;</p>
+
+<p>View-Based Access Support provides an authorization mechanism to restrict 
+ the users' access to a subset of the information exposed by a Multi-Protocol 
+ agent. The users entitled to log on to the system alone would be configured 
+ with a user name and password, along with the details of the privileges 
+ they can avail, i.e., &nbsp;the 
+ extent of access allowed. The unauthorized client would not be able to 
+ infiltrate. </p>
+
+<p>&nbsp;</p>
+
+<p>After enabling authentication, you can proceed to authorize the authenticated 
+ users. The method for enabling authorization is available in the respective 
+ adaptors. A Boolean is used to check whether authorization is enabled 
+ or not. If false (i.e., authorization is not enabled), the request proceeds 
+ to the MBean Server for getting processed. If true, the request passes 
+ through the authorization module. &nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>Authorization support can be enabled for all the adaptors, using the 
+ JMX Compiler UI or using API. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Authorization can be enabled by using JMX Compiler 
+ UI as follows:</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> option. In the Settings Tree Structure, select <span 
+ style="font-weight: bold;"><B>Source Code Generation -&gt; General</B></span>, 
+ which displays the General Settings dialog on the right side.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select the option 
+ <span style="font-weight: bold;"><B>View based Authorization.</B></span></p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2>Using API</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Authorization can also be enabled by adding 
+ the relevant code in the agent's main file. Add the following piece of 
+ code in the agent's main file to register ViewAuthorizer, </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>/Registering the ViewAuthoriser.<br>
+		ViewAuthoriser vu = new ViewAuthoriser();<br>
+		name = &quot;Security:type=authoriser&quot;;<br>
+		server.registerMBean(vu,new ObjectName(name));</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">SNMP adaptor</b></p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>snmpadaptor.setViewBasedAccess(true);<br>
+		snmpadaptor.getSnmpAgent().setViewBasedFlag(true);</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">HTML adaptor</b></p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>htmladaptor.enableAuthorisation(true);</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">RMI adaptor</b></p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>rmiadaptor.enableAuthorisation(true);</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">CORBA adaptor</b></p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>corbaadaptor.enableAuthorisation(true);</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">HTTP adaptor</b></p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+		<col class="whs10">
+		
+		<tr>
+		<td width="851px" class="whs11">
+		<p class=Code>httpconnector.enableAuthorisation(true);</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><a name="authorizing the request"></a>10.5 
+ Authorizing the Request</b></p>
+
+<p>&nbsp;</p>
+
+<p>After verifying that authentication and authorization are enabled, the 
+ adaptor creates a <b>ContextInfo</b> for the authorized request using 
+ the following information,&nbsp; based on the inputs received from the 
+ client/manager,</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>User name - the name 
+ of the user who makes the request.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Context name&nbsp; 
+ - the adaptor name through which the request is made.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Object name - the MBean 
+ name for which the request is made.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Attribute name - the 
+ MBean attribute for which the request is made.</p></li>
+</ul>
+
+<p>Now, the authorized request with the ContextInfo is passed to the authorization 
+ module. This module has the <b>ViewAuthorizer, </b>which implements the 
+ <b>ViewAuthoriserMBean</b> interface. This undertakes the responsibility 
+ of serving an authorized request. Here, the Contextinfo created by the 
+ adaptor is compared with the pre configured user information available 
+ in the XML file format. </p>
+
+<p>&nbsp;</p>
+
+<p>The administrator would configure the different users of a system in 
+ an XML file with the help of UserInfo, GroupInfo, and the ViewInfo. The 
+ validity of an incoming request is verified by comparing the ContextInfo 
+ with this pre- configured user&nbsp; information.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>UserInfo&nbsp;&nbsp;&nbsp; 
+ -&nbsp; Comprises the user name, the context of the request, and the name 
+ of the group in which the user is configured.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>GroupInfo&nbsp; -&nbsp; 
+ Comprises&nbsp;the group name and the view name specified for the group.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>ViewInfo&nbsp;&nbsp;&nbsp; 
+ -&nbsp; The object name together with the various accessible attributes 
+ and allowable operations provided for the Viewname.</p></li>
+</ul>
+
+<p>From the ContextInfo of a request, the user name is compared with the 
+ UserInfo for that particular context to find the group to which the user 
+ belongs. For that particular group of users, the domains and MBeans accessible 
+ are determined from the GroupInfo of that group. </p>
+
+<p>&nbsp;</p>
+
+<p>All the configuration details for all the Contexts, Groups, and the 
+ Access Level are specified through a configuration file. This configuration 
+ is <b>XML based </b>and supports wild card pattern matching.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="default views specified"></a>10.6 Default 
+ Views Specified in the XML File</p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS has provided the following default views in the XML file <b>vbac.xml</b> 
+ in <b><i>&lt;Agent Toolkit Home&gt;/jmxprojects/projectname/agent/bin/conf 
+ </i></b>directory, </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+<col class="whs12">
+<col class="whs13">
+<col class="whs14">
+<col class="whs15">
+
+<tr>
+<th width="55px" class="whs16"><b style="font-weight: bold;">userName</b></th>
+<th colspan="1" rowspan="1" width="213px" class="whs17">contextName</th>
+<th width="163px" class="whs18">groupName</th>
+<th width="307px" class="whs19">viewName </th></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="55px" class="whs20">root</td>
+<td colspan="1" rowspan="1" width="213px" class="whs21">RMI IIOP HTTP</td>
+<td colspan="1" rowspan="1" width="163px" class="whs22">admin</td>
+<td colspan="1" rowspan="1" width="307px" class="whs23">adminView 
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MBean Name = &quot;*&quot;</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>attributeName 
+ = &quot;*&quot;, access = &quot;rw&quot;</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>operationName 
+ = &quot;*&quot;</p></li>
+	</ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MBean Server is &quot;*&quot;</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>operationName 
+ = &quot;*&quot;</p></li>
+	</ul>
+</ul></td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Each user is configured for a particular view that is allowed for him 
+ and this view determines the access&nbsp;for that particular User. The 
+ granularity level for this configuration can be extended till the methods 
+ that are accessible by the&nbsp; User on a particular MBean. </p>
+
+<p>&nbsp;</p>
+
+<p>The above table specifies that&nbsp; a user with user name &quot;root&quot; 
+ is configured with contextName as RMI / IIOP / HTTP and group name as 
+ &quot;admin&quot;.</p>
+
+<p>The view name provided for this group is &quot;adminView&quot;.&nbsp;&nbsp; 
+ This adminView is provided access to all the Attributes and Operations 
+ of all the MBeans registered with the MBean server, denoted by&nbsp; <i>&quot;*&quot;.</i> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>For example, when a request comes from an RMI client with user name 
+ as &quot;root&quot; for an&nbsp; MBean name, say xxx, the ContextInfo 
+ is formed using the following information: </p>
+
+<p>&nbsp;</p>
+
+<p>user name = root<br>
+context name = rmi<br>
+object name = xxx </p>
+
+<p>&nbsp;</p>
+
+<p>The user name &quot;root&quot; is compared with the user name and Context 
+ names configured in the table, to find the group to which the user belongs. 
+ The group specified for user name &quot;root&quot; with context name &quot;RMI&quot; 
+ is &quot;admin&quot;. Now, the views provided for the admin group is determined. 
+ Because the view for the admin group is provided for all the attributes 
+ and operations of all MBeans,&nbsp; the request is processed.</p>
+
+<p>&nbsp;</p>
+
+<p>The above user entry is specified in the XML file in the following format,</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs4">
+<col class="whs10">
+
+<tr>
+<td width="851px" class="whs11">
+<p class=Code>-<i> &lt;accessControl&gt;</i> </p>
+<p class=Code>- &lt;users&gt;<br>
+&lt;user userName=&quot;root&quot; contextName=&quot;RMI&quot; groupName=&quot;admin&quot; 
+ /&gt;&nbsp;<br>
+&nbsp; &lt;user userName=&quot;root&quot; contextName=&quot;IIOP&quot; 
+ groupName=&quot;admin&quot; /&gt;&nbsp;<br>
+&nbsp; &lt;user userName=&quot;root&quot; contextName=&quot;HTTP&quot; 
+ groupName=&quot;admin&quot; /&gt;&nbsp;<br>
+&nbsp; &lt;/users&gt; </p>
+<p class=Code>- &lt;groups&gt;<br>
+&nbsp; &lt;group groupName=&quot;admin&quot; viewName=&quot;adminView&quot; 
+ /&gt;<br>
+&nbsp; &lt;/groups&gt;</p>
+<p class=Code>- &lt;views&gt;<br>
+- &lt;view viewName=&quot;adminView&quot;&gt;</p>
+<p class=Code>&nbsp;&lt;mbean mbeanName=&quot;*&quot;&gt; </p>
+<p class=Code>- &lt;attributes&gt;<br>
+&lt;attribute name=&quot;*&quot; access=&quot;rw&quot; type=&quot;included&quot; 
+ /&gt;<br>
+&nbsp; &lt;/attributes&gt;</p>
+<p class=Code>- &lt;operations&gt;<br>
+- &lt;operation name=&quot;*&quot; type=&quot;included&quot;&gt;</p>
+<p class=Code>- &lt;params&gt;<br>
+&nbsp; &lt;param type=&quot;void&quot; /&gt;&nbsp;<br>
+&nbsp; &lt;/params&gt; </p>
+<p class=Code>&lt;/operation&gt;<br>
+&lt;/operations&gt;</p>
+<p class=Code>&lt;/mbean&gt; </p>
+<p class=Code>- &lt;mbeanServer&gt; </p>
+<p class=Code>- &lt;operations&gt;<br>
+- &lt;operation name=&quot;*&quot; type=&quot;included&quot;&gt;<br>
+- &lt;params&gt;<br>
+&nbsp; &lt;param type=&quot;void&quot; /&gt;&nbsp;<br>
+&nbsp; &lt;/params&gt;<br>
+&nbsp; &lt;/operation&gt;<br>
+&nbsp; &lt;/operations&gt;</p>
+<p class=Code>&lt;/mbeanServer&gt; </p>
+<p class=Code>&lt;/view&gt;</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="configuring views"></a>10.7 Configuring Views</p>
+
+<p>&nbsp;</p>
+
+<p>The user views can be configured by the administrator at agent startup 
+ or at agent run time. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Configuring View through XML File at Agent Startup</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>User views can be configured at agent startup, 
+ by editing the default<span style="font-weight: bold;"><B> vbac.xml</B></span> 
+ available in <b><i>&lt;Agent Toolkit Home&gt;/jmxprojects/projectname/agent/bin/conf 
+ </i></b>directory.&nbsp; As specified in the previous section, this file 
+ contains the default views provided by WebNMS. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The administrators can create new views specific 
+ to their requirements, modify existing views, or delete views which are 
+ not required in this XML file.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_adaptors.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_logging_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

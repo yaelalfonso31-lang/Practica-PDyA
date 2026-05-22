@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<tocdata>
+<item name="Introduction to SNMP Agents" url="snmp/docs/j_snmptutor_intro.html" />
+<item name="Objective of the Tutorial" url="snmp/docs/j_snmptutor_objectives.html" />
+<item name="Getting Started with the Tutorial" url="snmp/docs/j_snmptutor_getstart.html" />
+<item name="Application Notes" url="snmp/docs/j_snmptutor_appnotes.html" />
+<book name="Running and Testing the Application " url="snmp/docs/j_snmptutor_runtest_agent.html" >
+  <item name="Running the Agent " url="snmp/docs/j_snmptutor_runtest_agent.html#runtest" />
+  <item name="Testing the Agent with default values " url="snmp/docs/j_snmptutor_runtest_agent.html#testagent" />
+  <item name="Placing Orders for Pets " url="snmp/docs/j_snmptutor_runtest_agent.html#orderpets" />
+  <item name="Testing the Agent for Traps " url="snmp/docs/j_snmptutor_runtest_agent.html#traptesting" />
+</book>
+<book name="Steps Involved in Developing the RI" >
+  <item name="Created a MIB " url="snmp/docs/j_snmptutor_createmib.html" />
+  <item name="Generated Code for the MIB" url="snmp/docs/j_snmptutor_gencode.html" />
+  <item name="Implemented Scalars" url="snmp/docs/j_snmptutor_implscalars.html" />
+  <item name="Implemented Tables" url="snmp/docs/j_snmptutor_impltables.html" />
+  <item name="Implemented SNMP Traps" url="snmp/docs/j_snmptutor_traps.html" />
+</book>
+
+</tocdata>

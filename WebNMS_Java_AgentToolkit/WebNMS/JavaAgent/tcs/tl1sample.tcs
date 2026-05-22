@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--File Name 		: tl1sample-->
+<!--Date			: Wed Aug 29 14:52:32 GMT+06:30 2001-->
+<!--Author			: WebNMS AgentToolkit (Java/JMX Edition) - TL1 Message Builder 4.2 -->
+
+<TL1MESSAGE-COMMANDSET>
+
+<INPUT-MESSAGE CMD-VERB="ALW" >
+	  <CMD-MODIFIER VALUE="LPBK" >
+			<DESCRIPTION>
+				ALLOW-LOOPBACK permits an  NE to automatically operate 
+				loopback on a specified equipment.
+			</DESCRIPTION>
+		
+		   <IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+	   	 		<TYPE-SYNTAX VALUE="equipID"/>
+	    		<PARAM NAME="equipID" TYPE="STRING"/>
+		   </IDENTIFIER-SYNTAX>
+	  </CMD-MODIFIER>
+
+  </INPUT-MESSAGE>	  
+
+
+  <INPUT-MESSAGE CMD-VERB="OPR" >
+	  <CMD-MODIFIER VALUE="SYNCNSW" >
+			<DESCRIPTION>
+				OPERATE-SYNCHRONIZATION-SWITCH instructs a SONET NE to switch 
+				to synchronization reference.
+			</DESCRIPTION>
+		
+		   <IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+	   	 		<TYPE-SYNTAX VALUE="equipID"/>
+	    		<PARAM NAME="equipID" TYPE="STRING"/>
+		   </IDENTIFIER-SYNTAX>
+
+		   <MESSAGE-PAYLOAD-BLOCK> 
+	   			<PARAM NAME="switchto" TYPE="STRING" />
+		   </MESSAGE-PAYLOAD-BLOCK>
+	  </CMD-MODIFIER>
+
+  </INPUT-MESSAGE>	  
+
+  <INPUT-MESSAGE CMD-VERB="RD" >
+	  <CMD-MODIFIER VALUE="MEM" >
+			<DESCRIPTION>
+				READ-MEMORY instructs an NE to senf the contents of the 
+				specified memory storage address to OS.
+			</DESCRIPTION>
+		
+		   <IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+	   	 		<TYPE-SYNTAX VALUE="equipID"/>
+	    		<PARAM NAME="equipID" TYPE="STRING"/>
+		   </IDENTIFIER-SYNTAX>
+
+		   <MESSAGE-PAYLOAD-BLOCK> 
+	   			<PARAM NAME="addr" TYPE="INTEGER" />
+	   			<PARAM NAME="numbytes" TYPE="INTEGER" />
+		   </MESSAGE-PAYLOAD-BLOCK>
+
+		   <RESPONSE-BLOCK TYPE="QUOTE">
+		   		<PARAM NAME="addr" TYPE="INTEGER" NAME_EQ_VAL="false" />
+			   	<PARAM NAME="memdata" TYPE="INTEGER" NAME_EQ_VAL="false" />
+    		</RESPONSE-BLOCK>
+
+	  </CMD-MODIFIER>
+
+  </INPUT-MESSAGE>	  
+
+  <INPUT-MESSAGE CMD-VERB="RTRV" >
+	  <CMD-MODIFIER VALUE="PM" >
+			<DESCRIPTION>
+				RETRIEVE-PERFORMANCE MONITORING instructs an NE to send its 
+				current set of PM data associated with a specified equipment.
+			</DESCRIPTION>
+		
+		   <IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+	   	 		<TYPE-SYNTAX VALUE="ds3-ds1-ds0"/>
+	    		<PARAM NAME="ds3" TYPE="INTEGER"/>
+	    		<PARAM NAME="ds1" TYPE="INTEGER"/>
+	    		<PARAM NAME="ds0" TYPE="INTEGER"/>
+		   </IDENTIFIER-SYNTAX>
+
+		   <MESSAGE-PAYLOAD-BLOCK> 
+	   			<PARAM NAME="montype" TYPE="STRING" />
+	   			<PARAM NAME="monlevel" TYPE="INTEGER" />
+	   			<PARAM NAME="tmper" TYPE="INTEGER" />
+		   </MESSAGE-PAYLOAD-BLOCK>
+
+		   <RESPONSE-BLOCK TYPE="QUOTE">
+		   		<PARAM NAME="montype" TYPE="STRING" NAME_EQ_VAL="false" />
+			   	<PARAM NAME="monvalue" TYPE="INTEGER" NAME_EQ_VAL="false" />
+			   	<PARAM NAME="tmper" TYPE="INTEGER" NAME_EQ_VAL="false" />
+    		</RESPONSE-BLOCK>
+
+	  </CMD-MODIFIER>
+
+  </INPUT-MESSAGE>	  
+
+  <INPUT-MESSAGE CMD-VERB="AUD" >
+      <DESCRIPTION>AUDIT instructs an NE to check the data and software programs for correctness and consistency internal to the NE</DESCRIPTION>
+	  <CMD-MODIFIER VALUE="EQPT" >
+		  <MESSAGE-PAYLOAD-BLOCK> 
+	    	<PARAM NAME="Phase" TYPE="STRING" />
+ 		    <PARAM NAME="Iterations_To_Be_Performed" TYPE="INTEGER" />
+	     	<PARAM NAME="Diagnostic_Routine_Termination" TYPE="STRING" />
+		</MESSAGE-PAYLOAD-BLOCK>
+	</CMD-MODIFIER>
+  </INPUT-MESSAGE>
+
+  <AUTONOMOUS-MESSAGE CMD-VERB="REPT" >
+	  <CMD-MODIFIER VALUE="LOS" TYPE="CRITICAL">
+		  <DESCRIPTION> 
+		  		Sends Loss of signal alarm to OS.
+		  </DESCRIPTION>
+      <RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="link" TYPE="INTEGER" NAME_EQ_VAL="true" />
+			<PARAM NAME="card" TYPE="INTEGER" NAME_EQ_VAL="false" />
+	  </RESPONSE-BLOCK>
+
+      </CMD-MODIFIER>
+
+
+	  <CMD-MODIFIER VALUE="LOF" TYPE="CRITICAL">
+		  <DESCRIPTION> 
+		  		Sends Loss of frame alarm to OS.
+		  </DESCRIPTION>
+
+      <RESPONSE-BLOCK TYPE="QUOTE">
+			<PARAM NAME="link" TYPE="INTEGER" NAME_EQ_VAL="true" />
+	  </RESPONSE-BLOCK>
+
+      </CMD-MODIFIER>
+  </AUTONOMOUS-MESSAGE>
+
+</TL1MESSAGE-COMMANDSET>

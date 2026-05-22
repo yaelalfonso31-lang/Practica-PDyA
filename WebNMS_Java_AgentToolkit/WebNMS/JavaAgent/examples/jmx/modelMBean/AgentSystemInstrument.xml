@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: AgentSystemInstrument.xml,v 1.2 2009/08/26 04:29:03 babji Exp $ -->
+<ModelMBean>
+    <ModelMBeanDescriptor name="examples.jmx.modelmbean.AgentSystemInstrument"  descriptorType="mbean"  displayName="AgentSystemInstrument"  log="T"  logfile="jmxagent.log"  currencyTimeLimit="60"  export="null"  visibility="1"  persistPolicy="OnUpdate"  persistLocation="jmxstore"  persistName="AgentSystemInstrument"  description="Contains attribute of AgentSystem group"  presentationString="notValid" ></ModelMBeanDescriptor>
+    <attributeDescriptors>
+        <attribute name="AgentDescr"  descriptorType="attribute"  type="java.lang.String"  description="Description of the agent"  isReadable="T"  isWritable="T"  isIs="F"  displayName="AgentDescr"  getMethod="getAgentDescr"  setMethod="setAgentDescr"  iterable="F" >
+            <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.4.1.2162.4.1.1" ></protocolMap>
+        </attribute>
+        <attribute name="AgentSupportContact"  descriptorType="attribute"  type="java.lang.String"  description="Support information for the Agent"  isReadable="T"  isWritable="T"  isIs="F"  displayName="AgentSupportContact"  getMethod="getAgentSupportContact"  setMethod="setAgentSupportContact"  iterable="F" >
+            <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.4.1.2162.4.1.3" ></protocolMap>
+        </attribute>
+        <attribute name="AgentLocation"  descriptorType="attribute"  type="java.lang.String"  description="Location information for the Agent"  isReadable="T"  isWritable="T"  isIs="F"  displayName="AgentLocation"  getMethod="getAgentLocation"  setMethod="setAgentLocation"  iterable="F" >
+            <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.4.1.2162.4.1.4" ></protocolMap>
+        </attribute>
+        <attribute name="AgentAvailMemory"  descriptorType="attribute"  type="java.lang.String"  description="Currently available memory"  isReadable="T"  isWritable="T"  isIs="F"  displayName="AgentAvailMemory"  getMethod="getAgentAvailMemory"  setMethod="setAgentAvailMemory"  iterable="F" >
+            <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.4.1.2162.4.1.5" ></protocolMap>
+        </attribute>
+        <attribute name="AgentPlatform"  descriptorType="attribute"  type="java.lang.String"  description="Gives you the agent Platform"  isReadable="T"  isWritable="F"  isIs="F"  displayName="AgentPlatform"  getMethod="getAgentPlatform"  iterable="F" >
+            <protocolMap name="SNMP"  type="DisplayString"  value=".1.3.6.1.4.1.2162.4.1.6" ></protocolMap>
+        </attribute>
+    </attributeDescriptors>
+    <operationDescriptors>
+        <operation name="examples.jmx.modelmbean..AgentSystemInstrument"  descriptorType="operation"  displayName="AgentSystemInstrumentDefaultConstructor"  description="default constructor"  role="constructor" >
+            <params></params>
+        </operation>
+        <operation name="getAgentDescr"  descriptorType="operation"  displayName="getAgentDescr"  description="gets the AgentDescrvalues"  role="getter"  impact="INFO"  operResponseType="java.lang.String" >
+            <params></params>
+        </operation>
+        <operation name="setAgentDescr"  descriptorType="operation"  displayName="setAgentDescr"  description="Changes theAgentDescrvalues"  role="setter"  impact="ACTION"  operResponseType="void" >
+            <params>
+                <param name="agentDescr"  type="java.lang.String" ></param>
+            </params>
+        </operation>
+        <operation name="getAgentSupportContact"  descriptorType="operation"  displayName="getAgentSupportContact"  description="gets the AgentSupportContactvalues"  role="getter"  impact="INFO"  operResponseType="java.lang.String" >
+            <params></params>
+        </operation>
+        <operation name="setAgentSupportContact"  descriptorType="operation"  displayName="setAgentSupportContact"  description="Changes theAgentSupportContactvalues"  role="setter"  impact="ACTION"  operResponseType="void" >
+            <params>
+                <param name="agentSupportContact"  type="java.lang.String" ></param>
+            </params>
+        </operation>
+        <operation name="getAgentLocation"  descriptorType="operation"  displayName="getAgentLocation"  description="gets the AgentLocationvalues"  role="getter"  impact="INFO"  operResponseType="java.lang.String" >
+            <params></params>
+        </operation>
+        <operation name="setAgentLocation"  descriptorType="operation"  displayName="setAgentLocation"  description="Changes theAgentLocationvalues"  role="setter"  impact="ACTION"  operResponseType="void" >
+            <params>
+                <param name="agentLocation"  type="java.lang.String" ></param>
+            </params>
+        </operation>
+        <operation name="getAgentAvailMemory"  descriptorType="operation"  displayName="getAgentAvailMemory"  description="gets the AgentAvailMemoryvalues"  role="getter"  impact="INFO"  operResponseType="java.lang.String" >
+            <params></params>
+        </operation>
+        <operation name="setAgentAvailMemory"  descriptorType="operation"  displayName="setAgentAvailMemory"  description="Changes theAgentAvailMemoryvalues"  role="setter"  impact="ACTION"  operResponseType="void" >
+            <params>
+                <param name="agentAvailMemory"  type="java.lang.String" ></param>
+            </params>
+        </operation>
+        <operation name="getAgentPlatform"  descriptorType="operation"  displayName="getAgentPlatform"  description="gets the AgentPlatformvalues"  role="getter"  impact="INFO"  operResponseType="java.lang.String" >
+            <params></params>
+        </operation>
+    </operationDescriptors>
+    <notificationDescriptors>
+        <notification name="AgentLocation"  descriptorType="notification"  description="AgentLocation attribute value changed"  notifTypes="com.adventnet.traps.scalarNotifications"  severity="4"  messageText="scalarNotifications" ></notification>
+        <notification name="AgentAvailMemory"  descriptorType="notification"  description="AgentAvailMemory attribute value changed"  notifTypes="com.adventnet.traps.scalarNotifications"  severity="4"  messageText="scalarNotifications" ></notification>
+    </notificationDescriptors>
+</ModelMBean>

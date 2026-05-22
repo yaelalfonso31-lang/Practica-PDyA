@@ -1,0 +1,363 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Configuring General Settings</title>
+
+<!--(Meta)==========================================================-->
+
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1900>
+<meta name=layout-width content=764>
+<meta name=date content="05 16, 2003 2:44:32 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+table.whs1 {border-spacing: 0px;}
+col.whs2 {width: 851px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+p.whs5 {text-align: center;}
+img_whs6 {border: none; width: 42px; height: 42px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<p class=Sub-topic-1>6.2 Configuring General Settings</p>
+
+<p>&nbsp;</p>
+
+<p>You can configure some general settings pertaining to your SNMP Agent 
+ project using <b>Project -&gt;Settings -&gt;General </b>option. The options 
+ provided are :- </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Version</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Compliance to Standards</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Target, Community and 
+ Notification MIB Support</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Port Settings</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Debug Level</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Mode of Request Handling 
+ and</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Transport Protocol 
+ to be used.</p></li>
+</ul>
+
+<p>The panel for configuring these parameters is shown:</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=version></a>6.2.1 SNMP Version </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The supported SNMP Versions are :</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Version 1 : Selecting this option will generate 
+ the Agent as SNMPv1 Agent.<br>
+Version 2 : Selecting this option will generate the Agent as SNMPv2c Agent.<br>
+Version 3 : Selecting this option will generate the Agent as SNMPv3 Agent, 
+ which supports USM as the default security model and VACM as the default 
+ access control model. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The default version selected is v3. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=compliance></a>6.2.2 Compliance to Standards 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The WebNMS SNMP Agent has implemented standard 
+ MIBs to provide SNMP v1, v2, and v3 compliance. By default, the implementations 
+ of these standard MIBs are added to the Agent depending upon the version 
+ selected, while generating the source code. If the standard MIB implementations 
+ need not be added to the Agent, de-select the options provided for Compliance. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=targetandcommunity></a>6.2.3 Target, Community 
+ and Notification MIB Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The option &quot;Target, Community and Notification 
+ MIB Support&quot; has to be enabled if Coexistence and Notification MIB 
+ support is required in a V3 Agent. Only if this option is enabled can 
+ the respective tables under SNMPv3 Panel be accessed. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=port></a>6.2.4 Port Settings </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The <b>Agent Port </b>option is used to specify 
+ the port at which the SNMP Agent, being developed, is to be started. By 
+ default, the SNMP Agent is started at port number 8001. You can specify 
+ any other port from which the Agent will be started. The Agent processes 
+ the request (from the Manager) from this port. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The <b>Trap Sending Port </b>is the port used 
+ by the Agent to send Traps to Managers. By default the Agent sends Traps 
+ through the port number 8002. You can specify the port from which the 
+ Agent has to send Traps, using the Trap port option. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=debug></a>6.2.5 Debug Level </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>When the Agent is running, it generates log 
+ messages for you to know about the Agent processing. These log messages 
+ are stored in a text file called <b>agent.log</b>. Each log message has 
+ an associated log Level. The Level gives a rough idea about the importance 
+ and urgency of a log message. You can select the level of log message 
+ to be recorded in the log file. Each of these Debug levels are explained 
+ in <b>Logging in SNMP Agent </b>section. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=mode></a>6.2.6 Mode </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Asynchronous Message Processing enables the 
+ Manager to send many requests to the SNMP Agent simultaneously. By this, 
+ a lot of time is saved as the Manager need not wait for the response from 
+ the Agent for the previously sent message. Using Asynchronous Message 
+ processing also enables more than one Manager to access the SNMP Agent 
+ and get the processes done in parallel. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Asynchronous Message processing is achieved 
+ by using Multithreading. Every functionality of the SNMP Agent runs in 
+ a separate thread and can be accessed for Asynchronous Message processing. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Enabling Asynchronous 
+ Message Processing</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Asynchronous Message Processing can be enabled 
+ either using MIB Compiler UI options or using API calls. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Using MIB Compiler 
+ UI </b></p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A Dialog appears 
+ with Settings tree on the left frame of the box. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>General</B></span> 
+ Panel from the Settings tree. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Here, you can enable 
+ or disable Asynchronous Message Processing support. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>After enabling the Asynchronous Mode, the combo 
+ box for configuring the number of threads gets activated. You can configure 
+ the maximum number of threads that needs to be handled by the SNMP Agent 
+ for Asynchronous Message Processing.&nbsp; Here you can increase or decrease 
+ the number of threads. The default number is 1 and the maximum number 
+ of threads that are permitted is 20. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Using API Calls</b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>For running in async mode, add the following 
+ piece of code </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+		<col class="whs2">
+		
+		<tr>
+		<td width=851>
+		<p class=Code>set <b>super.AsyncMode(true);</b></td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>in the Main file generated. By default the 
+ number of threads created will be one. And the maximum number of threads 
+ that can be handled is 20. This can be altered by calling <b>super.setMaxThreads(int) 
+ </b>in the Main file. This code gets generated, if async mode is set &quot;true&quot;.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=transprotocol></a><b>6.2.7 Transport Protocol</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Transport Protocol option in General panel 
+ of Project -&gt; Settings menu specifies the communication protocol that 
+ will be used by the developed Agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">TCP/IP </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Selecting this option will use TCP/IP as the 
+ communication protocol. </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+	<col class="whs3">
+	<col class="whs4">
+	
+	<tr>
+	<td colspan=1
+		rowspan=1
+		width=44>
+	<p align="center" class="whs5"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></td>
+	<td colspan=1
+		rowspan=1
+		width=792>
+	<p><b style="font-weight: bold;">Note</b>: The Agent developed using 
+ TCP/IP as the communication protocol cannot be tested using the MIB Browser. 
+ Please use Commandline applications&nbsp; (TCP/IP) for testing. They are 
+ available in <b><i>&lt;WebNMS/JavaAgent&gt;/examples/snmp/low_level_tcpapps 
+ </i></b>directory. </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">UDP/IP</b> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Selecting this option will use UDP/IP as the 
+ communication protocol. The default transport protocol used is UDP/IP.</p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

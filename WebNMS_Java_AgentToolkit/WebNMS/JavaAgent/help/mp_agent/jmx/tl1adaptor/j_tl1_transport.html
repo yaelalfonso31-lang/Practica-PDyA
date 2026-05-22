@@ -1,0 +1,336 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Building TL1 Agent</title>
+  <!--(Meta)==========================================================-->
+  
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  
+  <meta name="generator-major-version" content="0.1">
+  
+  <meta name="generator-minor-version" content="1">
+  
+  <meta name="filetype" content="kadov">
+  
+  <meta name="filetype-version" content="1">
+  
+  <meta name="page-count" content="1">
+  
+  <meta name="layout-height" content="1562">
+  
+  <meta name="layout-width" content="684">
+  
+  <meta name="date" content="07 7, 2003 6:00:08 PM">
+<!--(Links)=========================================================-->
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================--> 
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+h1.whs1 {text-align: center;}
+p.whs2 {margin-top: 0pt; margin-bottom: 0pt; font-family: Arial; font-size: 10pt;}
+p.whs3 {margin-top: 0pt; margin-bottom: 0pt;}
+hr.whs4 {width: 100%;}
+p.whs5 {font-family: Arial,Helvetica;}
+table.whs6 {width: 100%; border-collapse: separate;}
+td.whs7 {width: 100%;}
+p.whs8 {font-family: Arial,sans-serif;}
+p.whs9 {font-family: Arial,Helvetica; font-size: 12pt;}
+p.whs10 {font-size: medium; font-family: Arial,Helvetica;}
+p.whs11 {font-family: Arial,Helvetica; font-size: 10pt;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs2 {margin-top:1;margin-bottom:1; }";
+  strNSS += "p.whs3 {margin-top:1;margin-bottom:1; }";
+  strNSS += "p.whs10 {font-size:large; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1 align="center" class="whs1"><b
+ style="font-weight: bold;"><font style="color: rgb(0,0,0);"
+ color="#000000"><font style="font-family: Arial,Helvetica;"
+ face="arial">9.3.3.5&nbsp; Transport Provider Interface</font></font></b></h1>
+<p>&nbsp;</p>
+<p class="whs2"><a
+ href="#over" style="font-size: 10pt;"><span style="font-size: 10pt;"><font size=2 style="font-size:10pt;">9.3.3.5<font
+ style="font-size: 10pt;" size="2">.1 Overview of Transport Provider Interface</font></font></span></a><font
+ style="font-size: 10pt;" size="2"> <a href="#adv"
+ style="font-size: 10pt;"><br>
+9.3.3.5.2 The Transport Provider Interface Advantage</a> <a
+ href="#Transport%20Protocol%20%20Plugin%20Steps"
+ style="font-size: 10pt;"><br>
+9.3.3.5.3 Steps Involved in Plugging in Your Own Protocol</a></font></p>
+<p class="whs3"><font
+ style="font-family: Arial;" face="arial"><a href="#eg"
+ style="font-size: 10pt;">9.3.3.5.4 Running the Example</a></font> </p>
+<p class="whs3">&nbsp;</p>
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs4">
+<p class="whs5"><a name="over"></a><b
+ style="font-size: 12pt;"><font style="font-size: 12pt;" size="4">9.3.3.5.1
+Overview of Transport Provider Interface</font></b>   </p>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The JMX-TL1 Agent
+of the AdventNet AgentToolkit Java   Edition provides TCP/IP as a default
+protocol implementation for communication   between manager and an agent.
+Sometimes, situations may arise when developers   may want to implement other
+protocols&nbsp; of communication such as IPX,   HTTP, UDP, Serial port etc
+between the TL1 Manager and the TL1 device.   The Transport Provider Interface
+which addresses the above problem.</font>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The Transport
+Provider Interface allows the user to   plug-in their own transport protocol,
+thereby allowing developers to implement   any protocol of their choice for
+TL1 communication.</font> </p>
+<p>&nbsp;</p>
+<p class="whs5"><a name="adv"></a><b><span
+ style="font-size: 12pt;"><font size=3 style="font-size:12pt;">9.3.3.5.2   The Transport Provider Interface Advantage</font></span>
+</b></p>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The TL1 Transport
+Provider is responsible for all communication   between the TL1 Manager and
+Agent and uses the configured protocol to   do so. So, it essentially acts
+as a bridge between the JMX-TL1 Agent and   the underlying transport protocol
+used.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The advantage
+of using this approach is that the JMX-TL1   Agent need not be aware of the
+underlying protocol used and the user can   virtually run TL1 over anything.
+For using a particular transport protocol,   the user has to implement that
+protocol and plug-in (or register) with   the TL1 Transport Provider.</font>
+</p>
+<p>&nbsp;</p>
+<p><font style="font-size: medium; font-family: Arial,Helvetica;"
+ size="4" face="arial"><b style="font-weight: bold;"><a
+ name="Transport Protocol  Plugin Steps"></a><span
+ style="font-size: 12pt;"><font size=3 style="font-size:12pt;">9.3.3.5.3 Steps Involved in Plugging in your   own
+Protocol</font></span></b></font> </p>
+<p>&nbsp;</p>
+<p class="whs5">The following&nbsp; are steps   involved
+in pluging-in&nbsp; your own Transport Protocol using the Transport  Provider
+Framework.</p>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial"><b
+ style="font-weight: bold;">1. Implementing TL1ServerTransportProvider   Interface
+for server side implementation.&nbsp;</b></font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">This interface
+has&nbsp; the following methods:</font></p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+i.&nbsp;<b>   open(</b>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -&nbsp;&nbsp;&nbsp;&nbsp;
+ Initializes the Transport session over which the data is&nbsp; sent/received.</font>
+ </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ii.&nbsp;   <b>start()&nbsp;&nbsp;&nbsp;&nbsp;</b>&nbsp; -&nbsp;&nbsp;&nbsp;
+This   interface method should be used for creating instances of&nbsp; client
+ session (TL1Session) with their corresponding&nbsp;&nbsp;&nbsp; TL1TransportProvider
+ framework and it should be updated in TL1ServerSession's <b>addTL1Session(..)
+ </b>method.</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+iii.&nbsp; <b>close()&nbsp;</b>&nbsp;&nbsp;&nbsp;   -&nbsp;&nbsp;&nbsp; Closes
+the transport interface after communication   is over.</font> </p>
+<p class="whs5">Please refer Java Docs for TL1ServerTransportProvider
+ interface details.</p>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;<b>2. Implementing
+TL1TransportProvider interface   for providing&nbsp; a transport connection
+between the TL1 Manager and   TL1 Agent.</b></font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;This interface
+has the following methods :</font></p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+i.&nbsp; <b>open()</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   -&nbsp;&nbsp;
+Opens the session over which the data is sent/received</font>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ii.&nbsp; <b>read()</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   -&nbsp; Receive
+data from the peer over the transport interface.</font>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+iii. <b>write()</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   -&nbsp; Send data to the
+server over the TCP server socket interface.</font>   </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+iv. <b>close()</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   -&nbsp; Closes the transport
+interface after communication is over.</font>   </p>
+<p class="whs5">Please refer Java Docs for TL1TransportProvider
+ interface details.</p>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">&nbsp;<b>3 . Instantiating
+and starting the TL1 API   Thread</b></font> </p>
+<p class="whs5">We have to instantiate and start
+ the TL1API thread that monitors all the TL1 sessions registered to it. 
+To communicate with TL1 entities,&nbsp; we&nbsp;&nbsp; need to instantiate
+ the TL1ServerSession class. The TL1ServerSession class is used to instantiate
+ TL1Session for communicating with&nbsp;other TL1 Manager. The following 
+is a sample code snippet for pluging-in TCP transport provider.</p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="1" bordercolor="#000000" class="whs6">
+  <tbody>
+    <tr>
+      <td class="whs7"><font
+ style="font-family: Arial,sans-serif;" face="arial"><b
+ style="font-weight: bold; font-family: Arial,sans-serif;"><i
+ style="font-style: italic; font-family: Arial,sans-serif;"><span
+ style="font-family: Arial,sans-serif;">TL1API   api = new TL1API();</span></i></b><b
+ style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><br>
+TL1ServerSession server = null;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i></b><b
+ style="font-family: Arial,sans-serif;"><i
+ style="font-family: Arial,sans-serif;"><br>
+server = new TL1ServerSession(api);</i></b></font>        
+      <p class="whs8">/* Setting transport provider
+ name */<b><i><br>
+server.setSessionClassifier("TCP");</i></b> </p>
+      
+      <p class="whs8">/**<br>
+* TL1Client interface needs to be implemented to receive and process the 
+TL1Message from the JMX-TL1Agent.This is mainly used in* asynchronous   mode
+of message transfer. The TL1Session invokes the callback(...) method  upon
+succesfully receiving the<br>
+* TL1Message&nbsp;&nbsp;&nbsp; from the TL1Agent. So instance of TL1Agent
+ is registered with TL1Sesion for callback.<br>
+*/<b><i><br>
+server.addTL1Client(tl1Agent);</i></b> </p>
+      
+      <p class="whs8"><b
+ style="font-weight: bold;"><i style="font-style: italic;">TcpServerTransportImpl
+serverTransportImpl   = new TcpServerTransportImpl();</i></b><b><i><br>
+server.setTL1ServerTransportProvider(serverTransportImpl);</i></b> </p>
+      
+      <p class="whs8">/*&nbsp; Creating paramter
+hashtable,   this hashtable will be used in opening server session */<b><i><br>
+Hashtable parameters = new Hashtable();</i></b><b><i><br>
+parameters.put("PORT","9999");</i></b> </p>
+      
+      <p class="whs8"><b
+ style="font-weight: bold;"><i style="font-style: italic;">/</i></b>* Opens
+server session using&nbsp;   the parameters */<b><i><br>
+server.open(parameters);</i></b> </p>
+      
+      <p class="whs8">/* Starts server session,
+this   will create TL1Session once accepts client's connection request. */<b><i><br>
+server.start();</i></b></p>
+      </td>
+    </tr>
+  
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">A sample plugin
+example for plugging in TCP protocol   is available in the </font><b>&lt;Agent
+Toolkit Home&gt;</b><font style="font-family: Arial,Helvetica;"
+ face="arial"><b><i>/examples/tl1/transport</i></b>directory.   Also the
+Craft Interface support in the TL1 Agent is made possible through   the Transport
+Provider framework.</font> </p>
+<p>&nbsp;</p>
+<p class="whs9"><b
+ style="font-weight: bold;"><a name="eg"></a>9.3.3.5.4 Running the Example</b></p>
+<p class="whs10">&nbsp;</p>
+<p class="whs5">An example is available in the <b>&lt;Agent
+Toolkit Home&gt;<i>/examples/tl1/transport</i></b> directory,  which explains
+how you can plug-in your own transport protocol. The following  <b>Readme.html</b>
+file explains the steps involved in using TCP as the  transport communication</p>
+<p class="whs5">&nbsp;</p>
+<p class="whs11"><b><a
+ href="../../../../examples/tl1/transport/readme.html"
+ style="font-size: 10pt;">Readme.html</a></b></p>
+<p class="whs11">&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The implementations
+involved in pluging-in&nbsp; TCP   as Transport Protocol, by using Transport
+Provider Framework, have already   been done and the implemented files are
+available in the <b><i>&lt;Agent Toolkit Home&gt;/example/tl1/transport/src</i></b>
+ directory. Details about running the example are available in the <b>Readme.html
+ </b>file mentioned above.</font><font
+ style="font-family: Arial,Helvetica;" face="arial">&nbsp;</font> </p>
+<br>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<tocdata>
+<item name="Introduction" url="snmp/j_introduction.html" />
+<item name="SNMP Agent Architecture " url="snmp/j_snmp_arch.html" />
+<item name="Standards Supported" url="snmp/j_snmp_stdssupported.html" />
+<book name="Defining a MIB " url="snmp/j_snmp_definemib.html" >
+  <item name="MIB Overview" url="snmp/j_snmp_definemib.html#miboverview" />
+  <item name="Creating a MIB" url="snmp/j_snmp_definemib.html#createmib" />
+  <item name="Adding Imports" url="snmp/j_snmp_definemib.html#addimports" />
+  <item name="Adding a Scalar" url="snmp/j_snmp_definemib.html#addscalar" />
+  <item name="Adding a Table" url="snmp/j_snmp_definemib.html#addtable" />
+  <item name="Adding a Trap/Notification" url="snmp/j_snmp_definemib.html#trapornotif" />
+  <item name="Adding Constructs Specific to SMIv2" url="snmp/j_snmp_definemib.html#addconstruct" />
+  <item name="Creating User Defined Data Type using Textual Convention" url="snmp/j_snmp_definemib.html#createdatatype" />
+  <item name="Converting the MIB Module" url="snmp/j_snmp_definemib.html#savemib" />
+  <item name="Dragging and Dropping a node" url="snmp/j_snmp_definemib.html#dragdropmib" />
+  <item name="Parsing MIBs" url="snmp/j_snmp_definemib.html#parsemib" />
+</book>
+<book name="Creating a Simple SNMP Agent using MIB Compiler " url="snmp/j_snmp_createagent.html" >
+  <item name="Creating a New Project" url="snmp/j_snmp_createagent.html#createproj" />
+  <item name=" Loading the MIB in MIB Compiler" url="snmp/j_snmp_createagent.html#loadmib" />
+  <item name="Generating Source Code for the MIB" url="snmp/j_snmp_createagent.html#gencode" />
+  <item name="Compiling the Generated Code" url="snmp/j_snmp_createagent.html#compilecode" />
+  <item name="Starting and Stopping the Agent" url="snmp/j_snmp_createagent.html#startagent" />
+</book>
+<book name="Configuring Agent Settings" url="snmp/j_snmp_configuringagentsettings.html" >
+  <item name="Configuring General Settings" url="snmp/j_snmp_configuringagentsettings.html#genlsettings" />
+  <item name="Configuring Source Generation Settings" url="snmp/j_snmp_configuringagentsettings.html#sourcegensettings" />
+  <item name="Packaging the Agent " url="snmp/j_snmp_configuringagentsettings.html#copyaglib" />
+  <item name="Configuring Root OID" url="snmp/j_snmp_configuringagentsettings.html#configrootoid" />
+  <item name="Initializing the Agent by Reading a Configuration File" url="snmp/j_snmp_configuringagentsettings.html#readconf_file" />
+  <item name="Command Line Options" url="snmp/j_snmp_configuringagentsettings.html#commandline" />
+  <item name="Other Options" url="snmp/j_snmp_configuringagentsettings.html#otheroptions" />
+</book>
+<book name="Testing the Agent" url="snmp/j_snmp_testagent.html" >
+  <item name="Starting MIB Browser" url="snmp/j_snmp_testagent.html#startingbrowser" />
+  <book name="Using MIB Browser" url="snmp/j_snmp_testagent.html#usingmb" >
+    <item name="Setting Common Parameters" url="snmp/j_snmp_testagent.html#commonpara" />
+    <item name="Setting MIB Parameters" url="snmp/j_snmp_testagent.html#mibpara" />
+    <item name="Graphs" url="snmp/j_snmp_testagent.html#graphs" />
+    <item name="Debugging and Decoding" url="snmp/j_snmp_testagent.html#mbdebugging" />
+  </book>
+  <book name="Testing the Agent with SNMP Operations" url="snmp/j_snmp_testagent.html#testagent_snmpop" >
+    <item name="SNMP GET" url="snmp/j_snmp_testagent.html#snmpget" />
+    <item name="SNMP GET-NEXT" url="snmp/j_snmp_testagent.html#getnext" />
+    <item name="SNMP SET" url="snmp/j_snmp_testagent.html#snmpset" />
+    <item name="SNMP WALK" url="snmp/j_snmp_testagent.html#snmpwalk" />
+    <item name="SNMP GET-BULK" url="snmp/j_snmp_testagent.html#getbulk" />
+    <item name="MultiVarbind Requests" url="snmp/j_snmp_testagent.html#multivarbind" />
+  </book>
+  <item name="Using Row Status" url="snmp/j_snmp_testagent.html#use_rowstatus" />
+</book>
+<book name="Instrumenting the Generated Code" url="snmp/j_snmp_instrumentation.html" >
+  <book name="Generated Code Structure" url="snmp/j_snmp_instrumentation.html#gencode" >
+    <item name="Main File" url="snmp/j_snmp_instrumentation.html#main file" />
+    <item name="Request Handler Files" url="snmp/j_snmp_instrumentation.html#request handler file" />
+    <item name="Instrument Files" url="snmp/j_snmp_instrumentation.html#instrument file" />
+    <item name="Entry Files" url="snmp/j_snmp_instrumentation.html#entry file" />
+    <item name="Persistence Files" url="snmp/j_snmp_instrumentation.html#persistence file" />
+    <item name="Notification File" url="snmp/j_snmp_instrumentation.html#notification file" />
+  </book>
+  <item name="Instumenting the Generated Code" url="snmp/j_snmp_instrumentation.html#instrumentation" />
+</book>
+<book name="SNMP Table Handling in Generated Code" url="snmp/j_snmp_tablehdlg.html" >
+  <book name="Storing the Tabular Data" url="snmp/j_snmp_tablehdlg.html#storedata" >
+    <item name="Agent Table Model" url="snmp/j_snmp_tablehdlg.html#agenttablemodel" />
+    <item name="Your Own Storage Model" url="snmp/j_snmp_tablehdlg.html#ownstorage" />
+  </book>
+  <book name="Initializing Tables at Start-Up" url="snmp/j_snmp_tablehdlg.html#tablestartup" >
+    <item name="createAndAddEntry method" url="snmp/j_snmp_tablehdlg.html#createandAdd" />
+    <item name="setTableVector method" url="snmp/j_snmp_tablehdlg.html#settablevector" />
+  </book>
+  <book name="Index Handling" url="snmp/j_snmp_tablehdlg.html#indexhdlg" >
+    <item name="Supported Syntax Types in Index" url="snmp/j_snmp_tablehdlg.html#syntaxsupport" />
+    <item name="Types of Indexing" url="snmp/j_snmp_tablehdlg.html#typesofindex" />
+  </book>
+</book>
+<book name="Authenticating SNMPv1/v2c Requests" url="snmp/j_snmp_auth.html" >
+  <item name="Authentication Support in the Agent " url="snmp/j_snmp_auth.html#authsupport" />
+  <item name="Community Details for Authentication" url="snmp/j_snmp_auth.html#mgrinfo" />
+  <item name="Adding Communities to Managers " url="snmp/j_snmp_auth.html#configmgr" />
+  <item name="If Authentication Fails" url="snmp/j_snmp_auth.html#authfailure" />
+  <item name="Implementing Your Own Authentication" url="snmp/j_snmp_auth.html#ownauth" />
+  <item name="Running the Example" url="snmp/j_snmp_auth.html#runexa" />
+</book>
+<book name="Enabling Authorization in v1/v2c using VACL " url="snmp/j_snmp_viewbased.html" >
+  <item name="View-based Access Support in the Agent" url="snmp/j_snmp_viewbased.html#enablevacm" />
+  <item name="Details of MIB Views to Managers" url="snmp/j_snmp_viewbased.html#mgrdetails" />
+  <item name="Adding MIB Views for Communities" url="snmp/j_snmp_viewbased.html#addentry" />
+  <item name="Implementing Your Own View Access" url="snmp/j_snmp_viewbased.html#ownvacl" />
+</book>
+<book name="Sending Traps &amp; Informs" url="snmp/j_snmp_traps.html" >
+  <item name="Generating Traps" url="snmp/j_snmp_traps.html#gentraps" />
+  <item name="Manager Details for Sending Traps " url="snmp/j_snmp_traps.html#storemgr" />
+  <item name="Adding Manager Entries " url="snmp/j_snmp_traps.html#configmgr" />
+  <item name="Disable Startup trap" url="snmp/j_snmp_traps.html#disable_startup" />
+  <item name="Testing the Agent for Traps " url="snmp/j_snmp_traps.html#testagent_trap" />
+  <item name="Knowing the Details of the Trap Generated (Reliable Traps) " url="snmp/j_snmp_traps.html#detailsoftrap" />
+  <item name="Validating and Filtering Outgoing Traps " url="snmp/j_snmp_traps.html#valid_filtertrap" />
+  <item name="Implementing Your Own Table for Storing the Manager Information " url="snmp/j_snmp_traps.html#implementown_table" />
+  <item name="Implementing Informs " url="snmp/j_snmp_traps.html#implementinforms" />
+  <book name="Sending Traps for Log4j Log Messages" url="snmp/j_snmp_traps.html#trapforlogmesg" >
+    <item name="Using the Agent's own SnmpTrapService." url="snmp/j_snmp_traps.html#snmptrapserv" />
+    <item name="Using the XML file Configuration" url="snmp/j_snmp_traps.html#xmlconf" />
+    <item name="Testing the Agent" url="snmp/j_snmp_traps.html#testagent" />
+  </book>
+  <item name="Running the Example" url="snmp/j_snmp_traps.html#runeg" />
+</book>
+<chunk name="Implementing SNMP Proxy" url="snmp/j_snmp_proxy.html" ref="whtdata1.xml" />
+<book name="Configuring SNMPv3 Agents" url="snmp/j_snmp_v3.html" >
+  <item name="Security Levels in SNMPv3" url="snmp/j_snmp_v3.html#seclevels" />
+  <item name="Default Users of SNMPv3 Agents" url="snmp/j_snmp_v3.html#defaultuser" />
+  <item name="Developing a Sample V3 Agent" url="snmp/j_snmp_v3.html#samplev3agent" />
+  <item name="Testing the SNMPv3 Agent With Default Users" url="snmp/j_snmp_v3.html#testwithdefuser" />
+  <item name="Adding More Users for v3 Agents (USM)" url="snmp/j_snmp_v3.html#moreuserforv3" />
+  <item name="Storing Details of V3 Users in Your Own Model" url="snmp/j_snmp_v3.html#stordetailsofv3" />
+  <item name="Enabling Authorization in V3 Using VACM" url="snmp/j_snmp_v3.html#enab_auth" />
+  <item name="Using USM Without VACM" url="snmp/j_snmp_v3.html#usmwithoutvacm" />
+  <item name="Authenticating Requests From v1/v2c Managers (Coexistence Support)" url="snmp/j_snmp_v3.html#authreqv1orv2c" />
+  <item name="Making the Agent Strictly SNMPv3" url="snmp/j_snmp_v3.html#strictlysnmpv3" />
+  <item name="Sending Notifications" url="snmp/j_snmp_v3.html#sendnotif" />
+  <item name="Making the v3Agent Compliant to SNMPv3 Standards" url="snmp/j_snmp_v3.html#makev3tosnmpstd" />
+</book>
+<chunk name="SNMPv3 Administration Tool" url="snmp/j_snmp_v3admin.html" ref="whtdata2.xml" />
+<chunk name="Developing and Porting SNMP Agent in J2ME CDC Environment" url="snmp/snmpagent_j2mecdc.html" ref="whtdata3.xml" />
+<chunk name="Implementing Business Logic Using Rule Engine" url="snmp/j_snmpagent_ruleengine.html" ref="whtdata4.xml" />
+<item name="Making the SNMPv2c Agent Compliant to SNMPv2c Standards" url="snmp/j_snmp_v2comp.html" />
+<item name="Supported Storage Types for Scalars and Tables " url="snmp/j_snmp_storagetype.html" />
+<chunk name="Logging in SNMP Agent " url="snmp/j_snmp_logging.html" ref="whtdata5.xml" />
+<item name="Running Multiple Agents in a Single JVM " url="snmp/j_snmp_singlejvm.html" />
+<item name="Failover Support for API Tables" url="snmp/j_snmp_apitable_getinfo.html" />
+<item name="Plugging in other Transport Protocols" url="snmp/j_snmp_stpf.html" />
+<item name="Working with JBuilder" url="snmp/j_snmp_jbuilder_6.0.html" />
+<item name="Embedded JVM Support" url="snmp/j_snmp_embedjvm.html" />
+<chunk name="Packaging and Starting Agent as a Service" url="snmp/j_snmp_packagent.html" ref="whtdata6.xml" />
+<item name="Building Multi-Protocol Agent with SNMP Support - SNMP Adaptor" url="snmp/j_snmp_mpa.html" />
+<chunk name="FAQ" url="snmp/j_snmp_faqs.html" ref="whtdata7.xml" />
+<chunk name="Troubleshooting" url="snmp/j_snmp_troubleshoot.html" ref="whtdata8.xml" />
+<chunk name="Tutorials" url="snmp/docs/j_snmptutor_index.html" ref="whtdata9.xml" />
+<item name="Migration Guide" url="snmp/j_snmp_migguide.html" />
+
+</tocdata>

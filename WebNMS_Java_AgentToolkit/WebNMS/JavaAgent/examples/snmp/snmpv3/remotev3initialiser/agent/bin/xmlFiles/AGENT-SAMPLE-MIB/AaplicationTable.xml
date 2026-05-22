@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: AaplicationTable.xml,v 1.2 2009/08/26 04:29:11 babji Exp $ -->
+<table>
+    <row>
+        <column name="aaplicationID"  value="1" ></column>
+        <column name="aaplicationName"  value="aaplicationName not initialized" ></column>
+        <column name="aaplicationVersion"  value="aaplicationVersion not initialized" ></column>
+        <column name="aaplicationInstallDate"  value="aaplicationInstallDate not initialized" ></column>
+        <column name="aaplictionTablestatus"  value="1" ></column>
+    </row>
+</table>

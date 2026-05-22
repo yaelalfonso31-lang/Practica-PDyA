@@ -1,0 +1,1101 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>j_html_ssl</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="Author" content="agent-ppt">
+  <meta name="KeyWords" content="SSL Support, Secure Sockets Layer">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="6068">
+  <meta name="layout-width" content="684">
+  <meta name="date" content="07 3, 2003 5:10:57 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+h1.whs1 {text-align: center;}
+p.whs2 {font-size: 10pt;}
+hr.whs3 {border: medium none ; width: 100%;}
+table.whs4 {width: 100%; border-collapse: separate;}
+p.whs5 {font-family: Arial,Helvetica;}
+table.whs6 {width: 100%; height: 82px; border-collapse: separate;}
+td.whs7 {width: 100%; height: 76px;}
+div.whs8 {margin-left: 1em; text-indent: -2em;}
+table.whs9 {width: 100%; border-collapse: separate; -x-border-x-spacing: 2px; -x-border-y-spacing: 2px;}
+table.whs10 {width: 100%; -x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+td.whs11 {padding: 0px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "div.whs8 {text-indent:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1 align="center" class="whs1">9.2.5 Using SSL for Communication
+Through HTML Adaptor</h1>
+<h1 align="center" class="whs1">&nbsp;</h1>
+<p class="whs2"><a href="#overview"
+ style="font-size: 10pt; font-weight: normal;"><font
+ style="font-family: Arial,Helvetica; font-size: 10pt; font-weight: normal;"
+ face="arial" size="2"><span style="font-size: 10pt;"><font size=2 style="font-size:10pt;">9.2.5.1&nbsp; SSL -
+An Overview</font></span></font></a><font
+ style="font-family: Arial,Helvetica; font-size: 10pt; font-weight: normal;"
+ face="arial" size="2">   <a href="#ssl%20support"
+ style="font-size: 10pt; font-weight: normal;"><br>
+9.2.5.2&nbsp; Enabling SSL Support</a> <a
+ href="#server%20authentication"
+ style="font-size: 10pt; font-weight: normal;"><br>
+9.2.5.3&nbsp; Server Authentication</a> <a
+ href="#client%20authentication"
+ style="font-size: 10pt; font-weight: normal;"><br>
+9.2.5.4&nbsp; Client Authentication</a> &nbsp;&nbsp;&nbsp;</font></p>
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs3">
+<p class="Sub-topic-1"><a name="overview"></a><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5.1 SSL-   An Overview</font></p>
+<p class="Sub-topic-1">&nbsp;</p>
+<font style="font-family: Arial,Helvetica;" face="arial">SSL (Secure Sockets
+Layer) protocol is being used universally   for authenticated and encrypted
+communication between clients and servers.&nbsp;   In general, SSL is used
+when:</font>  
+<ol>
+	 	<li class="kadov-p" style="font-family: Arial,Helvetica;"><font
+ style="font-family: Arial,Helvetica;" face="arial">You need to prove to
+others who   you are</font></li>
+	 	<li class="kadov-p" style="font-family: Arial,Helvetica;"><font
+ style="font-family: Arial,Helvetica;" face="arial">You need to make sure
+that other   people are legitimate.</font></li>
+</ol>
+<font style="font-family: Arial,Helvetica;" face="arial">SSL allows the SSL
+-enabled server to authenticate itself   to an SSL-enabled client and allows
+the client to authenticate itself   (optionally) to the server and enables
+both applications to establish   an encrypted connection. The process of
+establishing an encrypted communication   involves the following steps:</font>
+<ul>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Server Authentication: Client can   check the server for authentication
+using public key cryptography technique,   i.e., check if the server's certificate
+and public key are valid and have   been issued by a Certificate Authority
+(CA) listed in the client's list   of trusted CAs.</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Client Authentication: Here, the   server confirms the client's
+identity by checking the validity of the   client's certificate and private
+key and whether they were issued by a   certificate authority listed in the
+server's list of trusted CAs.</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Establishing encrypted SSL connection:   After the server and
+client authenticate each other, they negotiate a   cipher suite which specifies
+the algorithm to be used for encrypting the   data. Now, an encrypted connection
+is established between both where all   data are encrypted when being sent
+and decrypted when received on the   other side.</font></li>
+</ul>
+<font style="font-family: Arial,Helvetica;" face="arial">This whole process
+is referred to as the SSL Handshake.&nbsp;   An SSL session always begins
+with this SSL handshake.</font>  <br>
+&nbsp;<p class="Sub-topic-1"><a name="ssl support"></a><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5.2   Enabling SSL
+Support</font></p>
+<p class="Sub-topic-1">&nbsp;</p>
+<font style="font-family: Arial,Helvetica;" face="arial">When you require
+a secure (authenticated and encrypted)   connection between the server and
+the client, you can opt for SSL. AdventNet   HTML adaptor supports SSL. The
+client in case of a HTML adaptor is a Web   browser and most Web browsers
+support SSL.&nbsp; SSL has been implemented   in the server side of the HTML
+adaptor. Therefore a HTTPS connection can   be established between the server
+and the client.</font>  
+<p><font style="font-family: Arial,Helvetica;" face="arial">SSL can be enabled
+for the HTML Adaptor either from   the JMX Compiler user interface while
+generating the agent or by directly   adding the required code to the agent
+main file.</font> </p>
+<blockquote>
+  <p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.2.1 From UI</font></b>
+  </p>
+  <p>&nbsp;</p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">Follow the
+steps given below to enable SSL support from   the JMX compiler UI:</font>&nbsp;</p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+    <tbody>
+      <tr>
+        <td>
+        <ol>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Select  
+            <b>Project-&gt;Settings</b> menu option. Settings dialog appears.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Select  
+            <b>Adaptors-&gt;HTML-&gt;SSL</b> option from the tree in the
+right frame   of the Settings dialog.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Enable  
+the <b>SSL Support</b> option.</font></i></li>
+        </ol>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p>&nbsp;</p>
+  <p class="whs5">On generating code for the agent,
+ code is generated for SSL support for the HTML adaptor. The <b><i>htmladaptor.xml&nbsp;</i></b>
+ file, present in the&nbsp;<b><i>&lt;Agent Toolkit Home&gt;</i></b><b><i>/jmxprojects/projectname/agent/bin/tomcat/conf
+ </i></b>directory, contains the ssl configuration parameters as shown  
+below:</p>
+  <p>&nbsp; </p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells height="82" width="100%" border="1" bordercolor="#000000" class="whs6">
+    <tbody>
+      <tr>
+        <td height="76" class="whs7">
+        <div class="e">
+        <div>
+        <div class="e">
+        <div>
+        <div class="e">
+        <div class="whs8"><span
+ class="b">&nbsp;</span> <span class="m">&lt;</span>  
+        <div class="e">
+        <div class="whs8"><span
+ class="b">&nbsp;</span> <span class="m"><i><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new">&lt;</font></i></span><i><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new"><span class="t">Parameter</span> <span class="t">name</span><span
+ class="m">="</span><b>socketFactory</b><span class="m">"</span><span
+ class="t"> value</span><span class="m">="</span><b>org.apache.tomcat.net.SSLSocketFactory</b><span
+ class="m">" /&gt;</span></font></i> </div>
+        </div>
+        <div class="e">
+        <div class="whs8"><span
+ class="b"><i style="font-style: italic;"><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new">&nbsp;</font></i></span><i><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new"> <span class="m">&lt;</span><span class="t">Parameter</span>
+ <span class="t">name</span><span class="m">="</span><b>keystore</b><span
+ class="m">"</span><span class="t"> value</span><span class="m">="</span><b>etc/adventnetkey</b><span
+ class="m">" /&gt;</span></font></i> </div>
+        </div>
+        <div class="e">
+        <div class="whs8"><span
+ class="b"><i style="font-style: italic;"><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new">&nbsp;</font></i></span><i><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new"> <span class="m">&lt;</span><span class="t">Parameter</span>
+ <span class="t">name</span><span class="m">="</span><b>keypass</b><span
+ class="m">"</span><span class="t"> value</span><span class="m">="</span><b>adventnet</b><span
+ class="m">" /&gt;</span></font></i> </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+&nbsp;  <br>
+For   SSL support, the
+corresponding packages related to SSL can be downloaded   from Sun Microsystems
+Inc ( <a href="http://java.sun.com/products/jsse/index-103.html"
+ target="_blank">http://java.sun.com/products/jsse/</a>   ). After downloading
+the packages, the jars (jsse.jar, jnet.jar, jcert.jar)   from the packages
+must be set in the classpath of the agent.  <br>
+&nbsp;    <br>
+Note:   For jdk 1.4 and
+above, the packages are bundled with jdk itself.  <!--(HR)============================================================-->
+  <hr style="">
+  <p><font style="font-family: Arial,Helvetica;" face="arial"><b
+ style="font-weight: bold;"><i style="font-style: italic;">Warning:   </i></b>If
+keystore is not present in the corresponding directory, a file   not found
+exception will be thrown while starting the agent.</font> &nbsp;</p>
+<!--(HR)============================================================-->
+  <hr width="100%" align="center" class="whs3"></blockquote>
+<p class="Sub-topic-1"><a name="server authentication"></a><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5.3 Server Authentication</font></p>
+<p class="Sub-topic-1">&nbsp;</p>
+<font style="font-family: Arial,Helvetica;" face="arial">For communicating
+through SSL, server authentication   is mandatory. In Server Authentication,
+the client tries to confirm the   identity of the server based on the server's
+certificate.</font>  
+<p><font style="font-family: Arial,Helvetica;" face="arial">To accomplish
+this, the server sends its certificate   to the client. This certificate
+contains information such as: server's   public key, certificate's serial
+number, certificate's validity period,   server's domain name, issuer's domain
+name, issuer's digital signature   (a message signed using the issuer's private
+key).</font> </p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The client, on
+receiving this certificate, authenticates   the server through the following
+steps:</font> </p>
+<ul>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Checks if the current date and time   are within the certificate's
+validity period.</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Checks if the CA (certificate authority/   issuer) is present
+in the client's list of trusted CAs.</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Validates the issuer's digital signature   present in the certificate
+using the public key of the CA.</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Checks if the Server's domain name   is same as the domain
+name specified in the certificate.</font></li>
+</ul>
+<font style="font-family: Arial,Helvetica;" face="arial">For performing the
+above authentication, the server   must have a Public Certificate and Keystore
+containing the key and the   client must have a list of trusted CAs.</font>
+<blockquote>
+  <p><a name="provider key password manager algorithm"></a><b><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.3.1 Configuring Server
+ Authentication Parameters</font></b> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">As server authentication
+is mandatory for communication   through SSL, server authentication will
+occur if SSL is enabled. The previous   section explains the different methods
+of enabling SSL support for the   HTML Adaptor.&nbsp; SSL support was enabled
+with the default parameters   present in the <i><b>htmladaptor.xml</b>&nbsp;
+  </i>file.</font> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">This file contains
+the following information corresponding   to server authentication:</font>
+  </p>
+  <ul>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial"><b style="font-weight: bold;"><i
+ style="font-style: italic;">Keystore:</i></b> A keystore is a database  
+of key material. It contains the Private Key and its Identity. This Key  
+material is used for a variety of purposes including authentication and  
+ensuring data integrity. A sample keystore <b><i>adventnetkey</i></b>   has
+been bundled with the product. It is available in&nbsp;</font><b><i>&lt;Agent
+Toolkit Home&gt;</i></b><font style="font-family: Arial,Helvetica;"
+ face="arial"><b><i>/etc</i></b>   directory.</font></li>
+  </ul>
+  <ul>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial"><b style="font-weight: bold;"><i
+ style="font-style: italic;">Password:</i></b> This is the password for  
+the keystore. The password for the keystore "adventnetkey" is   "adventnet".</font></li>
+  </ul>
+  <font style="font-family: Arial,Helvetica;" face="arial">You can generate
+your own keystore and use it instead   of the default keystore (adventnetkey).
+Then the default parameters have   to be changed while enabling SSL support.
+This can be done either from   the JMX Compiler user interface or by directly
+editing the <b><i>htmladaptor.xml&nbsp;   </i></b>file.</font>  
+  <blockquote>
+    <p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.3.1.1 From UI</font></b>
+    </p>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">Follow the
+steps given below to configure the parameters   for server authentication
+using the JMX Compiler user interface:</font>&nbsp;</p>
+<!--(Table)=========================================================-->
+    <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+      <tbody>
+        <tr>
+          <td>
+          <ol>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Select  
+              <b>Project-&gt;Settings </b>menu option. Settings dialog appears.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Select  
+              <b>Adaptors-&gt;HTML-&gt;SSL </b>option from the tree in the
+left frame   of Settings dialog.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Ensure  
+              <b>SSL Support</b> is enabled.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Select  
+the SSL tab and enter the <b>Keystore</b>(In case you are using a keystore
+ other than the sample adventnetkey, use the <b>Browse </b>button to specify
+ the location of the keystore).</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Enter   the
+              <b>Password </b>corresponding to the keystore specified.&nbsp;</font></i></li>
+          </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">When code
+is generated, the <b><i>htmladaptor.xml </i></b>file   is created with the
+values specified.</font> </p>
+    <p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.3.1.2 Editing the htmladaptor.xml
+file</font></b> </p>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">These parameters
+can also be changed directly by editing   the configuration file. The configuration
+file contains the following   details:</font> <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+    <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+      <tbody>
+        <tr>
+          <td>
+          <blockquote>
+            <div class="e">
+            <div class="whs8"><i
+ style="font-style: italic; font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span class="m"
+ style="font-family: Arial,sans-serif;">&lt;</span></font></i><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span class="t"
+ style="font-family: Arial,sans-serif;">Parameter</span><span
+ style="font-family: Arial,sans-serif;">   </span><span class="t"
+ style="font-family: Arial,sans-serif;">name</span><span class="m"
+ style="font-family: Arial,sans-serif;">="</span><span
+ style="font-family: Arial,sans-serif;"><b
+ style="font-family: Arial,sans-serif;">keystore</b></span><span
+ class="m" style="font-family: Arial,sans-serif;">"</span><span
+ class="t" style="font-family: Arial,sans-serif;"> value</span><span
+ class="m" style="font-family: Arial,sans-serif;">="</span><span
+ style="font-family: Arial,sans-serif;"><b
+ style="font-family: Arial,sans-serif;">etc/adventnetkey</b></span><span
+ class="m" style="font-family: Arial,sans-serif;">" /&gt;</span></font></i><span
+ style="font-family: Arial,sans-serif;"> </span></div>
+            </div>
+            <div class="e">
+            <div class="whs8"><i
+ style="font-style: italic; font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span class="m"
+ style="font-family: Arial,sans-serif;">&lt;</span></font></i><i
+ style="font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial"><span class="t"
+ style="font-family: Arial,sans-serif;">Parameter</span><span
+ style="font-family: Arial,sans-serif;">   </span><span class="t"
+ style="font-family: Arial,sans-serif;">name</span><span class="m"
+ style="font-family: Arial,sans-serif;">="</span><span
+ style="font-family: Arial,sans-serif;"><b
+ style="font-family: Arial,sans-serif;">keypass</b></span><span
+ class="m" style="font-family: Arial,sans-serif;">"</span><span
+ class="t" style="font-family: Arial,sans-serif;"> value</span><span
+ class="m" style="font-family: Arial,sans-serif;">="</span><span
+ style="font-family: Arial,sans-serif;"><b
+ style="font-family: Arial,sans-serif;">adventnet</b></span><span
+ class="m" style="font-family: Arial,sans-serif;">" /&gt;</span></font></i><span
+ style="font-family: Arial,sans-serif;"> </span>
+            <div class="e">
+            <div class="whs8"><span
+ class="m" style="font-family: Arial,sans-serif;"><i
+ style="font-style: italic; font-family: Arial,sans-serif;"><font
+ style="font-family: Arial,sans-serif;" face="arial">&lt;</font></i></span><font
+ style="font-family: Arial,sans-serif;" face="arial"><i
+ style="font-family: Arial,sans-serif;"><span class="t"
+ style="font-family: Arial,sans-serif;">Parameter</span><span
+ style="font-family: Arial,sans-serif;">   </span><span class="t"
+ style="font-family: Arial,sans-serif;">nam</span></i></font><font
+ style="font-family: Arial,sans-serif;" face="arial"><i
+ style="font-family: Arial,sans-serif;"><span class="t"
+ style="font-family: Arial,sans-serif;">e</span><span class="m"
+ style="font-family: Arial,sans-serif;">="</span><span
+ style="font-family: Arial,sans-serif;"><b
+ style="font-family: Arial,sans-serif;">clientAuth</b></span><span
+ class="m" style="font-family: Arial,sans-serif;">"</span><span
+ class="t" style="font-family: Arial,sans-serif;"> value</span><span
+ class="m" style="font-family: Arial,sans-serif;">="</span><span
+ style="font-family: Arial,sans-serif;"><b
+ style="font-family: Arial,sans-serif;">false</b></span><span class="m"
+ style="font-family: Arial,sans-serif;">" /&gt;</span></i></font>   </div>
+            </div>
+            </div>
+            </div>
+          </blockquote>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">This file
+is read when the agent is started. Therefore,   the changes made in this
+file are reflected only when the agent is restarted.</font>   </p>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">This file
+also contains the details regarding Client   Authentication.&nbsp; By default,
+Client Authentication is set "false".&nbsp;   Configuring the details corresponding
+to client authentication is dealt   in the section <i>9.2.5</i><i>.4</i>
+    <i>Enabling Client Authentication</i>.</font></p>
+  </blockquote>
+  <p><a name="keystore"></a><b><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.3.2 Generating Your
+Own Keystore</font></b> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">You can generate
+your own keystore and use it instead   of the sample keystore (adventnetkey)
+bundled with the Toolkit. This can   be done using the key tool present in
+the bin directory of Java Development   Kit (use jdk1.2.2 or a higher version).</font>
+  </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">Follow the
+steps given below to generate your own keystore:</font>   <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+    <tbody>
+      <tr>
+        <td>
+        <ol>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b
+ style="font-weight: bold;">Set PATH </b>to jdk's bin directory.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Use   the
+command: (general syntax is given below)</font></i></li>
+        </ol>
+        <b style="font-weight: bold;"><i style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><font
+ style="font-size: x-small;" size="2">keytool -genkey [-v] [-alias &lt;alias&gt;]
+ [-keyalg &lt;keyalg&gt;] [-keysize &lt;keysize&gt;] [-sigalg &lt;sigalg&gt;]
+ [-dname &lt;dname&gt;] [-validity &lt;valDays&gt;] [-keypass &lt;keypass&gt;]
+ [-keystore &lt;keystore&gt;] [-storepass &lt;storepass&gt;] [-storetype
+ &lt;storetype&gt;] [-provider &lt;provider_class_name&gt;]</font></font></i></b></td>
+      </tr>
+    </tbody>
+  </table>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">where,</font>
+  <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="2" width="100%" border="1" bordercolor="#000000" class="whs9">
+    <tbody>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-v</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">Verbose
+output, i.e, Prints out detailed information   of what is going on when this
+option is used. (This tag is optional)</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-alias</font></b></td>
+        <td style="" valign="top"><font
+ style="font-family: Arial,Helvetica;" face="arial">It can be compared to
+the name of a key.   As a keystore may have more than one key, the alias
+is used to identify   a particular key (this tag is mandatory). It may contain
+any valid ASCII   character. In case it is not specified, key is generated
+with alias <i>mykey</i>.&nbsp;</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-keyalg</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">It specifies
+the key algorithm. If not specified,   the key is generated using the DSA
+algorithm. This key cannot be recognized   by the web browsers such as Netscape
+and Internet explorer. Therefore,   the key has to be generated with keyalg
+as RSA. In case of HTTP Connector,   DSA can also be used as keyalg.</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-keysize</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">The
+size of the key specified in bits. The default   value is 1024 bits. The
+value may range from 512 to 2048 (must be a multiple   of 64).</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-sigalg</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">It specifies
+the signature algorithm. When not specified,   MD5 is used. In case MD5 signature
+is not available, a self-signed certificate   is generated.</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-dname</font></b></td>
+        <td style="" valign="top"><font
+ style="font-family: Arial,Helvetica;" face="arial">Distinguished name is
+used to uniquely identify   a key entry. It contains your name and places
+you in a hierarchy based   on organizations and countries. The general format
+for specifying dname   is: "CN=&lt;common name&gt;, OU=&lt;organizational
+unit&gt;, O=&lt;organization&gt;,   L=&lt;locality&gt;, S=&lt;state/province&gt;,
+C=&lt;country&gt;"   <b><i>Note: </i></b>This has to be given within quotes.</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-validity</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">It specifies
+the period in number of days for which   the certificate is valid. Default
+value is 90 days.</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-keypass</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">It specifies
+the password for the key. In case a   keystore contains more than one key
+all keys must have the same password.It   must have a minimum of six characters.</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-keystore</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">It specifies
+the name of the keystore file. In case   a keystore name is not specified,
+the keystore is created with the default   name "<i><b>.keystore</b>"<b>
+        </b></i>and it is placed in the   home directory.</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-storepass</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">It is
+the password for accessing the keystore. This   tag is also mandatory. It
+must have a minimum of six characters.</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-storetype</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">There
+are various types of keystores available including   "PKCS12" and Sun's "JKS."
+Specify the type of the   key store. The default value is "JKS".</font></td>
+      </tr>
+      <tr>
+        <td style="" valign="top"><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">-provider</font></b></td>
+        <td><font style="font-family: Arial,Helvetica;" face="arial">Providers
+are essentially packages that implement   cryptographic algorithms. In case
+you are unable to find a cryptographic   provider that implements the algorithms
+you want to use, it is possible   to write your own provider. The default
+provider is SunJSSE.</font></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>&nbsp;</p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">The default
+keystore (adventnetkey) bundled with this   toolkit was created using the
+following command:</font> <i><font style="font-family: Arial,Helvetica;"
+ face="arial"><br>
+keytool -genkey -v -alias localhost -keyalg RSA -sigalg MD5withRSA -keystore
+ adventnetkey -keypass adventnet -storepass adventnet&nbsp; -storetype  
+JKS -validity 180</font></i> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">Executing this
+command prompts you to answer the following   questions:</font> <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+    <tbody>
+      <tr>
+        <td><b style="font-weight: bold;"><i style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">What is your
+first and last name?&nbsp;</font></i></b>   <i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b><br>
+[Unknown]:&nbsp;</b> localhost&nbsp;</font></i> <b><i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><br>
+What is the name of your organizational unit?&nbsp;</font></i></b> <i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b><br>
+[Unknown]:&nbsp;</b> agent&nbsp;</font></i> <b><i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><br>
+What is the name of your organization?&nbsp;</font></i></b> <i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b><br>
+[Unknown]:&nbsp;</b> AdventNet&nbsp;</font></i> <b><i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><br>
+What is the name of your City or Locality?&nbsp;</font></i></b> <i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b><br>
+[Unknown]:&nbsp;</b> Chennai&nbsp;</font></i> <b><i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><br>
+What is the name of your State or Province?&nbsp;</font></i></b> <i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b><br>
+[Unknown]:&nbsp;</b> TamilNadu&nbsp;</font></i> <b><i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><br>
+What is the two-letter country code for this unit?&nbsp;</font></i></b>  
+        <i><font style="font-family: 'Courier New',Courier;"
+ face="courier new"><b><br>
+[Unknown]:&nbsp;</b> in&nbsp;</font></i> <b><i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><br>
+Is &lt;CN=localhost, OU=agent, O=AdventNet, L=Chennai, ST=TamilNadu, C=in&gt;
+ correct?&nbsp;</font></i></b> <i><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b><br>
+[no]:</b>&nbsp; y&nbsp;</font></i></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>&nbsp;</p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">The first five
+questions will not be prompted if the   corresponding values are mentioned
+using the <b><i>-dname </i></b>(distinguished   name) tag. The question "What
+is your first name and last name?"   requires to be answered with the machine
+name where the agent will be   deployed or "localhost". If this question
+is not answered, the   key becomes invalid.</font> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">Once you enter
+all the values and confirm the values   entered, the key is generated. The
+key can also be executed with the least   number options as:</font> </p>
+  <p><i style="font-style: italic;"><font
+ style="font-family: Arial,Helvetica;" face="arial">keytool -genkey -alias
+ &lt;alias name&gt; -keyalg RSA -keystore &lt;keystore name&gt;</font></i>
+ <font style="font-family: Arial,Helvetica;" face="arial"><br>
+If you use this command, you will be prompted to enter the store password
+ and the keypassword.</font> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">Once the keystore
+is generated, it has to be placed   in the <b><i>&lt;projectdir&gt;/agent/bin/etc</i></b>
+directory. For the   agent to use this keystore, its details must be added
+to the HtmlAdaptorSSLConf.xml   file as explained in the previous section:
+  <i>Configuring Server Authentication   Parameters.</i></font> </p>
+  <p>&nbsp;</p>
+  <p><a name="certificate"></a><b><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.3.3 Generating a Public
+Certificate for Your Keystore</font></b>   </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">The keystore
+basically contains a private key and a   certificate chain. When a new keystore
+is created, keystore has a self-signed   certificate containing the corresponding
+public-key. Later, after a Certificate   Signing Request (CSR) has been generated
+and sent to a Certification Authority   (CA), the response from the CA is
+a chain of certificates.</font> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">This response
+has to be imported into the keystore,   where the self-signed certificate
+is replaced by the chain of certificates.   The certificate (reply) issued
+by the CA after authenticating your public   key is at the bottom of the
+chain. The next certificate in the chain is   one that authenticates the
+CA's public key.</font> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">Importing the
+chain of certificates into the keystore   is similar to importing a public
+certificate into the trusted CA list   and is done using the <i>-import</i>
+tag. For more information on the   <i>-import </i>tag, please refer to the
+next section "<i>Importing   Client's Certificate into your Trusted CA list".</i></font>
+  </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">The next step
+involves generating the public certificate   for the key entry and adding
+it to the trusted CA list of the client.   Follow the steps given to generate
+a public certificate for the keystore   you have generated:</font> <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+    <tbody>
+      <tr>
+        <td>
+        <ol>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b
+ style="font-weight: bold;">Set PATH</b> to jdk's bin directory. (use jdk1.2.2
+ and above).&nbsp;</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Use   the
+command -export (general syntax is given below):</font></i></li>
+        </ol>
+        <b style="font-weight: bold;"><i style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><font
+ style="font-size: x-small;" size="2">keytool -export [-v] [-rfc] [-alias
+ &lt;alias&gt;] [-file &lt;cert_file&gt;] [-keystore &lt;keystore&gt;]  
+[-storepass &lt;storepass&gt;] [-storetype &lt;storetype&gt;] [-provider
+ &lt;provider_class_name&gt;]</font></font></i></b></td>
+      </tr>
+    </tbody>
+  </table>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">The export
+command basically exports the certificate   at the bottom of the certificate
+chain to a file. In the above command,</font>   <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" width="100%" class="whs10">
+    <tbody>
+      <tr>
+        <td class="whs11"><b style="font-weight: bold;"><i
+ style="font-style: italic;"><font style="font-family: Arial,Helvetica;"
+ face="arial">&nbsp;-alias</font></i></b></td>
+        <td class="whs11"><font
+ style="font-family: Arial,Helvetica;" face="arial"><b
+ style="font-weight: bold;"><i style="font-style: italic;">&nbsp; </i></b>Specify
+the alias name given   for a key while generating the keystore.</font></td>
+      </tr>
+      <tr>
+        <td class="whs11"><b style="font-weight: bold;"><i
+ style="font-style: italic;"><font style="font-family: Arial,Helvetica;"
+ face="arial">&nbsp;-file&nbsp;</font></i></b></td>
+        <td class="whs11">&nbsp;<font
+ style="font-family: Arial,Helvetica;" face="arial">Specify a filename  
+for the public certificate of the keystore.</font></td>
+      </tr>
+      <tr>
+        <td class="whs11">&nbsp;<b><i><font
+ style="font-family: Arial,Helvetica;" face="arial">-keystore</font></i></b></td>
+        <td class="whs11">&nbsp; <font
+ style="font-family: Arial,Helvetica;" face="arial">Specify the   keystore
+for which the public certificate is being generated.</font></td>
+      </tr>
+      <tr>
+        <td class="whs11">&nbsp;<b><i><font
+ style="font-family: Arial,Helvetica;" face="arial">-storepass</font></i></b></td>
+        <td class="whs11"><font
+ style="font-family: Arial,Helvetica;" face="arial"><b
+ style="font-weight: bold;"><i style="font-style: italic;">&nbsp; </i></b>Specify
+the password of the   keystore.</font></td>
+      </tr>
+    </tbody>
+  </table>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">Upon successful
+execution of the command, the following   message will be displayed: <i>Certificate
+stored in file &lt;your cert   file name&gt;</i></font> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">The certificate
+  <b><i>adventnetcert </i></b>bundled   with the Agent Toolkit (present in
+the&nbsp;</font><b><i>&lt;Agent Toolkit Home&gt;</i></b><font
+ style="font-family: Arial,Helvetica;" face="arial"><b><i>/etc</i></b>  
+directory) was created using the command:</font> <i><font
+ style="font-family: Arial,Helvetica;" face="arial"><br>
+keytool -export -v -alias localhost -file adventnetcert -keystore adventnetkey
+ -storepass adventnet -storetype JKS</font></i></p>
+</blockquote>
+<p class="Sub-topic-1"><a name="client authentication"></a><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5.4 Client Authentication</font></p>
+<p class="Sub-topic-1">&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">Client Authentication
+is not mandatory, but the server   can be configured to require client authentication.
+Here the client presents   the server with the following information:</font>
+</p>
+<ul>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">A certificate containing the client's   public key.</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">A digitally signed random data.   The random data is generated
+during the handshake and is known only to   the server and the client. The
+client encrypts this data using its private   key and this can be decrypted
+only using the client's public key.</font></li>
+</ul>
+<font style="font-family: Arial,Helvetica;" face="arial">The server on receiving
+this information, performs the   following checks:</font>  
+<ul>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Is the user's digital signature   validated by the user's public
+key?</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Is the current date and time within   the validity period of
+the certificate?</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Is the CA (certificate authority/   issuer) present in the
+client's list of trusted CAs.</font></li>
+	 	<li class="kadov-p"><font style="font-family: Arial,Helvetica;"
+ face="arial">Is the issuer's digital signature,   present in the certificate,
+validated using the public key of the CA.</font></li>
+</ul>
+<font style="font-family: Arial,Helvetica;" face="arial">For performing client
+authentication, the server must   be configured to require client authentication.
+In addition to this, the   CA who issued the client's certificate must be
+included in the trusted   CA list (truststore) of the server.</font>  
+<blockquote>
+  <p><a name="enable client authentication"></a><b><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.4.1 Enabling Client
+Authentication</font></b> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">Client authentication
+can be enabled either from the   JMX Compiler user interface while generating
+code for the agent or by   directly editing the HtmlAdaptor.xml file. This
+file contains the following   information pertaining to client authentication:</font>
+  </p>
+  <font style="font-family: Arial,Helvetica;" face="arial">In case you want
+to use a trusted CA list other than   the sample <i>cacerts</i> provided,
+the corresponding parameters must   be specified in this configuration file.</font>
+  <blockquote>
+    <p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.4.1.1 From UI</font></b>
+    </p>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">Client authentication
+can be enabled from the JMX Compiler   user interface by following the steps
+given below:</font>&nbsp;</p>
+<!--(Table)=========================================================-->
+    <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+      <tbody>
+        <tr>
+          <td>
+          <ol>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Select  
+              <b>Project-&gt;Settings </b>menu option. Settings dialog appears.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Select  
+              <b>Adaptors-&gt;HTML-&gt;SSL </b>option from the tree in the
+left frame   of Settings dialog.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Ensure  
+              <b>SSL Support</b> is enabled.</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Enter   the
+details for SSL tab</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Select  
+the Trusted Clients tab and enable <b>Client Authentication.</b></font></i></li>
+          </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">Now, on generation
+code for the agent, the <i><b>htmladaptor.xml</b>   </i>file is created with
+the specified values.</font> </p>
+    <p><b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.4.1.2 Editing the htmladaptor.xml
+file</font></b> </p>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">Client authentication
+can also be enabled directly by   editing the configuration file. In addition
+to the details required for   server authentication, the configuration file
+also contains the following   details:</font> <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+    <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+      <tbody>
+        <tr>
+          <td><span class="m"><i style="font-style: italic;"><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new">&lt;</font></i></span><i><font
+ style="font-size: small; font-family: 'Courier New';" size="3"
+ face="courier new"><span class="t">Parameter</span> <span class="t">name</span><span
+ class="m">="</span><b>clientAuth</b><span class="m">"</span><span
+ class="t"> value</span><span class="m">="</span><b>false</b><span
+ class="m">"   /&gt;</span></font></i></td>
+        </tr>
+      </tbody>
+    </table>
+    <p><font style="font-family: Arial,Helvetica;" face="arial">By default,
+the property clientAuth is set "false".   To enable client authentication
+from the file, this has to be changed   to "<i>True". </i>Here the other
+parameters are specified based   on the sample truststore <i>cacerts. </i>In
+case you want to use some   other trusted CA list, the corresponding details
+have to be specified   in this file.</font></p>
+  </blockquote>
+  <blockquote><font style="font-family: Arial,Helvetica;" face="arial">This
+file is read when the agent is started. Therefore,   if&nbsp; changes are
+made in this file they are reflected only when the   agent is restarted.</font>
+  </blockquote>
+  <b style="font-weight: bold;"><font
+ style="font-family: Arial,Helvetica;" face="arial">9.2.5</font></b><b><font
+ style="font-family: Arial,Helvetica;" face="arial">.4.2 Importing Client's
+Certificate into your Trusted CA   list</font></b>  
+  <p><font style="font-family: Arial,Helvetica;" face="arial">For the client
+to be authenticated by the server (HTML   Adaptor of Multi-Protocol agent),
+the client's certificate must by issued   by a CA (certificate authority)
+included in the server's list of trusted   CAs.</font> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">If the client's
+certificate is not present in the server's   trusted CA list, then Client
+Authentication fails and the SSL connection   is not established. Therefore
+it is imperative that the client's certificate   be added to the trusted
+CA list.</font> </p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">By default,&nbsp;
+jdk gives a trusted CA list (cacerts)   which is similar to a key store and
+contains a list of trusted public   certificates.&nbsp; Now the client's
+public certificate can also be added   (imported) to this list. This is done
+using the Keytool. Follow the steps   given below to import the client's
+public certificate:</font> <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+    <tbody>
+      <tr>
+        <td>
+        <ol>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b
+ style="font-weight: bold;">Copy</b> the cacerts under <b>jdkx.x/jre/lib/security</b>
+ directory to the working directory.&nbsp;</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><b
+ style="font-weight: bold;">Set PATH</b> to jdk's bin directory. (use jdk1.2.2
+ and above).&nbsp;</font></i></li>
+	 	<li class="kadov-p"
+ style="font-family: 'Courier New',Courier; font-style: italic;"><i
+ style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new">Use   the
+command -import (general syntax is given below):</font></i></li>
+        </ol>
+        <b style="font-weight: bold;"><i style="font-style: italic;"><font
+ style="font-family: 'Courier New',Courier;" face="courier new"><font
+ style="font-size: x-small;" size="2">keytool -import [-v] [-noprompt] [-trustcacerts]
+ [-alias &lt;alias&gt;] [-file &lt;cert_file&gt;] [-keypass &lt;keypass&gt;]
+ [-keystore &lt;keystore&gt;] [-storepass &lt;storepass&gt;] [-storetype
+ &lt;storetype&gt;] [-provider &lt;provider_class_name&gt;]</font></font></i></b></td>
+      </tr>
+    </tbody>
+  </table>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">where,</font>
+  <br>
+&nbsp; </p>
+<!--(Table)=========================================================-->
+  <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" width="100%" class="whs10">
+    <tbody>
+      <tr>
+        <td class="whs11">&nbsp;<b><i><font
+ style="font-family: Arial,Helvetica;" face="arial">-alias&nbsp;</font></i></b></td>
+        <td class="whs11">&nbsp; <font
+ style="font-family: Arial,Helvetica;" face="arial">Alias name of   the key
+whose public certificate is being added to the trusted list.</font></td>
+      </tr>
+      <tr>
+        <td class="whs11">&nbsp;<b><i><font
+ style="font-family: Arial,Helvetica;" face="arial">-file&nbsp;</font></i></b></td>
+        <td class="whs11">&nbsp; <font
+ style="font-family: Arial,Helvetica;" face="arial">Filename of   the public
+certificate that is being added to the trusted list.</font></td>
+      </tr>
+      <tr>
+        <td class="whs11">&nbsp;<b><i><font
+ style="font-family: Arial,Helvetica;" face="arial">-keypass</font></i></b></td>
+        <td class="whs11">&nbsp; <font
+ style="font-family: Arial,Helvetica;" face="arial">Password of   the key.</font></td>
+      </tr>
+      <tr>
+        <td class="whs11">&nbsp;<b><i><font
+ style="font-family: Arial,Helvetica;" face="arial">-keystore</font></i></b></td>
+        <td class="whs11"><font
+ style="font-family: Arial,Helvetica;" face="arial">&nbsp; Denotes the trust
+ store name. Enter the value as <i>cacerts.</i></font></td>
+      </tr>
+      <tr>
+        <td class="whs11">&nbsp;<b><font
+ style="font-family: Arial,Helvetica;" face="arial">-<i>storepass&nbsp;</i></font></b></td>
+        <td class="whs11"><font
+ style="font-family: Arial,Helvetica;" face="arial">&nbsp; Password of the
+ trust store (cacerts). The value is <i>changeit.</i></font></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>&nbsp;</p>
+  <p><font style="font-family: Arial,Helvetica;" face="arial">On executing
+the command, you are prompted to confirm   the inputs given (only if <i>-noprompt</i>
+is not used). Once the inputs   are confirmed, the following message is displayed:</font>
+  <i><font style="font-family: Arial,Helvetica;" face="arial"><br>
+Certificate was added to keystore</font></i> <i><font
+ style="font-family: Arial,Helvetica;" face="arial"><br>
+[Saving cacerts]</font></i> </p>
+<!--(HR)============================================================-->
+  <hr width="100%" align="center" class="whs3">
+  <p><font style="font-family: Arial,Helvetica;" face="arial"><b
+ style="font-weight: bold;"><i style="font-style: italic;">Note:   </i></b>The
+import command is also used to import the Certificate (given   by the CA
+in response to your CRS) into the keystore.</font> </p>
+<!--(HR)============================================================-->
+  <hr width="100%" align="center" class="whs3"></blockquote>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

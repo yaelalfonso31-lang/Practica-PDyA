@@ -1,0 +1,116 @@
+<html>
+<head>
+<title>RMIAdaptor</title>
+<style>
+	a
+{ text-decoration:none;
+}
+</style>
+</head>
+<body bgcolor="#FFFFFF" marginheight=0 topmargin=0 marginwidth=5 leftmargin=5>
+<form method="Post" action="Jmx_static?fname=rmiadaptor.shtml">
+<br><br>
+<input type="hidden" name="attrbName" value="Adaptors:type=RMIAdaptor">
+<table width="100%" border=0 cellspacing=0 cellpadding=0>
+ <tr>
+  <td valign=TOP>
+      <table cellspacing="2" bgcolor="#FFFFFF" border=0 width="100%" height="20">
+        <tr>
+          <td background="images/bline1.jpg" align=Left><font size=+1 color="#0000FF" face="Arial">
+<b>RMIAdaptor</b></font>
+          </td>
+       </tr>
+      </table>
+  </td>
+ </tr>
+ <tr>
+  <td>&nbsp;
+  </td>
+ </tr>
+ <tr>
+  <td>
+ <table BORDER=0 width="85%" >
+ <tr BGCOLOR="#C0C0C0">
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Name
+</font>
+</b>
+  </td>
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Type
+</font>
+</b>
+  </td>
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Access
+</font>
+</b>
+  </td>
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Value
+</font>
+</b>
+  </td>
+  <td ALIGN=CENTER>
+<b>
+<font face="arial" color="#000000" size=-1>Attribute Description
+</font>
+</b>
+  </td>
+ </tr>
+ <tr BGCOLOR="#EAEAEA">
+  <td>
+<font face="arial" color="#000000" size=-1>Port</font>
+  </td>
+<td>
+<font face="arial" color="#000000" size=-1>Integer</font>
+</td>
+<td>
+<font face="arial" color="#000000" size=-1>Read Write</font>
+</td>
+<td align=center>
+<font face="arial" color="#000000" size=-1> <input type=text name="Port" value= <!--# GET val=Adaptors:type=RMIAdaptor:Port -->  size=18></font></td><td><font face="arial" color="#000000" size=-1>Specifies the port number of the RMI service.</font></td></tr> <tr BGCOLOR="#EAEAEA">
+  <td>
+<font face="arial" color="#000000" size=-1>State</font>
+  </td>
+<td>
+<font face="arial" color="#000000" size=-1>Integer</font>
+</td>
+<td>
+<font face="arial" color="#000000" size=-1>Read Only</font>
+</td>
+<td align=center>
+ <!--# GET val=Adaptors:type=RMIAdaptor:State --> </td><td><font face="arial" color="#000000" size=-1>STARTING(0),STARTED(1),STOPPING(2),STOPPED(3)</font></td></tr> <tr BGCOLOR="#EAEAEA">
+  <td>
+<font face="arial" color="#000000" size=-1>Active</font>
+  </td>
+<td>
+<font face="arial" color="#000000" size=-1>Boolean</font>
+</td>
+<td>
+<font face="arial" color="#000000" size=-1>Read Only</font>
+</td>
+<td align=center>
+ <!--# GET val=Adaptors:type=RMIAdaptor:Active --> </td><td><font face="arial" color="#000000" size=-1>active(true), inactive(false)</font></td></tr><tr><td COLSPAN=5>&nbsp;</td></tr>
+<tr><td ALIGN=RIGHT COLSPAN=5><input type="reset" value="Reset">&nbsp;&nbsp;<input type="submit" name="refreshButton" value="Refresh">&nbsp;&nbsp;<input type="submit" name="modifyScalar" value="Save Values">&nbsp;&nbsp;</td></tr>
+</table>
+</td></tr><tr><td><table BORDER=0 CELLSPACING=5 CELLPADDING=0 ALIGN=RIGHT><tr><td></td></tr></table></td></tr> <tr>
+  <td valign=TOP>
+   <br>
+      <table cellspacing="2" bgcolor="#FFFFFF" border=0 width="100%" height="20">
+        <tr>
+         <td background="images/bline1.jpg" align=RIGHT><font size=+1 color="#0000FF" face="Arial"> &nbsp;
+          </td>
+       </tr>
+      </table>
+  </td>
+ </tr>
+</table><br><br>
+<div align=left> <font face="Arial,helvetica" color="#000000" size=-1>
+Copyright &copy; 2009  ZOHO Corp. All Rights Reserved. </div>
+</form>
+</body></html>

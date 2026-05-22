@@ -1,0 +1,174 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+    
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+    
+  <meta name="GENERATOR"
+ content="Mozilla/4.51 [en] (X11; I; Linux 2.0.36 i686) [Netscape]">
+  <title>Transport Provide - README</title>
+</head>
+  <body text="#000000" bgcolor="#ffffff" link="#00009a" vlink="#cf0000"
+ alink="#ff0000">
+  
+<blockquote> 
+  <blockquote> 
+    <blockquote> 
+      <blockquote> 
+        <blockquote> 
+          <blockquote> 
+            <blockquote><b><font size="+1">Transport Provider Example</font></b></blockquote>
+ </blockquote>
+ </blockquote>
+ </blockquote>
+ </blockquote>
+ </blockquote>
+ </blockquote>
+ <b>Overview :</b> 
+<p>This example explains the steps involved in using TCP as the transport 
+communication. WebNMSTL1 API provides a TL1 Transport Provider framework 
+by which the user can plug-in their own transport protocol. This enables developers
+to implement protocol of their choice for TL1 communication. This example
+uses this reference implementation to explain how users can plug-in their
+own transport protocol. <br>
+&nbsp; </p>
+<p><b>Transport Provider Framework :</b> </p>
+<p>Transport&nbsp; Provider Framework allows&nbsp; the user to plug-in their
+own transport protocol, therebyallowing developers to implement any protocol
+of their choice for TL1 communication.The TL1 Transport Provider is responsible
+for all communication between the TL1 Manager andAgent and uses the configured
+protocol to do so. So, it essentially acts as a bridge between the TL1&nbsp;
+Agent and the underlying transport protocol used. The advantage of using
+this approach is that the TL1 Agent need not be aware of the underlying protocol
+used and the user can virtually run TL1 over anything.For using a particular
+protocol as a means, the user has to implement that protocol and plug-in
+(or <br>
+register) with the TL1 Transport Provider <br>
+&nbsp; </p>
+<p><b>Implementation&nbsp;&nbsp; :</b> </p>
+<p>&nbsp;The following&nbsp; are steps involved in pluging-in&nbsp; Transport 
+Protocol by using&nbsp; Transport Provider Framework. </p>
+<p>1. Implementing TL1ServerTransportProvider Interface for server side implementation.
+This interface has&nbsp; the following methods: </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; i.&nbsp;<b> open(</b>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+-&nbsp;&nbsp;&nbsp;&nbsp; Initializes the Transport session over which the
+data is&nbsp; sent/received. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ii.&nbsp; <b>start()&nbsp;&nbsp;&nbsp;&nbsp;</b>&nbsp; 
+-&nbsp;&nbsp;&nbsp; This interface method should be used for creating instances 
+of&nbsp; client session (TL1Session) with their corresponding <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+TL1TransportProvider framework and it should be updated in TL1ServerSession's 
+addTL1Session(..) method. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iii.&nbsp; <b>close()&nbsp;</b>&nbsp;&nbsp;&nbsp; 
+-&nbsp;&nbsp;&nbsp; Closes the transport interface after communication is
+over. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><i>TcpServerTransportImpl.java</i></b>&nbsp; 
+contains TL1ServerTransportProvider interface implementation , which is available
+in <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; examples/tl1/transport/src directory. 
+</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Please refer Java Docs for TL1ServerTransportProvider 
+interface details. </p>
+<p><b>&nbsp;</b>2. Implementing TL1TransportProvider interface for providing&nbsp; 
+a transport connection between the TL1 Manager and TL1 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Agent. This interface has the following methods
+: </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; i.&nbsp; <b>open()</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+-&nbsp;&nbsp; Opens the session over which the data is sent/received </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ii.&nbsp; <b>read()</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+-&nbsp; Receive data from the peer over the transport interface. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iii. <b>write()</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+-&nbsp; Send data to the server over the TCP server socket interface. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iv. <b>close()</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+-&nbsp; Closes the transport interface after communication is over. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><i>TcpSessionTransportImpl.java</i></b>&nbsp; 
+contains TL1TransportProvider interface implementation , which is available 
+in <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; examples/tl1/transport/src directory. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; Please refer Java Docs for TL1TransportProvider 
+interface details. </p>
+<p>&nbsp;3 . We have to instantiate and start the TL1API thread that monitors 
+all the TL1 sessions registered to it. To communicate with TL1 entities, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; we&nbsp;&nbsp; need to instantiate the TL1ServerSession
+class. The TL1ServerSession class is used to instantiate TL1Session for communicating
+with <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; other TL1 Manager.The following is the&nbsp;&nbsp;&nbsp; 
+code&nbsp;&nbsp;&nbsp; snippet for pluging-in TCP transport provider. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+ <b><i>TL1API api = new TL1API();</i></b> </p>
+<p><b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+TL1ServerSession server = null;</i></b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<b><i>server = new TL1ServerSession(api);</i></b> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+/* Setting transport provider name */ <br>
+<b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server.setSessionClassifier("TCP");</i></b> 
+</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+/** <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+* TL1Client interface needs to be implemented to receive and process the TL1Message
+from the TL1Agent.This is mainly used in <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+* asynchronous mode of message transfer. The TL1Session invokes the callback(...) 
+method upon succesfully receiving the <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+* TL1Message&nbsp;&nbsp;&nbsp; from the TL1Agent. So instance of TL1Agent 
+is registered with TL1Sesion for callback. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+*/ <br>
+<b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server.addTL1Client(tl1Agent);</i></b> 
+</p>
+<p><b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+TcpServerTransportImpl serverTransportImpl = new TcpServerTransportImpl();</i></b> 
+<br>
+<b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server.setTL1ServerTransportProvider(serverTransportImpl);</i></b> 
+</p>
+<p><b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </i></b>/*&nbsp; 
+Creating paramter hashtable, this hashtable will be used in opening server 
+session */ <br>
+<b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Hashtable
+parameters = new Hashtable();</i></b> <br>
+<b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; parameters.put("PORT","9999");</i></b> 
+</p>
+<p><b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+/</i></b>* Opens server session using&nbsp; the parameters */ <br>
+<b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server.open(parameters);</i></b> 
+</p>
+<p><b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i></b> 
+/* Starts server session, this will create TL1Session once accepts client's 
+connection request. */ <br>
+<b><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; server.start();</i></b> 
+<br>
+&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The above metioned code is written
+as&nbsp;&nbsp; <b><i>pluginTCP()</i></b>&nbsp; method which is present in
+WebNMSTL1Agent.java. </p>
+<p><b>Compilation&nbsp; :</b> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Goto&nbsp; examples/tl1/operationsecurity/src 
+directory&nbsp; and run compile.sh[bat] to compile the source files. </p>
+<p><b>Running the example :</b> </p>
+<p>1. Compile the source code by using compile.sh[bat] which is under examples/tl1/transport/src 
+directory. </p>
+<p>2.&nbsp; Start the agent by using run.bat/run.sh under bin directory. </p>
+<p>3. Then connect the agent using telnet or TL1Browser(In this case load 
+the tcs&nbsp; tl1sample.tcs) on port number <b>9999.</b> </p>
+<p>4.&nbsp; Query the agent. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; Input Message&nbsp; : <br>
+&nbsp;&nbsp;&nbsp;&nbsp; RD-MEM::eqpt:3::; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; Response Message : <br>
+&nbsp;&nbsp;&nbsp; &lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp; &lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; localhost 2002-04-29 13:31:02&lt;CR&gt; 
+<br>
+&nbsp;&nbsp;&nbsp; &lt;LF&gt;M&nbsp; 3 COMPLD&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp; &lt;LF&gt;&nbsp;&nbsp; "0,1"&lt;CR&gt; <br>
+&nbsp;&nbsp;&nbsp; &lt;LF&gt;; <br>
+ </p>
+<hr width="100%"> <br>
+<img src="../../../images/logo_small.jpg" height="72" width="234">
+ <br>
+ <font size="-1">Copyright &copy; 2009, ZOHO Corp. All Rights Reserved.</font> 
+<br>
+</body>
+</html>

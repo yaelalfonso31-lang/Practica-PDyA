@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: TrapFilteringTable.xml,v 1.2 2009/08/26 04:29:17 babji Exp $ -->
+<Table>
+    <row>
+        <column name="agentHost"  value="127.0.0.1" ></column>
+        <column name="agentTrapPortNumber"  value="8011" ></column>
+        <column name="agentCommunity"  value="public" ></column>
+        <column name="agentStatus"  value="1" ></column>
+    </row>
+</Table>

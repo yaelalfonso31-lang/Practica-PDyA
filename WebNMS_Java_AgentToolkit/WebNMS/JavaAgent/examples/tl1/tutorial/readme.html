@@ -1,0 +1,117 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+    
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+    
+  <meta name="GENERATOR"
+ content="Mozilla/4.51 [en] (X11; I; Linux 2.0.36 i686) [Netscape]">
+  <title>TL1 Agent Tutorials</title>
+</head>
+  <body text="#000000" bgcolor="#ffffff" link="#0000ff" vlink="#9a0065"
+ alink="#ff0000">
+  
+<center><b><font size="+2">TL1 Agent Tutorial - README</font></b></center>
+  
+<hr width="100%"> 
+<p><b><font color="#000000"><font size="+1">1. Overview of the Tutorial</font></font></b> 
+</p>
+<p>This tutorial concentrates on the development of a Standalone TL1 Agent. 
+It explains the steps involved in developing the TL1 Agent. A detailed tutorial
+is available in the Help Documentation . </p>
+<p>In this tutorial you will develope an Agent that will get the memory related
+information and java related information like "Java_Home" etc., from the
+system. These details will be queried from the OS (Manager) to the NE. (system)
+The agent, upon receiving the request, will get the appropriate details from
+the system and send those details to the OS, as a response. The Manager can
+also query for all the equipments for which the agent has to send the details
+of all the equipments in a single response. In addition to getting the system
+details, the TL1 Agent developed will send an alarm to the OS when the free
+memory is being viewed. </p>
+<p><b><font size="+1">2. The TCS File</font></b> </p>
+<p>The TCS file used for the Agent is available in the <b>examples/tl1/tutorial/agent/tcs 
+</b>directory. The TCS has three input messages and one autonomous message.
+They are as follows. </p>
+<p>1. GET-SYSTEM - Input Message that gets the system information like the
+OS Name, OS version, and User Name <br>
+2. GET-SYSTEM-JAVAINFO - Input Message that gets the Java related Information 
+like Java Home, JVM Name etc. <br>
+3. GET-SYSTEM-MEM - Input Message that gets the amount of free or total memory
+available depending on the AID. <br>
+4. ALM-FREEMEM - Autonomous Message. An Autonomous Message will be sent when
+the Free Memory is viewed. </p>
+<p><b><font size="+1">3. Code Generation</font></b> </p>
+<p>The code generated for&nbsp; <b>systeminfo.tcs</b> file is available in&nbsp;
+the&nbsp; <b>examples/tl1/tutorial/agent/src</b> directory. The generated
+files are </p>
+<p>1. WebNMSTL1Agent.java - The TL1 Agent Main File <br>
+2. GET_SYSTEM.java <br>
+3. GET_SYSTEM_JAVAINFO.java <br>
+4. GET_SYSTEM_MEM.java <br>
+5. GET_SYSTEM_MEM_AID.java - This is used to store the AID information of
+GET_SYSTEM_MEM. <br>
+6. ALM_FREEMEM.java </p>
+<p><b><font size="+1">4. Instrumentation</font></b> </p>
+<p><b>GET-SYSTEM.java </b>is instrumented to send the system information like
+the OS Name, OS version, System Info, and User Name to the manager. <br>
+<b>GET_SYSTEM_JAVAINFO.java </b>is instrumented to send the Java related Information
+like Java Home, JVM Name, User Name, and JVM Info to the manager. <br>
+<b>GET_SYSTEM_MEM.java </b>is instrumented to send the amount of free or
+total memory available, depending on the AID, to the manager. <br>
+<b>ALM_FREEMEM.java </b>is instrumented to send an Autonomous Message to
+the manager when the Free Memory is viewed. </p>
+<p><b><font size="+1">5. Compilation</font></b> </p>
+<p>&nbsp;&nbsp; Set the classpath for compiling java source files and compile 
+the&nbsp; java source file&nbsp; by javac -d&nbsp;&nbsp; ../bin&nbsp; *.java 
+</p>
+<p><b><font size="+1">6. Running the Example</font></b> </p>
+<p>1. Start the agent by using <b>run.bat/run.sh </b>under <b>bin </b>directory 
+of the <b>Tutorial </b>folder. <br>
+2. Start the TL1 Browser Tool <br>
+3. Connect to the the TL1 Agent using telnet or TL1 Browser. <br>
+4. Load the <b>systeminfo.tcs </b>file available in the <b>tcs </b>directory 
+of the <b>Tutorial </b>folder. <br>
+5&nbsp; Authenticate into the TL1 Agent by sending the Input command "<b>ACT-USER::root:1::public;</b>" 
+<br>
+6. Expand the TCS tree of <b>systeminfo.tcs </b>file. <br>
+8. Choose the command&nbsp; <b>GET-SYSTEM-MEM </b>and send the command with
+<b>free </b>as the AID. <br>
+9. Send the message by choosing <b>Operations&gt;&gt;Send </b>in the menu 
+bar or using the shortcut key <b>CTRL+N</b>. <br>
+The Agent will respond with the response message shown below. </p>
+<p><b><font size="-1">Response Message Received From :localhost</font></b> 
+<br>
+<b><font size="-1">&lt;CR&gt;</font></b> <br>
+<b><font size="-1">&lt;LF&gt;&lt;LF&gt; system 2002-06-08 14:49:15&lt;CR&gt;</font></b> 
+<br>
+<b><font size="-1">&lt;LF&gt;M 4 COMPLD&lt;CR&gt;</font></b> <br>
+<b><font size="-1">&lt;LF&gt; MEMORY_IN_BYTES=1310296&lt;CR&gt;</font></b> 
+<br>
+<b><font size="-1">&lt;LF&gt;;</font></b> </p>
+<p>The above response can be seen in the Response Block. Also, since we have
+instrumented the Agent to send an Autonomous message when free memory is
+viewed, the Agent will send the following Autonomous Message when the above
+command is executed. </p>
+<p><b><font size="-1">Autonomous Message Received From :localhost</font></b> 
+<br>
+<b><font size="-1">&lt;CR&gt;</font></b> <br>
+<b><font size="-1">&lt;LF&gt;&lt;LF&gt; system 2002-06-08 14:49:15&lt;CR&gt;</font></b> 
+<br>
+<b><font size="-1">&lt;LF&gt;*C 2 REPT&lt;CR&gt;</font></b> <br>
+<b><font size="-1">&lt;LF&gt; /*Free memory of the system is being viewed*/&lt;CR&gt;</font></b> 
+<br>
+<b><font size="-1">&lt;LF&gt;;</font></b> </p>
+<p>The above Autonomous Message can be viewed in the Autonomous Message Block. 
+</p>
+<p>The Response Message and the Autonomous Message shown above shows how an
+Agent can be instrumented to respond with actual values desired by the user. 
+</p>
+<p> </p>
+<hr width="100%"> <br>
+<img src="../../../images/logo_small.jpg" height="72" width="234">
+ <br>
+ <font size="-1">Copyright &copy; 2009, ZOHO Corp. All Rights Reserved.</font> 
+<br>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>agent_features</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=windows-1252">
+  <meta name="Author" content="agent-support">
+  <meta name="date" content="10 28, 2004 12:25:16 PM">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="3944">
+  <meta name="layout-width" content="628">
+<!--(Links)=========================================================-->
+  <link rel="stylesheet" href="../adventnet1_ns.css">
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+  </script><!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style>
+  <style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+p.whs2 {text-align: center;}
+img_whs3 {border-style: none; width: 500px; height: 299px;}
+p.whs4 {text-align: center; font-weight: bold;}
+img_whs5 {border-style: none; width: 500px; height: 266px;}
+img_whs6 {border-style: none; width: 428px; height: 233px;}
+-->
+  </style>
+  <script type="text/javascript" language="JavaScript"
+ title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+  </script>
+  <style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+  </style>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whmsg.js"></script>
+  <script type="text/javascript" language="javascript" src="../whver.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whproxy.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whutils.js"></script>
+  <script type="text/javascript" language="javascript1.2"
+ src="../whtopic.js"></script><!--(Body)==========================================================-->
+</head>
+<body>
+<table class="navigator" border="0" width="100%">
+  <tbody>
+    <tr>
+      <td class="navigator" align="right">
+      <a href="http://www.webnms.com" target="_blank"><img
+ src="../nav_home.jpg" border="0"></a><a
+ href="../quick_tour/agent_architecture.html"><img src="../nav_prev.jpg"
+ border="0"></a>
+      <a href="../quick_tour/j_atk_experience.html"><img
+ src="../nav_next.jpg" border="0"></a></td>
+    </tr>
+  </tbody>
+</table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Quick Tour\nAgent Toolkit Features");
+addAvenueInfo("Untitled","quick_tour/agent_architecture.html","quick_tour/j_atk_experience.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Agent Toolkit Features</h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr class="whs1" align="center" color="#000000">
+<ul>
+  <li class="kadov-p-CBulletted&lt;a">
+    <p class="Bulletted&lt;a" href="#jmx"><a href="#jmx">Multi-Protocol
+Agent Features</a> </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><a href="#snmp">SNMP Agent Features</a> </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><a href="#tl1">TL1 Agent Features</a> </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><a href="#general">General Features</a></p>
+  </li>
+</ul>
+<!--(HR)============================================================-->
+<hr class="whs1" align="center" color="#000000">
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="jmx"></a>Multi-Protocol Agent&nbsp;
+Features</p>
+<p>&nbsp;</p>
+<p>The following is a list of Multi-Protocol Agent features available
+with the WebNMS Agent Toolkit release 6.0.3:&nbsp;</p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Visual JMX
+Compiler</b></span> provides an integrated environment to generate,
+instrument, and compile the code.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>JMX-SNMP
+Proxy feature</b></span> provides multi-protocol access to legacy SNMP
+agents, with just a code generation setting in JMX Compiler.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>SNMP
+Adaptor</b></span> that provides complete SNMPv1, SNMPv2c, and SNMPv3
+support. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Discovery
+Service</b></span> for automatic discovery of other agents in the
+Network.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Cascading
+Service </b></span>that caters highly scalable Master agent to handle
+any number of subagents</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Authentication
+support</b></span> has now been provided for RMI Adaptor, CORBA
+Adaptor, and HTTP Connector in which RMI and CORBA are exposed as <span
+ style="font-weight: bold;"><b>Service MBeans</b></span>.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Relation
+Service</b></span> for logical association of MBeans.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Timer
+Service</b></span> for scheduling Notifications.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Monitor
+Service</b></span> to monitor MBean Attributes.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Dynamic downloading of MBeans using <span
+ style="font-weight: bold;"><b>MLet service.</b></span></p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Database
+Service MBean</b></span> to manage Database tables.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>View Based
+Authorization</b></span> MBean for providing granular authorization for
+security.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Table
+Monitor</b></span> for monitoring table attributes of MBeans in
+addition to the existing support for monitoring String, Counter, and
+Gauge attributes.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>HeartBeat</b></span>
+    <span style="font-weight: bold;"><b>support</b></span> for the
+Connector Clients.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Generic
+Adaptor - Client Framework</b></span> to build new protocol Adaptors
+and clients.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>User
+storage model</b></span> that facilitates the user to have his own
+storage mechanism instead of agent storing the data.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>FileToVector</b></span>
+or <span style="font-weight: bold;"><b>XMLToVector files</b></span>
+that expose the application tabular data from the agent to the manager.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Useful <span style="font-weight: bold;"><b>Test
+tools</b></span> such as MBean Browser, MIB Browser and TL1 Browser
+make the testing easier, ensuring the complete agent development cycle.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Client API</b></span>
+for RMI, HTTP, and CORBA protocol connectors.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">RMI Adaptor, HTTP Connector and HTML Adaptor
+now support communication using <span style="font-weight: bold;"><b>SSL
+(Secure Sockets Layer)</b></span>.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Security
+support</b></span> in TL1 Adaptor.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Logging
+feature</b></span> has been provided to generate log messages at agent
+run time. Specific logging levels can also be specified.</p>
+  </li>
+</ul>
+<p class="Sub-topic-1"><a name="snmp"></a>SNMP Agent Features</p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Complete <span style="font-weight: bold;"><b>SNMPv1,
+SNMPv2c, and SNMPv3</b></span> support.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Highly scalable <span
+ style="font-weight: bold;"><b>Master Agent</b></span> to handle any
+number of <span style="font-weight: bold;"><b>Subagents.</b></span></p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Intuitive visual <span
+ style="font-weight: bold;"><b>MIB Editor</b></span> for
+creating/editing SNMP MIB.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">High degree of control and flexibility in the
+generated source code.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Support for<span style="font-weight: bold;"><b>
+Traps, Notifications, and Informs.</b></span></p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Provides <span style="font-weight: bold;"><b>MIB
+Compiler</b></span> to generate and compile the code to form an agent.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Support for <span style="font-weight: bold;"><b>Access
+Control</b></span> to authenticate read and read-write access to
+managers.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>USM and
+VACM</b></span> support in SNMPv3. SNMPv3 also supports <span
+ style="font-weight: bold;"><b>Co-existence and Notification Filtering
+Mechanism.</b></span></p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Provides <span style="font-weight: bold;"><b>SNMPv3
+administration tool</b></span> for managing USM and VACM tables.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Provides <span style="font-weight: bold;"><b>Rule
+Engine</b></span> to define users' logic as rules to monitor the
+attributes of user's application/device and then execute actions.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Support for <span style="font-weight: bold;"><b>IPv6</b></span>.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Agent designed to be ported in <span
+ style="font-weight: bold;"><b>J2ME CDC</b></span> environment.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Support for running <span
+ style="font-weight: bold;"><b>Multiple Agents in Single JVM.</b></span></p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Transport
+Provider Framework</b></span> Support.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Supports <span style="font-weight: bold;"><b>Atomicity.</b></span></p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Agents for <span style="font-weight: bold;"><b>Embedded
+JVM.</b></span></p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">Exposing application tabular data directly
+through the agent (no data duplication). This approach is named as <span
+ style="font-weight: bold;"><b>" user storage model",</b></span> where
+user can have their own storage mechanism instead of agent storing the
+data.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Project
+workspace</b></span> for Agents in MIB Compiler UI.</p>
+  </li>
+</ul>
+<p class="Sub-topic-1"><a name="tl1"></a>TL1 Agent Features</p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">TL1 Agent conforms to Bellcore <span
+ style="font-weight: bold;"><b>GR 831, 815, 833</b></span> and <span
+ style="font-weight: bold;"><b>TR 835</b></span> standards. Also
+provisioning messages from <span style="font-weight: bold;"><b>GR199</b></span>
+has been implemented</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Security:</b></span>
+Security feature in TL1 Agent with rich set of security options has
+been implemented as per the <span style="font-weight: bold;"><b>GR 815
+and TR 835</b></span> standards.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Asynchronous
+Message Processing:</b></span> This enables the client to send many
+requests simultaneously without having to wait for the previous message
+to be processed.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Delayed
+Activation Support</b></span> enables an input message to be stored in
+a message pending buffer at the NE for final execution later.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Built-in
+Commands</b></span> support helps you control the TL1 Agent with much
+ease.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Built-in
+Commands for Delayed Activation</b></span> support helps you activate,
+deactivate, or retrieve Delay Activation input messages.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Transport
+Provider Interface</b></span> support helps you plug in any transport
+protocol. </p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Self
+Monitoring</b></span> support helps you monitor the Agent details such
+as the number of requests received, number of responses and autonomous
+messages sent, etc.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Persistence
+Storage</b></span> support that enables persistent storage for
+non-volatile information in the TL1 Agent.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted">A TCS file has been defined for all the
+commands in GR 833.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Multiple
+Port Support:</b></span> TL1 Agent can be made to run on multiple ports
+simultaneously.</p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted" style="font-weight: bold;">Craft Interface
+Support: <span style="font-weight: normal;">The input commands can be
+typed on the console from where they are sent to the TL1 Agent for
+processing.</span></p>
+  </li>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b>Error Code
+Customization:</b></span> Using this feature, you can customize the
+error codes and their descriptions that are received by the manager as
+response.</p>
+  </li>
+</ul>
+<p class="Sub-topic-1"><a name="general"></a>General Features</p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b><a
+ name="Instrument"></a>Instrument Once Access with Any Protocol:</b></span>
+The Multi-Protocol framework allows to add protocol adaptors/connectors
+to the framework without disturbing the instrumentation done earlier.
+The Multi-protocol provides APIs to access the MBean (instrumentation)
+information which can be used by the user-defined protocol adaptor to
+be added to the framework. Also, this newly developed protocol adaptor
+can also be added to the agent on the fly using MLet (Management
+Applet) service, thus ensuring the dynamic behavior, a key factor for
+network management. </p>
+  </li>
+</ul>
+<p class="whs2" align="center"><img src="images/instrument_once.jpg"
+ class="img_whs3" border="0" height="299" width="500"> </p>
+<p>&nbsp; </p>
+<p class="whs4" align="center">Fig.4 Instrument Once Access with Any
+Protocol </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b><a
+ name="Distributed"></a>Distributed Application Management:</b></span>
+The Agent Toolkit Java Edition provides a comprehensive solution for
+developing agents for distributed application. The master-subagent
+deployment architecture can be adopted for managing such distributed
+applications. Each component/service in the application which is
+running in different JVMs can be treated as sub agents. All these
+components/services are cascaded to the master agent. When any of the
+application component (subagent) comes up dynamically, the master agent
+can automatically discover it using the discovery service client MBean.
+Each subagent has Discovery Service (discovery packet responder) MBean
+installed with it. The protocol for communication between the master
+and subagents is easily configurable. </p>
+  </li>
+</ul>
+<p>&nbsp;</p>
+<p class="whs2" align="center"><img
+ src="images/distributed_applnmgmt.jpg" class="img_whs5" border="0"
+ height="266" width="500"> </p>
+<p>&nbsp; </p>
+<p class="whs4" align="center">Fig.5 Distributed Application Management</p>
+<p>&nbsp;</p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b><a
+ name="Multi-Protocolfor SNMP"></a>Multi-Protocol Access For Existing
+SNMP Agent:</b></span> The architecture for making existing SNMP agent
+accessible through other protocols like HTML, RMI, CORBA is given
+below. This protocol translation can be achieved with just a code
+generation setting in the JMX Compiler tool. The MIBs which the legacy
+SNMP agent supports must be loaded in the JMX Compiler and set the
+option for proxy in the JMX Compiler settings. The generated Model
+MBeans have the code generated for proxying the request received from
+any protocol adaptor, as SNMP request to the existing SNMP agent. This
+is achieved without writing a single line of instrumentation code. </p>
+  </li>
+</ul>
+<p>&nbsp;</p>
+<p class="whs2" align="center"><img
+ src="images/multiprotocol_access.jpg" class="img_whs5" border="0"
+ height="266" width="500"> &nbsp; <br>
+&nbsp; </p>
+<p class="whs4" align="center">Fig.6 Multi- Protocol Access for
+Existing SNMP Agent </p>
+<ul>
+  <li class="kadov-p-CBulletted">
+    <p class="Bulletted"><span style="font-weight: bold;"><b><a
+ name="SNMPv3security"></a>SNMPv3 Security in Multi-Protocol Agent:</b></span>
+WebNMS SNMP Adaptor supports complete SNMPv3. In a public network
+SNMPv3 protocol enables secured communication (using MD5, SHA and DES)
+between SNMP manager and Multi-Protocol master agent. Most of the time
+all the subagents will be running in the private network, hence the
+communication between the Multi-Protocol master agent and subagents
+will be in SNMPv1 or SNMPv2c protocol. The below architecture diagram
+describes this typical SNMP deployment for complex application/system. </p>
+  </li>
+</ul>
+<p>&nbsp;</p>
+<p class="whs2" align="center"><img src="images/v3_jmx.jpg"
+ class="img_whs6" border="0" height="233" width="428"> </p>
+<p>&nbsp; </p>
+<p class="whs4" align="center">Fig.7 SNMPV3 in Multi-Protocol Agent </p>
+&nbsp;
+<p class="whs2" align="center">&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table class="navigator" border="0" width="100%">
+  <tbody>
+    <tr>
+      <td class="navigator" align="right">
+      <a href="http://www.webnms.com" target="_blank"><img
+ src="../nav_home.jpg" border="0"></a><a
+ href="../quick_tour/agent_architecture.html"><img src="../nav_prev.jpg"
+ border="0"></a>
+      <a href="../quick_tour/j_atk_experience.html"><img
+ src="../nav_next.jpg" border="0"></a></td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<hr size="1" width="100%"> <font color="#666666" face="arial,helvetica"
+ size="-1"> Copyright © 2009, <a href="http://www.zohocorp.com"
+ target="_blank">ZOHO Corp.</a> All Rights Reserved.</font>
+</body>
+</html>

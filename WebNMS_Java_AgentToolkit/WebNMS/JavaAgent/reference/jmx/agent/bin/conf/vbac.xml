@@ -1,0 +1,88 @@
+<accessControl>
+<!-- $Id: vbac.xml,v 1.2 2009/08/26 06:15:39 babji Exp $ -->
+<users>
+	<user userName="root"    contextName="RMI"     groupName  ="admin"/>
+	<user userName="root"    contextName="IIOP"    groupName  ="admin"/>
+	<user userName="root"    contextName="HTTP"    groupName  ="admin"/>
+	<user userName="default" contextName="RMI"    groupName  ="admin"/>
+	<user userName="default" contextName="IIOP"   groupName  ="admin"/>
+	<user userName="default" contextName="HTTP"     groupName  ="admin"/>
+</users>
+
+<groups>
+	<group groupName="admin" viewName="adminView" />
+	<group groupName="defaultDomain" viewName="defaultView" />
+</groups>
+<views>
+	<view viewName="adminView" >		
+		<mbean mbeanName="*">
+			<attributes>
+				<attribute name="*" access="rw" type="included" />
+			</attributes>
+			<operations>		
+				<operation name="*" type="included">	
+					<params>
+						<param type="void"/>
+					</params>
+				</operation>
+			</operations>
+		</mbean>
+		<mbeanServer>
+			<operations>
+				<operation name="*" type="included" >
+					<params>
+						<param type="void"/>
+					</params>
+				</operation>
+			</operations>
+		</mbeanServer>
+	</view>	
+	<view viewName="defaultView" >
+		<mbean mbeanName="DefaultDomain:defaultView=second view" >
+			<attributes>
+				<attribute name="*" access="rw" type="included" />
+			</attributes>
+			<operations>		
+				<operation name="second view oper" type="included" >
+					<params>
+						<param type="void"/>
+					</params>
+				</operation>
+			</operations>
+		</mbean>
+		<mbeanServer>
+			<operations>
+				<operation name="mbean server 2 " type="included" >
+					<params>
+						<param type="void"/>
+					</params>
+				</operation>
+			</operations>
+		</mbeanServer>
+	</view>	
+	<view viewName="ThirdView" >
+		<mbean mbeanName="DefaultDomain:*" >
+			<attributes>
+				<attribute name="*" access="rw" type="included" />
+			</attributes>
+			<operations>		
+				<operation name="*" type="included" >
+					<params>
+						<param type="void"/>
+					</params>
+				</operation>
+			</operations>
+		</mbean>
+		<mbeanServer>
+			<operations>
+				<operation name="*" type="included" >
+					<params>
+						<param type="void"/>
+					</params>
+				</operation>
+			</operations>
+		</mbeanServer>
+	</view>	
+</views>
+</accessControl>
+

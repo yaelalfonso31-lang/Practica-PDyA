@@ -1,0 +1,109 @@
+<!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=ISO-8859-1">
+  <meta name="Author"
+ content="AdventNet Agent Toolkit (Java Edition) 4.2 release">
+  <meta name="GENERATOR"
+ content="Mozilla/4.76 [en] (WinNT; U) [Netscape]">
+  <title>Example on UserStorageModel using Socket for SNMP v1/v2c agent</title>
+</head>
+<body>
+<center>
+<h2><b>Example on UserStorageModel using Socket for SNMP v1/v2c Agent</b></h2>
+</center>
+<p><br>
+<b><u>Introduction</u>:</b></p>
+<p>This explains on an example Agent which retrieves the values of the
+Table
+using Socket communication from an external application.</p>
+<p><b><u>Overview</u>:</b></p>
+<p>In this example we have developed an Agent for the
+UserStorageModel.mib
+in the&nbsp;<br>
+"<i>&lt;Installation Directory&gt;\WebNMS\JavaAgent\</i><i>mibs</i>"
+directory.
+</p>
+<p>The example Agent's ServerTableRequestHandler which handles the
+request
+processing of the serverTable will use the ServerTableModelListener
+class
+to retrieve information from a server running in a different port. The
+values
+will be retrieved dynamically from the server.</p>
+<p><b><u>Source files</u>:</b><br>
+&nbsp;</p>
+<ul>
+  <li>UserStorageModelAgent.java</li>
+  <ul>
+    <li>Main file which extends SnmpAgent.</li>
+    <li>Instantiates the PduRequestHandler used for dispatching the
+varbinds</li>
+  </ul>
+</ul>
+<ul>
+  <li>ServerTableRequestHandler.java</li>
+  <ul>
+    <li>Processes the request for the serverTable.</li>
+    <li>This registers the ServerTableModelListener as the User Storage
+Model
+(TableModelListener) for the serverTable.</li>
+  </ul>
+</ul>
+<ul>
+  <li>ServerTableModelListener.java</li>
+  <ul>
+    <li>implements the TableModelListener interface to maintain the
+Table's
+storage Model.</li>
+    <li>Retrieves information from a server running in a different port.</li>
+  </ul>
+</ul>
+<ul>
+  <li>ServerInfoProvider.java</li>
+  <ul>
+    <li>The class which listens on a port to give information about the
+servers.</li>
+    <li>This class stores the values and sends response for the request.</li>
+  </ul>
+</ul>
+<p>Note: Additional code snippets are added in the ServerEntry.java and
+ServerTableRequestHandler.java
+files to achieve the UserStorageModel Table. You can find them within
+the
+user tags,</p>
+<p>/* User code starts here */</p>
+<p>added code..<br>
+</p>
+<p>/* User code ends here */<br>
+</p>
+<p><b><u>Compilation</u>:</b></p>
+<p>1. Go to the directory,</p>
+<p>&nbsp;&nbsp;&nbsp;"<i>&lt;Installation
+Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\tablehandling\tables\userstoragemodel\agent\bin</i>"
+to
+compile the source.</p>
+<p>2. Compile the source by executing,</p>
+<p>&nbsp;&nbsp; <i>sh compile.sh </i>(for Linux users) OR<br>
+&nbsp;&nbsp; <i>compile </i>(for Windows Users)</p>
+<p><b><u>Starting the Agent</u>:</b></p>
+<p>1. Go to&nbsp;"<i>&lt;Installation Directory&gt;\WebNMS\JavaAgent\</i><i>examples\snmp\tablehandling\tables\userstoragemodel\agent\bin"
+</i>directory and execute,</p>
+<p>&nbsp;&nbsp; <i>sh run.sh &lt;options&gt;</i>(OR)<br>
+&nbsp;&nbsp; <i>run &lt;options&gt;<br>
+</i></p>
+<p>where, <i>&lt;options&gt;</i> specify the options in which you run
+the
+Agent.</p>
+<p>2. Also start the server by executing the startServer.bat /
+startServer.sh
+available under &nbsp;the same location.</p>
+<p>&nbsp;</p>
+<p><img src="../../../../images/logo_small.jpg" nosave=""
+ alt="AdventNet oval logo" width="234" height="72"><br>
+Copyright (c) 2009&nbsp; ZOHO Corp. All Rights Reserved.<br>
+</p>
+<br>
+</body>
+</html>

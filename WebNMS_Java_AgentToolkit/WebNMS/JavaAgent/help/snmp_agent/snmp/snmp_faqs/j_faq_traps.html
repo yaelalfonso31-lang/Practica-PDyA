@@ -1,0 +1,571 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>traps</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="06 4, 2003 2:35:20 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2985>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+p.whs2 {text-align: right; font-weight: bold;}
+table.whs3 {border-spacing: 0px; border-spacing: 0px;}
+col.whs4 {width: 343px;}
+th.whs5 {width: 343px;}
+td.whs6 {width: 343px;}
+p.whs7 {text-align: left;}
+hr.whs8 {float: aligncenter; color: #000000;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("FAQ\nTraps");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><a name=questions1></a>Trap and Notification FAQs </h1>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap1">Is trap 
+ generation supported in WebNMS SNMP Agent?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap2">Can 
+ I define my own Trap Forwarding Table?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap3">How 
+ do I avoid the creating of a trap forwarding table in XML format? I would 
+ like to have the old file format, if possible.</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap4">What's 
+ the difference between cold and warm start trap ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap5">Do you 
+ have a list of the alarms that are sent and how they are represented?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap6">What 
+ is the difference between SNMPv1 TRAP and SNMPv2 NOTIFICATION?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap7">How 
+ can we add and delete an entry from the Trap Forwarding Table?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap8">Is it 
+ possible to convert the trap version and how to specify v1 or v2 in Traps?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap9">Can 
+ we send traps through the Master Agent? If so, what is the procedure?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap10">How 
+ do we add and delete an entry from Trap Filtering Table?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap11">How 
+ do we test notifications?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap12">I don't 
+ want to create an agent, but just send a SNMP trap out of any JAVA program. 
+ So can I just call sendXXXNotification() without having to be an agent</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap13">Can 
+ I send a trap with oids that are not currently registered in the SnmpGroup 
+ component</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap14">But 
+ is there a nice way to populate the objects to go with the trap i.e add 
+ an additional varbind to the Trap messages?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap15">Is 
+ there any way to start the Agent in one port (161, standard) and open 
+ a different session in port 162 in order to receive the traps here?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap16">Many 
+ agents support the possibility of sending different version traps to different 
+ destination hosts. Do you have anything that supports this in your software?</a> 
+ </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#trap17">Is 
+ there any option to check whether the code can be generated as Inform 
+ from the Mib Compiler?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#proxy18">Is 
+ there any advantage if the traps generated by the subagent are sent through 
+ master agent to the manager?</a></p></li>
+</ol>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b><a name=trap1></a>1.Is trap generation supported in WebNMS SNMP Agent?</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS SNMP agent supports to generate SNMPv1 trap and SNMPv2/v3 
+ notification. You can generate SNMPv1 trap by defining a TRAP-TYPE construct 
+ in the MIB and SNMPv2/v3 Notification can be generated by defining a NOTIFICATION-TYPE 
+ construct in the MIB. Please refer to Sending Traps and Informs section 
+ in Building SNMP Agent for more details.</p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap2></a>2. Can I define my own 
+ Trap Forwarding Table?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes, you can define your own TrapForwardingTable instead of the default 
+ table bundled with Agent Toolkit.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap3></a>3. How do I avoid the 
+ creating of a trap forwarding table in XML format? I would like to have 
+ the text file format, if possible.</b> </p>
+
+<p>&nbsp;</p>
+
+<p>To choose the type of storage for Trap Forwarding Table, go to Project 
+ -&gt; Settings menu in the MIB Compiler UI. The Trap Panel has the options 
+ for storage type. They can be either Text or XML or RAM. </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap4></a>4. What's the difference 
+ between cold and warm start trap ?</b></p>
+
+<p>&nbsp;</p>
+
+<p>The coldStart trap defines, &quot;A coldStart trap signifies that the 
+ SNMPv2&nbsp; entity, acting in an agent role,&nbsp; is reinitializing 
+ itself and that its configuration may have been altered. (from RFC 1907 
+ description) </p>
+
+<p>The warmStart trap defines, &quot;A warmStart trap signifies that the 
+ SNMPv2&nbsp; entity, acting in an agent role,&nbsp; is reinitializing 
+ itself such that its&nbsp; configuration is unaltered.(from RFC 1907 description) 
+ </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap5></a>5. Do you have a list 
+ of the alarms that are sent and how they are represented?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The traps are mainly generic traps, and WebNMS has implemented three&nbsp; 
+ of these traps, </p>
+
+<p>ColdStart Trap - generic type(0)<br>
+WarmStart Trap - generic type(1)<br>
+Authentication Failure Trap - generic type(4) </p>
+
+<p>The rest are &quot;linkUp, linkDown, and egpNeighbourLoss&quot; traps. 
+ As the later&nbsp; mentioned traps are based on user's implementation 
+ of the Agent we have provided a method called &quot;SnmpAgent.sendGenericTrap(int 
+ trapType, Vector varBindVector)&quot;. </p>
+
+<p>Subagent linkUp and linkDown Traps are also supported.</p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap6></a>6. What is the difference 
+ between SNMPv1 TRAP and SNMPv2 NOTIFICATION?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>This table gives the difference between the SNMPv1 and SNMPv2 traps. 
+ </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs3">
+<col class="whs4">
+<col class="whs4">
+
+<tr>
+<th width="343px" class="whs5">TRAP</th>
+<th width="343px" class="whs5">NOTIFICATION</th></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="343px" class="whs6">
+<p>1. Contains agent address.</td>
+<td colspan="1" rowspan="1" width="343px" class="whs6">
+<p>1. Does not contain agent address.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="343px" class="whs6">
+<p>2. It has information about specific trap and generic trap value.</td>
+<td colspan="1" rowspan="1" width="343px" class="whs6">
+<p>2. It has Trap OID in the second varbind.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="343px" class="whs6">
+<p>3. It does not have error index and status</td>
+<td colspan="1" rowspan="1" width="343px" class="whs6">
+<p>3. It has error index and status.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="343px" class="whs6">
+<p>4. Does not support confirmed trap.</td>
+<td colspan="1" rowspan="1" width="343px" class="whs6">
+<p>&nbsp;4. Supports Confirmed Notification (INFORM).</td></tr>
+</table>
+
+<p>&nbsp; </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><a name=trap7></a> <b>7. How can we add and delete an entry from the 
+ Trap Forwarding Table?</b> </p>
+
+<p>&nbsp;</p>
+
+<p align="left" class="whs7">Entries can be added and deleted from the Trap Forwarding 
+ Tables using the Remote Configuration option, Text file option and through 
+ API calls.</p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap8></a>8. Is it possible to 
+ convert the trap version or how to specify v1 or v2 in Traps?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The version of Traps can be configured at runtime. To do so, use the 
+ Trap forwarding Table. This table has a column defined as version. Specifying 
+ the version here, sends the traps in that version to the Managers registered 
+ in the Table.</p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap9></a>9. Can we send traps 
+ through the Master Agent? If so, what is the procedure?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes. Traps can be sent through the Master Agent. For this purpose the 
+ Trap Listen and Forward feature or the Trap Filtering Table can be used. 
+ </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap10></a>10. How do we add and 
+ delete an entry from Trap Filtering Table?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Similar to other configuration tables entries can be added and deleted 
+ from Trap Filtering Table either using Remote Configuration option or 
+ Text Files or using API calls. </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap11></a>11.How do we test Notifications?</b></p>
+
+<p>&nbsp;</p>
+
+<p>By default, the option &quot;Generate Trap On Set &quot; is enabled 
+ in&nbsp; the MIB Compiler UI. If this is selected and code is generated, 
+ traps get generated for the scalars and tables for which traps are defined 
+ on every set operation.&nbsp; Refer Sending Traps and Informs in Building 
+ SNMP Agents section for details.&nbsp;The Trap Viewer in MIB Browser helps 
+ to view the Traps generated. </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><a name=trap12></a>12. I don't want to 
+ create an agent, but just send a SNMP trap out of any JAVA program. So 
+ can I just call sendXXXNotification() without&nbsp; having to be an agent</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Yes you can make use of this generated Method to send a Trap out of 
+ your Java Program, but you&nbsp; have to instantiate the SnmpTrapService 
+ class inside the Method.&nbsp; </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap13></a>13. Can I&nbsp; send 
+ a trap with oids that are not currently registered in the SnmpGroup component</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Yes it is possible to send bogus Traps. You can send the Trap for an 
+ OID which is not currently registered in the SnmpGroup Component. </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap14></a>14. But is there a 
+ nice way to populate the objects to go with the trap i.e add an additional 
+ varbind to the Trap messages?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes. It is possible to add an additional varbind in the Trap message. 
+ </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap15></a>15. Is there any way 
+ to start the Agent in one port (161, standard) and open a different session 
+ in port 162 in&nbsp; order to receive the traps here?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes it is possible to start the Agent in one port and listen for Traps 
+ in an other port.</p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap16></a>16. Many Agents support 
+ the possibility of sending different version traps to different destination 
+ hosts. Do you have anything that supports this in your software?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Yes, it is possible to send different version traps to different destination 
+ posts.&nbsp; This is possible as the Trap Forwarding Table, provides a 
+ column called version wherein the Trap version can be specified and sent 
+ to all the Managers specified in the Trap Forwarding Table. </p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p><b style="font-weight: bold;"><a name=trap17></a>17. Is there any option 
+ to check whether the code can be generated as Inform from the&nbsp; Mib 
+ Compiler?&nbsp;&nbsp;</b></p>
+
+<p>&nbsp;</p>
+
+<p>As of now, using the options in MIB Compiler the code cannot be generated 
+ with Informs support. You need to implement Informs in the generated code.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs2"><a href="#questions1">Questions</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs8">
+
+
+<p class=Numbered
+	style="font-weight: bold;"><a name=proxy18></a>18. Is there any advantage 
+ if the traps generated by the subagent are sent through master agent to 
+ the manager?</p>
+
+<p class=Numbered>The most important advantage of sending traps generated 
+ by subagent to manager through master agent is mostly, the master and 
+ subagents run in a private network and the Manager in a public network. 
+ So the only communication is between the Manager and the Master Agent. 
+ Hence, the Subagents running in the private network may not be able to 
+ send traps directly to the Manager, neither can receive traps from it.</p>
+
+<p class=Numbered
+	style="font-weight: bold;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a 
+ href="#questions1">Questions</a></p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

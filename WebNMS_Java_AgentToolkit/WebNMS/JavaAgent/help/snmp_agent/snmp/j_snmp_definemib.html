@@ -1,0 +1,2166 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_snmp_definemib</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="03 15, 2004 6:51:39 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=13046>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+td.whs5 {width: 44px;}
+p.whs6 {text-align: center;}
+img_whs7 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+p.whs9 {font-weight: bold;}
+col.whs10 {width: 32px;}
+col.whs11 {width: 97px;}
+col.whs12 {width: 129px;}
+col.whs13 {width: 456px;}
+th.whs14 {width: 32px;}
+th.whs15 {width: 97px;}
+th.whs16 {width: 129px;}
+th.whs17 {width: 456px;}
+td.whs18 {width: 32px;}
+td.whs19 {width: 97px;}
+td.whs20 {width: 129px;}
+td.whs21 {width: 456px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_stdssupported.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_createagent.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Defining a MIB ");
+addTocInfo("Defining a MIB \nMIB Overview");
+addTocInfo("Defining a MIB \nCreating a MIB");
+addTocInfo("Defining a MIB \nAdding Imports");
+addTocInfo("Defining a MIB \nAdding a Scalar");
+addTocInfo("Defining a MIB \nAdding a Table");
+addTocInfo("Defining a MIB \nAdding a Trap/Notification");
+addTocInfo("Defining a MIB \nAdding Constructs Specific to SMIv2");
+addTocInfo("Defining a MIB \nCreating User Defined Data Type using Textual Convention");
+addTocInfo("Defining a MIB \nConverting the MIB Module");
+addTocInfo("Defining a MIB \nDragging and Dropping a node");
+addTocInfo("Defining a MIB \nParsing MIBs");
+addAvenueInfo("Untitled","snmp/j_snmp_stdssupported.html","snmp/j_snmp_createagent.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>4.0 Defining a MIB </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>4.1 <a href="#miboverview">MIB Overview</a><br>
+4.2 <a href="#createmib">Creating a New MIB</a><br>
+4.3 <a href="#addimports">Adding Imports</a><br>
+4.4 <a href="#addscalar">Adding a Scalar</a><br>
+4.5 <a href="#addtable">Adding a Table</a><br>
+4.6<a href="#trapornotif"> Adding a Trap/Notification</a><br>
+4.7 <a href="#addconstruct">Adding Constructs Specific to SMIv2</a><br>
+4.8<a href="#createdatatype"> Creating User Defined Data Type using Textual 
+ Convention</a><br>
+4.9<a href="#savemib"> Converting the MIB Module</a><br>
+4.10 <a href="#dragdropmib">Dragging and Dropping a node</a><br>
+4.11 <a href="#parsemib">Parsing MIBs</a></p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=miboverview></a>4.1 MIB Overview</p>
+
+<p>&nbsp;</p>
+
+<p>MIB is a file that contains definitions of management information so 
+ that networked systems can be remotely monitored, configured, and controlled. 
+ The rules for writing a MIB is defined in a collection of documents called 
+ the <i>Structure of Management Information</i> (SMI). </p>
+
+<p>&nbsp;</p>
+
+<p>Defining a MIB is the first step towards development of an SNMP Agent. 
+ The steps involved in developing a MIB file are: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Data 
+ identification :</b> Identify the data or the objects of your device that 
+ needs to be managed using SNMP agent and lay them out in the form of scalar 
+ or tabular objects .</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b>Data definition 
+ (MIB Building):</b> Construct ASN.1 MIB definitions for the objects using 
+ the <b>MIB Editor</b> tool in WebNMS Agent Toolkit. The MIB Editor has 
+ an easy-to-use wizard interface through which various constructs conforming 
+ to SMIv1 and SMIv2 specifications and ASN.1 rules can be created.<span 
+ style="font-weight: bold;"> <B></B></span>The wizard interface helps in easy 
+ MIB designing by hiding the unimportant details of the MIB syntax rules, 
+ clauses etc. </p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME=createmib></a>4.2 Creating a New MIB</p>
+
+<p>&nbsp;</p>
+
+<p>The topics covers creating an SMIv1 and SMIv2 MIB module using MIB Editor 
+ tool. You can add Scalars, Tables, Imports, and various constructs conforming 
+ to SMI standards to make it a complete MIB. Please go through all the 
+ topics for complete knowledge on defining a MIB.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>4.2.1 Creating an SMIv1 MIB Module</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To create the MIB,</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the MIB Editor 
+ </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold; font-style: italic;"><I><B>File 
+ -&gt; Create MIB</B></I></span> &nbsp;from 
+ the menu bar or by clicking on the toolbar icon.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Fill in the following 
+ details in the wizard that opens up :</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold; font-style: italic;"><I><B>Module Name</B></I></span> of the 
+ MIB (Module name should start with an upper case letter).</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold; font-style: italic;"><I><B>Module Directory</B></I></span> 
+ in which the MIB should be placed.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold; font-style: italic;"><I><B>Version</B></I></span> of the MIB 
+ (Choose SMI V1) and</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>Root OID</B></span> of the MIB</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>And click <span 
+ style="font-weight: bold;"><B>OK</B></span>.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>You can see the 
+ Parent Node (MIB file name) added under the MIB tree frame in the left 
+ side.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2>4.2.2 Creating an SMIv2 MIB Module</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To create the MIB,</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the MIB Editor 
+ </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select File -&gt; 
+ <span style="font-weight: bold; font-style: italic;"><I><B>Create MIB</B></I></span> 
+ &nbsp;from the 
+ menu bar or by clicking on the toolbar icon.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Fill in the following 
+ details in the wizard that opens up :</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold; font-style: italic;"><I><B>Module Name</B></I></span> of the 
+ MIB Module (Module Name should start with an upper case letter).</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold; font-style: italic;"><I><B>Module Directory</B></I></span> 
+ in which the MibModule should be placed.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold; font-style: italic;"><I><B>Version</B></I></span> of the MIB 
+ (Choose SMI V2) and</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ <span style="font-weight: bold; font-style: italic;"><I><B>Root OID</B></I></span> of 
+ the MIB</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>And click <span 
+ style="font-weight: bold; font-style: italic;"><I><B>OK</B></I></span>.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>You can see the 
+ Parent Node (MIB file name) added under the MIB tree frame in the left 
+ side.</p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<col class="whs3">
+	<col class="whs4">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs5">
+	<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs8">
+	<p><b style="font-weight: bold;">Note</b>: </p>
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>An already existing 
+ MIB can be loaded into the MIB Editor using <b>File -&gt; Load MIB Module</b> 
+ menu bar or&nbsp;using tool bar icon.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>A MIB created can 
+ be modified using the <b>Operations -&gt; Modify Node</b> option in the 
+ menu bar or using tool bar icon.</p></li>
+	</ul></td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-1><a NAME=addimports></a>4.3 Adding Imports</p>
+
+<p>&nbsp;</p>
+
+<p>Imports specify the items which need to be included from another MIB 
+ Module into the Current MIB Module. They are mainly used when an index 
+ of another MIB or a Textual Convention of another MIB need to be used. 
+ To add imports,</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ Imports</B></I></span> from the <span style="font-weight: bold; font-style: italic;"><I><B>Operations</B></I></span> 
+ menu in the menu bar or select the icon <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ imports to the MIB</B></I></span> present in the toolbar. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>From the frame that pops 
+ up, use the <span style="font-weight: bold; font-style: italic;"><I><B>Import 
+ MIB</B></I></span> button to add MIB(s) from the mibs directory. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select the MIB which 
+ you like to import and click &quot;Load&quot;. This loads the respective 
+ MIB to the frame. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Click &quot;OK&quot; 
+ button which loads it in the MIB tree. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The Indexes and the TCs 
+ of this MIB can also be used. </p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>To 
+ use the Indexes : While defining a table for the new MIB, index or augments 
+ are chosen using <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ External Indices/ Augments</B></I></span> option. If <span style="font-weight: bold; font-style: italic;"><I><B>index</B></I></span> 
+ is chosen, it helps you to utilize any selected index of the imported 
+ MIB. If<span style="font-weight: bold; font-style: italic;"><I><B> Augments</B></I></span> 
+ option is chosen, all the indices under the selected entry will be added 
+ from the imported MIB</p></li>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>To 
+ use the TCs : While defining an object for the new MIB, the <span style="font-weight: bold; font-style: italic;"><I><B>Syntax</B></I></span> 
+ option combo box includes all the TCs of the imported MIB from which you 
+ can choose for the new MIB. </p></li>
+	</ul>
+</ol>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: </p>
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The same procedure 
+ has to be followed for both V1 and V2 Module. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The MIB file to be 
+ imported and the MIB file to be created must be in the same directory. 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>By default, if no imports 
+ are specified, the MIB Editor will import mib-2, and enterprises objects 
+ from the RFC1213-MIB. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>It is not necessary 
+ that only MIBs created by MIB Editor can be imported. MIB Editor conforms 
+ to SMIV1 and V2 specifications and ASN.1 rules for MIB definitions. Therefore, 
+ any MIB following this standard can be imported. </p></li>
+</ul></td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=addscalar></a>4.4 Adding a Scalar<br>&nbsp;</p>
+
+<p>Scalar is a leaf node that can hold only a single value. To store single 
+ values in the MIB, scalar variables can be used. To add a scalar variable 
+ to the MIB,</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold; font-style: italic;"><I><B>Scalar 
+ Object</B></I></span> from <span style="font-weight: bold; font-style: italic;"><I><B>Operations 
+ </B></I></span>-&gt;<span style="font-weight: bold; font-style: italic;"><I><B> Add 
+ Node</B></I></span> in the menu bar. The corresponding template appears on the 
+ right frame. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Fill in the template 
+ with the following details : </p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Name 
+ for the Object Type. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Sub 
+ ID of the node (need not be modified). </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Parent 
+ ID for the Scalar Node (non-editable).</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Syntax 
+ to be used for the Scalar Node. The &quot;...&quot; button opens up with 
+ a wizard to specify the Simple or Value/Range or Enumeration for the syntax 
+ chosen. These syntax are explained below in <a href="#syntax">Syntax Definition</a> 
+ section below.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a 
+ href="#maxaccess">Maximum Access</a> for the Node. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><a 
+ href="#status">Status</a> of the Node. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Description 
+ of the Scalar Node (If Required). </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Reference 
+ for the Scalar Node (If Required). </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Format 
+ in which the Default Values have to be generated : either Decimal or Binary 
+ or Hexa. Just choosing the required format in the combo box will generate 
+ default values in that format. </p></li>
+	</ul>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Finally <span style="font-weight: bold;"><B>Add 
+ to Module </B></span>and this will add a scalar variable to the MIB module.</p></li>
+</ol>
+
+<p class=Sub-topic-2><a NAME=syntax></a>Syntax Definition</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Simple</B></span> 
+ option defines the default integer range. Takes the format specified in 
+ <span style="font-weight: bold;"><B>DefVal.</B></span> </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Enumeration</B></span> 
+ option defines a variable for a particular value. Sample Definition : 
+ Value - <span style="font-weight: bold;"><B>1</B></span>, Label -<span style="font-weight: bold;"><B> 
+ true.</B></span> This enumeration can be added to the Syntax type. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Value/Range</B></span> 
+ option enhances you to specify your own range of Integer. The MIB will 
+ respond only with the values that lie within the Range. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a NAME=maxaccess></a>Maximum Access Definition</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Read_Only</B></span> 
+ - Access for retrieving values of the node. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Read_Write</B></span> 
+ - Access for retrieving and modifying the values. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Write_Only</B></span> 
+ (only for v1) - Access for modifying the existing values of the node. 
+ </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Read_Create</B></span> 
+ (only for v2) - Access for retrieving, modifying, and creating the values. 
+ </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Not_Accessible</B></span> 
+ - Access for not being able to perform any operation on this node. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Accessible 
+ for Notify </B></span>(only for v2) - Access for notifying a significant change 
+ in the node. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a NAME=status></a>Status Definition</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Mandatory 
+ </B></span>(only for v1) - indicates that the definition is valid and should 
+ be implemented. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Current 
+ </B></span>(only for v2) - indicates that the definition is valid currently. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Deprecated</B></span> 
+ - indicates that the definition will soon be made obsolete and need not 
+ be implemented. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Obsolete</B></span> 
+ - indicates that the definition is not valid and should not be implemented. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Optional 
+ </B></span>(only for v1) - indicates that the definition is valid and may 
+ or may not be implemented. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-1><a NAME=addtable></a>4.5 Adding a Table</p>
+
+<p>&nbsp;</p>
+
+<p>When a group of information is to be given in the MIB, a table can be 
+ used. A table can maintain a row with various columns. Each table has 
+ an index column and every row of the table is identified by the index 
+ column value. To define a table and add it to the MIB, you will have to 
+ define a row entry for the table object first and define one or more columnar 
+ objects with at least one index column.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>4.5.1 Defining the Table</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add a Table to the MIB, the first step is 
+ to define the Table construct. Follow the steps given below for defining 
+ the Table. &nbsp; </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold; font-style: italic;"><I><B>Table 
+ Object</B></I></span> from the <span style="font-weight: bold; font-style: italic;"><I><B>Operations</B></I></span><span 
+ style="font-weight: bold;"><B> -&gt; </B></span><span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ Node</B></I></span> menu bar. The corresponding template appears on the right 
+ side frame. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Fill in the template 
+ with the following details : </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Name 
+ for the Object Type. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>SubID 
+ of the Node (Need not be modified). </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Parent 
+ OID of the Node. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Syntax 
+ Sequence gets loaded automatically as<span style="font-style: italic;"><I> 
+ xxxEntry</I></span>, <span style="font-style: italic;"><I>xxx</I></span> being the 
+ prefix of the table created. This is a special value of the SYNTAX, which 
+ indicates that a table object is being defined. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Maximum 
+ Access for the node. By default, it will be not-accessible and cannot 
+ be configured. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Status 
+ of the table node.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Description 
+ of the Node, if required. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Reference 
+ of the Node, if required. </p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Finally, <span 
+ style="font-weight: bold;"><B>Add Table.</B></span> </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2
+	style="font-size: 12pt;">4.5.2 Adding Entry to the Table</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Once the table is added, the template for adding 
+ an entry opens up. To add an entry, </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Specify the </p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Object Type. 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Sub ID value 
+ (Need not be modified). </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Table name</p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Syntax which 
+ is the entry name</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Max-Access 
+ of the row. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Status of the 
+ row. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Description 
+ and Reference (If Required) and </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>External index/indices 
+ can also be added using <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ External Indices/ Augments</B></I></span> option. External Index is an index column 
+ from another table added to the table being created. Click the <span style="font-weight: bold; font-style: italic;"><I><B>Choose 
+ Index</B></I></span> button to add external index to the table. A <span style="font-weight: bold; font-style: italic;"><I><B>Select 
+ Node</B></I></span> dialog pops up with a list of indices of various tables (if 
+ imported). Select the index columns and click the Add button. The selected 
+ index columns are added as the External index to the table and is visible 
+ only in the MIB tree view.<br>
+			The <span style="font-weight: bold; font-style: italic;"><I><B>Augments</B></I></span> 
+ option is disabled, if it is a V1 MIB. Here, all the indices under the 
+ selected entry will be added as external indices. For more details on 
+ External Index, please refer <a href="#externalindex">Adding External 
+ Index</a> section given below.</p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Add the entry 
+ using <span style="font-weight: bold; font-style: italic;"><I><B>Add Entry</B></I></span> 
+ option which adds the row to the table.</p></li>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2>4.5.3 Adding a Column</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Once the entry is added, the columns have to 
+ be defined and the template for the same is made available. To add a column 
+ to the table,</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Specify the following: 
+ </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Name for the 
+ Object Type. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Sub ID of the 
+ tabular node (Need not be modified). </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Entry of the 
+ table. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Index of the 
+ table- it should be an Implied Index or an ordinary Index column to the 
+ table . For more details on Implied Indexes, refer section <a href="#impliedindex">Adding 
+ Implied Index</a> given below. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Syntax to be 
+ used for the table node. The <a href="#syntax">&quot;...&quot;</a> button 
+ opens up with a wizard to specify the Simple or Value/Range or Enumeration 
+ for the syntax chosen. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><a href="#maxaccess">Maximum 
+ Access</a> for the Node. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><a href="#status">Status</a> 
+ of the Node. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Description 
+ of the Table Node (If Required). </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Reference for 
+ the Table Node (If Required). </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Format in which 
+ the default values have to be generated : either Decimal or Binary or 
+ Hexa. </p></li>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>And <span style="font-weight: bold;"><B>Add 
+ Column to Table.</B></span> &nbsp;Finally, 
+ <span style="font-weight: bold;"><B>&quot;Add to Module&quot; </B></span><span>is 
+ chosen which</span> will add the table node under the specified parent 
+ ID and display it in the MIB Tree. </p></li>
+	</ol>
+</ul>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		<col class="whs4">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs5">
+		<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs8">
+		<p><b style="font-weight: bold;">Note</b>: </p>
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Table Name, 
+ by convention should end with &quot;Table&quot; and it should start with 
+ lower case letters. </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>To add a row 
+ to a table having Row Status column please refer to <a href="j_snmp_testagent.html#use_rowstatus">Testing 
+ the Agent</a> &nbsp;section. 
+ </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>At least one 
+ column of the table should be defined as the Index column. </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>The Max Access 
+ of SMIv1 Table's Index Column are Read -Only and the Maximum Access of 
+ SMIv2 Table's Index columns are Not-Accessible. </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>There are provisions 
+ for the following conversions from the existing table:</p></li>
+		</ul>
+		<p class=Bulletted>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Column 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; 
+ Index<br>
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Column 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; 
+ Implied Index<br>
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Index 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; 
+ Column<br>
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Index 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; 
+ Implied Index<br>
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Implied 
+ Index -&gt; Column<br>
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Implied 
+ Index -&gt; Index<br>
+		&nbsp;</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2>4.5.4 Adding Multiple Indexes</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This requirement of adding multiple index will 
+ arise, when a particular row needs to be identified by two index columns. 
+ A table can have any number of index columns and to add multiple indexes 
+ to a table, follow the steps given in Adding a Table topic. By checking 
+ the Index option for two or more columns in the table, multiple index 
+ support is achieved. Apart from multiple indexing, external indexing is 
+ also supported that is explained below.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-2><a NAME=externalindex></a>4.5.5 Adding External Index</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>External Indices are indices which are inherited 
+ from another table of the same MIB or from a different MIB. The table 
+ from which the index has been taken is called as the &quot;Base Table&quot; 
+ and the table which has been formed using the index of the Base table 
+ is called as the &quot;Derived table&quot;.</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Hereby, it is clear 
+ that the Base Table and the Derived Table are interrelated</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Any row can be 
+ added to the Derived Table only after specifying the instances of the 
+ Base Table.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Adding a row in 
+ the Base Table need not necessarily add a row in the Derived Table.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Please note that, 
+ a Derived Table can also have additional index columns (local indexes) 
+ apart from the Base Table's index column, as every normal table would 
+ have.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>And, while generating 
+ code for an External Index table, the corresponding Base Table has to 
+ be included before generation.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>For having an External Index in the Table,</p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Check the <span style="font-weight: bold; font-style: italic;"><I><B>Index</B></I></span> 
+ option that comes while adding entry.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered><span style="font-weight: bold; font-style: italic;"><I><B>Choose 
+ Index</B></I></span> is used to choose the External index from the indices listed. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Only when the MIB 
+ is imported, will it be shown in External Index UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The <span style="font-weight: bold; font-style: italic;"><I><B>Augments</B></I></span> 
+ option is disabled incase of SMI v1 MIBs. It is similar to external index. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Please refer to the 
+ topic Adding Entry to the Table given above for the option. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic-2><a name=impliedindex></a>4.5.6 Adding Implied Index</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>While querying a table, the OID of the column 
+ to be queried along with its instance values is given. The length of the 
+ Instance value is also specified in cases where the Syntax is of STRING 
+ types like OCTET-STRING, OID, Display String. In case, Implied Index support 
+ is availed, the length need not be specified. For a Table to have an Implied 
+ Index, </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Check the <span 
+ style="font-weight: bold;"><B>Implied Index</B></span> option that comes across 
+ <span style="font-weight: bold;"><B>Index</B></span> while Adding a Column to 
+ the Table. Please refer to the topic <span style="font-weight: bold;"><B>Adding 
+ a Column</B></span> given above for the option. </p></li>
+	</ul>
+</ol>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+	<col class="whs3">
+	<col class="whs4">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs5">
+	<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs8">
+	<p><b style="font-weight: bold;">Note</b>: </p>
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Implied Index cannot 
+ be assigned for Index columns with Syntax such as Integer, Counter, etc. 
+ (which has no varying length).</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>If the table contains 
+ more than one index column, the last object specified in an index clause 
+ can be specified as the Implied Index, i.e., Implied Index column will 
+ be available only as the last Index. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>A table cannot 
+ have more than one Implied Index defined in it. &nbsp;</p></li>
+	</ul></td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic-2><a name=rowstatus></a>4.5.7 Row Status Support</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Row Status is a Textual Convention (TC) defined 
+ by the SNMPv2-TC MIB. This support enables to add and delete rows in SNMPv2 
+ tables from the management stations, at ease. This is one among the syntax 
+ provided by v2c agents. Hence, while defining a column this syntax option 
+ can be chosen. The status of whether the row is active or not-in-service 
+ etc., can be known here. The status can be any one among the following 
+ : - </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>active (1) </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>notInService (2) 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>notReady (3) </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>createAndGo (4) 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>createAndWait (5) 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>destroy (6) </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>To add a row to a table having Row Status column, 
+ please refer to <a href="j_snmp_testagent.html#use_rowstatus">Using Row 
+ Status</a> under Testing the Agent section.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=trapornotif></a>4.6 Adding a Trap/Notification</p>
+
+<p>&nbsp;</p>
+
+<p>To notify the significant change in the state of a scalar or tabular 
+ variable, a trap or notification has to be defined for that particular 
+ variable. To define a Trap Type construct (for SMI V1) or Notification 
+ Type Construct (for SMI V2), please follow the steps given below. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>4.6.1 Adding a Trap</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select an OID. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Add <span style="font-weight: bold;"><B>Trap 
+ Type,</B></span> using <span style="font-weight: bold;"><B>Trap Type Construct</B></span> 
+ from the <span style="font-weight: bold;"><B>Operations -&gt; Add Node</B></span> 
+ menu bar. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A Template opens 
+ up wherein the following details need to be filled in for Trap Type Construct 
+ : </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Trap 
+ Type</B></span> : The first 6 Trap types mentioned here are of <span style="font-weight: bold;"><B>Generic 
+ Type</B></span> and are defined by the snmp group of MIB-II. </p></li>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>coldStart</B></span> : coldStart traps indicate 
+ that a device has just powered up or has reinitialized completely (hard-reset). 
+ The configuration of the device may have changed and any data collected 
+ prior to the reset may have been lost. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>warmStart</B></span> : The warmStart is an indication 
+ that device has reinitialized but neither the device configuration nor 
+ the stored data gets changed. The device is expected to continue in the 
+ same state as seen before the reinitialization. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>linkDown</B></span> : The linkDown trap is an indication 
+ that a communication link or a port on a network node has failed. &nbsp;</p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>linkUp</B></span> : A linkUp trap is an indication 
+ that a communications link or a port on a node has come up after the failure 
+ and is ready for service. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>authenticationFailure</B></span> : The authenticationFailure 
+ trap indicates that an agent has received an SNMP message that cannot 
+ be authenticated. This is typically an indication that the SNMP PDU contained 
+ an unrecognized community name, or that the message was sent from a node 
+ residing at an network address not authorized to send SNMP requests to 
+ the agent. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>egbNeighborLoss</B></span> : The agent is reporting 
+ that the peer relationship between an External Gateway Protocol (EGP) 
+ neighbor and an EGP peer no longer exists. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>enterprisespecific</B></span> : This trap is used 
+ to define all events other than the six generic traps specified above. 
+ An &quot;enterprise specific trap&quot; is indicated by a value other 
+ than &quot;snmp&quot; for the ENTERPRISE field. The sending agent has 
+ detected an enterprise-specific event. The value of the specific trap 
+ type field indicates the nature of the event. </p></li>
+			</ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Enterprise</B></span> 
+ : A Trap message is identified by the value in this Enterprise field. 
+ If the value specified is SNMP(.1.3.6.1.2.1.11), then the value is for 
+ generic-trap. Generic-traps are defined traps and so you need not define 
+ them. Otherwise, they are specific-traps. You can define Specific from 
+ the listed entries. </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Variables</B></span> 
+ : Used to specify one or more scalar or columnar objects whose value describes 
+ the event. The variables are listed by pressing the Var button. </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Description 
+ and Reference:</B></span> Trap Type can be specified, if required. </p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Sub 
+ ID</B></span> for Trap Type construct (Need not be modified). </p></li>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Finally, <span style="font-weight: bold;"><B>Add 
+ to Module.</B></span> </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The construct gets 
+ added to the MIB and is displayed in the MIB Tree in the left hand side. 
+ </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2>4.6.2 Adding a Notification</p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select an OID/ ModuleIdentity/ 
+ ObjectIdentity.</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Add <span style="font-weight: bold;"><B>Notification 
+ Type,</B></span> using <span style="font-weight: bold;"><B>Notification Type 
+ Construct</B></span> from the <span style="font-weight: bold;"><B>Operations 
+ -&gt; Add Node</B></span> menu bar. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>A Template opens 
+ up wherein the following details need to be filled in for Notification 
+ Type Construct : </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>The Template 
+ for Notification Type includes : </p></li>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Name 
+ of the Notification Type. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Sub 
+ ID of the Notification (Need not be modified). </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Parent 
+ OID of the Notification Type. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Status 
+ of the Notification - Current / Deprecated / Obsolete. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Scalar 
+ and Tabular Objects for which notification has to be generated. These 
+ objects need to be browsed and chosen. </p></li>
+			</ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Description 
+ and Reference for the Notification Type can be given, if required. </p></li>
+			</ul>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Finally click <span 
+ style="font-weight: bold;"><B>Add to Module</B></span> to add the Notification. 
+ </p></li>
+	</ol>
+</ul>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		<col class="whs4">
+		
+		<tr>
+		<td colspan="1" rowspan="1" width="44px" class="whs5">
+		<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+		<td colspan="1" rowspan="1" width="792px" class="whs8">
+		<p><b style="font-weight: bold;">Note</b>: The Notification-Group 
+ construct is used in SMI v2 MIB modules to define a collection of related 
+ event definitions. The grouping is done to show the logical grouping of 
+ events as a hint for the Agent and Management Application designers/developers. 
+ At least a single Notification Type should be present in a Notification 
+ Group. </td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-1><a name=addconstruct></a>4.7 Adding Constructs Specific 
+ to SMIv2</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>4.7.1 Object Group</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The OBJECT-GROUP construct is used to define 
+ a collection of related object type definitions. These object type may 
+ be a member of more than one object group. At least a single Object Type 
+ should be present in the Object group. This grouping is done by the MIB 
+ Module authors to show the logical grouping of object types and to help 
+ agent and management application developers. Only the object types defined 
+ in the same MIB Module may be members of the OBJECT GROUP. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add this construct, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select a Node. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Add<span style="font-style: italic;"> 
+ <I></I></span><span style="font-weight: bold; font-style: italic;"><I><B>Object Group</B></I></span> 
+ from the <span style="font-weight: bold; font-style: italic;"><I><B>Operations</B></I></span><span 
+ style="font-weight: bold;"><B> -&gt; </B></span><span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ Node</B></I></span> menu bar. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The corresponding 
+ template opens for the details to be filled in for the following : </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Name of the 
+ Object Group. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>SubID of the 
+ Group (Need not be modified). </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Parent ID of 
+ the Group. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Objects to 
+ be present in the Group. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Status of the 
+ Group. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Description 
+ and Reference for the Node, if required. </p></li>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Finally, <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ to Module</B></I></span><span style="font-weight: bold;"><B>.</B></span> The construct 
+ gets added in the MIB Tree. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2>4.7.2 Object Identity</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The OBJECT-IDENTITY construct is used to assign 
+ an OID value to an identifier in the MIB module. The OID value assigned 
+ should be unique. To add an Object Identity to the V2 MIB, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select Object Identity 
+ from the <span style="font-weight: bold;"><B>Operations -&gt; Add Node</B></span> 
+ menu bar. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The corresponding 
+ template opens up with the following details to be filled in, </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Name of the 
+ Object Identity. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Sub ID for 
+ the Node (Need not be modified). </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Parent ID of 
+ the node. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Status of the 
+ Node. It can be deprecated, current, or obsolete. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Description 
+ and Reference can be given for the node, if required. </p></li>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Finally, <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ to Module</B></I></span><span style="font-weight: bold;"><B>.</B></span> &nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>This will include 
+ the Object Identity in the tree. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2>4.7.3 Module Compliance</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The MODULE-COMPLIANCE construct is used in 
+ SMI v2 MIB Modules to define implementation requirement specifications 
+ for agents. A requirement specification names groups of object types / 
+ events to be implemented. One or more requirement specifications may be 
+ defined within a MIB module. It may refer to the items defined in the 
+ containing MIB module and/or in other MIB Modules. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Currently, the primary use of the MODULE-COMPLIANCE 
+ construct is to allow the MIB module author to specify the minimal list 
+ of object types and events defined in the containing MIB module that an 
+ agent developer must implement. The construct consists of a header, followed 
+ by a list of MIB module requirement specifications. Within a MIB module 
+ requirements specification, we have a list of groups which are unconditionally 
+ required, followed by a list of conditionally required groups and exception 
+ specifications. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To define the construct, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Module 
+ Compliance</B></span> icon from the Operations -&gt; Add Node menu bar. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The respective template 
+ opens up with the following details to be filled in. </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Name</B></span> 
+ of the node to be created to define this construct. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Sub ID of the 
+ construct (Need not be modified). </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Parent ID of 
+ the construct. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Status</B></span> 
+ of the definition. It can be Current, Deprecated, or Obsolete. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Textual 
+ description</B></span> of the node or item being defined. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Reference</B></span> 
+ to specify the source of the definition. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Clicking the 
+ <span style="font-weight: bold;"><B>View Module Compliance Definition</B></span> 
+ button and clicking <span style="font-weight: bold;"><B>New</B></span> Button 
+ in it, will open up a wizard in which the values for Module and Mandatory 
+ groups are entered. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>The <span style="font-weight: bold;"><B>MODULE</B></span> 
+ sub-clause specifies the module identifier and by convention the name 
+ should start with an uppercase letter. Specify a <span style="font-weight: bold;"><B>Mandatory 
+ Group</B></span> also. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>When you &quot;Add&quot; 
+ these details you can find the Module Compliance with two groups namely 
+ Groups and Objects. Selecting Group and clicking the New button enables 
+ the group details. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>GROUP</B></span> 
+ : The GROUP clause is used to specify a conditionally required object 
+ or notification group. The DESCRIPTION clause, which is paired with the 
+ GROUP clause specifies the conditions when the group is required. A group 
+ may not be specified in the MANDATORY-GROUPS clause and in a GROUP clause. 
+ Also, a group may not be specified in two different GROUP clauses. The 
+ description clause describes the group description. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Here again 
+ <span style="font-weight: bold;"><B>&quot;Add&quot;</B></span> , which will add 
+ the details under the Group. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>On selecting 
+ Object and clicking New button, the details required for the Object get 
+ enabled. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT: The 
+ OBJECT clause and its associated clauses specify reductions in required 
+ behaviors of an object to meet a requirements specifications. This is 
+ typically used to specify that an implementation of a table need not support 
+ row creation to meet a requirements specification, even though the definition 
+ of the table defines row creation. This is accomplished by specifying 
+ that the minimum required value for access is either read-write or read-only 
+ instead of read-create in the MIN-ACCESS clause. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>MIN-ACCESS: 
+ The MIN-ACCESS clause can also be used to specify that an object in an 
+ object group need not be implemented. This is done by specifying the value 
+ of not-accessible for the MIN-ACCESS clause. The value of accessible-for-notify 
+ is used to indicate that only &nbsp;an 
+ object needs to be present to return an instance in an event. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>SYNTAX &amp; 
+ WRITE-SYNTAX: The purpose of SYNTAX and WRITE-SYNTAX clauses is to specify 
+ a reduction in the implemented behavior of an object. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>DESCRIPTION: 
+ The DESCRIPTION clause associated with SYNTAX clause specifies the reduction 
+ in required behaviors of SYNTAX clause. The DESCRIPTION clause associated 
+ with GROUP clause, specifies the conditions when the group is required. 
+ </p></li>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Finally, press <span 
+ style="font-weight: bold; font-style: italic;"><I><B>Finish</B></I></span> button to 
+ return to the initial screen and </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ to Module</B></I></span> button. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The Module Compliance 
+ construct is successfully added in the Mib tree. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-2>4.7.4 Agent Capabilities</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The AGENT-CAPABILITIES construct is used in 
+ SMI v2 MIB Modules to specify the implementation characteristics of an 
+ SNMP Agent sub-system with respect to object types and events. The term 
+ &quot;implement&quot; means that the agent provides all defined behaviors 
+ of these items, unless documented by exception clauses in the AGENT CAPABILITIES 
+ construct. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To define the construct, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold; font-style: italic;"><I><B>Agent 
+ Capabilities</B></I></span> from the <span style="font-weight: bold; font-style: italic;"><I><B>Operations</B></I></span> 
+ -&gt; <span style="font-weight: bold; font-style: italic;"><I><B>Add Node</B></I></span> 
+ menu bar. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enter the following 
+ details in the template that appears on the right frame : </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold; font-style: italic;"><I><B>Name</B></I></span> 
+ of the node to be created to define this construct. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Sub ID of the 
+ construct (Need not be modified). </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Parent ID of 
+ the construct. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>PRODUCT RELEASE 
+ to describe the product release which includes the implemented capabilities. 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold; font-style: italic;"><I><B>Status</B></I></span> 
+ of the definition. It can be Current, Deprecated, or Obsolete. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Description 
+ and Reference for the construct, if required. </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>On clicking<span 
+ style="font-weight: bold; font-style: italic;"><I><B> View Agent Capabilities</B></I></span> 
+ icon you get a template to be filled in with details : </p></li>
+		</ul>
+		
+		<ul>
+			
+			<ul>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>SUPPORTS</B></span>: Supports subclass specifies 
+ the module identifier. By default, it should start with upper case letters. 
+ </p></li>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>INCLUDES</B></span>: The INCLUDES clause specifies 
+ object and event groups that an agent implements. Unless specified in 
+ a VARIATION clause, an agent fully implements all the behaviors specified 
+ in the definitions of the objects and/or events that are members of the 
+ groups in the INCLUDES clause. </p></li>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Press 
+ &quot;<span style="font-weight: bold; font-style: italic;"><I><B>Add</B></I></span>&quot; 
+ button and the screen reflects the additions. </p></li>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Select 
+ the newly created item in the left frame and press<span style="font-weight: bold; font-style: italic;"><I><B> 
+ New</B></I></span> button. </p></li>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ text boxes Variation, Syntax, Write Syntax, Access, Creation Requires, 
+ Deferral, and Description gets enabled. </p></li>
+				
+				<ol>
+					
+					<ul>
+						
+						<li class=kadov-p-CBulletted><p class=Bulletted><span 
+ style="font-weight: bold;"><B>VARIATION</B></span>: The VARIATION clause may 
+ be used to specify a change of behavior of an event or object, or to specify 
+ that an event/object is not implemented. The ACCESS clause with a value 
+ of not implemented is used for the latter case. This is the only clause 
+ other than DESCRIPTION that may be specified for an event variation. </p></li>
+					</ul>
+					
+					<ul>
+						
+						<li class=kadov-p-CBulletted><p class=Bulletted><span 
+ style="font-weight: bold;"><B>SYNTAX &amp; WRITE SYNTAX</B></span>: The purpose 
+ of SYNTAX and WRITE SYNTAX clauses is to specify a reduction in the implemented 
+ behavior of an object. </p></li>
+					</ul>
+					
+					<ul>
+						
+						<li class=kadov-p-CBulletted><p class=Bulletted><span 
+ style="font-weight: bold;"><B>CREATION REQUIRES</B></span>: The CREATION REQUIRES 
+ clause is used to document the objects that are required in a single SET 
+ operation to create an instance of a row in a table. </p></li>
+					</ul>
+				</ol>
+				
+				<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><span 
+ style="font-weight: bold;"><B>DEFVAL</B></span>: The DEFVAL clause specifies 
+ a default value that an agent uses when an instance of a columnar object 
+ is created, instead of that specified in the definition of the object. 
+ </p></li>
+			</ul>
+		</ul>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Finally, press <span 
+ style="font-weight: bold; font-style: italic;"><I><B>Finish</B></I></span> button to 
+ return to the initial screen and </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ to Module</B></I></span> button. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The Agent Capabilities 
+ Compliance construct is successfully added in the Mib tree. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic-1><a name=createdatatype></a>4.8 Creating User Defined 
+ Data Type using Textual Convention</p>
+
+<p>&nbsp;</p>
+
+<p>TEXTUAL CONVENTION constructs are used to create new Data Types. This 
+ is done by allowing restrictions on an existing base type or previously 
+ created TEXTUAL CONVENTIONS. Textual conventions are nothing but redefined 
+ data type. To define the construct, </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold; font-style: italic;"><I><B>Textual 
+ Convention</B></I></span> from the <span style="font-weight: bold; font-style: italic;"><I><B>Operations 
+ -&gt; Add Node</B></I></span> menu bar and enter the following details in the 
+ template : </p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Name of the TEXTUAL- 
+ CONVENTION. Please note that the name has to start with Upper case letter. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SYNTAX Type for 
+ the TC. Add any one of the SNMP Base Data Type. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Also fill in details 
+ for the Display Hint, Status, Description and Reference fields. </p></li>
+	</ul>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>And <span style="font-weight: bold; font-style: italic;"><I><B>Add 
+ to Module</B></I></span>. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The Textual Convention 
+ is added and displayed in the MIB tree of the left frame. Note that the 
+ defined TC cannot be modified or deleted. </p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=savemib></a>4.9 Converting the MIB Module</p>
+
+<p>&nbsp;</p>
+
+<p>To convert a MIB module,</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold; font-style: italic;"><I><B>File 
+ -&gt; Convert MIB</B></I></span> option from the menu bar which converts the MIB 
+ module from SMI v1 to SMI v2 or vice versa.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Also<span style="font-weight: bold; font-style: italic;"><I><B> 
+ Save as &nbsp;</B></I></span>option 
+ from the<span style="font-weight: bold; font-style: italic;"><I><B> File </B></I></span>in 
+ menu bar can be used for saving MIB Module. It can also be used for saving 
+ the MIB in the required location in the preferred name. </p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=dragdropmib></a>4.10 Dragging and Dropping 
+ a Node </p>
+
+<p>&nbsp;</p>
+
+<p>The MIB Editor application facilitates dragging and dropping of nodes. 
+ You can drag a node from one group, drop it into another group and save 
+ the MIB to store the changes. Dragging and Dropping of a scalar group 
+ or a tabular group or a combination of both onto an Object Identifier 
+ (in case of v1 and v2) and Module Identity (in case of v2) is possible. 
+ You can also move the child node of a parent to another parent node. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+<col class="whs4">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs5">
+<p align="center" class="whs6"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs8">
+<p><b style="font-weight: bold;">Note</b>: It is not possible to drag and 
+ drop a Trap/Notification and a Textual Convention. You cannot move a Module 
+ Identity either under its child node or its parent node.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=parsemib></a>4.11 Parsing MIBs</p>
+
+<p>&nbsp;</p>
+
+<p>While loading MIB files in MIB Editor, it performs the following operations. 
+ </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Parsing and validating 
+ the syntax of the MIB module </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Constructing the MIB 
+ module into the tree structure </p></li>
+</ul>
+
+<p>While performing the parsing and validation of the MIB files, if the 
+ MIB modules fail to conform to the SMI standards the loading will not 
+ be done. However, the Editor application requirements might mandate the 
+ loading of the non-standard files. On the other hand, some applications 
+ might require a stricter check on the compliance to the standards. </p>
+
+<p>&nbsp;</p>
+
+<p>The parsing and validating syntax of the MIB file can be configurable. 
+ Agent Toolkit provides the following set of parsing levels which facilitates 
+ to select the level of parsing required by the Mib Editor application.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Lenient </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Normal </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Serious</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Critical </p></li>
+</ul>
+
+<p>In the Mib Editor application, parsing level has to be set first before 
+ loading a MIB. This level, once set, is used for subsequent MIBs that 
+ are loaded. If the level needs to be modified for the next set of MIBs 
+ loaded, it has to be set again. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs9">Constructing the MIB Module into the Tree 
+ Structure </p>
+
+<p>&nbsp;</p>
+
+<p>If parsing is completed successfully, the API resolves the parent and 
+ child nodes in the current module. If there are any unresolved nodes, 
+ it tries to load from the imported module that is defined in the IMPORTS 
+ section. If the unresolved object is not present even in the imported 
+ module, unresolved TC construct {objectName1, objectName2, ...} exception 
+ is thrown. </p>
+
+<p>If the parsing level is NORMAL, SERIOUS, or CRITICAL, and if the MIB 
+ file contains errors, then the compiled files (cmi and cds files) or the 
+ serialized files (ser files) will not be created. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs9">Checks for Various Parsing Levels</p>
+
+<p>&nbsp;</p>
+
+<p>The following tables describes the different levels of parsing that 
+ can be set and their corresponding checks.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs10">
+<col class="whs11">
+<col class="whs12">
+<col class="whs13">
+
+<tr>
+<th colspan="1" rowspan="1" width="32px" class="whs14">
+<p>S.No.</th>
+<th width="97px" class="whs15">
+<p>Level of Parsing</th>
+<th width="129px" class="whs16">Checks</th>
+<th width="456px" class="whs17">
+<p>Description</th></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="32px" class="whs18">
+<p align="center" class="whs6">1</td>
+<td colspan="1" rowspan="1" width="97px" class="whs19">
+<p align="center" class="whs6">Lenient</td>
+<td colspan="1" rowspan="1" width="129px" class="whs20">
+<p align="center" class="whs6">No Checks</td>
+<td colspan="1" rowspan="1" width="456px" class="whs21">
+<p>This level accepts all types of MIB files. For example, it allows both 
+ SMIv1 and v2.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="32px" class="whs18">
+<p align="center" class="whs6">2</td>
+<td colspan="1" rowspan="1" width="97px" class="whs19">
+<p align="center" class="whs6">Normal</td>
+<td colspan="1" rowspan="1" width="129px" class="whs20">
+<p align="center" class="whs6">Default checks</td>
+<td colspan="1" rowspan="1" width="456px" class="whs21">
+<p>This level is the default level conforming to the obsolete standards, 
+ such as RFC 1902, RFC 1903, etc. Most MIBs follow the obsolete standard.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="32px" class="whs18">
+<p align="center" class="whs6">3</td>
+<td colspan="1" rowspan="1" width="97px" class="whs19">
+<p align="center" class="whs6">Serious</td>
+<td colspan="1" rowspan="1" width="129px" class="whs20">
+<p align="center" class="whs6">Serious Checks</td>
+<td colspan="1" rowspan="1" width="456px" class="whs21">
+<p>This level strictly follows the current standard. It accepts the constructs 
+ with inter-operability and implementation problems.</td></tr>
+
+<tr>
+<td colspan="1" rowspan="1" width="32px" class="whs18">
+<p align="center" class="whs6">4</td>
+<td colspan="1" rowspan="1" width="97px" class="whs19">
+<p align="center" class="whs6">Critical</td>
+<td colspan="1" rowspan="1" width="129px" class="whs20">
+<p align="center" class="whs6">Critical Checks</td>
+<td colspan="1" rowspan="1" width="456px" class="whs21">
+<p>This level completely follows the SMIv1 and v2 standards. However, it 
+ does not accept the backward compatibility constructs, constructs with 
+ inter-operability and implementation problems, etc.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class="whs9">Normal Parsing Level </p>
+
+<p>&nbsp;</p>
+
+<p>When the parsing level is normal (default parsing level), the following 
+ checks are included. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT_IDENTIFIER_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_DEFAULT </p></li>
+</ul>
+
+<p class="whs9">Serious Parsing Level</p>
+
+<p>&nbsp;</p>
+
+<p>When the parsing level is serious, the following checks are done in 
+ addition to Normal checks. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>IMPORTS_CONSTRUCT </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MODULE_IDENTITY_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT_TYPE_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TRAP_TYPE_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>NOTIFICATION_TYPE_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>TEXTUAL_CONVENTION_CONSTRUCT 
+ </p></li>
+</ul>
+
+<p class="whs9">Critical Parsing Level</p>
+
+<p>&nbsp;</p>
+
+<p>When the parsing level is critical, the following checks are done in 
+ addition to Serious checks. &nbsp;</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AGENT_CAPABILITIES_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT_GROUP_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>NOTIFICATION_GROUP_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>OBJECT_IDENTITY_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>MODULE_COMPLIANCE_CONSTRUCT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_IDENTIFIERS </p></li>
+</ul>
+
+<p>When the parsing level is Lenient, none of the above checks are done. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>There are some rules that a MIB file should follow, without which the 
+ MIB tree is not formed properly. When the parser encounters such violations, 
+ MibException is thrown.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The OID construct should 
+ contain atleast two suboids. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The second and its 
+ subsequent suboids should be number or nameNumber to identify their ancestors 
+ and their position in the MIB tree. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>In the OBJECT_IDENTIFIER 
+ construct, if the first suboid is a number, it should be 0. 1, or 2. If 
+ the suboid is a name Number, it should be ccit(0), iso(1), or joint-iso-ccit(2). 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The label of the last 
+ suboid should be same as the descriptor.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The table entry should 
+ be the first child of the table node. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The table entry should 
+ be defined as a child of the corresponding table object. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The module name of 
+ the MIB file should start with uppercase letter. </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The TC name should 
+ not start with lowercase letter. </p></li>
+</ul>
+
+<p>Therefore, the following checks are done even when the parsing level 
+ is set to lenient. These checks are termed as &quot;Very Critical Checks&quot; 
+ and are done irrespective of the parsing level.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_ATLEAST_TWO_SUBOID 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_SECOND_SUBOID 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_FIRST_SUBOID 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_LAST_SUBOID </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_ROW_OBJID </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CHECK_WRONG_TABLE_OBJECT 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>VALIDATE_MODULE_NAME 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>VALIDATE_TC_NAME </p></li>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_stdssupported.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_createagent.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

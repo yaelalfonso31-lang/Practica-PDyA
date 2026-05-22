@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+  <title>TL1Adaptor</title>
+  <style>
+	a
+{ text-decoration:none;
+}
+  </style>
+</head>
+<body topmargin="0" leftmargin="5" bgcolor="#ffffff" marginheight="0"
+ marginwidth="5">
+<form method="post" action="Jmx_static?fname=tl1adaptor.shtml">
+  <br>
+  <br>
+  <input name="attrbName" value="Adaptors:type=TL1Adaptor" type="hidden">
+  <table width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr>
+        <td valign="top">
+        <table width="100%" bgcolor="#ffffff" border="0" cellspacing="2"
+ height="20">
+          <tbody>
+            <tr>
+              <td align="left" background="images/bline1.jpg"><font
+ color="#0000ff" face="Arial" size="+1"><b>TL1Adaptor</b></font> </td>
+            </tr>
+          </tbody>
+        </table>
+        </td>
+      </tr>
+      <tr>
+        <td>&nbsp; </td>
+      </tr>
+      <tr>
+        <td>
+        <table width="85%" border="0">
+          <tbody>
+            <tr bgcolor="#c0c0c0">
+              <td align="center"><b>
+              <font color="#000000" face="arial" size="-1">Attribute
+Name
+              </font></b> </td>
+              <td align="center"><b>
+              <font color="#000000" face="arial" size="-1">Attribute
+Type
+              </font></b> </td>
+              <td align="center"><b>
+              <font color="#000000" face="arial" size="-1">Attribute
+Access
+              </font></b> </td>
+              <td align="center"><b>
+              <font color="#000000" face="arial" size="-1">Attribute
+Value
+              </font></b> </td>
+              <td align="center"><b>
+              <font color="#000000" face="arial" size="-1">Attribute
+Description
+              </font></b> </td>
+            </tr>
+            <tr bgcolor="#eaeaea">
+              <td><font color="#000000" face="arial" size="-1">Port</font>
+              </td>
+              <td>
+              <font color="#000000" face="arial" size="-1">Integer</font>
+              </td>
+              <td>
+              <font color="#000000" face="arial" size="-1">Read Write</font>
+              </td>
+              <td align="center">
+              <font color="#000000" face="arial" size="-1"> <input
+ name="Port" value="&lt;!--#" get="" val="Adaptors:type=TL1Adaptor:Port"
+ --="" type="text"> size=18&gt;</font></td>
+              <td><font color="#000000" face="arial" size="-1">Specifies
+the port number of the TL1 agent.</font></td>
+            </tr>
+            <tr bgcolor="#eaeaea">
+              <td><font color="#000000" face="arial" size="-1">State</font>
+              </td>
+              <td>
+              <font color="#000000" face="arial" size="-1">Integer</font>
+              </td>
+              <td>
+              <font color="#000000" face="arial" size="-1">Read Only</font>
+              </td>
+              <td align="center"><!--# GET val=Adaptors:type=TL1Adaptor:State --> <br>
+              </td>
+              <td><font color="#000000" face="arial" size="-1">OFF_STATE(0),
+ON_STATE(1)</font></td>
+            </tr>
+            <tr bgcolor="#eaeaea">
+              <td><font color="#000000" face="arial" size="-1">Active</font>
+              </td>
+              <td>
+              <font color="#000000" face="arial" size="-1">Boolean</font>
+              </td>
+              <td>
+              <font color="#000000" face="arial" size="-1">Read Only</font>
+              </td>
+              <td align="center"><!--# GET val=Adaptors:type=TL1Adaptor:Active --> <br>
+              </td>
+              <td><font color="#000000" face="arial" size="-1">active(true),
+inactive(false)</font></td>
+            </tr>
+            <tr bgcolor="#eaeaea">
+              <td><font color="#000000" face="arial" size="-1">ObjectName</font>
+              </td>
+              <td>
+              <font color="#000000" face="arial" size="-1">String</font>
+              </td>
+              <td>
+              <font color="#000000" face="arial" size="-1">Read Only</font>
+              </td>
+              <td align="center"><!--# GET val=Adaptors:type=TL1Adaptor:ObjectName --> <br>
+              </td>
+              <td><font color="#000000" face="arial" size="-1">The
+objectname with which the TL1 Adaptor is registered with the server.</font></td>
+            </tr>
+            <tr>
+              <td colspan="5">&nbsp;</td>
+            </tr>
+            <tr>
+              <td colspan="5" align="right"><input value="Reset"
+ type="reset">&nbsp;&nbsp;<input name="refreshButton" value="Refresh"
+ type="submit">&nbsp;&nbsp;<input name="modifyScalar"
+ value="Save Values" type="submit">&nbsp;&nbsp;</td>
+            </tr>
+          </tbody>
+        </table>
+        </td>
+      </tr>
+      <tr>
+        <td>
+        <table align="right" border="0" cellpadding="0" cellspacing="5">
+          <tbody>
+            <tr>
+              <td><br>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        </td>
+      </tr>
+      <tr>
+        <td valign="top"> <br>
+        <table width="100%" bgcolor="#ffffff" border="0" cellspacing="2"
+ height="20">
+          <tbody>
+            <tr>
+              <td align="right" background="images/bline1.jpg"><font
+ color="#0000ff" face="Arial" size="+1"> &nbsp; </font></td>
+            </tr>
+          </tbody>
+        </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+  <br>
+</form>
+<div align="left"> <font color="#000000" face="Arial,helvetica"
+ size="-1">Copyright (c)2009 ZOHO Corp. All Rights Reserved. </font></div>
+</body>
+</html>

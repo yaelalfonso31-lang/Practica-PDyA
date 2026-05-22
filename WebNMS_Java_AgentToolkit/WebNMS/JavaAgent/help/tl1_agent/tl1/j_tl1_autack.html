@@ -1,0 +1,250 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=970>
+<meta name=layout-width content=729>
+<meta name=date content="06 4, 2003 6:28:14 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_errorcust.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_craft.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Configuring Automatic Acknowledgement");
+addAvenueInfo("Untitled","tl1/j_tl1_errorcust.html","tl1/j_tl1_craft.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>15.0 Configuring Automatic Acknowledgement</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p class=Removing-Bullet-Number><a href="#what">15.1 What is Automatic 
+ Acknowledgement?</a></p>
+
+<p class=Removing-Bullet-Number><a href="#enable">15.2 Enabling Automatic 
+ Acknowledgement.</a></p>
+
+<p class=Removing-Bullet-Number><a href="#configure">15.3 Configuring Automatic 
+ Acknowledgement</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=what></a>15.1 What is Automatic Acknowledgement?</p>
+
+<p>&nbsp;</p>
+
+<p>When the NE takes more than two seconds to send the response for an 
+ input message, an acknowledgement message is sent to the manager automatically. 
+ The TL1 Agent takes care of this automatic acknowledgement. When the response 
+ is not sent within two seconds, then the agent sends an acknowledgement 
+ of type &quot;IN PROGRESS. </p>
+
+<p>&nbsp;</p>
+
+<p>Automatic Acknowledgement feature is available in both standalone and 
+ Multi Protocol TL1 Agents.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=enable></a>15.2 Enabling Automatic Acknowledgment.</p>
+
+<p>&nbsp;</p>
+
+<p>This feature can be enabled or disabled using the following method in 
+ the <b>AdventNetTL1Agent.java.&nbsp; </b>(or AgentName specified in the 
+ Compiler Code Generation Settings) </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">For Standalone TL1 Agent:</b> </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">tl1Agent.setAutoAckEnabled(true);</b></p>
+
+<p>&nbsp;</p>
+
+<p>This should be added in <b>initialize() </b>method in <b>AdventNetTL1Agent.java. 
+ </b>By default, Automatic Acknowledgment is enabled in the Standalone 
+ TL1 Agent. To Cancel the Automatic Acknowledgement, following should be 
+ added in <b>initialize() </b>method in <b>AdventNetTL1Agent.java </b></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">tl1Agent.setAutoAckEnabled(false);</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">For JMX TL1 Agent:</b></p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">tl1adaptor.setAutoAckEnabled(true) ;</b></p>
+
+<p>&nbsp;</p>
+
+<p>This should be added in <b>registerAdventNetAdaptors()</b> method in 
+ <b>AdventNetJMXAgent.java.</b> By default, Automatic Acknowledgement is 
+ enabled in the Standalone TL1 Agent</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=configure></a>15.3 Setting Automatic Acknowledgement 
+ Time</p>
+
+<p>&nbsp;</p>
+
+<p>The default time, two seconds, for receiving the Automatic Acknowledgement 
+ is configurable by the user. The following methods can be used. </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">For Standalone TL1 Agents</b> </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">tl1Agent.setAckTime(3000)</b> </p>
+
+<p>&nbsp;</p>
+
+<p>This should be added in initialize() method in AdventNetTL1Agent.java. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">For JMX Agents</b> </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">tl1adaptor.setAckTime(3000);</b> </p>
+
+<p>&nbsp;</p>
+
+<p>This should be added in registerAdventNetAdaptors() method in AdventNetJMXAgent.java.</p>
+
+<p>&nbsp;</p>
+
+<p>Here, <b>3000 </b>represents <b>milliseconds </b>after which acknowledgement 
+ needs to be sent. </p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_errorcust.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_craft.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

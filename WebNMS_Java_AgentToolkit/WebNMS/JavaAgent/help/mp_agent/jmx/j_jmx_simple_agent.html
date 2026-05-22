@@ -1,0 +1,487 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>simple_jmx_agent</title>
+  <!--(Meta)==========================================================-->
+  
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  
+  <meta name="Author" content="agent-support">
+  
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  
+  <meta name="generator-major-version" content="0.1">
+  
+  <meta name="generator-minor-version" content="1">
+  
+  <meta name="filetype" content="kadov">
+  
+  <meta name="filetype-version" content="1">
+  
+  <meta name="page-count" content="1">
+  
+  <meta name="layout-height" content="3173">
+  
+  <meta name="layout-width" content="684">
+  
+  <meta name="date" content="07 7, 2003 4:58:22 PM">
+<!--(Links)=========================================================--> 
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+col.whs2 {width: 44px;}
+col.whs3 {width: 792px;}
+p.whs4 {text-align: center;}
+img_whs5 {border: medium none ; width: 42px; height: 42px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_standards.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_agent_configure.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Creating a Simple Multi-Protocol Agent using JMX Compiler");
+addTocInfo("Creating a Simple Multi-Protocol Agent using JMX Compiler\nCreating a New Project");
+addTocInfo("Creating a Simple Multi-Protocol Agent using JMX Compiler\nLoading MIB in JMX Compiler");
+addTocInfo("Creating a Simple Multi-Protocol Agent using JMX Compiler\nGenerating Code for the MIB");
+addTocInfo("Creating a Simple Multi-Protocol Agent using JMX Compiler\nCompiling the Generated Code");
+addTocInfo("Creating a Simple Multi-Protocol Agent using JMX Compiler\nStarting and Stopping the Agent");
+addAvenueInfo("Untitled","jmx/j_jmx_standards.html","jmx/j_jmx_agent_configure.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>4.0 Creating a Simple Multi-Protocol agent Using JMX Compiler</h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p>4.1 <a href="#overview">Overview</a></p>
+<p>4.2 <a href="#create%20new%20project">Creating a New Project</a> </p>
+<p>4.3 <a href="#load%20mib">Loading MIB in JMX Compiler</a> </p>
+<p>4.4 <a href="#generate%20code">Generating Code for the MIB</a> </p>
+<p>4.5 <a href="#compile%20code">Compiling the Generated Code</a> </p>
+<p>4.6 <a href="#start%20and%20stop%20agent">Starting and Stopping the Agent</a>
+ </p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="overview"></a>4.1 Overview</p>
+<p>&nbsp;</p>
+<p>This chapter&nbsp; guides you through a step-by-step procedure to create,
+ compile, and run a simple Multi-Protocol agent. This agent will be created
+ based on the default options provided in the JMX Compiler with support 
+for SNMP, HTTP, TL1, RMI, CORBA, and HTML adaptors.With this agent, you 
+will be able to retrieve the default values provided in the agent.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="create new project"></a>4.2 Creating a New
+ Project</p>
+<p>&nbsp;</p>
+<p>Please follow the steps given below to create a new project for the   simple
+Multi-Protocol agent : </p>
+<ul>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">Start JMX Compiler   from the Launcher or by executing
+the JMXCompiler.bat/JMXCombiler.sh from   the <b><span
+ style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/bin</I></span></b> directory.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">Project Dialog appears   with three tabs namely New
+Project, Open Workspace and Recent Workspace.   Project dialog opens with
+New Project Tab if opened for the first time.   If a project already exists,
+Project dialog appears with Recent Workspaces   tab.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">Create a new project   from the Option <span
+ style="font-weight: bold;"><B>File -&gt; New Project</B></span>.   The Project Settings
+UI opens with the New Project tab enabled.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">Select or create a   workspace file for your project.
+There are two options available here   :</p>
+  </li>
+</ul>
+<ul>
+	 	   
+  <ul>
+		 		<li class="kadov-p-CSub-level-Bullet">      
+      <p class="Sub-level-Bullet">Add   to Current Workspace : This option
+will be enabled if a workspace is already   open in your system. Choosing
+this option will add your project to the   workspace file, which is already
+open.</p>
+    </li>
+		 		<li class="kadov-p-CSub-level-Bullet">      
+      <p class="Sub-level-Bullet">Create   or add to existing workspace :
+You can choose this option to create a   new workspace file for your project
+or add your project to an existing   workspace file available in your system.</p>
+    </li>
+	   
+  </ul>
+</ul>
+<ul>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">Type the name of the   new project file. The default
+project name is jmxproject01.prj for the   first project opened. The JMX Compiler
+assigns the .prj extension to this   file to identify it as the project file.
+For example, enter <span style="font-weight: bold;"><B>simpleJMXAgent</B></span>
+ and the project is named simpleJMXAgent.prj.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">Specify the location   where you want to save (and
+store) the project and its files. You can   save them on a local drive in
+any folder or subfolder (for example, c:/simpleJMXAgent).   The new project
+is created in. /jmxprojects directory by default.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">After entering the   above information, click the
+OK button to create a new project in the   specify directory. Clicking the
+cancel button cancels the new project.</p>
+  </li>
+</ul>
+<p>The JMX Compiler settings is saved in the &lt;ProjectName&gt;.prj file,
+ which is created for each project in the specified directory. Hence, you
+ can open a particular project anytime with its current settings by selecting
+ the workspace of that project. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="load mib"></a>4.3 Loading MIB in JMX Compiler</p>
+<p>&nbsp;</p>
+<p>On creating a new project,&nbsp; the workspace dialog opens with the 
+MibView Tab enabled. Please follow the steps given below to load a&nbsp; 
+MIB in the JMX Compiler, for the <i>simpleJMXProject</i> created above: 
+</p>
+<ul>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">Load the MIB for which   code is to be generated
+for the project by selecting the <b>MIB -&gt;   Load MIB</b>&nbsp; option
+in the Menu bar or load mib icon in the Toolbar.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">The MIBs in <b>&lt;Agent Toolkit Home&gt;/mibs</b>
+ directory get listed. You can make use of these MIBs or a MIB that you 
+have already defined. Browse and select the required MIB File. In this   chapter,
+you will load the <b>AGENT-SAMPLE-MIB</b> for which code is to   be generated.</p>
+  </li>
+	 	<li class="kadov-p-CBulletted">    
+    <p class="Bulletted">You can also load multiple   MIBs in the JMX Compiler
+by following the above steps.</p>
+  </li>
+</ul>
+<p>You will find the MIB displayed as a tree in the top panel of the workspace
+ dialog. The Settings Menu provides various options based on which code 
+is generated.&nbsp; In this example, you implement the simpleJMXAgent   with
+default options. </p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells="" style="" cellspacing="0">
+  <col class="whs2"><col class="whs3"><tbody>
+    <tr>
+      <td colspan="1" rowspan="1" width="44">      
+      <p align="center" class="whs4"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs5"></p>
+      </td>
+      <td colspan="1" rowspan="1" width="792">      
+      <p><b style="font-weight: bold;">Note</b>: You can use MIB Editor to
+create   your own Mib File.&nbsp; MIBs created by other sources can also be
+used   to&nbsp; generate code in the JMX Compiler.&nbsp; To know about the
+steps   involved in defining MIBs using MIB Editor, please refer to the topic
+  <b>Defining a MIB</b></p>
+      </td>
+    </tr>
+  
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="generate code"></a>4.4 Generating Code for
+ the MIB</p>
+<p>&nbsp;</p>
+<p>Please follow the steps given below to generate code for the AGENT-SAMPLE-MIB.
+ The generated code will be based on the Model MBeans specified by JMX   specification.</p>
+<ol>
+	 	<li style="" class="kadov-p-CNumbered">    
+    <p class="Numbered">&gt;Select the <b>Build-&gt;Generate</b>   Source
+option or the&nbsp; generate icon on the toolbar, which generates   source
+files corresponding to the AGENT-SAMPLE-MIB.</p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">    
+    <p class="Numbered">The Debug window opens   and displays information
+about the generated source files under the projects   directory. After the
+code generation, it says <b>Code generation succeeded   for project : simpleJMXAgent.prj</b>.</p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">    
+    <p class="Numbered">The files are generated   in&nbsp;<b><i>&lt;Agent
+Toolkit Home&gt;</i></b><b>/jmxprojects/simpleJMXAgent/agent/src</b>   directory.</p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">    
+    <p class="Numbered">You can&nbsp; also view   the files generated for
+the project in the <b><i>Fileview Tab</i></b>   of the WorkSpace dialog.</p>
+  </li>
+</ol>
+<p class="Sub-topic-1"><a name="compile code"></a>4.5 Compiling the Generated
+ Code</p>
+<p>&nbsp;</p>
+<p>After generating the code for the loaded MIB file(s), the next step   in
+agent development is compiling the source code. You can instrument   the source
+code according to your requirements before compilation. In   this example,
+you compile the source code without any instrumentation.   Compiling the
+generated code can be done either from the JMX Compiler   UI&nbsp; or from
+the Command prompt. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-2">From JMX Compiler UI </p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">Follow the steps given below to compile the
+ generated code from the JMX Compiler UI.</p>
+<ol>
+	 	   
+  <ol>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">Select the <span style="font-weight: bold;"><B>Build
+-&gt; Compile Source</B></span> option or   the compile icon on the toolbar to
+compile the source file.</p>
+    </li>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">The compilation Output   panel opens and displays
+information about Compilation of files under   the projects directory.</p>
+    </li>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">On successful compilation,   the message <span
+ style="font-weight: bold;"><B>Compilation Success</B></span>   is displayed. Now,
+you have successfully compiled your agent.</p>
+    </li>
+	   
+  </ol>
+</ol>
+<p class="Sub-topic-2">From Command Prompt </p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">You can also compile the source from the command
+ prompt. Please follow the steps given below to compile the source files 
+from the command prompt.</p>
+<ol>
+	 	   
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">      
+      <p class="Numbered">Open a command prompt/terminal.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">      
+      <p class="Numbered">Go to the <b>&lt;Agent Toolkit Home&gt;/jmxprojetcs/simpleJMXAgent</b>
+ directory.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">      
+      <p class="Numbered">Update the path variable.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">      
+      <p class="Numbered">Execute the following&nbsp;   command <b>javac -d
+agent\bin agent\src\*.java</b></p>
+    </li>
+	   
+  </ol>
+</ol>
+<ul>
+	 	   
+  <ul>
+		 		<!--(Table)=================================================-->		  
+  
+    <table border=1 bordercolor=#000000 x-use-null-cells="" style="" cellspacing="0">
+		<col class="whs2">		<col class="whs3">		 		<tbody>
+        <tr>
+		<td colspan="1" rowspan="1" width="44">		           
+          <p align="center" class="whs4"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs5"></p>
+          </td>
+		<td colspan="1" rowspan="1" width="792">		           
+          <p><b>Note</b>: Before executing javac, update the PATH variable,
+ if you want to run the SDK executable javac.exe conveniently from any   directory.
+To know how to set the path variable, please refer to <a
+ href="../../gettingstarted/installation/j_general_troubleshoot.html#javac%20not%20recognised">Troubleshooting-
+ General Section</a></p>
+          </td>
+        </tr>
+		       
+      </tbody>    
+    </table>
+	   
+  </ul>
+</ul>
+<p class="Sub-topic2-Content">The above command compiles all the files under
+ <b>agent/src</b> directory. If the compilation is successful, the compiled
+ class files can be found under <b>jmxprojects/simpleJMXAgent/agent/bin 
+</b>directory.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">Now, all the files have been compiled and the
+ simpleJMXAgent can be started. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="start and stop agent"></a>4.6 Starting and
+ Stopping the Agent</p>
+<p>&nbsp;</p>
+<p>After successfully compiling the Multi-Protocol agent, you can start 
+the Agent either from the JMX Compiler UI or from the Command prompt as 
+explained in the proceeding sections. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-2">Starting and Stopping the Agent from JMX Compiler 
+UI</p>
+<ol>
+	 	   
+  <ol>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">To start the agent,   select <span
+ style="font-weight: bold;"><B>Build -&gt; Start Agent</B></span>   option in the
+Menu bar. This starts the agent at the default port numbers   specified for
+the adaptors in the UI options. This action is reflected   &nbsp;with
+the   following message:<br>
+		<br>
+		Starting agent of project jmxproject05.prj<br>
+		RMI Connector Server started t port; [1099]<br>
+		SnmpAgent is started ... at port 8001<br>
+		HTTP Connector started at port 8050<br>
+		CORBA Connector Server started at port:[1050]<br>
+		TL1 Server started on 9099</p>
+    </li>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">To stop the agent,   select <span
+ style="font-weight: bold;"><B>Build -&gt; Stop Agent</B></span>   option in the
+Menu bar. This action is reflected with the following message:<br>
+		<br>
+		Stopping agent ..<br>
+		Agent stopped..</p>
+    </li>
+	   
+  </ol>
+</ol>
+<p class="Sub-topic-2">Starting and Stopping From the Commmand Line</p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">Follow the steps given below to start&nbsp;
+ Agent from the command prompt.</p>
+<ol>
+	 	   
+  <ol>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">Open a command prompt/terminal.</p>
+    </li>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">Go to the <b><span style="font-style: italic;"><I>&lt;Agent
+Toolkit Home&gt;/jmxprojects/simpleJMXAgent/agent/bin</I></span></b>   directory
+where the compiled files are available.</p>
+    </li>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">Execute the run.bat/.run.sh   command. This instantiates
+the different adaptors and starts the Multi-Protocol   agent. The adaptors
+get started at the default port numbers. The default   port numbers, where
+they get started are:<br>
+		<br>
+		HTML Adaptor - 8030<br>
+		SNMP Adaptor - 8001<br>
+		RMI Adaptor - 1099<br>
+		CORBA Adaptor - 1050<br>
+		HTTP Adaptor - 8050<br>
+		TL1 Adaptor - 9099<br>
+		<br>
+		The port numbers can be specified for the different adaptors from   the
+command line also. The various command line options are :<b><br>
+		<br>
+		String usage</b> = "[-a enables_Http_authentication] [-sp   snmp_port] [-hp
+html_port] [-rp rmi_port] [-cp corba_port] [-hcp http_port]   [-tp tl1_port]
+[-d debuglevel (1-6)]";</p>
+    </li>
+		 		<li class="kadov-p-CNumbered">      
+      <p class="Numbered">On executing the   run.bat/sh command, the following
+message is displayed :<br>
+		<br>
+		RMI&nbsp;&nbsp; Connecter Server started at port:[1099]<br>
+		SnmpAgent is started... at port 8001<br>
+		HTML Adaptor started at port 8030<br>
+		HTTP Connector started at port 8050<br>
+		CORBA Connecter Server started at port:[1050]<br>
+		TL1 Server started on 9099<br>
+		<br>
+		This means that the Multi-Protocol agent has been successfully   started
+on RMI port 1099,&nbsp; SNMP port 8001, HTML port 8030, HTTP port   8050,
+CORBA&nbsp; port 1050, and TL1 port 9099.</p>
+    </li>
+		 		<li class="kadov-p">      
+      <p>To stop the Agent, use Ctrl + C, This would   kill the application.</p>
+    </li>
+	   
+  </ol>
+</ol>
+<p>Now that the Agent is developed and started, the next step is to test 
+the Multi-Protocol agent&nbsp; by sending SNMP, HTTP, TLI, RMI, CORBA   &amp;
+HTML requests using the respective protocols. To know how to perform  Testing
+on the Multi-Protocol agent, please refer to <a href="j_jmx_test_agent.html">Testing   the Multi-Protocol agent</a> section.
+</p>
+<p>&nbsp;</p>
+<br>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_standards.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_agent_configure.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+</html>

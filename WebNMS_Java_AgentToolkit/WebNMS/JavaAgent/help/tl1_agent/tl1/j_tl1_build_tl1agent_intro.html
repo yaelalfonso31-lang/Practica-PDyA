@@ -1,0 +1,244 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Building TL1 Agent Introduction</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1134>
+<meta name=layout-width content=700>
+<meta name=date content="05 17, 2003 12:10:39 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>1.0 Building TL1 Agents - Overview&nbsp; </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p class=Removing-Bullet-Number><a href="#overview">1.1 Overview</a></p>
+
+<p class=Removing-Bullet-Number><a href="#steps">1.2 Steps involved in
+ Building a TL1 Agent</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>1.1 Overview </p>
+
+<p>&nbsp;</p>
+
+<p>The TL1 protocol is the backbone of network management in the telecommunications
+ domain. Although TL1 is simple and easy to use, complex application development
+ becomes very difficult. The AdventNet Agent Toolkit Java Edition provides
+ intuitive and innovative tools for rapid development of robust TL1 agents
+ with much ease.</p>
+
+<p>&nbsp;</p>
+
+<p>The Agent Toolkit uses the concept of XML driven TCS files (TL1 Command
+ Set file) which defines the management information for the TL1 Agent.
+ The TCS file is the equivalent of the MIB in an SNMP Agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><b style="font-weight: bold;"><a name=steps></a>1.2
+ Steps Involved in Building TL1 Agent</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Following are the steps involved in building a TL1 Agent using the AdventNet
+ Agent Toolkit. </p>
+
+<ol>
+
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Creating a TL1 Command
+ Set (TCS) file using <span style="font-weight: bold;"><B>TL1MessageBuilder</B></span>.</p></li>
+
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Creating the Data Set
+ (dat) file corresponding to the TCS file using <span style="font-weight: bold;"><B>TL1MessageBuilder.</B></span></p></li>
+
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Generating Code for the
+ TCS file using <span style="font-weight: bold;"><B>TL1 Compiler</B></span> </p></li>
+
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Compiling the Code using
+ <span style="font-weight: bold;"><B>TL1 Compiler</B></span> </p></li>
+
+	<li style="class=kadov-P-CNumbered: ;"
+		class=kadov-p-CNumbered><p class=Numbered>Testing the TL1 agent
+ using <span style="font-weight: bold;"><B>TL1 Browser</B></span> </p></li>
+</ol>
+
+<p class=Sub-topic-1><a name=tcs></a>1.2.1 Creating TCS files </p>
+
+<p>&nbsp;</p>
+
+<p>The first step in agent development is defining the inputs for the Agent.
+ For a TL1Agent the command set input is in the form of a TCS file (TL1
+ command set file) which is in XML format. They can either be newly created
+ TCS files or already existing TCS files. The <b>TL1MessageBuilder</b>
+ provided with the Agent Toolkit can be used for creating new TCS files
+ and modifying the existing ones. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=data></a>1.2.2 Creating Data Set file </p>
+
+<p>&nbsp;</p>
+
+<p>The Data Set file contains information that are part of the TL1 Input
+ Message. Data Set file will be useful when more than one set of values
+ for a particular command code is to be sent to the TL1 Agent. Data set
+ will&nbsp; be used in the manager side for querying the agent. The possible
+ set of values for a particular command can be defined in the Data Set
+ file. This eliminates the need to type in the values each time for querying
+ during runtime. The <b>TL1MessageBuilder</b> provided with the Agent Toolkit
+ can be used for creating Data Set files. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="gen code"></a>1.2.3 Generating Code </p>
+
+<p>&nbsp;</p>
+
+<p>The next step in building the TL1 Agent is to generate code for the
+ TCS file. This can be done using the <b>TL1Compiler</b> tool provided
+ with the Agent Toolkit. This robust tool takes the TCS&nbsp; file as input
+ and generates code for the same. User specific instrumentation can be
+ done on the generated code before compilation </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=compile></a>1.2.4 Compiling the Code</p>
+
+<p>&nbsp;</p>
+
+<p>After generating the code for the given TCS file. Compiling the generated
+ code creates the complete TL1 Agent. Thus generation of code would be
+ followed by compilation. Here the agent responds with the default values
+ as the generated code is compiled as such. To retrieve values from the
+ agent according to his application then he can instrument the code as
+ required. On saving and compiling the sources after instrumentation, the
+ agent would respond with the instrumented values. The compilation and
+ instrumentation of code can be done using the <b>TL1Compiler </b>tool
+ itself.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=test></a>1.2.5 Testing </p>
+
+<p>&nbsp;</p>
+
+<p>After compiling the code generated for a particular TCS file and starting
+ the agent, the agent can be tested from the <b>TL1Browser </b>tool provided
+ with the Agent Toolkit. The TCS file for which code was generated and instrumented
+ can be loaded in the <b>TL1Browser </b>to query the agent.</p>
+
+<p>&nbsp;</p>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body></html>

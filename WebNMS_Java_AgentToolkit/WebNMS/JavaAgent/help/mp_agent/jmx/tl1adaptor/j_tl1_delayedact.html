@@ -1,0 +1,639 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_tl1_delayedact</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2153>
+<meta name=layout-width content=790>
+<meta name=date content="05 30, 2003 7:00:29 PM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #FFFFFF;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.whs1 {margin-top: 0; margin-bottom: 0;}
+hr.whs2 {width: 100%; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+p.whs3 {text-align: left;}
+table.whs4 {width: 100%; x-border-left: #000000 table-solid; x-border-top: #000000 table-solid; x-border-right: #000000 table-solid; x-border-bottom: #000000 table-solid; border-collapse: separate; float: alignleft;}
+table.whs5 {width: 75%; x-border-left: #000000 table-solid; x-border-top: #000000 table-solid; x-border-right: #000000 table-solid; x-border-bottom: #000000 table-solid; border-collapse: separate; float: alignleft;}
+tr.whs6 {background-color: #CCCCCC;}
+table.whs7 {width: 100%; x-border-left: 1px #000000 table-solid; x-border-top: 1px #000000 table-solid; x-border-right: 1px #000000 table-solid; x-border-bottom: 1px #000000 table-solid; border-collapse: separate; float: alignleft;}
+td.whs8 {width: 100%;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs1 {margin-top:1;margin-bottom:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1><b style="font-weight: bold;"><font style="color: #000000;"
+										color=#000000><font style="font-family: Arial, Helvetica;"
+															face=arial>9.3.3.1 
+ Using Delayed Activation </font></font></b></h1>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><font style="font-size: x-small; font-family: Arial;"
+													size=2
+													face=arial><nobr style="white-space: nowrap;"><a 
+ href="#what?">9.3.3.1</nobr></font><font style="font-size: x-small; font-family: Arial;"
+											size=2
+											face=arial><nobr>.1&nbsp; What 
+ is Delayed Activation?</nobr></a> <nobr><a href="#param"><br>
+9.3.3.1</nobr><nobr>.2&nbsp; Delayed Activation Parameters in Input Message</nobr></a> 
+ <nobr><a href="#types"><br>
+9.3.3.1</nobr><nobr>.3&nbsp; Types of Delayed Activation</nobr></a> <nobr><a 
+ href="#test"><br>
+9.3.3.1</nobr><nobr>.4&nbsp; Testing Delayed Activation</nobr></a></font> 
+ </p>
+
+<p class="whs1"><font style="font-size: x-small; font-family: Arial;"
+													size=2
+													face=arial><nobr style="white-space: nowrap;"><a 
+ href="#examples for delayed Activation">9.3.3.1</nobr></font><font style="font-size: x-small; font-family: Arial;"
+	size=2
+	face=arial><nobr>.5&nbsp; Examples for Delayed Activation</nobr></font></a></p>
+
+
+<!--(HR)============================================================-->
+<hr width="100%" align="center" class="whs2">
+
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="what?"></a><b><font style="font-size: medium; font-family: Arial;"
+													size=4
+													face=arial>9.3.3.1</font></b><b><font 
+ style="font-size: medium; font-family: Arial;"
+	size=4
+	face=arial>.1 What is Delayed Activation?</font></b> </p>
+
+<p align="left" class="whs3">&nbsp;</p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Using the Delayed Activation feature, an 
+ input message can be stored in a Message Pending buffer at the NE for 
+ final execution at some later time. The input message in the Message Pending 
+ buffer at the NE can be executed either automatically (Timed Delayed Activation) 
+ or by a subsequent message from the OS (Manual Activation).</font> </p>
+
+<p align="left" class="whs3">&nbsp;</p>
+
+<p align="left" class="whs3"><a NAME=param></a><b><font style="font-size: medium; font-family: Arial, Helvetica;"
+											size=4
+											face=arial>9.3.3.1</font></b><b><font 
+ style="font-size: medium; font-family: Arial, Helvetica;"
+	size=4
+	face=arial>.2 Delayed Activation Parameters in Input Message</font></b> 
+ </p>
+
+<p align="left" class="whs3">&nbsp;</p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>The Delayed Activation function is provided 
+ by a set of parameters within the GB of an input message and is of the 
+ form shown below.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<div align=left><table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+
+<tr>
+<td>
+<p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+					size=3
+					face="courier new"><i style="font-style: italic;">ON=]&nbsp; 
+ &lt;order no&gt;,&nbsp; [DATE=]&nbsp; &lt;date&gt; ,&nbsp; [TIME=] &lt;time&gt;&nbsp;</i></font></td></tr>
+</table>
+</div><p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Here,</font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial><b style="font-weight: bold;">ON </b>parameter 
+ value is an activation order number assigned by you. This number is used 
+ by the NE to internally identify the delayed input message.</font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial><b style="font-weight: bold;">DATE </b>parameter 
+ value is the date when the delayed activation is scheduled to occur and 
+ is of the form as shown below :</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<div align=left><table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+
+<tr>
+<td>
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+ </font></b><font style="font-size: small; font-family: 'Courier New';"
+					size=3
+					face="courier new"><i>&lt;yy&gt;- &lt;mm &gt; - &lt;dd&gt;&nbsp;</i></font></td></tr>
+</table>
+</div><p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Here,</font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial><b style="font-weight: bold;">&lt;yy&gt;&nbsp; 
+ </b>is the last two characters of the year.</font> <font style="font-family: Arial, Helvetica;"
+															face=arial><b><br>
+&lt;mm&gt; </b>is a value in the range from 01 to 12 identifying the month.</font> 
+ <font style="font-family: Arial, Helvetica;"
+		face=arial><b><br>
+&lt;dd&gt;</b> is the day of the month in the range from 01 to 31.</font> 
+ </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>The <b>TIME </b>parameter value is the time 
+ within the specified date when the delayed activation is scheduled to 
+ occur and is of the form as shown below :</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<div align=left><table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+
+<tr>
+<td>
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font></b><font 
+ style="font-size: small; font-family: 'Courier New';"
+	size=3
+	face="courier new"><i> &lt;hh&gt; - &lt;mm&gt; - &lt;ss&gt;&nbsp;</i></font></td></tr>
+</table>
+</div><p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Here,</font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial><b style="font-weight: bold;">&lt;hh&gt;&nbsp; 
+ </b>is a value from 00 to 23 identifying the hour.</font> <font style="font-family: Arial, Helvetica;"
+	face=arial><b><br>
+&lt;mm&gt;</b> is a value in the range from 00 to 59 identifying the minute 
+ within the specified hour.</font> <font style="font-family: Arial, Helvetica;"
+										face=arial><br>
+&nbsp;<b>&lt;ss&gt; </b>is a value in the range from 00 to 59 identifying 
+ the second within the specified minute.</font> </p>
+
+<p align="left" class="whs3">&nbsp;</p>
+
+<p align="left" class="whs3"><a NAME=types></a><b><font style="font-size: medium; font-family: Arial, Helvetica;"
+											size=4
+											face=arial>9.3.3.1</font></b><b><font 
+ style="font-size: medium; font-family: Arial, Helvetica;"
+	size=4
+	face=arial>.3 Types of Delayed Activation</font></b> </p>
+
+<p align="left" class="whs3">&nbsp;</p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>There are three ways in which the input 
+ command can specify its action to be executed</font> <font style="font-family: Arial, Helvetica;"
+															face=arial><br>
+at the NE. They are as follows:</font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>1. An input command can be specified to 
+ be immediately executed following parsing</font> <font style="font-family: Arial, Helvetica;"
+														face=arial><br>
+and interpretation of the message. This is considered to be the <b>default 
+ situation</b>.</font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>2. It can be specified to be held in a pending 
+ buffer at the NE and executed at some</font> <font style="font-family: Arial, Helvetica;"
+													face=arial><br>
+later date and time. This is called <b>Timed Delayed Activation </b>or 
+ <b>Automatic Delayed Activation</b>.</font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>3. It can be specified to be held in a pending 
+ buffer in the NE until another input</font> <font style="font-family: Arial, Helvetica;"
+													face=arial><br>
+command is received to execute the command. This is called <b>Delayed Manual 
+ Activation.</b></font> </p>
+
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>Delayed 
+ Activation Truth Table</font></b> <br>
+&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<div align=left><table border=1 bordercolor=#000000 x-use-null-cells width="75%" border="4" bordercolor="#000000" class="whs5">
+
+<tr bgcolor="#CCCCCC" class="whs6">
+<td>
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>S.No</font></b></td>
+<td>
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>OrderNo</font></b></td>
+<td>
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>Date&nbsp;</font></b></td>
+<td>
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>Time</font></b></td>
+<td>
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>&nbsp;Activation 
+ Definition</font></b></td></tr>
+
+<tr>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>1.</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>NULL</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>NULL</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>NULL</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Immediate Activation</font></td></tr>
+
+<tr>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>2.</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>DATA</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>NULL</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>NULL</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Delayed Manual Activation</font></td></tr>
+
+<tr>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>3.</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>DATA</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>NULL</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>DATA</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Activation at the next occurrence of the 
+ time specified.</font></td></tr>
+
+<tr>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>4.</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>DATA</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>DATA</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>NULL</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Activation on the Specified Date</font></td></tr>
+
+<tr>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>5.</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>DATA</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>DATA</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>DATA</font></td>
+<td>
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Activation at the specified date and time.</font></td></tr>
+</table>
+</div><p align="left" class="whs3">&nbsp;</p>
+
+<p align="left" class="whs3"><a NAME=test></a><b><font style="font-size: medium; font-family: Arial, Helvetica;"
+										size=4
+										face=arial>9.3.3.1</font></b><b><font 
+ style="font-size: medium; font-family: Arial, Helvetica;"
+	size=4
+	face=arial>.4 Testing Delayed Activation</font></b> </p>
+
+<p align="left" class="whs3">&nbsp;</p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Before testing the examples for Delayed 
+ Activation function, make sure you do the following.</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<div align=left><table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+
+<tr>
+<td>
+<ol>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new"><i style="font-style: italic;"><b 
+ style="font-weight: bold;">Run a JMX TL1 Agent</b> at a specified Port.</i> 
+ </font></p></li>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new"><i style="font-style: italic;"><b 
+ style="font-weight: bold;">Connect </b>to the Agent using the TL1Browser.</i> 
+ </font></p></li>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new"><i style="font-style: italic;">Load 
+ the TCS for which the Agent was created, <b>tl1security.tcs</b>, and <b>tl1builtincommands.tcs 
+ </b>in the TL1Browser.</i> </font></p></li>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new"><i style="font-style: italic;"><b 
+ style="font-weight: bold;">Deselect</b> the <b>Edit-&gt;Setting -&gt;Parser 
+ Option -&gt; Enable parsing of entire message </b>option to receive response 
+ messages for the delayed input message in the TL1 Browser .</i> </font></p></li>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new"><i style="font-style: italic;">Expand 
+ the <b>tl1security.tcs</b> tree and select <b>ACT-USER </b>command.&nbsp;</i> 
+ </font></p></li>
+	
+	<li style="/*begin!kadov{{*/ font-size: small; font-family: 'Courier New'; /*}}end!kadov*/ "
+		class=kadov-p><p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+										size=3
+										face="courier new"><i style="font-style: italic;">Authenticate 
+ into the TL1 Agent by sending the&nbsp; Input command <b>&quot;ACT-USER::root:1::public;&quot;.</b></i> 
+ <i><br>
+	Here the user is the &quot;<b>root</b>&quot; ( the administrator) and 
+ the password is &quot;<b>public</b>&quot;.</i> </font></p></li>
+</ol>
+<p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+					size=3
+					face="courier new"><i style="font-style: italic;">Now 
+ you can test any commands for delayed Activation</i> <br>
+&nbsp;</font></td></tr>
+</table>
+</div><p class=Sub-topic-1>&nbsp;</p>
+
+<p class=Sub-topic-1><b><font style="font-size: medium; font-family: Arial;"
+								size=4
+								face=arial><a name="examples for delayed Activation"></a>9.3.3.1.5 
+ Examples for Delayed Activation</font></b> </p>
+
+<p align="left" class="whs3">&nbsp;</p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>Following are the some <b>examples</b> for 
+ using the Delayed Activation function. Please note that Delayed Activation 
+ is session specific. Once the user terminates the session, the Delayed 
+ Activation will be deactivated.</font> </p>
+
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>1. Immediate 
+ Activation</font></b> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>GET-SCALAR::AGENT_SAMPLE_MIB-AgentSystem</b><b>: 
+ : : 1 : : ;</b></font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>This command will be executed and the response 
+ will be sent immediately.</font> </p>
+
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>2. Delayed 
+ Manual Activation</font></b> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>GET-SCALAR::AGENT_SAMPLE_MIB-AgentSystem</b><b>: 
+ : : 2 : 1, , ,&nbsp; : ;</b></font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>You will receive the following response</font> 
+ </p>
+
+<p align="left" class="whs3">&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<div align=left><table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="1" bordercolor="#000000" class="whs7">
+
+<tr>
+<td class="whs8">
+<p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+					size=3
+					face="courier new"><i style="font-style: italic;">Response 
+ Message Received From :localhost <br>
+&lt;CR&gt; <br>
+&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; rajeshm 2002-04-12 10:53:37&lt;CR&gt; 
+ <br>
+&lt;LF&gt;M&nbsp; 3 DELAY&lt;CR&gt; <br>
+&lt;LF&gt;;</i></font></td></tr>
+</table>
+</div><p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>This command with <b>Order Number</b> as 
+ <b>1</b> has been delayed its activation and can be manually activated 
+ by following the steps below:</font> <br>
+&nbsp; </p>
+
+<!--(Table)=========================================================-->
+<div align=left><table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs4">
+
+<tr>
+<td>&nbsp;
+<p align="left" class="whs3"><font style="font-size: small; font-family: 'Courier New';"
+					size=3
+					face="courier new"><i style="font-style: italic;">1. 
+ Expand the <b>tl1builtincommands.tcs </b>file tree.</i> <i><br>
+2. Choose <b>ACT-DA </b>command</i> <i><br>
+3. Send the command with AID as 1. For example <b>ACT-DA::1:2::;</b></i> 
+ <i><br>
+4. You will find the command executed and the Agent will send a response 
+ as <b>&quot;COMPLD&quot;</b>.</i> </font><br>
+&nbsp;</td></tr>
+</table>
+</div><p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>3. Activation 
+ at the Next Occurrence of&nbsp; the Specified&nbsp; Time&nbsp; (11-22-40 
+ in the</font></b> <b><font style="font-family: Arial, Helvetica;"
+							face=arial><br>
+same day)</font></b> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>GET-SCALAR::AGENT_SAMPLE_MIB-AgentSystem</b><b>: 
+ : : 2 : 1, , 11-22-40, : ;</b></font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>This command will automatically get processed 
+ at the specified time and the appropriate response will be sent to the 
+ TL1Browser.</font> </p>
+
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>4.&nbsp; 
+ Activation at the Current Time on the Specified Date (2002- March - 17)</font></b> 
+ </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>GET-SCALAR::AGENT_SAMPLE_MIB-AgentSystem</b><b>: 
+ : : 2 : 1,01-03-17 ,, : ;</b></font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>This command will automatically get processed 
+ at the specified date and the appropriate response will be sent to the 
+ TL1Browser.</font> </p>
+
+<p align="left" class="whs3"><b style="font-weight: bold;"><font style="font-family: Arial, Helvetica;"
+													face=arial>5.&nbsp; 
+ Activation at the specified date ( 2002 - March - 17) and time(11-22-40)</font></b> 
+ </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>&nbsp;&nbsp;&nbsp;&nbsp; <b>GET-SCALAR::AGENT_SAMPLE_MIB-AgentSystem</b><b>: 
+ : : 2 : 1,01-03-17 , 11-22-40, : ;</b></font> </p>
+
+<p align="left" class="whs3"><font style="font-family: Arial, Helvetica;"
+					face=arial>This command will automatically get processed 
+ at the specified date and time and the appropriate response will be sent 
+ to the TL1Browser.</font> <br>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

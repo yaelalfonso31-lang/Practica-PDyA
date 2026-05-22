@@ -1,0 +1,418 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>timer_service</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 7, 2003 5:03:52 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2147>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+p.whs2 {margin-bottom: 5pt;}
+col.whs3 {width: 851px;}
+td.whs4 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_query_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_relation_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Using the Timer Service");
+addTocInfo("Using the Timer Service\nAdding Timer Notifications");
+addTocInfo("Using the Timer Service\nRemoving Timer Notification");
+addTocInfo("Using the Timer Service\nStarting and Stopping the Timer Service ");
+addTocInfo("Using the Timer Service\nRunning the Timer Example");
+addAvenueInfo("Untitled","jmx/j_jmx_query_service.html","jmx/j_jmx_relation_service.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>20.0 Using the Timer Service</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>20.1 <a href="#timer-overview">Timer Service : An Overview</a> </p>
+
+<p>20.2 <a href="#timer-add-notif">Adding Timer Notifications</a> </p>
+
+<p>20.3 <a href="#timer-remove-notif">Removing Timer Notifications</a> 
+ </p>
+
+<p>20.4 <a href="#timer-start-stop">Starting and Stopping the Timer Service</a> 
+ </p>
+
+<p>20.5 <a href="#timer-example">Running the Timer Example</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=timer-overview></a>20.1 Timer Service: An 
+ Overview</p>
+
+<p>&nbsp;</p>
+
+<p>The Timer service enables you to send predefined notifications at specific 
+ dates and times. The notifications are sent to all objects registered 
+ to receive notifications emitted by the timer. An object is registered 
+ to receive notifications by adding a notification listener interface. 
+ The Timer class manages a list of dated notifications. A method is provided 
+ that allows you to add/remove notifications into/from the list. If any 
+ of the notifications in the list has dates that have passed, the timer 
+ either sends them immediately or discards them. This behavior is defined 
+ by setting the sendPastNotifications flag.</p>
+
+<p>&nbsp;</p>
+
+<p>The timer service can manage notifications in two different ways given 
+ below.&nbsp; This behavior is defined by the parameters passed to the 
+ timer when the notification is added into the list of notifications.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Notifications that 
+ occur only once.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Notifications that 
+ are repeated with a defined period and/or number of occurrences.</p></li>
+</ul>
+
+<p>WebNMS Multi-Protocol agent has implemented timer as an MBean so that 
+ it may be registered in an agent and configured by remote applications. 
+ A specific subclass of the Notification class is defined for use by the 
+ timer MBeans. The following code snippet in the generated main file is 
+ used to register the timer service in the Multi-Protocol agent.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=timer-add-notif></a>20.2&nbsp; Adding Timer 
+ Notifications</p>
+
+<p>&nbsp;</p>
+
+<p>Timer Notifications can be added to the Notification list, using the 
+ JMX Compiler UI or using API. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>20.2.1Using JMX Compiler UI </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Please follow the steps given below to add 
+ a Timer Notification to the Notification list. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project 
+ -&gt; Settings</b> option. In the Settings Tree Structure, select <b>JMX 
+ Standard Services -&gt; Timer. </b>This displays the dialog for the Timer 
+ Notification on the right side.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Send 
+ Past Notification</b> option to send notification in the list that has 
+ the elapsed dates and time when the timer is started.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Add</b> 
+ option. This displays the Entry Parameters for the Timer Notification. 
+ Enter the following details:</p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Timer Type</b>: The type may be either User 
+ Defined or Standard. The Standard Timer types are :</p></li>
+			
+			<ul>
+				
+				<ul>
+					
+					<li style="list-style: square;"
+						type=square
+						class=kadov-p><p class="whs2">jmx.mbean.created</p></li>
+					
+					<li style="list-style: square;"
+						type=square
+						class=kadov-p><p class="whs2">jmx.mbean.deleted</p></li>
+					
+					<li class=kadov-p
+						style="list-style: square;"
+						type=square
+						class=kadov-p><span style="margin-bottom: 5pt;">jmx.monitor.counter.threshold</span></li>
+				</ul>
+			</ul>
+		</ul>
+	</ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Timer Message</b>: Specify the notification 
+ message to be sent in the notification.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Date</b>: Specify the Date and time at which 
+ the notification is to be sent.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">Time Interval</b>: Specify the Time interval 
+ for sending the notification. The default time interval is 5000 milliseconds, 
+ which means, the notification will be sent every five seconds, starting 
+ from the Date and Time specified in the Date option.</p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet><b 
+ style="font-weight: bold;">No.of Occurences</b>: The number of times the 
+ notification has to be sent during the time interval. The default number 
+ of occurrences is 5, which means, the notification will be sent five times, 
+ with a time interval of five seconds, starting from the Date and Time 
+ specified in the Date option.</p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click the <b>OK</b> 
+ button to add the defined Notification to the Notification Table.</p></li>
+	</ul>
+</ul>
+
+<p class=Bulletted>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span 
+ style="font-size: 12pt; font-weight: bold;"><font size=3 style="font-size:12pt;"><B>20.2.2 
+ Using API</B></font></span> </p>
+
+<p class=Bulletted>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Timer 
+ Notifications are added to the list of Notifications &nbsp;by 
+ adding the relevant code directly in the <br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generated 
+ main file inside registerJMXServices method. The following code snippet 
+ &nbsp;creates 
+ a Timer &nbsp;&nbsp;<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Notification 
+ with the following attributes : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+<p class=Bulletted>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Timer 
+ Type : Register <br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Timer 
+ Message : &nbsp;Testing 
+ timer service <br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Timer 
+ Date : &nbsp;&nbsp;&nbsp;Apr 
+ 11,2002 <br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Timer 
+ Interval : &nbsp;&nbsp;5 
+ sec<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;No. 
+ of Occurrence : &nbsp;&nbsp;2 
+ &nbsp;&nbsp;&nbsp;</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs3">
+	
+	<tr>
+	<td width="851px" class="whs4">
+	<p>javax.management.timer.Timer timer = new javax.management.timer.Timer(); 
+ <br>
+	name = &quot;Services:type=Timer&quot;;<br>
+	server.registerMBean(timer,new ObjectName(name)); &nbsp;&nbsp;<br>
+	server.addNotificationListener(new ObjectName(&quot;Services:type=Timer&quot;),notifImpl,notifImpl,(new 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Object())); 
+ &nbsp;&nbsp;</p>
+	<p><span style="font-weight: bold;"><B>t</B></span><span style="font-weight: bold;"><B>imer.addNotification(&quot;Register&quot;,&quot;Testing 
+ timer service&quot;,new String(),new Date(1029244438000L)<br>
+	5000,2;</B></span> <br>
+	timer.setSendPastNotifications(false);<br>
+	timer.start(); </td></tr>
+	</table>
+</ol>
+
+<p class=Bulletted>&nbsp;</p>
+
+<p class=Sub-topic2-Content>After the above notification is registered, 
+ the Timer Service sends two notifications to all registered listeners 
+ with a time interval of five seconds from the date and time specified. 
+ The setSendPastNotifications() method, when set as true, sends notifications 
+ in the list that has elapsed <br>
+dates and time. &nbsp;The 
+ default value of this method is set as false. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+ &nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=timer-remove-notif></a>20.3 Removing Timer 
+ Notification</p>
+
+<p>&nbsp;</p>
+
+<p>Timer notifications are removed from the list of notifications using 
+ the timer's r<i>emoveNotification()</i> method, or r<i>emoveNotifications()</i> 
+ method, or <i>removeAllNotifications() </i>method. The Timer Notification 
+ contains an identifier, which uniquely identifies a notification in the 
+ timer’s list of notifications. Hence, Notifications can be removed either 
+ by passing its Id or by passing its Type.</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b><i>removeNotification(integer)</i></b> 
+ method takes the notification identifier as parameter and removes the 
+ corresponding notification from the list. If the specified notification 
+ identifier does not correspond to any notifications in the list, the methods 
+ returns an Error.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The <b><i>removeNotifications(type)</i></b> 
+ method takes the notification type as parameter and removes the corresponding 
+ notification from the list. If the specified notification identifier/type 
+ does not correspond to any notifications in the list, the method returns 
+ an Error.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The timer's <b>r<i>emoveAllNotifications()</i></b> 
+ method empties the timer's list of notifications.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME=timer-start-stop></a>20.4 Starting and Stopping 
+ the Timer Service </p>
+
+<p>&nbsp;</p>
+
+<p>The timer is started using the timer <b><i>Start() </i></b>method and 
+ stopped using the <b><i>Stop()</i></b> method. If the list of notifications 
+ is empty when the timer is started, the timer waits for a notification 
+ to be added. </p>
+
+<p>&nbsp;</p>
+
+<p>You can determine whether the timer is running or not by invoking the 
+ timer method <b><i>IsActive()</i></b>. This method returns true, if the 
+ timer is running. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=timer-example></a>20.5 Running the Timer Example</p>
+
+<p>&nbsp;</p>
+
+<p>The Timer Example is present in the <span style="font-weight: bold;"><B>&lt;Agent 
+ Toolkit Home&gt;</B></span><b><i>/example/jmx/timer</i></b> directory. This 
+ is a simple example to illustrate the usage of Timer MBeans. Timer MBeans 
+ are used to send notifications at specific dates and times. </p>
+
+<p>&nbsp;</p>
+
+<p>The <b><a href="../../../examples/jmx/timer/readme.html">Readme.html</a></b> 
+ file&nbsp; explains the usage of the example and the steps involved in 
+ running the example.</p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_query_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_relation_service.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

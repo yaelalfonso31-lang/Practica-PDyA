@@ -1,0 +1,1010 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+  <head>
+    <!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+    <title>j_snmp_migguide</title>
+    <!--(Meta)==========================================================-->
+    <meta http-equiv="Content-Type" content="text/html;
+      charset=windows-1252">
+    <meta name="generator" content="RoboHELP by eHelp Corporation -
+      www.ehelp.com">
+    <meta name="generator-major-version" content="0.1">
+    <meta name="generator-minor-version" content="1">
+    <meta name="filetype" content="kadov">
+    <meta name="filetype-version" content="1">
+    <meta name="page-count" content="1">
+    <meta name="layout-height" content="5334">
+    <meta name="layout-width" content="762">
+    <meta name="date" content="10 26, 2004 11:54:23 AM">
+    <!--(Links)=========================================================-->
+    <link rel="stylesheet" href="../adventnet1_ns.css">
+    <script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+  </script><!--(Style Sheet)===================================================-->
+    <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style>
+    <style type="text/css">
+<!--
+hr.whs1 {color: #000000; float: aligncenter;}
+ul.whs2 {list-style: disc;}
+p.whs3 {font-weight: bold;}
+h1.whs4 {font-size: 12pt;}
+table.whs5 {x-cell-content-align: top; border-spacing: 0px;}
+col.whs6 {width: 33.333%;}
+td.whs7 {padding-right: 10px; padding-left: 10px; background-color: #c0c0c0; border-left-width: 1px; border-left-style: Solid; border-left-color: #000000; border-right-width: 1px; border-right-style: Solid; border-right-color: #000000; border-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style: Solid; border-top-width: 1px; border-top-color: #000000; border-top-style: Solid;}
+td.whs8 {padding-right: 10px; padding-left: 10px; background-color: #c0c0c0; border-right-width: 1px; border-right-style: Solid; border-right-color: #000000; border-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style: Solid; border-top-width: 1px; border-top-color: #000000; border-top-style: Solid;}
+td.whs9 {padding-right: 10px; padding-left: 10px; border-left-width: 1px; border-left-color: #000000; border-left-style: Solid; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px;}
+td.whs10 {padding-right: 10px; padding-left: 10px; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px;}
+p.whs11 {font-weight: normal;}
+td.whs12 {border-left-width: 1px; border-left-color: #000000; border-left-style: Solid; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+td.whs13 {border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+table.whs14 {border-spacing: 0px;}
+col.whs15 {width: 44px;}
+col.whs16 {width: 792px;}
+p.whs17 {text-align: center;}
+img_whs18 {border: none; width: 42px; height: 42px; float: none;}
+col.whs19 {width: 343px;}
+th.whs20 {width: 343px;}
+col.whs21 {width: 274px;}
+th.whs22 {width: 274px;}
+-->
+  </style>
+    <script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+  </script>
+    <style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+  </style>
+    <script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+    <script type="text/javascript" language="javascript" src="../whver.js"></script>
+    <script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+    <script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+    <script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script><!--(Body)==========================================================-->
+  </head>
+  <body>
+    <table class="navigator" border="0" width="100%">
+      <tbody>
+        <tr>
+          <td class="navigator" align="right"> <a
+              href="http://www.webnms.com" target="_blank"><img
+                src="../nav_home.jpg" border="0"></a><a
+              href="../snmp/docs/j_snmptutor_index.html"><img
+                src="../nav_prev.jpg" border="0"></a> </td>
+        </tr>
+      </tbody>
+    </table>
+    <script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Migration Guide");
+addAvenueInfo("Untitled","snmp/docs/j_snmptutor_index.html","");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+    <h1>31.0 Migration Guide for SNMP Agents</h1>
+    <p>&nbsp;</p>
+    <!--(HR)============================================================-->
+    <hr class="whs1" align="center" color="#000000">
+    <p class="Bulletted" style="font-weight: bold; font-size: 10pt;"><a
+        href="#4.2%20to%205.0">Migration from 4.2 to 5.1.0</a></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#movesrc">Move Your Source Files</a>
+        </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#packagestructure">Modify your
+            Package Structure</a> </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#modmethods">Methods Modified</a>
+        </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#deprecate">Methods Deprecated</a>
+        </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#removedmethods">Methods Removed</a>
+        </p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><a href="#migtool">Tool for Migration</a> </p>
+      </li>
+    </ul>
+    <b><a href="#5.0%20to%205.1" style="font-size: 10pt;">Migration from
+        5.0 to 5.1.0</a></b><br>
+    <b><a href="#5.1.0%20to%206.0.0">Migration from 5.1.0 to 6.0.0</a></b>
+    <p><span style="color: rgb(0, 0, 238);"><span
+          style="text-decoration: underline;"><b><a
+              href="#Migration_from_6.0.0_to_6.0.3__6.0.4">Migration
+              from 6.0.0 to 6.0.3 &amp; 6.0.4</a></b><br>
+          <span style="color: rgb(0, 0, 0);"><span style="font-weight:
+              bold;"></span></span><span style="color: rgb(0, 0, 0);"><span
+              style="font-weight: bold;"></span></span><span
+            style="color: rgb(0, 0, 0);"><span style="font-weight:
+              bold;"></span></span></span></span> <br>
+    </p>
+    <p>This section will be helpful for users who are using SNMP Agents
+      in the earlier versions of Agent Toolkit Java Edition and now wish
+      to migrate to the latest release of the Toolkit. The document
+      explains how to </p>
+    <ul class="whs2" type="disc">
+      <li class="kadov-p">
+        <p class="whs3">Migrate from 4.2 to 5.1.0 release.</p>
+      </li>
+      <li class="kadov-p">
+        <p class="whs3">Migrate from 5.0 to 5.1.0 release.</p>
+      </li>
+      <li class="kadov-p">
+        <p class="whs3">Migrate from 5.1.0 to 6.0.0 release.</p>
+      </li>
+      <li class="kadov-p"><span style="font-weight: bold;">Migrate from
+          6.0.0 to 6.0.3 &amp; 6.0.4 release</span><br>
+      </li>
+    </ul>
+    <h1 class="whs4"><a name="4.2 to 5.0"></a>Migration from 4.2 to 5.1
+      Release</h1>
+    <p class="whs3">&nbsp;</p>
+    <p class="Sub-topic-1"><a name="movesrc"></a><span style="font-size:
+        11pt;"><font style="font-size: 11pt;" size="3">Move your Source
+          files</font></span></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">For easy migration, create a new Project
+          with the 5.1.0 release product.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The source files for the new project will
+          be generated under <b>&lt;Agent Toolkit Home&gt;<i>/snmpprojects/projectname/agent/src/myCompany/myPackage</i></b>
+          directory.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Remove all the generated files under this
+          directory.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Move all your source files from your
+          previous release directory to the specified directory.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Change the import statement as specified in
+          "Package Structure Modified" section.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Then compile the Agent.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">This will make your Agent work in 5.1
+          release.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Please note that relevant absolute path has
+          to be specified in the Main file where you have <b>agentDir =
+            &lt;Agent Toolkit
+            Home&gt;/snmpprojects/projectname/agent/bin";</b></p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="packagestructure"></a><span
+        style="font-size: 11pt;"><font style="font-size: 11pt;" size="3">Modify
+your
+
+
+          Package Structure</font></span></p>
+    <p>&nbsp;</p>
+    <p>The Package structure for certain imports have been modified and
+      before generation the older imports have to be commented and new
+      import statements have to be added. Package structure have been
+      changed for the following import :</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">com.adventnet.common.agent.*;&nbsp;</b>
+          - This import has to be commented and the following has to be
+          included <b>com.adventnet.agent.utilities.common.*;</b></p>
+      </li>
+    </ul>
+    <p class="Bulletted" style="font-size: 11pt;"><b style="font-weight:
+        bold;">Code Generation Changes</b></p>
+    <p class="Bulletted">The following table lists the details of code
+      generation that has to be implemented in 5.1 while migrating from
+      4.2.<br>
+      &nbsp;</p>
+    <!--(Table)=========================================================-->
+    <table x-use-null-cells="" class="whs5" border="1"
+      bordercolor="#000000" cellspacing="0">
+      <script language="JavaScript"><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script> <colgroup><col class="whs6"><col class="whs6"> <col
+          class="whs6"></colgroup><tbody>
+        <tr valign="top">
+          <td class="whs7" bgcolor="#c0c0c0" width="33%">
+            <p class="whs3">Functions</p>
+          </td>
+          <td class="whs8" bgcolor="#c0c0c0" width="33%">
+            <p class="whs3">Current Implementation in 4.2</p>
+          </td>
+          <td class="whs8" bgcolor="#c0c0c0" width="33%">
+            <p class="whs3">To be modified in 5.1.0</p>
+          </td>
+        </tr>
+        <tr valign="top">
+          <td colspan="1" rowspan="1" class="whs9" width="33%">
+            <p>AgentSnmpGroup() method</p>
+          </td>
+          <td colspan="1" rowspan="1" class="whs10" width="33%">
+            <p class="whs3">AgentSnmpGroup grp = new AgentSnmpGroup();</p>
+          </td>
+          <td colspan="1" rowspan="1" class="whs10" width="33%">
+            <p class="whs3">AgentSnmpGroup grp = new AgentSnmpGroup<b>(this)</b>;</p>
+          </td>
+        </tr>
+        <tr valign="top">
+          <td class="whs9" width="33%">
+            <p>acltable</p>
+          </td>
+          <td class="whs10" width="33%">
+            <p class="whs3">acl = new com.adventnet.snmp.snmp2.agent.
+              AclTableRequestHandler((SnmpAgent)this,<br>
+              "conf","acl.txt",false);</p>
+          </td>
+          <td class="whs10" width="33%">
+            <p class="whs3">aclTable = new</p>
+            <p class="whs3">com.adventnet.snmp.snmp2.agent.</p>
+            <p class="whs3">AclTable((SnmpAgent)this,<span
+                style="font-weight: bold;"><b>"acl.txt","xml");</b></span></p>
+            <p class="whs3">&nbsp;</p>
+            <p class="whs3">acl = new<span>
+                com.adventnet.snmp.snmp2.agent.</span><span
+                style="font-weight: bold;"><b>
+                  AclTableRequestHandler((SnmpAgent)this,</b></span></p>
+            <p class="whs3">aclTable);</p>
+            <p class="whs3">&nbsp;</p>
+            <p class="whs11">Also the following line should be added in
+              variable declarations</p>
+            &nbsp;
+            <p class="whs3">private
+              com.adventnet.snmp.snmp2.agent.AclTable aclTable = null;</p>
+          </td>
+        </tr>
+        <tr valign="top">
+          <td class="whs12" width="33%">
+            <p>vacltable</p>
+          </td>
+          <td class="whs13" width="33%">
+            <p class="whs3">super.setV1v2AccessControl(true);</p>
+            <p class="whs3">com.adventnet.snmp.snmp2.agent.</p>
+            <p class="whs3">VaclTableRequestHandler vacl = new
+              com.adventnet.snmp.snmp2 .agent.VaclTableRequestHandler</p>
+            <p class="whs3">((SnmpAgent)this, "conf", "vacl.txt",
+              false);</p>
+            <p class="whs3">vacl.addRegistrationListener(hdlr);</p>
+          </td>
+          <td class="whs13" width="33%">
+            <p class="whs3"><span style="font-weight: bold;"><b>vaclTable
+
+
+                  = new</b></span></p>
+            <p class="whs3">com.adventnet.snmp.snmp2.agent.</p>
+            <p class="whs3">VaclTable((SnmpAgent)this,"vacl.txt","xml");</p>
+            <p class="whs3">&nbsp;</p>
+            <p class="whs3">vacl = new com.adventnet.snmp.snmp2.agent.
+              VaclTableRequestHandler((SnmpAgent)this,</p>
+            <p class="whs3">vaclTable);</p>
+            <p class="whs3">&nbsp;</p>
+            <p class="whs11"><span style="font-weight: normal;">Also the
+                following line should be added in variable declarations</span></p>
+            &nbsp;
+            <p class="whs3">private
+              com.adventnet.snmp.snmp2.agent.VaclTable vaclTable = null;</p>
+          </td>
+        </tr>
+        <script language="JavaScript"><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+      </tbody>
+    </table>
+    <p class="Sub-topic-1">&nbsp;</p>
+    <!--(Table)=========================================================-->
+    <table x-use-null-cells="" class="whs14" border="1"
+      bordercolor="#000000" cellspacing="0">
+      <colgroup><col class="whs15"> <col class="whs16"></colgroup><tbody>
+        <tr>
+          <td colspan="1" rowspan="1" width="44">
+            <p class="whs17" align="center"><img src="../note_nc.jpg"
+                x-maintain-ratio="TRUE" class="img_whs18" border="0"
+                height="42" width="42"></p>
+          </td>
+          <td colspan="1" rowspan="1" width="792">
+            <p><b style="font-weight: bold;">Note</b>: The OCTET STRING
+              is handled as java.lang.String in 4.2 whereas it is
+              handled as byte[] in 5.1.0 release.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="Sub-topic-1">&nbsp;</p>
+    <p class="Sub-topic-1"><a name="modmethods"></a><span
+        style="font-size: 11pt;"><font style="font-size: 11pt;" size="3">Methods
+
+
+          Modified</font></span></p>
+    <p>&nbsp;</p>
+    <p>If you have instrumented your implementation with the entry
+      methods, then be aware that the name and argument are changed in
+      the latest release. Some of the methods of 4.2 release modified in
+      this 5.1 release are as follows:</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">The method in AclEntry and
+          AclEntryInterface has been changed.</p>
+      </li>
+      <ul>
+        <li class="kadov-p-CSub-level-Bullet">
+          <p class="Sub-level-Bullet"><i style="font-style: italic;">setAclAccess(int
+
+
+              value);</i>&nbsp; --&gt; <b>setAccess(Integer value);</b></p>
+        </li>
+      </ul>
+    </ul>
+    <p>Forwarding Entry Class<span style="font-weight: bold;"> </span></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getManagerHost() --&gt; <b>getV1v2ManagerHost();</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getManagerPort() --&gt; <b>getV1v2ManagerPort();</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getRowStatus() --&gt; <b>getV1v2ManagerStatus();</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setManagerHost(SnmpVar var) --&gt; <b>setV1v2ManagerHost(java.lang.String
+
+
+            host);</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setManagerPort(SnmpVar var) --&gt; <b>setV1v2ManagerPort(java.lang.Integer
+
+
+            port);</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setRowStatus(SnmpVar var) --&gt; <b>setV1v2ManagerStatus(java.lang.Integer
+
+
+            status);</b></p>
+      </li>
+    </ul>
+    <p>V3 Forwarding Entry Class<span style="font-weight: bold;"> </span></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getManagerHost() --&gt; <b>getV3ManagerHost();</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getManagerPort() --&gt; <b>getV3ManagerPort();</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getRowStatus() --&gt; <b>getV3RowStatus();</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setManagerHost(SnmpVar var) --&gt; <b>setV3ManagerHost(java.lang.String
+
+
+            host);</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setManagerPort(SnmpVar var) --&gt; <b>setV3ManagerPort(java.lang.Integer
+
+
+            port);</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setRowStatus(SnmpVar var) --&gt; <b>setV3RowStatus(java.lang.Integer
+
+
+            status);</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setV3ManagerUserContextName(SnmpVar var)
+          --&gt; <b>setV3ManagerUserContextName(java.lang.String
+            cname);</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setV3ManagerUserName(SnmpVar var) --&gt; <b>setV3ManagerUserName(java.lang.String
+
+
+            uname);</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setV3ManagerUserSecModel(SnmpVar var)
+          --&gt; <b>setV3ManagerUserSecModel(java.lang.Long smodel);</b></p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setV3SecurityLevel(SnmpVar var) --&gt; <b>setV3SecurityLevel(java.lang.Integer
+
+
+            slevel);</b></p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="deprecate"></a><span
+        style="font-size: 11pt;"><font style="font-size: 11pt;" size="3">Methods
+
+
+          Deprecated</font></span></p>
+    <p class="Sub-topic-1">&nbsp;</p>
+    <p>Have a look at the deprecated methods : -</p>
+    <ol>
+      <li class="kadov-p-CNumbered">
+        <p class="Numbered">DynamicRegistrationWithCommunity,
+          DynamicRegistrationWithInstance, &amp; DynamicRegistration</p>
+      </li>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">createDynamicRegistrationEntry. (Please
+            note that new methods with extra arguments are included in
+            the same name)</p>
+        </li>
+      </ul>
+      <li class="kadov-p-CNumbered">
+        <p class="Numbered">DynamicRegistrationWithInstance </p>
+      </li>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">removeSubAgent(DynamicRegistrationEntry
+            ent). (Please note that new methods with extra arguments are
+            included in the same name).</p>
+        </li>
+      </ul>
+      <li class="kadov-p-CNumbered">
+        <p class="Numbered">SnmpAgent. </p>
+      </li>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setDebug.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setDebugOn.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setDebugOff.</p>
+        </li>
+      </ul>
+      <li class="kadov-p-CNumbered">
+        <p class="Numbered">SnmpTrapService. </p>
+      </li>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">getTrapTableName</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setTrapTableName</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">getTrapPathName</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setTrapPathName</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">getV3TrapTableName</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setV3TrapTableName</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setPersistence</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setFToVPersistence.</p>
+        </li>
+      </ul>
+      <li class="kadov-p-CNumbered">
+        <p class="Numbered">AclTableRequestHandler </p>
+      </li>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setPersistence</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setFToVPersistence</p>
+        </li>
+      </ul>
+      <li class="kadov-p-CNumbered">
+        <p class="Numbered">VaclTableRequestHandler. </p>
+      </li>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setPersistence,</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">setFToVPersistence.</p>
+        </li>
+      </ul>
+      <li class="kadov-p-CNumbered">
+        <p class="Numbered">Agent Param Options </p>
+      </li>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">getCommunity</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">getWriteCommunity</p>
+        </li>
+      </ul>
+      <li class="kadov-p-CNumbered">
+        <p class="Numbered">Traps </p>
+      </li>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">CreateV3ForwardingEntry.</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">createForwardingEntry</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">getId() and setId(SnmpVar var) in
+            Forwarding Entry</p>
+        </li>
+      </ul>
+      <ul>
+        <li class="kadov-p-CBulletted">
+          <p class="Bulletted">getId() and setId(SnmpVar var) in V3
+            Forwarding Entry</p>
+        </li>
+      </ul>
+    </ol>
+    <p>Usage of PropertyRegistraionListener is not recommended.
+      (SingleAgent Bean option is completely deprecated)</p>
+    <p>All these methods will still work with 5.1.0 release of Agent
+      Toolkit (Java Edition) tool as they have not been removed.</p>
+    <p>&nbsp;</p>
+    <p class="Sub-topic-1"><a name="removedmethods"></a><span
+        style="font-size: 11pt;"><font style="font-size: 11pt;" size="3">Methods
+
+
+          Removed</font></span></p>
+    <p>&nbsp;</p>
+    <p>The Methods that are removed from the 5.1.0 release of Agent
+      Toolkit (Java Edition) Which were already in the deprecated List
+      of 4.2 Release)</p>
+    <p>&nbsp;</p>
+    <p class="whs3">1. <span style="font-weight: normal;">DynamicRegistrationWithCommunity</span>
+    </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Constructor</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setV2Supported</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setAgentRef</p>
+      </li>
+    </ul>
+    <p class="whs3">2. <span style="font-weight: normal;">DynamicRegistrationWithInstance</span>
+    </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setV2Supported</p>
+      </li>
+    </ul>
+    <p class="whs3">3. <span style="font-weight: normal;">DynamicRegistration</span>
+    </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">setV2Supported</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Constructor</p>
+      </li>
+    </ul>
+    <p><span style="font-weight: bold;"><b>4. </b></span>AclTableRequestHandler<span
+        style="font-weight: bold;"> </span></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getFieldSepertator</p>
+      </li>
+    </ul>
+    <p><span style="font-weight: bold;"><b>5. </b></span>Traps<span
+        style="font-weight: bold;"> </span></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">createV3ForwardingEntry.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getId() and setId(SnmpVar var).</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">getId() and setId(SnmpVar var).</p>
+      </li>
+    </ul>
+    <p class="Sub-topic-1"><a name="migtool"></a><b style="font-size:
+        11pt;">Tool for Migration</b></p>
+    <p>&nbsp;</p>
+    <p class="whs3"><b style="font-weight: bold;"><span
+          style="font-weight: bold;"><b>Need for the tool</b></span></b></p>
+    <p>&nbsp;</p>
+    <p>In this 5.1.0 release of Agent Toolkit Java Edition a few extra
+      columns have been added to the following tables to achieve
+      complete functionality. </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">forwardingTable</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">v3forwardingTable</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">aProxyTable</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">communityBasedProxyTable</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">instanceBasedProxyTable</p>
+      </li>
+    </ul>
+    <p>These tables earlier present in AGENT-SAMPLE-MIB are now
+      available in AGENT-SNMP-CONFIG-MIB. The Tables have been renamed
+      as</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">v1v2TrapForwardingTable</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">v3TrapForwardingTable</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">proxyTable</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">contextBasedProxyTable</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">instanceBasedProxyTable.</p>
+      </li>
+    </ul>
+    <p>respectively. The file names that created for these tables have
+      also been renamed as follows : </p>
+    <p>&nbsp;</p>
+    <!--(Table)=========================================================-->
+    <table x-use-null-cells="" class="whs14" border="1"
+      bordercolor="#000000" cellspacing="0">
+      <colgroup><col class="whs19"> <col class="whs19"></colgroup><tbody>
+        <tr>
+          <th class="whs20">Old Name</th>
+          <th class="whs20">
+            <p>New Name</p>
+          </th>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="343">
+            <p>forwardingTable.txt/xml</p>
+          </td>
+          <td colspan="1" rowspan="1" width="343">
+            <p>V1V2TrapForwardingTable.txt/xml</p>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="343">
+            <p>v3forwardingTable.txt/xml</p>
+          </td>
+          <td colspan="1" rowspan="1" width="343">
+            <p>V3TrapForwardingTable.txt/xml</p>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="343">
+            <p>Subagent.txt/xml</p>
+          </td>
+          <td colspan="1" rowspan="1" width="343">
+            <p>ProxyTable.txt/xml</p>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="343">
+            <p>SubagentWithCommunity.txt/xml</p>
+          </td>
+          <td colspan="1" rowspan="1" width="343">
+            <p>ProxyTable.txt/xml</p>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="343">
+            <p>SubagentWithInstance.txt/xml</p>
+          </td>
+          <td colspan="1" rowspan="1" width="343">
+            <p>ProxyTable.txt/xml</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>&nbsp;</p>
+    <p>If you are an user of the previous release you may have stored
+      entries in these text files with the old columns. To make the new
+      columns available in the old text files, this utility has to be
+      used. The additional columns will be created with some default
+      values.</p>
+    <p>&nbsp;</p>
+    <p class="whs3"><b style="font-weight: bold;"><span
+          style="font-weight: bold;"><b>How to run the tool</b> </span></b></p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Go to <b><i>&lt;Agent Toolkit Home&gt;/bin</i></b>
+          directory of 5.1.0 release.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">To run the tool make use of<b>
+            SnmpMigrationTool.sh</b> or <b>SnmpMigrationTool.bat</b>
+          depending on the OS.</p>
+      </li>
+    </ul>
+    <b style="font-weight: bold;">Details required for running the tool</b>
+    <p>&nbsp;</p>
+    <p>You will have to provide the following information once the
+      utility is made to run. </p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Name of the Table to be converted.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">Mode of the file (whether txt or xml).</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">File name for the existing Table.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted">File name to be created.</p>
+      </li>
+    </ul>
+    <h1 class="Bulletted" style="font-size: 12pt;"><a name="5.0 to 5.1"></a>Migration
+from
+
+
+      5.0 to 5.1.0 Release</h1>
+    <p>&nbsp;</p>
+    <p class="whs3">SnmpTrapAppender Method</p>
+    <p class="whs3">&nbsp;</p>
+    <p class="whs11">This method has been modified in Release 5.1.0. To
+      implement this feature in 5.1.0, please refer <a
+        href="j_snmp_traps.html#trapforlogmesg">Sending Traps for Log
+        Messages implemented using Log4j section</a> in Sending Traps
+      and Informs.</p>
+    <p>&nbsp;</p>
+    <p>Other than this, there are no major changes involved while
+      migrating from 5.0 to 5.1.0.</p>
+    <p>&nbsp;</p>
+    <p class="Sub-topic-1"><a name="5.1.0 to 6.0.0"></a>Migration from
+      5.1.0 to 6.0.0 Release</p>
+    <p>&nbsp;</p>
+    <p>The following changes are involved while migrating from 5.1.0 to
+      6.0.0.</p>
+    <p>&nbsp;</p>
+    <p class="whs3">Modify your Package Structure</p>
+    <p>&nbsp;</p>
+    <p>The package structure have been modified for certain imports. The
+      following table depicts the changes in package structure in 6.0.0
+      compared to 5.1.0. &nbsp;</p>
+    <p>&nbsp;</p>
+    <!--(Table)=========================================================-->
+    <table x-use-null-cells="" class="whs14" border="1"
+      bordercolor="#000000" cellspacing="0">
+      <colgroup><col class="whs21"> <col class="whs21"></colgroup><tbody>
+        <tr>
+          <th class="whs22">Package Structure in 5.1.0</th>
+          <th class="whs22">Package Structure in 6.0.0</th>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="274">
+            <p>com.adventnet.agent.utilities.common</p>
+          </td>
+          <td colspan="1" rowspan="1" width="274">
+            <p>com.adventnet.utilities.common (Common Utils)</p>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="274">
+            <p>com.adventnet.agent.utilities.xml</p>
+          </td>
+          <td colspan="1" rowspan="1" width="274">
+            <p>com.adventnet.utilities.xml.dom</p>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="274">
+            <p>com.adventnet.agent.utilities.xml.XMLIntender</p>
+          </td>
+          <td colspan="1" rowspan="1" width="274">
+            <p>com.adventnet.utilities.xml.indenter.XMLIntender</p>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="1" rowspan="1" width="274">
+            <p>com.adventnet.agent.logging</p>
+          </td>
+          <td colspan="1" rowspan="1" width="274">
+            <p>com.adventnet.utilities.logging</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>&nbsp;</p>
+    <p>Before generating the agent, you need to ensure that the latest
+      package structure is followed.</p>
+    <p>&nbsp;</p>
+    <p>In 5.1.0 release, the <span style="font-style: italic;"><i>java.util.TooManyListenersException</i></span>
+      class was used. This has to be changed to <span
+        style="font-style: italic;"><i>com.adventnet.utils.agent.RegistrationListenerException</i></span>
+      class in 6.0.0.</p>
+    <p>&nbsp;</p>
+    <p class="whs3">Changes in Configuration Files</p>
+    <ul>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><span style="font-style: italic;"><i>V3TrapForwardingTable</i></span>
+          - new column 'v3ManagerHostType' added for IPv6 support.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><span style="font-style: italic;"><i>v1v2TrapForwardingTable</i></span>
+          - new column 'v1v2ManagerHostType' added for IPv6 support.</p>
+      </li>
+      <li class="kadov-p-CBulletted">
+        <p class="Bulletted"><span style="font-style: italic;"><i>UsmUserTable
+
+
+
+            </i></span>- two new columns added, UsmUserAuthKey and
+          UsmUserPrivKey to provide persistence for AuthKey and PrivKey.</p>
+      </li>
+    </ul>
+    <p>Backward compatibility is supported in the Agent Toolkit. So, if
+      you are a 5.1 user having an older version of xml files, you can
+      keep the 6.0.0 jars in the classpath and run the agent. The
+      columns will be automatically added to the above-mentioned
+      configuration files.<br>
+    </p>
+    <p><br>
+      <big><b><a name="Migration_from_6.0.0_to_6.0.3__6.0.4"></a>Migration
+
+          from 6.0.0 to 6.0.3 &amp; 6.0.4 Release</b></big><br>
+    </p>
+    <p><br>
+      Backward compatibility<br>
+      First unzip the 6.0.0 or 6.0.3 product and replace the following
+      jars to the the previous jars directory.</p>
+    <p><br>
+      &nbsp;&nbsp;&nbsp;&nbsp; 1)AdventNetSnmp.jar<br>
+    </p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp; 2)AdventNetSnmpAgent.jar&nbsp; <br>
+      &nbsp;&nbsp;&nbsp;&nbsp; 3)AdventNetJmxAgent.jar <br>
+      &nbsp;&nbsp;&nbsp;&nbsp; 4)AdventNetRuntimeUtilities.jar&nbsp;</p>
+    <p><br>
+      For migration of the agent during runtime, replace the above jars
+      location in the script -&gt; run.sh/run.bat where the agent is
+      running. Replace the java version to the latest version as the new
+      version supports JDK1.6 and above.<br>
+      If the user needs to develop the project further in 6.0.3 which is
+      already created in 6.0.2 then do the following,<br>
+    </p>
+    <ul>
+      <li>First move the total project into the projects directory of
+        6.0.3 / 6.0.4.</li>
+      <li>Open the script run.(bat/sh) and do the changes accordingly
+        i.e ATK_HOME and Java Version to JDK1.6 and then develop and
+        compile in 6.0.3 / 6.0.4.</li>
+      <li>If user has to open the project developed in 6.0.2 in 6.0.3 /
+        6.0.4.&nbsp; Do the above step and open the same project in
+        compiler itself and then do further development and compilation
+        in compiler itself.</li>
+    </ul>
+    <p> <br>
+    </p>
+    <p>&nbsp;&nbsp; <br>
+    </p>
+    <br>
+    <p><br>
+    </p>
+    <script type="text/javascript" language="javascript1.2"><!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+    <table class="navigator" border="0" width="100%">
+      <tbody>
+        <tr>
+          <td class="navigator" align="right"> <a
+              href="http://www.webnms.com" target="_blank"><img
+                src="../nav_home.jpg" border="0"></a><a
+              href="../snmp/docs/j_snmptutor_index.html"><img
+                src="../nav_prev.jpg" border="0"></a> </td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <hr size="1" width="100%"> <font color="#666666"
+      face="arial,helvetica" size="-1"> Copyright © 2013, <a
+        href="http://www.zohocorp.com" target="_blank">ZOHO Corp.</a>
+      All Rights Reserved.</font>
+  </body>
+</html>

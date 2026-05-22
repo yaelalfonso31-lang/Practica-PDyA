@@ -1,0 +1,272 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Building TL1 Agent</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="1903">
+  <meta name="layout-width" content="744">
+  <meta name="date" content="07 7, 2003 5:16:09 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 851px;}
+tr.whs4 {height: 17px;}
+p.whs5 {font-weight: bold;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_instrument.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_delayedact.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Sending Autonomous Messages");
+addTocInfo("Sending Autonomous Messages\nGenerated Code for Autonomous Messages");
+addTocInfo("Sending Autonomous Messages\nInstrumenting and Sending Autonomous Messages ");
+addTocInfo("Sending Autonomous Messages\nRunning the Example");
+addAvenueInfo("Untitled","tl1/j_tl1_instrument.html","tl1/j_tl1_delayedact.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.0 Sending Autonomous Messages</h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p class="Removing-Bullet-Number"><a href="#what">9.1 What are Autonomous
+ Messages?</a> </p>
+<p class="Removing-Bullet-Number"><a href="#genco">9.2 Generated Code for
+ Autonomous Messages</a> </p>
+<p class="Removing-Bullet-Number"><a href="#instru">9.3 Instrumenting and
+ Sending Autonomous Messages</a></p>
+<p class="Removing-Bullet-Number"><a href="#example">9.4 Running the Example</a></p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="what"></a>9.1 What are Autonomous Messages?</p>
+<p>&nbsp;</p>
+<p>Autonomous Messages are unsolicited messages emanating from the TL1  
+Agent to notify the client or the manager of some event that might be   of
+importance. Autonomous messages are sent from the NE to the appropriate  
+OS without having an explicit input message associated with it. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="genco"></a>9.2 Generated Code for Autonomous
+ Messages </p>
+<p>&nbsp;</p>
+<p>When code is generated for a TCS file with Autonomous message defined
+ in it, the corresponding source files will be generated under the&nbsp;<b>&lt;Agent
+Toolkit Home&gt;<i>/tl1projects/&lt;Your   project&gt;/agent/src/com/myCompany/myPackage
+</i></b>directory. </p>
+<p>&nbsp;</p>
+<p>For example, when code is generated for <b>tl1sample.tcs </b>file, the
+ stub file <b>REPT-LOS.java </b>for the Autonomous Message "REPT-LOS"   gets
+generated under the above mentioned directory. </p>
+<p>&nbsp;</p>
+<p>The stub file generated for an Autonomous Message has the <b>sendAutonomous()
+ </b>method in it. You can do your own instrumentation in this method and
+ call it from any other stub files when a specified action takes place.  
+The prototype of the method is given below. </p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;">public void sendAutonomous(/**User can  
+send any parameters and can instrument it*/)</b> </p>
+<p>&nbsp;</p>
+<p>This method can be called from the application code, which is interested
+ in sending an alarm to the TL1 NE. </p>
+<p>&nbsp;</p>
+<p>The following code snippet shows the&nbsp; <b>sendAutonomous() </b>method
+ from a sample autonomous type source file.</p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+  <col class="whs3"><tbody>
+    <tr class="whs4">
+      <td width="851">
+      <p class="Code">public void sendAutonomous(/**User can send any parameters
+ and instrument it*/){</p>
+      <p class="Code">Object[] defValues = null;</p>
+      <p class="Code">String[] keys = null;</p>
+      <p class="Code">String[] delimiters = null;</p>
+      <p class="Code">String lineType = null;</p>
+      <p class="Code">boolean[] nameEqValue = null;</p>
+      <p class="Code">Vector sessList = mainAgent.tl1Agent.getAllSession();</p>
+      <p class="Code">/** Default implementation for autonomous **/</p>
+      <p class="Code">Vector responseVector = new Vector();</p>
+      <p class="Code">keys = alarmKeys[0];</p>
+      <p class="Code">defValues = defaultValues[0];</p>
+      <p class="Code">delimiters = respDelimiters[0];</p>
+      <p class="Code">nameEqValue =nameEqualsValue[0];</p>
+      <p class="Code">lineType = lineTypes[0];</p>
+      <p class="Code">TL1Line line = null;</p>
+      <p class="Code">line = TL1MessageFormatter.createTL1Line(keys,defValues,delimiters,lineType,nameEqValue);</p>
+      <p class="Code">responseVector.add(line);</p>
+      <p class="Code">TL1AgentResponseInfo autoInfo = new TL1AgentResponseInfo();</p>
+      <p class="Code">autoInfo.setResponseLinesVector(responseVector);</p>
+      <p class="Code">autoInfo.setSessionList(sessList);</p>
+      <p class="Code">autoInfo.setAlarmCode(com.adventnet.tl1.message.TL1AutonomousMessage.CRITICAL_ALARM);</p>
+      <p class="Code">mainAgent.tl1Agent.sendAutonomousMessage(autoInfo);</p>
+      <p class="Code">}</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="Sub-topic-1">&nbsp;</p>
+<p class="Sub-topic-1"><a name="instru"></a>9.3 Instrumenting and Sending
+Autonomous   Messages </p>
+<p>&nbsp;</p>
+<p>You can Instrument the TL1 Agent to generate Autonomous Messages for  
+some specific action. The Instrumentation must be done in the <span
+ style="font-weight: bold;"><B>sendAutonomous()</B></span>in   the Autonomous essage
+stub file. This method must&nbsp; be called from   any other response file
+in which the action is defined. </p>
+<p>&nbsp;</p>
+<p>While calling the <span style="font-weight: bold;"><B>sendAutonomous()</B></span>&nbsp;
+ from the response type stub files, you can pass any parameters and do  
+the instrumentation. Depending on the instrumentation code you add in   the
+response stub file, Autonomous Message gets generated with default   or instrumented
+values on the occurrence of any event. </p>
+<p>&nbsp;</p>
+<p>Following code snippet shows the instrumented <span
+ style="font-weight: bold;"><B>sendAutonomous()</B></span>   method from a sample
+autonomous type source file</p>
+<p>&nbsp;</p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+  <col class="whs3"><tbody>
+    <tr class="whs4">
+      <td width="851">
+      <p class="Code">public void sendAutonomous(String alert)</p>
+      <p class="Code">{</p>
+      <p class="Code">Object[] defValues = null;</p>
+      <p class="Code">String[] keys = null;</p>
+      <p class="Code">String[] delimiters = null;</p>
+      <p class="Code">String lineType = null;</p>
+      <p class="Code">boolean[] nameEqValue = null;</p>
+      <p class="Code">Vector sessList = mainAgent.tl1Agent.getAllSession();</p>
+      <p class="Code">/** Default implementation for autonomous **/</p>
+      <p class="Code">Vector responseVector = new Vector();</p>
+      <p class="Code">keys = alarmKeys[0];</p>
+      <p class="Code">defValues = defaultValues[0];</p>
+      <p class="Code">delimiters = respDelimiters[0];</p>
+      <p class="Code">nameEqValue =nameEqualsValue[0];</p>
+      <p class="Code">lineType = lineTypes[0];</p>
+      <p class="Code">TL1Line line = null;</p>
+      <p class="Code">/** Instrumentation */</p>
+      <p class="Code">defValues = new Object[1];</p>
+      <p class="Code">defValues[0] = alert;</p>
+      <p class="Code">line = TL1MessageFormatter.createTL1Line(keys,defValues,delimiters,lineType,nameEqValue);</p>
+      <p class="Code">responseVector.add(line);</p>
+      <p class="Code">TL1AgentResponseInfo autoInfo = new TL1AgentResponseInfo();</p>
+      <p class="Code">autoInfo.setResponseLinesVector(responseVector);</p>
+      <p class="Code">autoInfo.setSessionList(sessList);</p>
+      <p class="Code">autoInfo.setAlarmCode(com.adventnet.tl1.message.TL1AutonomousMessage.CRITICAL_ALARM);</p>
+      <p class="Code">mainAgent.tl1Agent.sendAutonomousMessage(autoInfo);</p>
+      <p class="Code">}</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="example"></a>9.4 Running the Example </p>
+<p>&nbsp;</p>
+<p>An example is available in the <b><i>&lt;</i></b><b><i>Agent Toolkit  
+Home&gt;</i></b><b><i>/examples/tl1/autonomous </i></b>directory, which  
+explains how to send a Non-Alarm type autonomous message, containing performance
+ data, to the manager periodically, for every one minute. The following  
+<b>Readme.html</b> file explains the steps involved in sending the autonomous
+ message. </p>
+<p>&nbsp;</p>
+<p class="whs5"><b><a
+ href="../../../examples/tl1/autonomous/readme.html">Readme.html</a></b></p>
+<p>&nbsp;</p>
+<p>The instrumented files are available in the&nbsp; <b><i>&lt;Agent Toolkit
+ Home&gt;/examples/tl1/autonomous /src/com/myCompany/myPackage</i></b> directory
+ by default. Details about running the example are available in the <b>Readme.html
+ </b>file mentioned above.</p>
+<p>&nbsp;</p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_instrument.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_delayedact.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+</html>

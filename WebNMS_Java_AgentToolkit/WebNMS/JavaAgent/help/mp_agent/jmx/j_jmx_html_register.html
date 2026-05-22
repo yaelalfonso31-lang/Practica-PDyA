@@ -1,0 +1,679 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>initializing</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=Agent-team>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=4457>
+<meta name=layout-width content=729>
+<meta name=date content="06 2, 2003 11:48:07 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+p.whs1 {font-weight: bold;}
+hr.whs2 {color: #000000; /*begin!kadov{{*/ float: aligncenter; /*}}end!kadov*/ }
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>9.2.1 Creating a Multi-Protocol agent with HTML Adaptor </h1>
+
+<p class="whs1">&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs2">
+
+
+<p>9.2.1.1 <a href="#overview">Overview</a> </p>
+
+<p>9.2.1.2 <a href="#register">Registering HTML Adaptor</a> </p>
+
+<p>9.2.1.3 <a href="#html">HTML Page Generation</a> </p>
+
+<p>9.2.1.4 <a href="#viewing &amp; modifications">Viewing and Modifying 
+ MBean Attributes</a> </p>
+
+<p>9.2.1.5 <a href="#viewing notifications">Viewing Notifications</a> </p>
+
+<p>9.2.1.6 <a href="#searching">Searching for MBeans</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr color="#000000" align="center" class="whs2">
+
+
+<p>&nbsp;</p>
+
+<p class="whs1"><a name=overview></a>9.2.1.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>A Multi-Protocol agent has common instrumentation that can be accessed through 
+ different protocols such as SNMP, TL1, HTML, CORBA, RMI, and HTTP.&nbsp; 
+ In case you want to access the Multi-Protocol agent using HTML Web browsers, the 
+ agent has to be created with an HTML Adaptor.</p>
+
+<p>&nbsp;</p>
+
+<p>Once the Multi-Protocol agent with HTML adaptor is created and started, the MBean 
+ information of the agent is exposed by the HTML adaptor using HTML pages. 
+ These pages can be viewed from any Web browser using HTTP protocol. The 
+ attributes and operations of these MBeans can be viewed and manipulated 
+ using the HTML pages. Thus, the MBeans of the Multi-Protocol agent can be managed 
+ easily without the need for a separate manager application. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><a name=register></a>9.2.1.2 Registering 
+ HTML Adaptor</p>
+
+<p>&nbsp;</p>
+
+<p>The HTML Adaptor is registered with the MBean server of the Multi-Protocol agent 
+ as an MBean and the HTML Adaptor exposes the MBean information of the 
+ Multi-Protocol agent with which it is registered. Therefore, before trying to register 
+ an HTML Adaptor, you must first create a Multi-Protocol agent. For this, please refer 
+ to the topic &quot;Creating a Simple Multi-Protocol agent using JMX Compiler&quot; 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>As the HTML Adaptor itself is registered as an MBean, its configuration 
+ parameters ( e.g. Port number, Authentication ) can also be viewed and 
+ changed through other protocol adaptors. The methods of registering the 
+ HTML Adaptor are explained in the ensuing sections. </p>
+
+<p>&nbsp;</p>
+
+<p>The steps involved in creating a Multi-Protocol agent using the JMX Compiler are: 
+ </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Creating a new project</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Loading MIB in the JMX 
+ Compiler</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Configuring the parameters 
+ for the Multi-Protocol agent</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Generating code for the 
+ agent</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Instrumenting the code</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Compiling the code</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Starting the Agent</p></li>
+</ol>
+
+<p>While creating the Multi-Protocol agent, the HTML Adaptor can be registered with 
+ the Multi-Protocol agent in two ways: </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">9.2.1.2.1 Using UI </p>
+
+<p>&nbsp;</p>
+
+<p>The HTML Adaptor can be added to the Multi-Protocol agent from the JMX compiler 
+ user interface before generating code for the agent. While creating a 
+ Multi-Protocol agent, the parameters for registering the HTML Adaptor can be configured 
+ from the JMX Compiler user interface. In case code has already been generated, 
+ it has to be regenerated after configuring the required parameters from 
+ the JMX Compiler UI. The steps to register the adaptor from the JMX compiler 
+ UI are given below: </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select Project-&gt;Settings 
+ menu option. The Settings dialog appears.&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select Adaptors-&gt;HTML-&gt;General 
+ option from the tree in the dialog.&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Configure the following 
+ options in the General panel that appears on the right side:&nbsp;</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enable HTML Adaptor 
+ option.&nbsp;</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the Port 
+ Number (port at which HTML Adaptor must be started). By default the HTML 
+ adaptor is started at port number 8030.</p></li>
+	</ul>
+</ol>
+
+<p>Now, on generating code for the agent, code is generated to register 
+ the HTML adaptor with the MBean server.&nbsp; When the code is compiled 
+ and the Multi-Protocol agent is started, the HTML Adaptor is started at the specified 
+ port. The default port is 8030. The agent can be started from the JMX 
+ Compiler UI or from the command line, using the run.bat (for windows)/ 
+ run.sh (for Unix) file present in the &lt;projectdir&gt;/agent/bin directory.</p>
+
+<p>&nbsp;</p>
+
+<p>Starting the agent from the command line offers you the flexibility 
+ of configuring port number by using command line options. The option [-hp 
+ html_port] allows you to specify the port at which the HTML Adaptor must 
+ be started. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">9.2.1.2.2 Using APIs </p>
+
+<p>&nbsp;</p>
+
+<p>The HTML adaptor can also be initialized by using API calls. This method 
+ can be used when code has been generated for the Multi-Protocol agent without enabling 
+ the HTML Adaptor. Here, the code required to enable the HTML adaptor has 
+ to added to the agent's main</p>
+
+<p>file. Then, the code is compiled and the agent is started. </p>
+
+<p>&nbsp;</p>
+
+<p>The com.adventnet.adaptors.html.HtmlAdaptor class acts as the HTML Adaptor. 
+ It implements the com.adventnet.adaptors.AbstractAdaptor. To initialize 
+ the HTML Adaptor using API calls, the following code has to be added to 
+ the registerAdventNetAdaptors()&nbsp; method of the agent main file. </p>
+
+<p>&nbsp;</p>
+
+<p>private int htmlPort=8030; </p>
+
+<p>private boolean isHtmlSSL=false; </p>
+
+<p>private boolean isJarFile=false; </p>
+
+<p>htmladaptor=newHtmlAdaptor();htmladaptor.setParentDir(agentDir); </p>
+
+<p>htmladaptor.registerAuthentication();</p>
+
+<p>htmladaptor.addHttpServerInterface(new HtmlAdaptorServerImpl()); </p>
+
+<p>name = &quot;Adaptors:type=HTMLAdaptor&quot;; </p>
+
+<p>server.registerMBean(htmladaptor, new ObjectName(name)); </p>
+
+<p>htmladaptor.setLogFile(&quot;agentDir/jmxprojects/&lt;projectname&gt;/agent/bin/HtmlNotif.ser&quot;);</p>
+
+<p>&nbsp;</p>
+
+<p>AdventNet HTML Adaptor uses the Tomcat Web server.&nbsp; HtmlAdaptorServerImpl 
+ is the default implementation of HttpServerInterface for plugging in the 
+ Tomcat Server.</p>
+
+<p>&nbsp;</p>
+
+<p>The htmlPort determines the port of the HTML Adaptor (8030 by default). 
+ isHtmlSSL is a boolean value which specifies if Secure sockets layer is 
+ used for communication. The topic &quot;Using SSL for communication through 
+ HTML Adaptor&quot; discusses about SSL in detail. isJarFile is a boolean 
+ value that specifies whether files are read from the jar. </p>
+
+<p>&nbsp;</p>
+
+<p>The registerAuthentication() method can be used to enable authentication 
+ feature. For more information on Authentication feature please refer to 
+ the topic &quot;Authentication in HTML Adaptor&quot; </p>
+
+<p>&nbsp;</p>
+
+<p>The setLogFile() method can be used to specify the name of the log file 
+ and the directory where it should be present. By default, it is generated 
+ as HtmlNotif.ser file in the ./jmxprojects/&lt;projectname&gt;/agent/bin 
+ directory .&nbsp; This is used for storing serialized notifications. If 
+ its file size exceeds 1000kb , HTMLNotif1.ser file will get generated.&nbsp; 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>The packages HtmlAdaptor and HtmlAdaptorServerImpl should be imported 
+ and this can be done by adding this code at the beginning of the agent 
+ main file:&nbsp; </p>
+
+<p>&nbsp; </p>
+
+<p>import com.adventnet.adaptors.html.HtmlAdaptor; </p>
+
+<p>import com.adventnet.adaptors.html.HtmlAdaptorServerImpl;</p>
+
+<p>&nbsp;</p>
+
+<p>The following code (given in bold) must be added to the shutDownJmxAgent() 
+ method in the agent main file to stop the adaptor when the agent is shut 
+ down:&nbsp; </p>
+
+<p>&nbsp; </p>
+
+<p>snmpadaptor.stopService();&nbsp; </p>
+
+<p>htmladaptor.stopService();&nbsp; </p>
+
+<p>MBeanServerFactory.releaseMBeanServer(server);&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>For registration, the HTML adaptor implements javax.management.MBeanRegistration 
+ interface. It is in the preRegister(...) method that the HTML adaptor 
+ actually gets registered. This preRegister method also allows the adaptor 
+ to perform any operations before getting registered with the MBean server. 
+ &nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>The code snippet given above starts the HTML Adaptor at the port 8030.&nbsp; 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>Note:</B></span> AdventNet HTML Adaptor 
+ uses Tomcat 3.2.4 Web server. In case you want to use a different Web 
+ server, please refer to the topic &quot;Plugging in Your Own Web server&quot;.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><a name=html></a>9.2.1.3 Two Types of HTML 
+ Page Generation</p>
+
+<p>&nbsp;</p>
+
+<p>Once the Multi-Protocol agent with HTML adaptor is created and started, you can 
+ connect to the HTML adaptor from a Web browser and view the agent information.&nbsp; 
+ For more information on starting the agent, please refer to the topic 
+ &quot;Starting and stopping the Agent&quot;. The HTML adaptor exposes 
+ the agent information through HTML pages. These HTML pages are of two 
+ types: </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">9.2.1.3.1 Java Server Pages </p>
+
+<p>&nbsp;</p>
+
+<p>The HTML Adaptor exposes the agent information in the form of HTML pages 
+ served by JSP&nbsp; For more information regarding the Java Server Pages 
+ refer to the topic &quot;Using java server pages&quot;. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">9.2.1.3.2 Dynamic HTML Pages </p>
+
+<p>&nbsp;</p>
+
+<p>Dynamic HTML pages on the other hand are generated by the HTML adaptor 
+ as and when a query is received.&nbsp; These pages are generated at run 
+ time by the HTML Adaptor using the Jmx_dynamic servlet.&nbsp; These pages 
+ can be used to: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>view and change MBean 
+ attributes</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>perform MBean operations</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>create and register 
+ MBeans at run time</p></li>
+</ul>
+
+<p>These pages can also be customized according to the user's requirement. 
+ For more information, please refer to the topic &quot; Using Dynamic HTML 
+ pages&quot;.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><a name="viewing &amp; modifications"></a>9.2.1.4 
+ Viewing and Modifying MBean Attributes</p>
+
+<p>&nbsp;</p>
+
+<p>To view the MBean attributes of the agent, follow the steps given below: 
+ &nbsp;</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the Multi-Protocol agent. 
+ The agent can be started either from the JMX Compiler user interface or 
+ from the command line. For more information on starting the agent, please 
+ refer to the topic &quot;Starting and stopping the Agent&quot;.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Open any Web browser 
+ . Specify the URL http://&lt;agentHost&gt;:&lt;port number&gt; for displaying 
+ the HTML pages using JSP.&nbsp; In case of dynamic HTML pages, specify 
+ the URL as http://&lt;agentHost&gt;:&lt;port number&gt;/Jmx_dyanmic. agentHost 
+ is the name of the machine where the agent is running and Port number 
+ specifies the port where the HTML adaptor is started. A sample URL: http://localhost:8030. 
+ Localhost may be used if the agent is running in the same machine where 
+ the browser is started. In case SSL support is enabled, the URL must be 
+ specified as https://&lt;agentHost&gt;:&lt;portnumber&gt;.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>If Authentication is 
+ enabled, a login screen is displayed. Enter the User name and Password. 
+ Default user name and password are jmx and root respectively. Now, the 
+ HTML page with all the MBeans grouped under their respective domains is 
+ displayed.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select the domain and 
+ click on the MBean whose attributes you want to view.</p></li>
+</ul>
+
+<p>If the MBean is of a scalar group, then information regarding its attributes 
+ are displayed in a table format with five columns namely : Attribute Name, 
+ Attribute Type, Attribute Access, Attribute Value, and Attribute description. 
+ In case an attribute has a Read-Write access, then the Attribute value 
+ is displayed in an editable format and can be changed directly. </p>
+
+<p>&nbsp;</p>
+
+<p>In case an attribute has values in an array, the Attribute value column 
+ has a link. On clicking this link, the values of the attribute are displayed 
+ in a separate table. In case the MBean attribute is of tabular data type, 
+ the values are displayed as a table. </p>
+
+<p>&nbsp;</p>
+
+<p>New rows can be added to the table using the New Row button. Existing 
+ rows can be deleted by selecting the row and pressing the Delete Row button. 
+ Modifications can be done by selecting the corresponding row, changing 
+ the values in the editable text box and pressing the Save Values button. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><a name="viewing notifications"></a>9.2.1.5 
+ Viewing Notifications</p>
+
+<p>&nbsp;</p>
+
+<p>Notifications are unsolicited messages sent by the agent to the managers 
+ when it encounters some critical events. Some of the critical events that 
+ trigger&nbsp; notifications are registering/ de-registering an MBean, 
+ performing SET on some MBean attribute (only when the Generate trap on 
+ SET option is enabled in the JMX Compiler UI), etc. </p>
+
+<p>&nbsp;</p>
+
+<p>Notifications can also be triggered by configuring some services such 
+ as timer service (used to send predefined notifications at specified date 
+ and time) and monitor service (used to send notifications when the monitored 
+ attribute reaches a threshold value).</p>
+
+<p>&nbsp;</p>
+
+<p>The notifications sent by the Multi-Protocol agent can be viewed through the HTML 
+ Adaptor. Both the JSP and dynamic HTML pages can be used to view these 
+ notifications. &nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">9.2.1.5.1 Using JSP pages </p>
+
+<p>&nbsp;</p>
+
+<p>Follow the steps given below to view the notifications sent by the agent 
+ through static HTML pages:&nbsp;</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the agent.&nbsp;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Connect through HTML 
+ Adaptor using a Web browser by specifying the URL: http://&lt;agentHost&gt;:&lt;portnumber&gt;&nbsp;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Enter the user name 
+ and password in the login page. (This page is displayed only if Authentication 
+ is enabled. Default user name: jmx and password:root)&nbsp;&nbsp;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select Alert option 
+ from the tree on the left side frame.&nbsp;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Notifications are listed 
+ in the form of a table on the right side frame.&nbsp;</p></li>
+</ul>
+
+<p class="whs1">9.2.1.5.2 Using Dynamic HTML Pages </p>
+
+<p>&nbsp;</p>
+
+<p>Follow the steps given to view the notifications using the dynamic HTML 
+ pages: &nbsp; </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Start the agent.&nbsp;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Connect through the 
+ HTML adaptor using a Web browser by specifying the URL: http://&lt;agentHost&gt;:&lt;portnumber&gt;&nbsp;/Jmx_dynamic</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Enter the user name 
+ and password in the login page. (This page is displayed only if Authentication 
+ is enabled. Default user name: jmx and password:root)&nbsp;&nbsp;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select View Notifications 
+ option under the Notifications section in the main page.&nbsp;</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Notifications are listed 
+ in a separate page.&nbsp;</p></li>
+</ul>
+
+<p>All the notifications sent by the agent are displayed in table format 
+ containing the following information: Sequence number, Type of Notification, 
+ Source from which the notification was received, Time stamp, Notification 
+ Message, and any other User data. </p>
+
+<p>&nbsp;</p>
+
+<p>For more information on Notifications, please refer to the topic &quot;Sending 
+ Notifications from MBeans&quot;. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1"><a name=searching></a>9.2.1.6 Searching for 
+ MBeans</p>
+
+<p>&nbsp;</p>
+
+<p>Support to search for a particular MBean or a set of MBeans is available 
+ only in case of dynamic HTML pages. The HTML adaptor also allows you to 
+ search for a particular MBean or a set of MBeans, registered with the 
+ MBean server of the Multi-Protocol agent, based on the object name. The general syntax 
+ of the object name is : Domain name: Key=Value. You can search for both 
+ scalar and table MBeans using this option. T </p>
+
+<p>&nbsp;</p>
+
+<p class="whs1">9.2.1.6.1 Performing Search Operation </p>
+
+<p>&nbsp;</p>
+
+<p>Click the Search Page link under the Search section. Now, the Search 
+ page is displayed. To perform the search follow the steps given below: 
+ </p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Enter the search string 
+ in the space provided. In case you want to view all the MBeans any one 
+ of the following can be used as the search string:&nbsp;</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&quot;*&quot;&nbsp;</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&quot;*:*&quot;&nbsp;</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>&quot;*:*=*&quot;&nbsp;</p></li>
+	</ul>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select type of MBean 
+ to be searched, scalar, table or both.&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Press the Search button.&nbsp;</p></li>
+</ol>
+
+<p class="whs1">9.2.1.6.2 Results of Search </p>
+
+<p>&nbsp;</p>
+
+<p>All the MBeans that have the specified search string as part of their 
+ object name are listed. The MBeans are grouped according to their domains. 
+ Clicking an MBean will display the corresponding attribute page. </p>
+
+<p>&nbsp;</p>
+
+<p>In case a non-admin user performs a search, those MBeans whose access 
+ is restricted to Admin users will not be displayed in the search result.&nbsp; 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Let us take&nbsp; an example where you want to search for a scalar MBean 
+ with object name MyDomain:type=indexTable. The steps to be followed to 
+ perform the search is as follows:</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select Search Page option 
+ under Search section in the Main Page.&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Enter the search string 
+ as MyDomain:type=indexTable (a part of the object name may also be used 
+ as search string, e.g., MyDomain:*=* or My*:type=*Table or indexTable).&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Select the type of MBean 
+ as Scalar.&nbsp;</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>Press the Search button.&nbsp;</p></li>
+</ol>
+
+<p>As the object name is specified as the search string, the corresponding 
+ MBean alone is listed. If only a part of the object name is used as shown, 
+ all MBeans having the search string as part of their object name will 
+ be displayed. Click the listed MBean to view its attributes.</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>Note:</B></span> The search operation is 
+ case sensitive. </p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

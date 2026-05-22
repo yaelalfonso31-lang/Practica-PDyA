@@ -1,0 +1,431 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>JMX Compiler</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="07 4, 2003 2:03:05 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2722>
+<meta name=layout-width content=632>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+p.whs1 {text-align: right;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("FAQ\nJMX Compiler");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<p class=Sub-topic-1><a NAME="cmpiler questions"></a>24.1 JMX Compiler</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 1">What 
+ is JMX Compiler?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 2">How 
+ do I know what&nbsp; the current project is?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 3">How 
+ do I know the properties of the current project ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 4">How 
+ can I do a selected nodes code generation ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 5">I 
+ combined three MIBs (for example MIB1, MIB2 and MIB3)&nbsp; in one project. 
+ Do I have to create a separate project for a different MIB?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 6">How 
+ do I specify storage types for different&nbsp; nodes ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 7">How 
+ can I make Workspace opened previously open up each time I start the JMX 
+ Compiler ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 8">How 
+ can I specify my preferred HTML browser ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 9">I 
+ had assumed that when new stubs code is generated and the &quot;Merge 
+ with previous Stubs&quot; option is set that the existing code that we 
+ add to each function under &quot;Fill up your stuffs here&quot; would 
+ be retained. Instead the functions are empty. Is this intended? How about 
+ adding a start and end marker to each function indicating where code can 
+ be added and retained on generation of a new stubs file?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 10">Is 
+ there a way to improve the actual response time of the agent ?</a> </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 11">Can 
+ I use my own MIBs for generating source from the JMX Compiler or do I 
+ have to use the WebNMS Mib Editor to create a Mib ?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 12">I 
+ am not able to start my Agent both from the command line and from the 
+ JMX Compiler? What could be the reasons?</a></p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered><a href="#compiler 13">We 
+ need to use database storage for our agent. But when I right click on 
+ a scalar group, &quot;Database&quot; is not enabled, instead Text File 
+ is selected by default. Is it a compulsion ?</a></p></li>
+</ol>
+
+<p><a NAME="compiler 1"></a><b>1. What is JMX Compiler?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The JMX Compiler is a tool which provides an integrated environment 
+ to generate java source code for developing a Multi-Protocol agent. It 
+ takes the MIB file as input and based on the MIB generates the necessary 
+ java files. The generated code will be based on the Model MBeans specified 
+ by JMX specification. The code thus generated can be compiled and tested 
+ without any modifications. The user gets the default values for the parameters 
+ of the Multi-Protocol agent.</p>
+
+<p>&nbsp;</p>
+
+<p>The generated code can be instrumented with the help of built in editor 
+ of the JMX Compiler and thus make the Agent respond as required by the 
+ user.&nbsp; Code generation provides a way to use common instrumentation 
+ on the agent and supports multiple protocols like SNMP, HTTP, RMI, CORBA, 
+ HTML and TL1 for management. </p>
+
+<p>&nbsp;</p>
+
+<p>One can also compile the generated code and test the developed agent 
+ by using the test tools provided with the toolkit. The JMX Compiler also 
+ helps the user in organizing the&nbsp;Multi-Protocol agent projects in 
+ a project workspace. A project workspace can contain multiple projects. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 2"></a><b>2.&nbsp; How do I know what the current 
+ project is?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>The project name displayed in the title bar of the JMX Compiler refers 
+ to your current project or select <i>Project -&gt; Properties</i> from 
+ the Menu bar of the JMX Compiler to display&nbsp; the properties of the 
+ current project.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 3"></a><b>3.&nbsp; How do I know the properties of 
+ the current project ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>To know&nbsp; the current project properties, select the <i><b>Project 
+ -&gt; Project Properties</b></i> from the Menu bar of the JMX Compiler. 
+ It will display the project properties like project name, directory name,&nbsp; 
+ loaded MIBs etc.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 4"></a><b>4.&nbsp; How can I do a selected nodes code 
+ generation ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>To do a selected nodes code generation, </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select the nodes in 
+ the MIB tree for which code is to be generated, right-click and select 
+ &quot;<b><i>Add to list</i></b>&quot;. The node is added to the Selected 
+ nodes tree.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Select <b><i>Build 
+ -&gt; Generate Source -&gt; Selected Nodes</i></b> option.</p></li>
+</ul>
+
+<p align="right" class="whs1"><font style="font-family: Arial, Helvetica;"
+						face=Arial><a href="#cmpiler questions">Questions</a></font> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 5"></a><b>5. I combined three MIBs(for example MIB1, 
+ MIB2 and MIB3)&nbsp; in one project. Do I have to create a separate project 
+ for a different MIB?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>You can create only one agent per project. But the agent you create 
+ can implement any number of MIBs. This can be done by doing a selected 
+ nodes code generation by adding&nbsp; the MIB Module Nodes of all MIBs 
+ to be implemented by the agent, to the selected nodes list and generating 
+ code.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 6"></a><b>6. How do I specify storage types for different&nbsp; 
+ nodes ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>To specify storage types for different nodes, </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Right-click on the 
+ node in the MIB tree and select the required storage type from the options 
+ provided.&nbsp; (or)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Specify the required 
+ storage option in the <i><b>Project -&gt; Settings -&gt; Source code generation 
+ -&gt; Storage Model</b></i> dialog.</p></li>
+</ul>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 7"></a><b>7. How can I make Workspace opened previously 
+ open up each time I start the JMX Compiler ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>In <b>E</b><i><b>dit -&gt; Preferences</b> </i>dialog of the JMX Compiler, 
+ select Workspace and check the option &quot;Open last opened workspace 
+ on startup&quot;. This will make the workspace opened previously open 
+ up each time you start the JMX Compiler. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 8"></a><b>8. How can I specify my preferred HTML browser 
+ ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>In <b>E<i>dit -&gt; Preferences </i></b>dialog of the JMX Compiler, 
+ select the Web Browser option and specify the preferred HTML Browser path. 
+ The JMX Compiler will open the HTML browser as per specified in the <i>Edit 
+ -&gt; Preferences</i> dialog. If it fails it tries to open the same using 
+ the systems default browser. So specifying the browser path in Edit-&gt; 
+ Preferences will open up with the preferred browser. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 9"></a><b>9. I had assumed that when new stubs code 
+ is generated and the &quot;Merge with previous Stubs&quot; option is set 
+ , the existing code that we add to each function under &quot;Fill up your 
+ stuffs here&quot; would be retained. Instead the functions are empty. 
+ Is this intended? How about adding a start and end marker to each function 
+ indicating where code can be added and retained on generation of a new 
+ stubs file?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>In the current version of the Agent Toolkit if you add your code between 
+ the tags</p>
+
+<p>&nbsp;</p>
+
+<p>/* User code starts here */<br>
+/* User code ends here */ </p>
+
+<p>&nbsp;</p>
+
+<p>those statements will be preserved on regeneration of the source file. 
+ You can add your code at any place in the generated source files (instrument, 
+ handler files) with above mentioned tags. </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 10"></a><b>10. Is there a way to improve the actual 
+ response time of the agent ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>To improve the actual response time of the agent,&nbsp; set the debug 
+ option as DISABLED, regenerate source , compile and try. This should improve 
+ the response time of the agent.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 11"></a><b>11. Can I use my own MIBs for generating 
+ source from the JMX Compiler or do I have to use the WebNMS MIB Editor 
+ to create a MIB ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>No, you don't have to create MIBs using the MIB Editor. MIBs created 
+ by other sources can also be used to generate code in the JMX Compiler. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 12"></a><b>12. I am not able to start my Agent both 
+ from the command line and from the JMX Compiler? What could be the reasons?</b> 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>Possible Reasons,</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The port required by 
+ the agent is in use</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The Agent is trying 
+ to connect to a port between1-1024 which is reserved for standard services 
+ and for which the administration privilege is required.</p></li>
+</ul>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a> </p>
+
+<p>&nbsp;</p>
+
+<p><a NAME="compiler 13"></a><b>13. We need to use database storage for 
+ our agent. But when I right click on a scalar group, &quot;Database&quot; 
+ is not enabled, instead Text File is selected by default. Is it a compulsion 
+ ?</b> </p>
+
+<p>&nbsp;</p>
+
+<p>Database is supported only for table nodes in the MIB.&nbsp; In the 
+ case of a scalar object the data to be stored is just one value per scalar 
+ object unlike tables which can have many rows. But if this is a must, 
+ you can easily implement by going through the code generated for tables 
+ and using it for the scalars also. You can also use &quot;Runtime Memory&quot; 
+ if you do not want to use Text File as a storage mechanism.</p>
+
+<p>&nbsp;</p>
+
+<p align="right" class="whs1"><a href="#cmpiler questions">Questions</a></p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

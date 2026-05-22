@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<tocdata>
+<item name="Introduction " url="jmx/docs/j_jmxtutor_intro.html" />
+<item name="Objectives of the tutorial " url="jmx/docs/j_jmxtutor_objectives.html" />
+<item name="Getting Started with the Tutorial " url="jmx/docs/j_jmxtutor_getstart.html" />
+<item name="Application Notes" url="jmx/docs/j_jmxtutor_appnotes.html" />
+<book name="Running and Testing the Application " url="jmx/docs/j_jmxtutor_test_agent.html" >
+  <item name="Starting the Agent and Application" url="jmx/docs/j_jmxtutor_test_agent.html#test agent- Starting the Agent" />
+  <item name="Testing the Agent" url="jmx/docs/j_jmxtutor_test_agent.html#Testing" />
+</book>
+<book name="Steps Involved in Developing the RI using Agent Toolkit  " >
+  <item name="Creating a MIB" url="jmx/docs/j_jmxtutor_createmib.html" />
+  <item name="Generated Code for the MIB" url="jmx/docs/j_jmxtutor_generatecode.html" />
+  <item name="Implemented Scalars" url="jmx/docs/j_jmxtutor_implscalars.html" />
+  <item name="Implemented Tables" url="jmx/docs/j_jmxtutor_impltables.html" />
+  <item name="Implemented JMX Notifications" url="jmx/docs/j_jmxtutor_traps.html" />
+</book>
+
+</tocdata>

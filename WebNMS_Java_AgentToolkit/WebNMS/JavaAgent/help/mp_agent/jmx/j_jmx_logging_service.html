@@ -1,0 +1,676 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>logging_service</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="07 2, 2003 6:56:44 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=3750>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px; border-spacing: 0px;}
+col.whs3 {width: 851px;}
+td.whs4 {width: 851px;}
+col.whs5 {width: 44px;}
+col.whs6 {width: 792px;}
+td.whs7 {width: 44px;}
+p.whs8 {text-align: center;}
+img_whs9 {border-style: none; border: none; width: 42px; height: 42px; float: none;}
+td.whs10 {width: 792px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_authorization.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_storage_types.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Logging Support for the Multi-Protocol Agent ");
+addTocInfo("Logging Support for the Multi-Protocol Agent \nLogging Service MBean");
+addTocInfo("Logging Support for the Multi-Protocol Agent \nLogging Levels");
+addTocInfo("Logging Support for the Multi-Protocol Agent \nSetting Logging Levels");
+addTocInfo("Logging Support for the Multi-Protocol Agent \nViewing Log Files");
+addTocInfo("Logging Support for the Multi-Protocol Agent \nPrinting of log messages to module specific log files");
+addTocInfo("Logging Support for the Multi-Protocol Agent \nDynamically adding new logging modules and loggers at runtime");
+addTocInfo("Logging Support for the Multi-Protocol Agent \nArchive Support");
+addTocInfo("Logging Support for the Multi-Protocol Agent \nCustomizing the Logging Service");
+addAvenueInfo("Untitled","jmx/j_jmx_authorization.html","jmx/j_jmx_storage_types.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>11.0 Logging Service</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>11.1 <a href="#log -overview">Logging Service : An Overview</a> </p>
+
+<p>11.2 <a href="#log- mbean">Logging ServiceMBean</a> </p>
+
+<p>11.3 <a href="#log level">Logging Levels </a></p>
+
+<p>11.4 <a href="#setting log level">Setting Logging Levels</a> </p>
+
+<p>11.5 <a href="#log files">Viewing Log Files</a> </p>
+
+<p>11.6 <a href="#printing og log messages">Printing of log messages to 
+ module specific log files</a></p>
+
+<p>11.7 <a href="##dyn amically adding">Dynamically adding new logging 
+ modules and loggers at runtime</a> </p>
+
+<p>11.8 <a href="#archive support">Archive Support</a> </p>
+
+<p>11.9 <a href="#cust-log">Customizing Logging Service</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="log -overview"></a>11.1 Logging Service : 
+ An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>At run time, agent generates log messages for the user to know about 
+ the agent processing. These log messages are stored in a text file .&nbsp; 
+ Each log message has an associated log Level. The Level gives a rough 
+ idea about the importance and urgency of a log message. The user can select 
+ the level of log message to be recorded in the log file. Log messages 
+ with log level less than that chosen by the user are discarded and are 
+ not recorded in the log file. </p>
+
+<p>&nbsp;</p>
+
+<p><b>Salient features of WebNMS Logging Service </b>:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Pinpointing bugs, configuration 
+ errors, performance blockades, etc.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Printing of log and 
+ error messages of various modules.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Printing of log messages 
+ to module-specific log files can be availed by specifying the log filename, 
+ logging levels, etc.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Enabling/disabling 
+ Logging for various modules at run time.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Dynamically adding 
+ new Logging modules and Loggers at run time.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Smart Archiving Support 
+ for Log files.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME="log- mbean"></a>11.2 Logging Service MBean</p>
+
+&nbsp; 
+
+<p>WebNMS Multi-Protocol agent has implemented Logging Service as an MBean 
+ so that it may be registered in an agent and configured by remote applications. 
+ The LogFactoryController is the MBean used to configure and customize 
+ logging. The MBean enables one to configure logging at run time. The following 
+ code snippet generated in the main file is used to register this MBean. 
+ </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width="851px" class="whs4">
+<p class=Code>//Registering the LogFactoryController MBean.<br>
+LogFactoryController logFactoryController= new LogFactoryController();<br>
+name = &quot;Service:type=logging&quot;;&nbsp;<br>
+server.registerMBean(logFactoryController,new ObjectName(name));</td></tr>
+</table>
+
+&nbsp; 
+
+<p class=Sub-topic-1><a NAME="log level"></a>11.3 Logging Levels</p>
+
+<p>&nbsp;</p>
+
+<p>The WebNMS Logging Service supports the following logging levels: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Disabled 
+ (0)</b> :&nbsp; This level indicates that the log messages do not get 
+ stored in the text file.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Fatal 
+ (1)</b> : Fatal level indicates that the application has encountered a 
+ severe error that may make the system unstable. These errors need to be 
+ attended to immediately. When this level is chosen, only critical messages 
+ such as details on Agent crash, Authentication errors, Agent already open 
+ in another session, etc., get stored in the log file.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Error 
+ (2)</b> : Error level indicates that an error has occurred and the application 
+ cannot handle the request as designed. This may automatically be corrected 
+ during execution or the application should be capable of handling those 
+ situations when a similar request comes again. Selecting this level stores 
+ all the Error and Exception messages in the log file along with the fatal 
+ messages.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Warn 
+ (3)</b> : Warning messages indicate that the application has met with 
+ an expected error. All Warning messages get stored in the log file when 
+ debug level is Warn. Log messages corresponding to log levels 1 and 2 
+ are also stored in the log file.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Debug 
+ (4)</b> : On choosing this log level, the application moves into the debug 
+ mode. It will be used for generating debugging information and should 
+ not be used in general cases.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Info 
+ (5)</b> : The Info level does not signify the occurrence of any error 
+ but logs all important events. Any information that might be required 
+ for reference gets stored in the log file under this info level.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><b style="font-weight: bold;">Trace 
+ (6)</b> : In this mode, the application logs every activity from entering 
+ a method to exiting. Hence, selecting this level may affect performance. 
+ The Trace level should be used only to solve any complex problem.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME="setting log level"></a>11.4 Setting Logging 
+ Levels</p>
+
+<p>&nbsp;</p>
+
+<p>You can specify the required logging level using JMX Compiler UI or 
+ using API.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Using JMX Compiler UI</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<ul>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>Select <b>Project 
+ -&gt; Settings</b> option.&nbsp; In the Settings Tree Structure, select 
+ <b>Source Code Generation -&gt; General. </b>This displays the dialog 
+ for the General Settings on the right side.</p></li>
+			
+			<li class=kadov-p-CBulletted><p class=Bulletted>The log level 
+ can be selected from the <b>Debug Level</b> option.</p></li>
+		</ul></td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2>Using API </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The logging level can also be specified by 
+ adding the relevant code directly in the generated main file.&nbsp; The 
+ following code snippet will set the log level to debug level. </p>
+
+<ol>
+	
+	<ol>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>LogFactory.setLoggingLevel(debugLevel);</td></tr>
+		</table>
+	</ol>
+</ol>
+
+<p class=Sub-topic-1><a NAME="log files"></a>11.5 Viewing Log Files</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The log messages get 
+ stored in a text file named <b>agent.log</b>.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>This file gets created 
+ as soon as the Agent is started and produces reports based on the specified 
+ debug level . Log messages include debug levels equal to and lesser than 
+ the level specified.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>These messages can 
+ be viewed from the logs folder in <b><i>&lt;Agent Toolkit Home&gt;/jmxprojects/projectName/agent/bin/logs</i></b> 
+ directory.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Once the Agent is stopped 
+ and restarted ,the older log messages get shifted to agent1.log and the 
+ newly started Agent&nbsp; transfers its log messages to agent.log.&nbsp; 
+ This keeps continuing until agent9.log.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Later, the log messages 
+ are zipped and placed under the archives folder of the logs directory 
+ excepting for the latest one.&nbsp; Please refer to Archive support to 
+ know more about this feature.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Thus, agent.log always 
+ shows the log messages of the recently started Agent.</p></li>
+</ul>
+
+<p class=Sub-topic-1><a name="printing og log messages"></a>11.6 Printing 
+ of log messages to module specific log files</p>
+
+<p>&nbsp;</p>
+
+<p>To write log messages to module specific&nbsp; log files, get the corresponding 
+ logger. For example, if you want to write the logging related to JMX core, 
+ to be in a file called JMX.log, please use LogFactory.getInstance(&quot;JMX&quot;,&quot;JMX.log&quot;,&quot;.&quot;).&nbsp; 
+ Then use this logger for logging purposes. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="#dyn amically adding"></a>11.7 Dynamically 
+ adding new logging modules and loggers at runtime</p>
+
+<p>&nbsp;</p>
+
+<p>LogFactory.getInstance(String loggerName) will yield a new logger with 
+ the specified loggername. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="archive support"></a>11.8 Archive Support</p>
+
+<p>&nbsp;</p>
+
+<p>Each time the agent is restarted, a separate log file is created. In 
+ some cases, we may need&nbsp; to keep these log files for future reference. 
+ In order to achieve this,&nbsp; the Archiving support has been added. 
+ This feature gives you the option to preserve the log files, if you wish.</p>
+
+<p>&nbsp;</p>
+
+<p>The log files will be stored in a zip file bearing archive file name 
+ in the format &lt;filename&gt;.zip. The individual log file will be stored 
+ with the name in the format&nbsp; &lt;filename&gt;_date_in_desired_format.txt. 
+ For example, if the filename is agent.txt then archive file name would 
+ be agent.zip.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=cust-log></a>11.9 Customizing the Logging 
+ Service</p>
+
+<p>&nbsp;</p>
+
+<p>You can customize logging services such as changing the debug level, 
+ changing the filename/directory name, enabling/disabling logging support, 
+ etc., at agent run time. This can be done from MBean Browser/HTTP Console 
+ or using the API methods. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs5">
+<col class="whs6">
+
+<tr>
+<td colspan="1" rowspan="1" width="44px" class="whs7">
+<p align="center" class="whs8"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs9"></td>
+<td colspan="1" rowspan="1" width="792px" class="whs10">
+<p><b style="font-weight: bold;">Note</b>: To customize using MBean Browser, 
+ the browser must be started and connected to the server.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>11.9.1 To Set Logging Level for the Multi-Protocol 
+ agent </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can set a logging level for the Multi-Protocol 
+ agent. This can be done either using the MBean Browser/ HTTP Console or 
+ by calling the appropriate methods. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>11.9.1.1 Using 
+ MBean Browser/ HTTP Console</B></span> </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select Service, 
+ type = logging, from the Domain tree structure.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Operation 
+ -&gt; SetLoggingLevel.</b></p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Specify the logging 
+ level.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click<b> OK</b> 
+ button.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>11.9.1.2 Using 
+ API</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following method must be called inside 
+ the agent.&nbsp; The parameter int level should be any one of the <a href="#log level">logging 
+ levels</a> explained above. </p>
+
+<ol>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>LogFactory.setLoggingLevel(int level)</td></tr>
+		</table>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2>11.9.2 To Change Log File Name and Directory</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can change the default log file name and 
+ logging directory as per your requirement. This can be done either using 
+ the MBean Browser or by calling the appropriate methods. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">11.9.2.2.1 Using MBean Browser</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select Service, 
+ type = logging , from the Domain tree structure.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Operation 
+ -&gt; changeLoggingLocation.</b></p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Specify the filename 
+ and the Directory Name in the options provided. You must specify the absolute 
+ path of the directory.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click<b> OK</b> 
+ button.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">11.9.2.2.2 Using API</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following method must be called inside 
+ the agent.&nbsp; The parameter to be passed are Log file name and the 
+ directory name. </p>
+
+<ul>
+	
+	<ul>
+		
+		<ul>
+			
+			<!--(Table)=============================================-->
+			<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+			<col class="whs3">
+			
+			<tr>
+			<td width="851px" class="whs4">
+			<p class=Code>LogFactory.changeLoggingLocation(java.lang.String 
+ name, java.lang.String location)</td></tr>
+			</table>
+		</ul>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2>11.9.3 To Disable Logging for a Specific Adaptor / 
+ Client </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can disable logging service for a specific 
+ adaptor/client. This can be done either using the MBean Browser or by 
+ calling the appropriate methods. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">11.9.3.1 Using MBean Browser</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select Service, 
+ type = logging , from the Domain tree structure.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Operation 
+ -&gt; stoplogging.</b></p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Specify the name 
+ of the adaptor in which logging service is not required.</p></li>
+		
+		<li style="class=kadov-p-CBulletted: ;"
+			class=kadov-p-CBulletted><p class=Bulletted><i style="font-style: italic;">Click 
+ <b>OK</b></i> button.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">11.9.3.2 Using API</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following method must be called inside 
+ the agent.&nbsp; The adaptor name should be passed as the adaptor. </p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>stopLogging(java.lang.String name)</td></tr>
+		</table>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2>11.9.4 To Start and Stop the Logging Service </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can stop and restart the logging service 
+ at agent run time. This can be done either using the MBean Browser or 
+ by calling the appropriate methods. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">11.9.4.1 Using MBean Browser</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select Service, 
+ type = logging , from the Domain tree structure.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Operation 
+ -&gt; stoplogging,</b> for stopping the logging service.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the <b>Operation 
+ -&gt; startlogging,</b> for restarting the logging service.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>11.9.4.2 Using 
+ API</B></span> </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The following method must be called inside 
+ the agent.</p>
+
+<ul>
+	
+	<ul>
+		
+		<!--(Table)=================================================-->
+		<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">
+		
+		<tr>
+		<td width="851px" class="whs4">
+		<p class=Code>stopLogging()<br>
+		startLogging()</td></tr>
+		</table>
+	</ul>
+</ul>
+
+&nbsp; 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_authorization.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_storage_types.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

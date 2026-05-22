@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: VacmViewTreeFamilyTable.xml,v 1.2 2009/08/26 04:29:17 babji Exp $ -->
+<Table>
+    <row>
+        <column name="vacmViewTreeFamilyViewName"  value="privView" ></column>
+        <column name="vacmViewTreeFamilySubtree"  value=".1.3.6" ></column>
+        <column name="vacmViewTreeFamilyMask"  value="ff" ></column>
+        <column name="vacmViewTreeFamilyType"  value="1" ></column>
+        <column name="vacmViewTreeFamilyStorageType"  value="3" ></column>
+        <column name="vacmViewTreeFamilyStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmViewTreeFamilyViewName"  value="noAuthView" ></column>
+        <column name="vacmViewTreeFamilySubtree"  value=".1.3.6" ></column>
+        <column name="vacmViewTreeFamilyMask"  value="ff" ></column>
+        <column name="vacmViewTreeFamilyType"  value="1" ></column>
+        <column name="vacmViewTreeFamilyStorageType"  value="3" ></column>
+        <column name="vacmViewTreeFamilyStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmViewTreeFamilyViewName"  value="authView" ></column>
+        <column name="vacmViewTreeFamilySubtree"  value=".1.3.6" ></column>
+        <column name="vacmViewTreeFamilyMask"  value="ff" ></column>
+        <column name="vacmViewTreeFamilyType"  value="1" ></column>
+        <column name="vacmViewTreeFamilyStorageType"  value="3" ></column>
+        <column name="vacmViewTreeFamilyStatus"  value="1" ></column>
+    </row>
+</Table>

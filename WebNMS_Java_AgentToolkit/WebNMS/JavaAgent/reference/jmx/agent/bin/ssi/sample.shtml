@@ -1,0 +1,47 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=x-user-defined">
+   <meta name="Author" content="agent-support">
+   <meta name="GENERATOR" content="Mozilla/4.6 [en] (Win98; I) [Netscape]">
+   <title>sample</title>
+</head>
+<body>
+/* Please do not delete this file. */
+<p>This file is a sample file for illustrating the SSI Tags support in
+AdventNet AgentToolkit 4.0 .
+<br>This file is used by the ssiTags example in the &lt;AgentToolkit>/&lt;examples>/&lt;jmx>/&lt;ssiTags>
+directory.
+<p>Server side includes (SSI)s applied to an HTML document, provide for
+interactive real-time features such
+<br>as echoing current time, conditional execution based on logical comparisons,
+querying or updating a database,
+<br>sending an email, etc., with no programming or CGI scripts. An SSI
+consists of a special sequence of
+<br>characters(tokens) on an HTML page. As the page is sent from the HTTP
+server to the requesting client, the
+<br>page is scanned by the server for these special tokens. When a token
+is found the server interprets the data in
+<br>the token and performs an action based on the token data. The format
+of a SSI token is as follows :
+<br>&lt;!--# &lt;tag>&lt;variable set> '--> where :
+<br>&lt;!--# is the opening identifier, a SSI token always starts with
+this.
+<br>&lt;tag> is one of the following: echo, include, fsize, flastmod, exec,
+config , odbc, email, if, goto, label,
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break
+<br>&lt;variable set> is a set of one or more variables and their values.
+The values allowed here and dependent
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; on the tag and
+are listed below each tag listed below.
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The format of
+a variable set is as follows :
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;variable&nbsp;
+name> '=' '"' variable data '"' &lt;variable name2> '=' '"' variable data2
+'"'
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;variable
+name n> '=' '"' variable datan '"'
+<br>"-->" is the closing identifier, a SSI token always ends with this.
+<br>&nbsp;
+</body>
+</html>

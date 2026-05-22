@@ -1,0 +1,1118 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Defining Rules Using SNMP Based Rule Engine</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="10 25, 2004 8:50:27 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=7760>
+<meta name=layout-width content=622>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+p.whs2 {text-align: justify;}
+table.whs3 {x-cell-content-align: top; border-spacing: 0px; border-spacing: 0px;}
+col.whs4 {width: 100%;}
+tr.whs5 {x-cell-content-align: top;}
+td.whs6 {width: 100%; border-left-width: 1px; border-left-color: #000000; border-left-style: Solid; border-top-style: Solid; border-top-color: #000000; border-top-width: 1px; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+p.whs7 {font-style: italic;}
+table.whs8 {x-cell-content-align: Center; border-spacing: 0px; border-spacing: 0px;}
+col.whs9 {width: 10.398%;}
+col.whs10 {width: 89.602%;}
+tr.whs11 {x-cell-content-align: center;}
+td.whs12 {width: 10.398%; border-left-width: 1px; border-left-color: #000000; border-left-style: Solid; border-top-style: Solid; border-top-color: #000000; border-top-width: 1px; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+img_whs13 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs14 {width: 89.602%; border-top-style: Solid; border-top-color: #000000; border-top-width: 1px; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+col.whs15 {width: 10.722%;}
+col.whs16 {width: 89.278%;}
+td.whs17 {width: 10.722%; border-left-width: 1px; border-left-color: #000000; border-left-style: Solid; border-top-style: Solid; border-top-color: #000000; border-top-width: 1px; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+td.whs18 {width: 89.278%; border-top-style: Solid; border-top-color: #000000; border-top-width: 1px; border-right-width: 1px; border-right-color: #000000; border-right-style: Solid; border-bottom-style: Solid; border-bottom-color: #000000; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/snmpagent_j2mecdc.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_v2comp.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Implementing Business Logic Using Rule Engine");
+addTocInfo("Implementing Business Logic Using Rule Engine\nWhat Is Rule and Ruleset");
+addTocInfo("Implementing Business Logic Using Rule Engine\nEnabling Rule Engine");
+addTocInfo("Implementing Business Logic Using Rule Engine\nConfiguration Files Used for Rule Engine Operation");
+addTocInfo("Implementing Business Logic Using Rule Engine\nConfiguration Files Used for Rule Engine Operation\nFile Providing Agent Details");
+addTocInfo("Implementing Business Logic Using Rule Engine\nConfiguration Files Used for Rule Engine Operation\nFile Providing Ruleset Details");
+addTocInfo("Implementing Business Logic Using Rule Engine\nFunctioning Of Rule Engine");
+addTocInfo("Implementing Business Logic Using Rule Engine\nCustomizing Rule Engine");
+addTocInfo("Implementing Business Logic Using Rule Engine\nPackaging Details");
+addAvenueInfo("Untitled","snmp/snmpagent_j2mecdc.html","snmp/j_snmp_v2comp.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>17.0 Implementing Business Logic Using Rule Engine</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>17.1 <a href="#overview">Overview</a></p>
+
+<p>17.2 <a href="#rule_ruleset">What Is Rule and Ruleset?</a></p>
+
+<p>17.3 <a href="#enable_ruleengine">Enabling Rule Engine</a></p>
+
+<p>17.4 <a href="#conf_files">Configuration Files Used for Rule Engine 
+ Operation</a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17.4.1 
+ <a href="#agent_details">File Containing Agent Details</a></p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17.4.2 <a href="#ruleset_details">File 
+ Containing Ruleset Details</a></p>
+
+<p>17.5 <a href="#func_ruleengine">Functioning of Rule Engine</a></p>
+
+<p>17.6 <a href="#customize_ruleengine">Customizing Rule Engine</a></p>
+
+<p>17.6 <a href="#pack_details">Packaging Details</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=overview></a>17.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p class="whs2">Agent Toolkit SNMP Agent introduces the 
+ concept of Rule Engine that defines the users' business logic as a set 
+ of simple rules to monitor attribute(s) and perform tasks. These rules 
+ are connected together as ruleset in the rule engine and initiate actions 
+ such as sending traps/notifications, sending mails, and performing set 
+ operation when a given expression/logic is evaluated as true. These logics 
+ are stored as XML documents and can be manipulated manually by the user.&nbsp;The 
+ XML documents contain the set of data which is required to perform the 
+ defined operations in rule engine. </p>
+
+<p>&nbsp;</p>
+
+<p class="whs2">The advantage of Rule Engine is that it 
+ makes the users' business logic declarative through the XML file instead 
+ of hard-coding or instrumenting the decision process in the stub files 
+ to perform any action.&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=rule_ruleset></a>17.2 What Is Rule and Ruleset?</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class="whs2">Rules are a set of expression/logic containing 
+ parameters or managed objects to monitor the attributes of the users' 
+ application/device and then execute some actions. It defines the conditions/criteria 
+ for the managed objects of the application and performs operations based 
+ on the expression. The input of a rule can be one or more expressions 
+ that result in an output of single value invoking some action.</p>
+
+<p>&nbsp;</p>
+
+<p>The key concept/input of Rule Engine is Ruleset. They are collection 
+ of rules executing all the rules defined under it one-by-one.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=enable_ruleengine></a>17.3 Enabling Rule Engine</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p>Rule Engine can be enabled by choosing <span style="font-style: italic; font-weight: bold;"><I><B>Settings-&gt;Source 
+ Generation-&gt;Enable Rule Engine Service </B></I></span>from the MIB Compiler 
+ UI. The following is the code generated in the agent's main file while 
+ enabling Rule Engine Service:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs3">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs4">
+
+<tr valign="top" class="whs5">
+<td width="100%" class="whs6">
+<p class="whs7">//Enabling Rule Engine Service</p>
+<p>&nbsp;</p>
+<p>private void initRuleEngine() {</p>
+<p>&nbsp;&nbsp;try{</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;snmpLog.trace(&quot;Initializing 
+ Rule Engine&quot;);</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RuleEngineFactory.setAgentDetailFile(&quot;rule/AgentDetails.xml&quot;);</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RuleEngineFactory.setRuleDir(&quot;rule/&quot;);</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(agentOptions.getDebugLevel() 
+ != -1){</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RuleEngineFactory.setLoggingLevel(agentOptions.getDebugLevel());</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RuleEngineFactory.setSnmpAgent(this);</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RuleEngine 
+ ruleEngine = RuleEngineFactory.createRuleEngine(1,&quot;conf/ruleenginefactory.xml&quot;); 
+ &nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RuleEngineFactory.setResource(&quot;SnmpSetAction&quot;, 
+ new SnmpSetActionImpl());</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RuleEngineFactory.setResource(&quot;SnmpTrapAction&quot;, 
+ new SnmpTrapActionImpl()); &nbsp;&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;} 
+ &nbsp;</p>
+<p>catch(Exception ex){</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(&quot;Error 
+ in creating the RuleEngine&quot;);</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;}</p>
+<p>} &nbsp;</td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Enabling the rule engine generates the configuration files under the 
+<span style="font-style: italic;"><I>&lt;WebNMS/Javaagent&gt;/snmpprojects/ruleengine/agent/bin/rule 
+ </I></span>directory<span style="font-style: italic;"><I>.</I></span></p>
+
+<p>&nbsp;</p>
+
+<p>Based on the execution mode, the rule engine acts in either triggered 
+ mode or scheduler mode.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><span style="font-weight: bold;"><B>Triggered-Based 
+ Rule Execution Mode</B></span>: Here, the action specified in the rule engine 
+ configuration file is performed, once the expression is &quot;true&quot;. 
+ You have to manually execute a rule from your code specifying the corresponding 
+ RULEID. Add the piece of code wherever the rule needs to be triggered.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs3">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs4">
+
+<tr valign="top" class="whs5">
+<td width="100%" class="whs6">
+<p>RuleEngineFactory.getRule().execute(1)</td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+
+<p>&nbsp;</p>
+
+<p>Here, 1 denotes the RULEID as mentioned in the .rule file.</p>
+
+<p>&nbsp;</p>
+
+<p class="whs2">The main advantage of triggered mode is 
+ that you can also use the functionality without processing all the rules 
+ provided in the rule file. <span style="font-weight: normal;">By default, 
+ the rule engine operates in the triggered mode.</span></p>
+
+<p>&nbsp;</p>
+
+<p class="whs2"><span style="font-weight: bold;"><B>Scheduler-Based 
+ Rule Execution Mode</B></span>: Here, a scheduler will be started, which will 
+ execute all the rules defined in the .rule file at periodic intervals 
+ specified in the setRefreshTime() method. Add the following piece of code 
+ to the initRuleEngine() method, to enable scheduler service by which the 
+ rule engine changes its mode of operation to scheduler:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs3">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs4">
+
+<tr valign="top" class="whs5">
+<td width="100%" class="whs6">
+<p>RuleEngineScheduler scheduler = new RuleEngineScheduler(ruleEngine);</p>
+<p>scheduler.setRefreshTime(1000);<br>
+scheduler.start();<br>
+System.out.println(&quot;Started Scheduler&quot;);</td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs9">
+<col class="whs10">
+
+<tr valign="middle" class="whs11">
+<td width="10.398%" class="whs12">
+<p><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs13"></td>
+<td width="89.602%" class="whs14">
+<p><span style="font-weight: bold;"><B>Note</B></span>: The functionality of executing 
+ only a particular rule explained in the Triggered mode is not applicable 
+ to Scheduler mode.</td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=conf_files></a>17.4 Configuration Files Used 
+ for Rule Engine Operation</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p class="whs2">The operations of rule engine are executed 
+ by persisting the set of related data in some configuration file. These 
+ are editable files and you can configure or edit any data both at design 
+ time and at runtime. The modifications in the rule file or addition of 
+ any new rule file at runtime is updated without restarting the agent, 
+ if the HotDeployment is enabled, for every interval mentioned in the setHotDeploymentRefreshTime() 
+ method.</p>
+
+<p>&nbsp;</p>
+
+<p>The configuration files are:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AgentDetails.xml</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>RuleSet1.rule</p></li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs9">
+<col class="whs10">
+
+<tr valign="middle" class="whs11">
+<td width="10.398%" class="whs12">
+<p><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs13"></td>
+<td width="89.602%" class="whs14">
+<p>Note: The above HotDeployment applies to .rule file only and the interval 
+ for refresh time is specified in milliseconds.</td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+
+<p class=Bulletted>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=agent_details></a>17.4.1 File Containing Agent 
+ Details</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The configuration file, <span style="font-style: italic;"><I>AgentDetails.xml,</I></span> 
+ contains SNMP agent-related details such as the tables used for agent 
+ configurations. The following are the tables present in the file:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>AGENT_TABLE</B></span>: 
+ The table consists of AGENTID, AGENTNAME, and TYPEID.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic3-content>AGENTID: This serves as a unique identification 
+ for the SNMP agent and associates the SNMP-specific details of the agent 
+ with the RuleSet in the rule file, i.e., all the operations that are associated 
+ with the ID will be evaluated. The default value mentioned in the rule 
+ engine is 1.<br>&nbsp;</p>
+
+<p class=Sub-topic3-content>AGENTNAME: This implies Agent name, i.e., the 
+ name of the main class of the agent is reflected here. By default, it 
+ is WebNMSSnmpAgent.<br>&nbsp;</p>
+
+<p class=Sub-topic3-content
+	style="text-align: justify;">TYPEID: This is a unique identification 
+ for different tables used for storing information of different table that 
+ are explained below. The default TYPEID for AGENT_TABLE is 1. In the AGENT_TABLE, 
+ the TYPEID is '2' that represents the next table (SNMP_AGENT_DESCRIPTION_TABLE) 
+ to be processed.</p>
+
+<p class=Sub-topic3-content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>SNMP_AGENT_DESCRIPTION_TABLE</B></span>: 
+ This table holds the details of SNMP agent such as AgentID, AccessType, 
+ version, hostname, port, and community. If the version is 1 or 2, it implies 
+ that the agent is SNMPv1 or SNMPv2c respectively and the agent processing 
+ is performed with the mentioned community that is required for authenticating 
+ the requests. If the version is 3, then it implies that the agent is SNMPv3 
+ and the SNMP_V3_AGENT_DESCRIPTION_TABLE is processed.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>SNMP_V3_AGENT_DESCRIPTION_TABLE</B></span>: 
+ As the name implies, this table contains all the security-related details 
+ required for SNMPv3 request processing with the context name.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>TYPE_TABLE</B></span>: 
+ This table has 2 columns:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="margin-left: 93px;">TYPEID: Uniquely identifies the tables used 
+ in the Rule Engine.</p>
+
+<p class=Sub-topic2-Content
+	style="margin-left: 93px;">TABLENAME: Name of the table used in Rule 
+ Engine.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=ruleset_details></a>17.4.2 File Containing 
+ Ruleset Details</p>
+
+<p class=Sub-topic-2>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;">The configuration file, <span style="font-style: italic;"><I>RuleSet1.rule</I></span> 
+ consists of the Ruleset with a set of rules defined in it and the operations 
+ resulting in the actions to be performed for the Ruleset. By default, 
+ the managed objects-related rules defined in notification-type/trap_type 
+ macros in the MIB module for which the agent is generated, are given in 
+ the rule file. The following are the tables available in the file:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>RULESET_TABLE</B></span>: 
+ A rule engine can have any number of rulesets using different rule files. 
+ A RULESETID is a unique identification of a ruleset in a rule file. By 
+ default, there is one rule file with RULESETID as 1. The STATUS column 
+ in the table provides the status of the table. That is, 0 denotes that 
+ the ruleset status is disabled and 1 denotes that it is enabled.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>AGENT_RULESET_TABLE</B></span>: 
+ This table describes the relation between the RULESETID and the AGENTID. 
+ Though there can be any number of rulesets in the rule engine, only those 
+ with the AGENTID as mentioned in the <span style="font-style: italic;"><I>AgentDetails.xml</I></span> 
+ are executed. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>RULE_TABLE</B></span>: 
+ Every rule (identified using RULEID) will have an EXPRESSIONID, ACTIONSETID, 
+ STATUS, and polling interval details. The EXPRESSIONID and ACTIONSETID 
+ are explained in their respective tables.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic3-content><span style="font-weight: bold;"><B>STATUS</B></span>: 
+ This column in the table provides the status of the table. That is, 0 
+ denotes that the rule status is disabled and 1 denotes that it is enabled.</p>
+
+<p class=Sub-topic3-content>&nbsp;</p>
+
+<p class=Sub-topic3-content><span style="font-weight: bold;"><B>Polling Interval</B></span>: 
+ This mentions the interval after which the rule engine polls the agent 
+ for data contained in the managed objects. By default, the polling interval 
+ is 5000ms.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>RULESET_RULE_RELATION_TABLE</B></span>: 
+ A ruleset is composed of one or many rules. This table is used to get 
+ the rules for the specified ruleset. This is obtained by mapping the set 
+ of rules using RULEID to the RULESETID which is performed in this table. 
+ The combination of RULEID and RULESETID should be unique.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>EXPRESSION</B></span>: 
+ It consists of EXPRESSIONID that specifies the different expressions to 
+ be executed in the rule engine. An expression performs the work of a program 
+ and consists of a series of variables and operators that are evaluated 
+ to a single value called the output. Here, the expression is identified 
+ using an expressionID which contains LEFTEXPID and RIGHTEXPID with an 
+ operator. Both the LEFTEXPID and RIGHTEXPID refers to the DATAID. These 
+ expressions can be either Composed Expression or Expression Operator Expression 
+ (EOE). </p>
+
+<p class=Sub-topic3-content>&nbsp;</p>
+
+<p class=Sub-topic3-content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>EOE</B></span>: 
+ Any simple expression that compares two variables or constants using operators 
+ such as GreaterThan(&gt;), LessThan(&lt;), GreaterThanOrEquals(&gt;=), 
+ LessThanOrEquals(&lt;=), equals(==), !=, IsChanged, etc. are mostly considered 
+ the Expression Operator Expression (EOE).</p>
+
+<p class=Sub-topic3-content>&nbsp;</p>
+
+<p class=Sub-topic3-content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>Composed 
+ Expression</B></span>: Any compound expression that evaluates complex or more 
+ than one expressions is mostly considered as the composed expression. 
+ The EOE can be made as a part of composed expressions with operators such 
+ as AND, OR, etc. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>ACTION_TABLE</B></span>: 
+ &nbsp;When any expression is executed, an action should be performed as 
+ an acknowledgment to the expression being successfully completed. The 
+ outputs from a rule engine may be viewed through actions such as sending 
+ traps/notifications, mails, or setting another expression. These actions 
+ are denoted by ACTIONID. The different actions supported by the rule engine 
+ are:</p>
+
+<p class=Sub-topic3-content>&nbsp;</p>
+
+<p class=Sub-topic3-content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>Traps</B></span>: 
+ Traps are generated from the agent usually when the values of the data 
+ objects defined by trap-type are modified. Using Rule Engine, traps can 
+ also be sent while executing some expression/logic. These traps also contain 
+ information similar to the traps sent through trap definition.</p>
+
+<p class=Sub-topic3-content>&nbsp;</p>
+
+<p class=Sub-topic3-content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>EMAIL</B></span>: 
+ This action sends an e-mail to the email ID mentioned in the rule engine. 
+ This also sends mail with To, Cc, and Bcc address. The subject and message 
+ body of the mail is modifiable and any message related to the rule can 
+ be mentioned, say &quot;E-mail received for $object$ from $host$ and $port$&quot;, 
+ where the string passed between $ sign mentions the macros. To know about 
+ macros, refer to MACRO_TABLE.</p>
+
+<p class=Sub-topic3-content>&nbsp;</p>
+
+<p class=Sub-topic3-content><span style="font-weight: bold;"><B>SET Action</B></span>: 
+ When an expression is executed, a SET request is sent to a managed object 
+ as defined in the SNMP_SET_ACTION_TABLE. &nbsp;</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>ACTIONSET_TABLE</B></span>: 
+ An ActionSet contains one or more actions. So the ACTIONID is mapped to 
+ the ACTIONSETID using this table. For example, if there are 3 actions 
+ to be performed, then the actions can be grouped under one ACTIONSETID. 
+ There can be more than one ACTIONSETID.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>DATA_TABLE</B></span>: 
+ This table includes mapping of DATAID with TYPEID. The DATAID is the identification 
+ for the data used in the expression. An expression consists of variables, 
+ constants, and operators combined to perform some useful computation. 
+ The variables or constants are referred to using DATAID. The DATAID will 
+ in turn refer to a table such as SNMP_DATA_TABLE or CONSTANT_DATA_TABLE, 
+ using TYPEID for retrieving data.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>DATA_LIST_TABLE</B></span>: 
+ The table has DATALISTID and DATAID. The Datalist concept is used for 
+ grouping data. The DATALISTID is used to send extra varbinds through trap 
+ with the data mentioned using DATAID. This table specification is optional.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>MACRO_TABLE</B></span>: 
+ Macros are messages included in all the e-mail sent from the agent when 
+ configured in the rule engine. This reduces your manual work as you need 
+ to send any message that is unique to all e-mail, say a signature. This 
+ table consists of MACROID, MACRONAME, and DATAID. Here, MACROID and MACRONAME 
+ must be unique. Once the MACRONAME is passed between &quot;$&quot; sign 
+ in the EMAIL_ACTION_TABLE, then all the e-mail messages carry the data 
+ mentioned in the DATAID which is specific to that MACROID.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>SNMP_DATA_TABLE</B></span>: 
+ This table is used for retrieving the value of an SNMP attribute from 
+ the associated agent. The fields include DATAID, GROUPNAME, SUBID, and 
+ INSTANCE. The managed objects or the data used for the expression is identified 
+ using the DATAID mentioned in the DATA_TABLE. The other parameters define 
+ the details of the object.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic3-content>GROUPNAME: This holds the name of the group 
+ (scalar or tabular) to which the managed object belongs. <br>
+SUBID: Here the SUBID of the object must be specified.<br>
+INSTANCE: For a scalar variable, the instance must be specified as &quot;NONE&quot;. 
+ For a tabular variable, the instance must be mentioned. The rule engine 
+ supports expression for tabular variables with both index and external 
+ index, For example, both &lt;INSTANCE&gt;.1&lt;/INSTANCE&gt; and &lt;INSTANCE&gt;.6.87.23.56.35.24.67&lt;/INSTANCE&gt; 
+ are allowed. If &lt;INSTANCE&gt;ALL&lt;/INSTANCE&gt; is mentioned, then 
+ values from all rows will be retrieved.</p>
+
+<p class=Sub-topic3-content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>CONSTANT_DATA_TABLE</B></span>: 
+ This table is used to store the values of the variables, i.e, constants. 
+ Here, the TYPEID denotes the TypeID of the type of the constant value 
+ (for example, java.lang.String).</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Thus, the expression is evaluated using the 
+ above-mentioned tables and requires to acknowledge using actions which 
+ are enabled using the below tables.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>EMAIL_ADDRESS_TABLE</B></span>: 
+ For sending e-mail, the mail address is mentioned in the configuration 
+ file using this table. Any number of address can be given and they are 
+ identified using EMAILID.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>EMAIL_SERVER_SETTINGS_TABLE</B></span>: 
+ This table is used to specify the details of the SMTP server through which 
+ you need to send the mail. The server name is mentioned in the SERVERNAME 
+ and its port in PORT. If the mails are supposed to be sent through more 
+ than one server, they can be provided using a different SERVERID.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>EMAIL_ACTION_TABLE</B></span>: 
+ This table provides e-mail details such as the content of the mail, subject, 
+ and message body. The table parameters include:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>ACTIONID: The ID is taken from ACTION_TABLE.</p>
+
+<p class=Sub-topic2-Content>SERVERID: Identifies the SMTP server to send 
+ the e-mails and the value is obtained from EMAIL_SERVER_SETTINGS_TABLE. 
+ </p>
+
+<p class=Sub-topic2-Content>EMAILID: Refers to the &quot;From&quot; address 
+ and can be any string mentioned in the EMAIL_ADDRESS_TABLE.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>EMAIL_ACTION_RELATION_TABLE</B></span>: 
+ This table is used for finding out the recipients of this e-mail. It gives 
+ the relation between EMAILID and ACTIONID where the ACTIONID decides whether 
+ the e-mail needs to be sent for the EMAILID. The e-mail will be sent only 
+ if the EMAILID is mapped to the ACTIONID that is specified in the EMAIL_ACTION_TABLE. 
+ Also, the e-mail can be send as To, Cc, and Bcc through RECIPIENTTYPE 
+ where 1 denotes To, 2 denotes Cc, and 3 denotes Bcc.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>SNMP_SET_ACTION_TABLE</B></span>: 
+ As explained above, rule engine performs a SET operation, when a given 
+ expression is evaluated. The expression or the details for the SET operation 
+ are provided in the table. It includes parameters such as </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic3-content>ACTIONID:The ID mentioned for SNMP SET action 
+ in the ACTION_TABLE. </p>
+
+<p class=Sub-topic3-content>VERSION: Version of the request.</p>
+
+<p class=Sub-topic3-content>OID: The OID of the managed object .</p>
+
+<p class=Sub-topic3-content
+	style="text-align: justify;">TYPEID: This denotes the data type of 
+ the managed object to which the SET operation is to be performed. Here, 
+ the mapping for the SNMP data type is done based on how it is defined 
+ in the SNMP API. For reference, see the <a href="http://www.webnms.com/products/javaagent/help/snmp_agent/javadocs/com/adventnet/snmp/snmp2/SnmpAPI.html"
+											target=_blank
+											title="SNMP API Javadoc">SNMP 
+ API javadocs</a>.</p>
+
+<p class=Sub-topic3-content>VALUE: Value to be set.</p>
+
+<p class=Sub-topic3-content>INSTANCE: Instance of the object.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="text-align: justify;"><span style="font-weight: bold;"><B>SNMP_TRAP_ACTION_TABLE</B></span>: 
+ This table gives information on the mapping of ACTIONID and TFTABLEID. 
+ The TFTABLEID is an identification for the trap forwarding table. </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content><span style="font-weight: bold;"><B>TRAP_FORWARDING_TABLE</B></span>: 
+ This contains the Trap Forwarding Table details that include the following:</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic3-content
+	style="text-align: justify;">TFTABLEID: An identification for the trap 
+ forwarding table and the trap will be send only to those entries present 
+ in the SNMP_TRAP_ACTION_TABLE. If given a value of &quot;0&quot;, this 
+ parameter will send trap to all entries available in the Trap Forwarding 
+ Table of the agent.</p>
+
+<p class=Sub-topic3-content>MANAGERHOST: This implies the IP address or 
+ the host of the manager.</p>
+
+<p class=Sub-topic3-content>MANAGERHOSTTYPE: This implies the host type 
+ (IPV4 or IPV6).</p>
+
+<p class=Sub-topic3-content>MANAGERPORT: This refers to the port at which 
+ the manager is running.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=func_ruleengine></a>17.5 Functioning of Rule 
+ Engine</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p>Now that we have known the tables in the rule engine configuration files, 
+ let us see the functioning of the rule engine to execute any expression 
+ based on the tables.</p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered
+									style="text-align: justify;"><span 
+ style="font-weight: bold;"><B>Rule Engine Initialization:</B></span> The SNMP 
+ agent-specific details such as SNMP port, version, etc., will be obtained 
+ by the Rule Engine and it will be initialized. Now all the .rule files 
+ in the <span style="font-style: italic;"><I>&lt;WebNMS Home&gt;/&lt;project_name&gt;/agent/bin/rule</I></span> 
+ directory will be checked and the rules given in the files will be executed.</p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered
+									style="text-align: justify;"><span 
+ style="font-weight: bold;"><B>Rule Execution:</B></span> First, the set of Ruleset(s) 
+ corresponding to the SNMP agent is determined. The details about the Ruleset(s) 
+ are available at RULESET_TABLE. If the Ruleset is active (Status = 1), 
+ then all the rules under this Ruleset are executed. <br>
+	<br>
+	From RULESET_RULE_RELATION_TABLE, the rules corresponding to a Ruleset 
+ are taken and executed one-by-one. The details about the rule(s) are taken 
+ from the RULE_TABLE. For each rule, a expression will be evaluated using 
+ the EXPRESSION table and if the expression is evaluated true, a set of 
+ actions can be performed.<br>&nbsp;</p></li>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs9">
+	<col class="whs10">
+	
+	<tr valign="middle" class="whs11">
+	<td width="10.398%" class="whs12">
+	<p><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs13"></td>
+	<td width="89.602%" class="whs14">
+	<p class="whs2"><span style="font-weight: bold;"><B>Note</B></span>: 
+ All the rules defined in .rule file will be executed only in the Scheduler 
+ mode. In the Trigger mode, you have to manually execute a particular Rule 
+ by using the code</td></tr>
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+	
+	<p>&nbsp;</p>
+	
+	<li class=kadov-p>
+	<p class="whs2"><span style="font-weight: bold;"><B>Expression 
+ Evaluation</B></span>: EXPRESSION table has the ID that associates itself 
+ to a table that provides the description of the expression. The expression 
+ may be simple such as attributeA<span style="color: rgb(51, 51, 255);"> 
+ </span><span style="font-weight: bold;"><B>!=</B></span><span style="color: rgb(51, 51, 255);"> 
+ </span>attributeB or complex such as {attributeA != attributeB}<span style="color: rgb(51, 51, 255);"> 
+ </span><span style="font-weight: bold;"><B>AND</B></span><span style="color: rgb(51, 51, 255);"> 
+ </span>{attributeB != 'A'}. To handle expressions, the following tables 
+ are used:</p>
+	
+	<p>&nbsp;</p>
+	</li>
+	
+	<ul>
+		
+		<li class=kadov-p><p>COMPOSEDEXPRESSION: This table is used for 
+ defining the complex expression. It can be of the form: <br>
+		SimpleExpression1 BooleanOperator SimpleExpresion2 </p></li>
+		
+		<li class=kadov-p><p>EOE: This table is used for defining the simple 
+ expressions, which will be of the form -<br>
+		LeftOperand Operator RightOperand </p></li>
+	</ul>
+	
+	&nbsp; 
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs9">
+	<col class="whs10">
+	
+	<tr valign="middle" class="whs11">
+	<td width="10.398%" class="whs12">
+	<p><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs13"></td>
+	<td width="89.602%" class="whs14">
+	<p class="whs2"><span style="font-weight: bold;"><B>Note</B></span>: 
+ If the Operator used is a unary operator such as IsChanged, then RightOperand 
+ <span style="text-align: justify;">is not necessary.</span></td></tr>
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+	
+	&nbsp; 
+	
+	<p class="whs2">To evaluate a expression of a rule, 
+ the corresponding EXPRESSIONID is considered. The EXPRESSION table will 
+ be checked for this EXPRESSIONID. If it is not present, this expression 
+ will be evaluated false or the Composed expression table is checked. In 
+ this table, the left and right operands (which again may be a simple/complex 
+ expression) will be checked recursively and proceeded further.<br>
+	<br>
+	If there is no entry for composed expression, then the EOE table is 
+ considered. To obtain the values of the left and right operands in simple 
+ expression defined in EOE table, the columns LEFTEXPID and RIGHTEXPID 
+ are used and they refer to the DATAID.<br>&nbsp;</p>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs8">
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells cellspacing='0' border='1' bordercolor='black' bordercolorlight='black' bordercolordark='black'>");
+//--></script>
+<col class="whs4">
+	
+	<tr valign="middle" class="whs11">
+	<td rowspan="1" colspan="1" width="100%" class="whs6">
+	<p>For Example, the following composed expression must be evaluated 
+ using Rule Engine, <br>
+	<br>
+	{ (agentNetstat == 'net') OR (agentPing == 'ping') } AND {aaplicationUserName 
+ == 'testing'} </p>
+	<p>&nbsp;</p>
+	<p>For calculating the preceding composed expression, <br>
+	In composed expression table, following entries should be present <br>
+	C1 -&gt; the whole expression <br>
+	C2 -&gt; { (agentNetstat == 'net') OR (agentPing == 'ping') } <br>
+	<br>
+	In EOE table, following entries will be present <br>
+	E1 -&gt;&nbsp; {aaplicationUserName == 'testing'} <br>
+	E2 -&gt;&nbsp; (agentNetstat == 'net') <br>
+	E3 -&gt;&nbsp; (agentPing == 'ping') </p>
+	<p>&nbsp;</p>
+	<p>The above expression can be represented as <br>
+	<br>
+	C1 -&gt; C2 AND E1 </p>
+	<p>&nbsp; </p>
+	<p>where C2 -&gt; E2 OR E3</td></tr>
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+	
+	<p>&nbsp;</p>
+	
+	<p>Using the DATAID, the constant or variable data used in the expressions 
+ can be retrieved in the following ways:</p>
+	
+	<p>&nbsp;</p>
+	
+	<ol>
+		
+		<li class=kadov-p><p>The DATAID is checked in the DATA_TABLE where 
+ it is associated to TYPEID depending on whether the data type is constant 
+ or SNMP. (that is, the value of attributes defined in MIB modules for 
+ which the agent is generated). </p></li>
+		
+		<li class=kadov-p><p class="whs2">If the data is 
+ constant, the value of the data will be mentioned in the CONSTANT_DATA_TABLE. 
+ The TYPEID column defines the type of the constant data (That is, java.lang.String, 
+ java.lang.Integer etc) in the AgentDetails.xml file.</p></li>
+		
+		<li class=kadov-p><p class="whs2">If the data is 
+ SNMP, the SNMP_DATA_TABLE is used to retrieve the value from the agent. 
+ In case of retrieving values from the table groups (defined in MIB), the 
+ relevant instance part should be given in the INSTANCE column.</p></li>
+	</ol>
+	
+	<p>&nbsp;</p>
+	
+	<li class=kadov-p><p class="whs2"><span style="font-weight: bold;"><B>Performing 
+ Actions:</B></span> Once the expression is evaluated true, the corresponding 
+ ActionSet, having a list of actions to be performed for this rule, is 
+ specified by the column ACTIONSETID. The list of actions in a particular 
+ ActionSet can be obtained from the ACTIONSET_TABLE.<br>
+	<br>
+	The details about each action will be present in the ACTION_TABLE. 
+ Now depending on the TYPEID column in ACTION_TABLE, three types of actions 
+ can be performed. They are as follows:</p></li>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SNMP Trap Action 
+ - This action is used for sending SNMP traps/notifications/informs to 
+ the manager.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted
+										style="text-align: justify;">SNMP 
+ Set Action - This action is used for performing an SNMP SET operation 
+ for an attribute defined in the MIB module for which the SNMP agent is 
+ generated.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Email Action - 
+ This action is used for sending e-mails.</p></li>
+	</ul>
+	
+	&nbsp; 
+	
+	<p class="whs2">4.1 <span style="font-weight: bold;"><B>SNMP 
+ Trap Action:</B></span> For performing SNMP Trap action, SNMP_TRAP_ACTION_TABLE 
+ is used. For sending traps, the configuration tables of the agent v3TrapForwardingTable/v1v2TrapForwardingTable 
+ are used. Here the relevant details such as manager host address and manager 
+ port are present. The OID of the traps generated by the Rule Engine is 
+ specified in the column TRAPOID. <br>
+	<br>
+	There is also a provision for sending additional Snmp varbinds along 
+ with the Trap PDU using DATA_LIST_TABLE.<br>
+	<br>
+	4.2 <span style="font-weight: bold;"><B>Snmp Set Action: </B></span>For performing 
+ this action, SNMP_SET_ACTION_TABLE is&nbsp; used. The value to be set 
+ is given in the VALUE column and the SNMP type of the value to be set 
+ is given by the corresponding TYPEID. For performing SNMP Set operations 
+ for the attributes in table groups, the instance part should be specified 
+ in the INSTANCE column.<br>&nbsp;</p>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs15">
+	<col class="whs16">
+	
+	<tr>
+	<td width="10.722%" class="whs17">
+	<p><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs13"></td>
+	<td width="89.278%" class="whs18">
+	<p class="whs2"><span style="font-weight: bold;"><B>Note</B></span>: 
+ For sending String data, the type STRING (notation from SNMP API class), 
+ not java.lang.String must be used.</td></tr>
+	</table>
+	
+	<p>&nbsp;</p>
+	
+	<p class="whs2">4.3 <span style="font-weight: bold;"><B>E-mail 
+ Action: </B></span>The EMAILID column denotes the 'From' address of the e-mail 
+ to be sent. The SMTP server configurations will be taken using the SERVERID 
+ column. Using the ACTIONID, the EMAIL_ACTION_RELATION_TABLE will be used 
+ for finding the intended recipients of the e-mail. There is a provision 
+ for using Macros in Subject and Message body. To use the macros, the ISMACROALLOWED 
+ column in ACTION_TABLE should be 1(true). </p>
+</ol>
+
+<p class=Sub-topic-1><a name=customize_ruleengine></a>17.6 Customizing 
+ Rule Engine</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p>The rule engine can be customized using the various interfaces packaged 
+ with the Agent Toolkit. The interfaces helps you to implement your own 
+ classes that in turn evaluates the rule file accordingly. The interfaces 
+ generated for rule engine are as follows:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Action</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>ComposedExpression</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>DataCollector</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>EmailAction</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Expression</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Macro</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>PersistanceHandler</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Rule</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>RuleEngine</p></li>
+</ul>
+
+<p class="whs2">While enabling the rule engine, it loads 
+ the classes related to the ruleset operations from the <span style="font-style: italic;"><I>ruleenginefactory.xml 
+ </I></span>file. This file is generated under the <span style="font-style: italic;"><I>&lt;</I></span>WebNMS<span 
+ style="font-style: italic;"><I>/Javaagent&gt;/snmpprojects/&lt;projectname&gt;/bin/conf</I></span> 
+ directory and contains the default implementation class names for expression, 
+ action, rule etc. You can enjoy your own functioning of the rule engine 
+ by providing his implementation classes in place of the default classes 
+ in the xml file.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=pack_details></a>17.7 Packaging Details</p>
+
+<p class=Sub-topic-1>&nbsp;</p>
+
+<p>The jars and the configuration files required for rule engine are as 
+ follows:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetRuleEngineFramework.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetSnmp.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetSnmpAgent.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Mail.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Activation.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>AdventNetAgentRuntimeUtilities.jar</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>conf/ruleenginefactory.xml</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>rule/RuleEngine_DBSchema.xml 
+ (optional)</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>rule/AgentDetails.xml 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>rule/RuleSet1.rule</p></li>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/snmpagent_j2mecdc.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_v2comp.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

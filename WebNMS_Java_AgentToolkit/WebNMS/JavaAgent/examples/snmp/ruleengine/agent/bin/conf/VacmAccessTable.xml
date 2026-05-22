@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: VacmAccessTable.xml,v 1.3 2009/08/26 04:29:10 babji Exp $ -->
+<Table>
+    <row>
+        <column name="vacmGroupName"  value="authGrp" ></column>
+        <column name="vacmAccessContextPrefix"  value="auth" ></column>
+        <column name="vacmAccessSecurityModel"  value="3" ></column>
+        <column name="vacmAccessSecurityLevel"  value="1" ></column>
+        <column name="vacmAccessContextMatch"  value="1" ></column>
+        <column name="vacmAccessReadViewName"  value="authView" ></column>
+        <column name="vacmAccessWriteViewName"  value="authView" ></column>
+        <column name="vacmAccessNotifyViewName"  value="authView" ></column>
+        <column name="vacmAccessStorageType"  value="3" ></column>
+        <column name="vacmAccessStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmGroupName"  value="noAuthGrp" ></column>
+        <column name="vacmAccessContextPrefix"  value="noAuth" ></column>
+        <column name="vacmAccessSecurityModel"  value="3" ></column>
+        <column name="vacmAccessSecurityLevel"  value="0" ></column>
+        <column name="vacmAccessContextMatch"  value="1" ></column>
+        <column name="vacmAccessReadViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessWriteViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessNotifyViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessStorageType"  value="3" ></column>
+        <column name="vacmAccessStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmGroupName"  value="noAuthGrp" ></column>
+        <column name="vacmAccessContextPrefix"  value="noAuth" ></column>
+        <column name="vacmAccessSecurityModel"  value="2" ></column>
+        <column name="vacmAccessSecurityLevel"  value="0" ></column>
+        <column name="vacmAccessContextMatch"  value="1" ></column>
+        <column name="vacmAccessReadViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessWriteViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessNotifyViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessStorageType"  value="3" ></column>
+        <column name="vacmAccessStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmGroupName"  value="noAuthGrp" ></column>
+        <column name="vacmAccessContextPrefix"  value="noAuth" ></column>
+        <column name="vacmAccessSecurityModel"  value="1" ></column>
+        <column name="vacmAccessSecurityLevel"  value="0" ></column>
+        <column name="vacmAccessContextMatch"  value="1" ></column>
+        <column name="vacmAccessReadViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessWriteViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessNotifyViewName"  value="noAuthView" ></column>
+        <column name="vacmAccessStorageType"  value="3" ></column>
+        <column name="vacmAccessStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmGroupName"  value="privGrp" ></column>
+        <column name="vacmAccessContextPrefix"  value="priv" ></column>
+        <column name="vacmAccessSecurityModel"  value="3" ></column>
+        <column name="vacmAccessSecurityLevel"  value="3" ></column>
+        <column name="vacmAccessContextMatch"  value="1" ></column>
+        <column name="vacmAccessReadViewName"  value="privView" ></column>
+        <column name="vacmAccessWriteViewName"  value="privView" ></column>
+        <column name="vacmAccessNotifyViewName"  value="privView" ></column>
+        <column name="vacmAccessStorageType"  value="3" ></column>
+        <column name="vacmAccessStatus"  value="1" ></column>
+    </row>
+</Table>

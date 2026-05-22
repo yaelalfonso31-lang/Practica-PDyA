@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<!--File Name		: AGENT-CONFIG-MIB-->
+<!--Date			: Wed Aug 08 14:30:53 GMT+05:30 2001-->
+<!--Author			: WebNMS Agent Toolkit (Java/JMX Edition) - TL1 Message Builder  -->
+
+<TL1MESSAGE-COMMANDSET VERSION="1.0">
+	<INPUT-MESSAGE CMD-VERB="GET">
+
+		<CMD-MODIFIER VALUE="SCALAR" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-group-scalar"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="group" TYPE="STRING"/>
+				<PARAM NAME="scalar" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="scalar" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting scalar value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="aclCommunity" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="MANAGERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="ManagerHost" TYPE="STRING" />
+				<PARAM NAME="ManagerPort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+
+		<CMD-MODIFIER VALUE="PROXYTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="proxyOid" TYPE="STRING" />
+				<PARAM NAME="proxyContextName" TYPE="STRING" />
+				<PARAM NAME="proxyEntryInstance" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TRAPRECEIVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="agentHost" TYPE="STRING" />
+				<PARAM NAME="agentTrapPortNumber" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TL1COMMIFCTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="commIfcIndex" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TL1TCPTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="tcpConnIpAddress" TYPE="STRING" />
+				<PARAM NAME="tcpConnPortNumber" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="SET">
+
+		<CMD-MODIFIER VALUE="SCALAR" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-group-scalar"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="group" TYPE="STRING"/>
+				<PARAM NAME="scalar" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="scalarValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="scalar" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting scalar value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="aclCommunity" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="MANAGERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="ManagerHost" TYPE="STRING" />
+				<PARAM NAME="ManagerPort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+
+		<CMD-MODIFIER VALUE="PROXYTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="proxyOid" TYPE="STRING" />
+				<PARAM NAME="proxyContextName" TYPE="STRING" />
+				<PARAM NAME="proxyEntryInstance" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TRAPRECEIVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="agentHost" TYPE="STRING" />
+				<PARAM NAME="agentTrapPortNumber" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TL1COMMIFCTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="commIfcIndex" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TL1TCPTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table-column"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+				<PARAM NAME="column" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="tcpConnIpAddress" TYPE="STRING" />
+				<PARAM NAME="tcpConnPortNumber" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="columnValue" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="column" TYPE="STRING" NAME_EQ_VAL="true" />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for setting column value from agent.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="GETALL">
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="aclCommunity" TYPE="STRING"  />
+				<PARAM NAME="aclAccess" TYPE="STRING"  />
+				<PARAM NAME="aclStatus" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="MANAGERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="ManagerHost" TYPE="STRING"  />
+				<PARAM NAME="ManagerPort" TYPE="STRING"  />
+				<PARAM NAME="Community" TYPE="STRING"  />
+				<PARAM NAME="UserName" TYPE="STRING"  />
+				<PARAM NAME="SecModel" TYPE="STRING"  />
+				<PARAM NAME="ContextName" TYPE="STRING"  />
+				<PARAM NAME="TimeOut" TYPE="STRING"  />
+				<PARAM NAME="Retries" TYPE="STRING"  />
+				<PARAM NAME="ManagerStatus" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+
+		<CMD-MODIFIER VALUE="PROXYTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="proxyOid" TYPE="STRING"  />
+				<PARAM NAME="proxyContextName" TYPE="STRING"  />
+				<PARAM NAME="proxyEntryInstance" TYPE="STRING"  />
+				<PARAM NAME="proxyHost" TYPE="STRING"  />
+				<PARAM NAME="proxyPortNumber" TYPE="STRING"  />
+				<PARAM NAME="proxySnmpVersion" TYPE="STRING"  />
+				<PARAM NAME="proxyCommunity" TYPE="STRING"  />
+				<PARAM NAME="proxyTimeOut" TYPE="STRING"  />
+				<PARAM NAME="proxyRetries" TYPE="STRING"  />
+				<PARAM NAME="proxyStatus" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TRAPRECEIVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="agentHost" TYPE="STRING"  />
+				<PARAM NAME="agentTrapPortNumber" TYPE="STRING"  />
+				<PARAM NAME="agentCommunity" TYPE="STRING"  />
+				<PARAM NAME="agentStatus" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TL1COMMIFCTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="commIfcIndex" TYPE="STRING"  />
+				<PARAM NAME="commIfcType" TYPE="STRING"  />
+				<PARAM NAME="commIfcInfo" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TL1TCPTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<RESPONSE-BLOCK TYPE="QUOTE">
+				<PARAM NAME="tcpConnIpAddress" TYPE="STRING"  />
+				<PARAM NAME="tcpConnPortNumber" TYPE="STRING"  />
+				<PARAM NAME="tcpConnStatus" TYPE="STRING"  />
+			</RESPONSE-BLOCK>
+			<DESCRIPTION>
+				This is for getting all rows from a table.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="CREATE">
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="aclCommunity" TYPE="STRING"  />
+				<PARAM NAME="aclAccess" TYPE="STRING"  />
+				<PARAM NAME="aclStatus" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="MANAGERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="ManagerHost" TYPE="STRING"  />
+				<PARAM NAME="ManagerPort" TYPE="STRING"  />
+				<PARAM NAME="Community" TYPE="STRING"  />
+				<PARAM NAME="UserName" TYPE="STRING"  />
+				<PARAM NAME="SecModel" TYPE="STRING"  />
+				<PARAM NAME="ContextName" TYPE="STRING"  />
+				<PARAM NAME="TimeOut" TYPE="STRING"  />
+				<PARAM NAME="Retries" TYPE="STRING"  />
+				<PARAM NAME="ManagerStatus" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="PROXYTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="proxyOid" TYPE="STRING"  />
+				<PARAM NAME="proxyContextName" TYPE="STRING"  />
+				<PARAM NAME="proxyEntryInstance" TYPE="STRING"  />
+				<PARAM NAME="proxyHost" TYPE="STRING"  />
+				<PARAM NAME="proxyPortNumber" TYPE="STRING"  />
+				<PARAM NAME="proxySnmpVersion" TYPE="STRING"  />
+				<PARAM NAME="proxyCommunity" TYPE="STRING"  />
+				<PARAM NAME="proxyTimeOut" TYPE="STRING"  />
+				<PARAM NAME="proxyRetries" TYPE="STRING"  />
+				<PARAM NAME="proxyStatus" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TRAPRECEIVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK TYPE="QUOTE">
+				<PARAM NAME="agentHost" TYPE="STRING"  />
+				<PARAM NAME="agentTrapPortNumber" TYPE="STRING"  />
+				<PARAM NAME="agentCommunity" TYPE="STRING"  />
+				<PARAM NAME="agentStatus" TYPE="STRING"  />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for creating a new row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+	<INPUT-MESSAGE CMD-VERB="DELETE">
+
+		<CMD-MODIFIER VALUE="AUTHTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="aclCommunity" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="MANAGERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="ManagerHost" TYPE="STRING" />
+				<PARAM NAME="ManagerPort" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="PROXYTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="proxyOid" TYPE="STRING" />
+				<PARAM NAME="proxyContextName" TYPE="STRING" />
+				<PARAM NAME="proxyEntryInstance" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+
+		<CMD-MODIFIER VALUE="TRAPRECEIVERTABLE" >
+			<IDENTIFIER-SYNTAX TYPE="ACCESS-ID" >
+				<TYPE-SYNTAX VALUE="module-table"/>
+				<PARAM NAME="module" TYPE="STRING"/>
+				<PARAM NAME="table" TYPE="STRING"/>
+			</IDENTIFIER-SYNTAX>
+			<MESSAGE-PAYLOAD-BLOCK>
+				<PARAM NAME="agentHost" TYPE="STRING" />
+				<PARAM NAME="agentTrapPortNumber" TYPE="STRING" />
+			</MESSAGE-PAYLOAD-BLOCK>
+			<DESCRIPTION>
+				This is for deleting a row.
+			</DESCRIPTION>
+		</CMD-MODIFIER>
+	</INPUT-MESSAGE>
+
+</TL1MESSAGE-COMMANDSET>

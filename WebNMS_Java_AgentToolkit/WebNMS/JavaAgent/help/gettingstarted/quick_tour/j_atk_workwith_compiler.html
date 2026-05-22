@@ -1,0 +1,269 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_atk_workwith_compiler</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=548>
+<meta name=layout-width content=684>
+<meta name=date content="07 9, 2003 11:03:54 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+table.whs1 {border-spacing: 0px;}
+col.whs2 {width: 100px;}
+col.whs3 {width: 66px;}
+col.whs4 {width: 122px;}
+col.whs5 {width: 416px;}
+th.whs6 {width: 100px;}
+th.whs7 {width: 66px;}
+th.whs8 {width: 122px;}
+th.whs9 {width: 416px;}
+p.whs10 {text-align: center;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/j_atk_workwith_editor.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/j_atk_workwith_configtool.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Quick Tour\nAgent Toolkit Java Edition Overview\nWorking with Compiler tools ");
+addAvenueInfo("Untitled","quick_tour/j_atk_workwith_editor.html","quick_tour/j_atk_workwith_configtool.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Working with Compiler tools </h1>
+
+<p>&nbsp;</p>
+
+<p>Generating source code for a given MIB File or a TCS file, instrumenting 
+ the stub files and compiling the agent, forms the most important phase 
+ in the agent development process. To execute this process, the Agent Toolkit 
+ provides some intuitive visual development tools called the JMX Compiler, 
+ MIB Compiler and TL1 Compiler.</p>
+
+<p>&nbsp;</p>
+
+<p>These tools take the input messages and generate java code for the same 
+ at ease. The steps involved in working with these tools are similar and 
+ thus have been listed commonly. They are:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Generates java code 
+ for building Multi-Protocol, SNMP and TL1 Agents with the JMX Compiler,&nbsp; 
+ MIB Compiler and TL1 Compiler respectively.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Instrument the generated 
+ code. This has to be done by the developer, based on his requirement. 
+ The toolkit provides a powerful UI, which allows the users to develop 
+ their agent applications specific to their requirements based on the options 
+ selected in the UI.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Compile the generated 
+ code.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Test the developed 
+ agent by invoking the test tools (MBean Browser, MIB Browser and TL1 Browser 
+ respectively.)</p></li>
+</ul>
+
+<p>The following table gives you the input that goes into the compilers, 
+ the output received from it and exact place where the output is used in 
+ the agent development process:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+<col class="whs2">
+<col class="whs3">
+<col class="whs4">
+<col class="whs5">
+
+<tr>
+<th colspan="1" rowspan="1" class="whs6">Compilers</th>
+<th class="whs7">Input</th>
+<th class="whs8">Output</th>
+<th class="whs9">Output Utilization</th></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=100>
+<p align:
+	center;>JMX Compiler</td>
+<td colspan=1
+	rowspan=1
+	width=66>
+<p align="center" class="whs10">MIB file&nbsp;</td>
+<td colspan=1
+	rowspan=1
+	width=122>
+<p align="center" class="whs10">Generated code</td>
+<td colspan=1
+	rowspan=1
+	width=416>
+<p>The generated code is instrumented and compiled to get the Multi-Protocol 
+ agent</td></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=100>
+<p align="center" class="whs10">MIB Compiler</td>
+<td colspan=1
+	rowspan=1
+	width=66>
+<p align="center" class="whs10">MIB File</td>
+<td colspan=1
+	rowspan=1
+	width=122>
+<p align="center" class="whs10">Generated Code</td>
+<td colspan=1
+	rowspan=1
+	width=416>
+<p>The generated code is instrumented and compiled to get the SNMP agent.</td></tr>
+
+<tr>
+<td colspan=1
+	rowspan=1
+	width=100>
+<p align="center" class="whs10">TL1 Compiler</td>
+<td colspan=1
+	rowspan=1
+	width=66>
+<p align="center" class="whs10">TCS File</td>
+<td colspan=1
+	rowspan=1
+	width=122>
+<p align="center" class="whs10">Generated Code</td>
+<td colspan=1
+	rowspan=1
+	width=416>
+<p>The generated code is instrumented and compiled to get the Standalone 
+ TL1 Agent</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/j_atk_workwith_editor.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/j_atk_workwith_configtool.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

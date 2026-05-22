@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: AtTable.xml,v 1.2 2009/08/26 04:29:09 babji Exp $ -->
+<table>
+    <row>
+        <column name="atIfIndex"  value="1" ></column>
+        <column name="atPhysAddress"  value="atPhysAddress not initialized" ></column>
+        <column name="atNetAddress"  value="192.168.1.158" ></column>
+    </row>
+</table>

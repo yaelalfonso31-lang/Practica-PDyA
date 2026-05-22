@@ -1,0 +1,380 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>j_atk_workwith_mgmttool</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=agent-support>
+<meta name=date content="05 24, 2004 9:43:15 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1663>
+<meta name=layout-width content=628>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+table.whs1 {border-spacing: 0px; border-spacing: 0px;}
+col.whs2 {width: 274px;}
+th.whs3 {width: 274px;}
+td.whs4 {width: 274px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/j_atk_workwith_configtool.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/j_java_architectures.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Quick Tour\nAgent Toolkit Java Edition Overview\nWorking with Management Tools");
+addAvenueInfo("Untitled","quick_tour/j_atk_workwith_configtool.html","quick_tour/j_java_architectures.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>Working with Management Tools </h1>
+
+<p>&nbsp; </p>
+
+<p>The management tools packaged with WebNMS Agent Toolkit are</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#MIB">MIB 
+ Browser</a></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#TL1">TL1 
+ Browser</a> and</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="#MBean">MBean 
+ Browser</a></p></li>
+</ul>
+
+<p>These browsers are used for testing the agents developed. An agent created 
+ by the compiler tools becomes a complete agent only when it responds properly 
+ to the queries made by the managers. Hence these management tools act 
+ as managers and tests the agents.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=MIB></a>MIB Browser</p>
+
+<p>&nbsp;</p>
+
+<p>MIB Browser is an intuitive visual test tool used in testing the Standalone 
+ SNMP Agent and Multi-Protocol SNMP Adaptor.</p>
+
+<p>The MIB Browser is a complete SNMP Browser that enables loading of MIB, 
+ MIB browsing, walking MIB tree, searching MIB and performing all other 
+ SNMP related functions to users. Viewing and operating the data available 
+ through a SNMP Agent on a managed device, e.g. a router, switch, hub etc., 
+ is made possible by using the MIB Browser. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Features of WebNMS MIB Browser </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The WebNMS MIB 
+ Browser provides the capability to load and view MIB Modules in a MIB 
+ Tree.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The WebNMS MIB 
+ Browser facilitates in traversing the MIB tree to look at the definitions 
+ for each node of the MIB tree, to a particular object defined in the MIB.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The WebNMS MIB 
+ Browser facilitates in performing the basic SNMP Operations like Get, 
+ GetNext, GetBulk and Set.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The WebNMS MIB 
+ Browser supports the Multi-Varbind requests.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The WebNMS MIB 
+ Browser enables real-time plotting of SNMP data in a Graph. Currently 
+ two types of graph are supported. They are line graph&nbsp;and bar&nbsp;graph.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The line graph 
+ facilitates the viewing of multiple real-time graphs of data in the managed 
+ device as it changes in tune with time.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The WebNMS MIB 
+ Browser provides a user-friendly view of SNMP Table data. The table data 
+ can be viewed in a separate window called SNMP Table Panel.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Trap Viewer forms 
+ an integral part of the WebNMS MIB Browser, which enables the viewing 
+ of incoming traps. It also facilitates in parsing the traps.</p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>The following table gives you the input that 
+ goes into the MIB Browser, the output you receive from it and where the 
+ output is used in the agent development process: </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+	<col class="whs2">
+	<col class="whs2">
+	
+	<tr>
+	<th width="274px" class="whs3">Input</th>
+	<th width="274px" class="whs3">Output</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs4">
+	<p>MIB File, Request Type, OID, Value, Max-Repeaters, Non-Repeaters, 
+ Community etc.</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs4">
+	<p>Response from the Agent</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-1><a name=TL1></a>TL1 Browser</p>
+
+<p>&nbsp;</p>
+
+<p>The TL1 Browser&nbsp;is an intuitive visual test tool used for testing 
+ the Standalone TL1 Agent and Multi-Protocol TL1 Adaptor. The TL1 Browser 
+ enables loading of TL1 Command Set files and TL1 Data Set Files and performing 
+ all TL1 operations. It allows the user to view and operate on data available 
+ through a TL1 Agent on a managed device thereby managing the device. Example 
+ : Telecom switch. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>Features of WebNMS TL1 Browser </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Capability to load 
+ and use multiple files having different set of input messages.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Support to load 
+ either the TCS file or Text file in the TL1 tree</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Provides text area 
+ to display all the details of the input message like command code, TID, 
+ AID, Correlation Tag, General Block and Message Pay load block.</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Provides text area 
+ to display response messages, autonomous messages and log messages.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>The following table gives you the input that 
+ goes into the MIB Browser, the output you receive from it and where the 
+ output is used in the agent development process: </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs1">
+	<col class="whs2">
+	<col class="whs2">
+	
+	<tr>
+	<th width="274px" class="whs3">Input</th>
+	<th width="274px" class="whs3">Output</th></tr>
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="274px" class="whs4">
+	<p>TCS File, Command Code, Access Identifier, Message Payload Block 
+ etc.</td>
+	<td colspan="1" rowspan="1" width="274px" class="whs4">
+	<p>Performs the required operation on the device/system</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-1><a name=MBean></a>MBean Browser</p>
+
+<p>&nbsp;</p>
+
+<p>MBean Browser is a tool provided by the Agent Toolkit in order to test 
+ the Multi-Protocol Agent for various RPC protocols. The user can view 
+ and operate on the data&nbsp;about the managed device available through 
+ the Multi-Protocol Agent. For accessing the data, the Multi-Protocol Agent 
+ has to be queried and this is done with the help of MBean Browser. Currently 
+ the protocols supported by MBean browser are:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>RMI</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CORBA</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>HTTP</p></li>
+</ul>
+
+<p>The MBean browser uses the client side API provided for accessing the 
+ MBeans through the connectors (RMI, HTTP or CORBA Connectors) at the server 
+ side. The default hostname and the ports are:</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>CORBA - localhost: 
+ 1050 </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>RMI - localhost: 1099 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>HTTP - localhost: 8050 
+ </p></li>
+</ul>
+
+<p>The MBean Browser is extremely user friendly as all the functionalities 
+ are accessible with just a click of the mouse. </p>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../quick_tour/j_atk_workwith_configtool.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../quick_tour/j_java_architectures.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

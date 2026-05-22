@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<fts>
+<chunkinfo url="whfwdata0.xml" first="0" last="broadcast"/>
+<chunkinfo url="whfwdata1.xml" first="brows" last="distinction"/>
+<chunkinfo url="whfwdata2.xml" first="distribut" last="idl"/>
+<chunkinfo url="whfwdata3.xml" first="ie" last="mod"/>
+<chunkinfo url="whfwdata4.xml" first="model" last="record"/>
+<chunkinfo url="whfwdata5.xml" first="redhatlinux" last="subagentlinkdown"/>
+<chunkinfo url="whfwdata6.xml" first="subagentlinkup" last="worry"/>
+<chunkinfo url="whfwdata7.xml" first="would" last="zip"/>
+
+<tchunkinfo first="0" last="33" url="whftdata0.xml" />
+
+</fts>

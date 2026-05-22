@@ -1,0 +1,487 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>relation_service</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta name=Author content=agent-support>
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=2934>
+<meta name=layout-width content=684>
+<meta name=date content="07 3, 2003 9:44:55 AM">
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; color: #000000;}
+table.whs2 {border-spacing: 0px;}
+col.whs3 {width: 851px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_timer_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_custom_adaptors.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Using the Relation Service");
+addTocInfo("Using the Relation Service\nTerms used in Relation Service");
+addTocInfo("Using the Relation Service\nDefining Relations");
+addTocInfo("Using the Relation Service\nDefining Role Information");
+addTocInfo("Using the Relation Service\nDefining Relation Types");
+addTocInfo("Using the Relation Service\nCreating Relations");
+addTocInfo("Using the Relation Service\nRelation Service Notifications");
+addTocInfo("Using the Relation Service\nOperations of the Relation Service");
+addAvenueInfo("Untitled","jmx/j_jmx_timer_service.html","jmx/j_jmx_custom_adaptors.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>21.0 Using the Relation Service</h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>21.1 <a href="#overview">Relation Service : An Overview</a></p>
+
+<p>21.2 <a href="#terms used in relation service">Terms used in Relation 
+ Service</a> </p>
+
+<p>21.3 <a href="#defining relations">Defining Relations</a> </p>
+
+<p>21.4 <a href="#defining role information">Defining Role Information</a> 
+ </p>
+
+<p>21.5 <a href="#defining relation types">Defining Relation Types</a> 
+ </p>
+
+<p>21.6 <a href="#creating relations">Creating Relations</a> </p>
+
+<p>21.7 <a href="#relation service notifications">Relation Service Notifications</a> 
+ </p>
+
+<p>21.8 <a href="#operations">Operations of the Relation Service</a> </p>
+
+
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME=overview></a>21.1 Relation Service : An Overview</p>
+
+<p>&nbsp;</p>
+
+<p>Relation Service allows to define a model for relations between MBeans. 
+ A Relation is an user defined association between MBeans in specified 
+ roles. The<b> javax.management.relation </b>package contains classes&nbsp; 
+ used for constructing an object&nbsp; that represents a relation. It also 
+ contains the Relation Service,&nbsp; which centralizes all operations 
+ on relations in an agent. </p>
+
+<p>With the help of Relation Service, users can <b>create, update, </b>and<b> 
+ remove relations</b>. The Relation Service can also perform queries on 
+ all the relations to find related MBeans.</p>
+
+<p>&nbsp;</p>
+
+<p>The Relation Service itself is registered as a StandardMBean with the 
+ MBeanServer, therefore enabling the Relation Service remotely Manageable. 
+ The relation service exposes an attribute called Active that is false 
+ until its MBean is registered with the MBean server. All&nbsp; the operations 
+ that handle relation or role MBeans, either directly or indirectly, will 
+ throw an exception when the service is not active.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name="terms used in relation service"></a>21.2 
+ Terms used in Relation Service</p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;"><a name=role></a>Role </b>: A named category 
+ of functionality that is performed by an MBean. A role describes the MBean 
+ objects that perform that role and is implemented by the Role class.<br>
+<br>
+<a name="role information"></a><b>Role Information</b>: Information about 
+ the role such as the name of the role, minimum and maximum number of MBeans 
+ that are allowed to perform that role. Role information is implemented 
+ by the RoleInfo class.<b><br>
+<br>
+<a name="relation type"></a>Relation type</b>: Metadata that describes 
+ the relationships between RoleInfo objects. The Relation Type interface 
+ provides information about the relation type, such as the name of the 
+ relation type and the various roles that make up that type.<b><br>
+<br>
+<a name=relation></a>Relation</b>: An instance of a relation type. Metadata 
+ describing the relationship between MBeans (i.e., the relation type) provides 
+ the constraints on the relation that allow the relation service to be 
+ used to ensure that the relation remains consistent at all times. Once 
+ a relation has been instantiated, it must remain consistent, or the relation 
+ service will throw an exception. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="defining relations"></a>21.3 Defining Relations</p>
+
+<p>&nbsp;</p>
+
+<p>A Relation is defined by a Relation Type that provides information about 
+ the roles it contains, such as their multiplicity and the class name of 
+ the MBeans satisfying the role.&nbsp; A set of one or more roles defines 
+ a relation type. The relation type is a template for all relation instances 
+ that wish to associate MBeans representing its roles. The term &quot;relation&quot; 
+ means a specific instance of a relation that associates existing MBeans 
+ according to the roles in its defining relation type. </p>
+
+<p>Defining relations involves the following steps : </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Defining Role Information</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Defining Relation Types</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Creating Relations</p></li>
+</ul>
+
+<p><b style="font-weight: bold;">Example</b>, we can say that Students 
+ and Class are roles. Students represent the students of a class. This 
+ belongs to an MBean class. Class represents the class to which a student 
+ belongs, which is of another MBean class. We might define a relation type 
+ containing these two roles and call it Student Management: </p>
+
+<p>&nbsp;</p>
+
+<p><b style="font-weight: bold;">Simple use-case for the example: </b></p>
+
+<ol>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The Management registers 
+ a student in a Class. The class already has 24 students. A check is done 
+ and it is determined that this class is allowed accommodate minimum 10 
+ students and maximum 25 students. So, the student is registered. </p></li>
+	
+	<li class=kadov-p-CNumbered><p class=Numbered>The Management decides 
+ to registers one more student to this class. As they have defined the 
+ number of students to be minimum 10 and maximum 25, and they are trying 
+ to add a twenty sixth, they are not allowed to add the extra student.</p></li>
+</ol>
+
+<p class=Sub-topic-1><a NAME="defining role information"></a>21.4 Defining 
+ Role Information</p>
+
+<p>&nbsp;</p>
+
+<p>The first step involved in defining relations is to represent information 
+ about the roles.&nbsp; The role information is represented by the <b>RoleInfo 
+ class</b>. In our example, students and class are roles.&nbsp; You have 
+ to provide the following information about the roles: </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A name string . The 
+ name can be any string that is manipulated by the Java String class&nbsp; 
+ It will be used to retrieve the corresponding MBeans when accessing a 
+ relation instance.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The MBean Class name 
+ for this role.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Read-write permissions. 
+ The read-write permissions apply to all of the MBeans in the role, since 
+ the value of a role is read or written as a complete list. The default 
+ is both readable and writeable.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>The minimum and maximum 
+ number of MBeans required for this role to be fulfilled (the default is 
+ 1..1).</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A description string 
+ (the default is a null string).</p></li>
+</ul>
+
+<p>To build an array of RoleInfo objects that are intended to define a 
+ relation type, you need to define a valid set of roles. All role names 
+ must be unique within the array, and none of the array’s elements should 
+ be null. Also, the minimum and maximum cardinalities must define a range 
+ of at least one integer.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="defining relation types"></a>21.5 Defining 
+ Relation Types</p>
+
+<p>&nbsp;</p>
+
+<p>After defining the role information, the next step in defining Relations 
+ is to define a Relation Type.&nbsp; This can be done by associating a 
+ name for the relation type with a non-empty array of RoleInfo objects. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p>The method<b> createRelationType()</b> in the Relation Service class 
+ is used to create a relation type (RelationTypeSupport object) with given 
+ role information (provided by the RoleInfo objects), and adds it in the 
+ Relation Service. </p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width=851>
+<p class=Code>public void createRelationType(java.lang.String theRelTypeName, 
+ RoleInfo[] theRoleInfoArray) throws java.lang.IllegalArgumentException, 
+ InvalidRelationTypeException</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>The relation type name given by the caller must be unique among all 
+ relation type names already created in the relation service. Relations 
+ refer to this name to define their type, and the service verifies that 
+ the roles of the relation match the role information in this type. </p>
+
+<p>&nbsp;</p>
+
+<p>The Relation Service class provides methods for managing the list of 
+ relation types it stores. The <b>removeRelationType</b> removes the type’s 
+ definition from the relation service and also removes all relation instances 
+ of this type. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="creating relations"></a>21.6 Creating Relations</p>
+
+<p>&nbsp;</p>
+
+<p>After defining role information and relation types, the next step is 
+ to create a relation. A relation is a set of roles, which fulfills all 
+ the role information of the relation type. The Role object contains a 
+ role name and value, which is the list of MBeans that fulfills the role. 
+ The RoleList object contains the set of roles used when setting a relation 
+ or getting its role values. </p>
+
+<p>&nbsp;</p>
+
+<p>In order to create a relation, you must provide a set of roles whose 
+ values will initialize the relation correctly. The <b>createRelation</b> 
+ method creates a simple relation (represented by a RelationSupport object) 
+ of given relation type, and adds it in the Relation Service. Roles are 
+ initialized according to the role list provided in parameter. A RelationNotification, 
+ with type RELATION_BASIC_CREATION, is sent. </p>
+
+<p>&nbsp;</p>
+
+<p>The <b>createRelation</b> method raises an exception, if the provided 
+ roles do not fulfill the specified relation type.</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+<col class="whs3">
+
+<tr>
+<td width=851>
+<p class=Code>public void createRelation(java.lang.String theRelId,<br>
+java.lang.String theRelTypeName,<br>
+RoleList theRoleList)<br>
+throws RelationServiceNotRegisteredException,<br>
+java.lang.IllegalArgumentException,<br>
+RoleNotFoundException,<br>
+InvalidRelationIdException,<br>
+RelationTypeNotFoundException,<br>
+InvalidRoleValueException</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p>The corresponding <b>removeRelation method</b> is also exposed for management 
+ operations. Removing a relation means that you can no longer access it 
+ through the relation service, and the isRelation operation returns false 
+ when given its relation identifier.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a NAME="relation service notifications"></a>21.7 
+ Relation Service Notifications</p>
+
+<p>&nbsp;</p>
+
+<p>The Relation Service class implements the NotificationBroadcaster by 
+ extending NotificationBroadcasterSupport to send notifications when a 
+ relation is removed from it.&nbsp; It implements the NotificationListener 
+ interface to be able to receive notifications concerning unregistration 
+ of MBeans referenced in relation roles and relation MBeans.</p>
+
+<p>The Relation Service sends a Notification to all the listeners, in the 
+ following cases :</p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A new relation is created</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>An existing relation 
+ is updated</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>A relation is removed</p></li>
+</ul>
+
+<p class=Sub-topic-1><a NAME=operations></a>21.8 Operations of the Relation 
+ Service</p>
+
+<p>&nbsp;</p>
+
+<p>The relation service supports to provide the following operations, in 
+ addition to creating and removing relation types and instances. The methods 
+ for the same are available in the <b>Relation Service class</b>. </p>
+
+<ul>
+	
+	<li style="class=kadov-P-CBulletted: ;"
+		class=kadov-p-CBulletted><p class=Bulletted>Retrieves the MBeans 
+ associated to given one in a relation.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieves the relations 
+ where a given MBean is referenced.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Returns the relation 
+ IDs for relations of the given type.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Returns the relation 
+ IDs for relations of the given type.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieves names of 
+ all known relation types.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieves MBeans referenced 
+ in the various roles of the relation.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Returns name of associated 
+ relation type for the given relation.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieves role value 
+ for given role name in the given relation.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieves the number 
+ of MBeans currently referenced in the given role.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieves role info 
+ for given role of a given relation type.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieves list of role 
+ information (RoleInfo objects) of a given relation type.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Retrieves values of 
+ roles with given names in the given relation.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted>Sends a notification 
+ for a relation creation, a relation removal, and a role update in the 
+ given relation.</p></li>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../jmx/j_jmx_timer_service.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../jmx/j_jmx_custom_adaptors.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

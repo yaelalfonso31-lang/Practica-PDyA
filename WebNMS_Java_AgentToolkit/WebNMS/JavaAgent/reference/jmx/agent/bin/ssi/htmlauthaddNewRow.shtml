@@ -1,0 +1,69 @@
+<html>
+<head>
+<title>com.adventnet.adaptors.html.HtmlAuthTable</title>
+<style>
+        a
+{ text-decoration:none;
+}
+</style>
+</head>
+<body bgcolor="#FFFFFF" marginheight=0 topmargin=0 marginwidth=5 leftmargin=5 link="#0000FF"  vlink="#0000FF"  alink="#FF0000">
+<form method="Post" action="Jmx_static?fname=htmlauth.shtml">
+<input type="hidden" name="attrbName" value="Admin:type=HtmlAuth">
+<input type="hidden" name="fname" value="htmlauth.shtml">
+<table width="100%" border=0 cellspacing=0 cellpadding=0>
+	<tr>
+		<td valign=TOP>
+			<table cellspacing="2" bgcolor="#FFFFFF" border=0 width="100%" height="20">
+				<tr BGCOLOR="#CFE8FE">
+					<td height=20 background="images/bline1.jpg" align=LEFT><font size=+1 color="#0000FF" face="Arial"><b>com.adventnet.adaptors.html.HtmlAuthTable</b></font></td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td>&nbsp;</td>
+	</tr>
+	<tr>
+		<td>
+			<table BORDER=0 width="85%" >
+				<tr BGCOLOR="#C0C0C0">
+					<td ALIGN=CENTER><b><font face="arial" color="#000000" size=-1>&nbsp;Attribute Name</font></b></td>
+					<td ALIGN=CENTER><b><font face="arial" color="#000000" size=-1>&nbsp;Attribute Type</font></b></td>
+					<td ALIGN=CENTER><b><font face="arial" color="#000000" size=-1>&nbsp;Attribute Value</font></b></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>User</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td align=center><font face="arial" color="#000000" size=-1><input type=text name="User" value="" size=15></font></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>Password</font></td>
+					<td><font face="arial" color="#000000" size=-1>String</font></td>
+					<td align=center><font face="arial" color="#000000" size=-1><input type=text name="Password" value="" size=15></font></td>
+				</tr>
+				<tr BGCOLOR="#E0E0E0">
+					<td><font face="arial" color="#000000" size=-1>AccessType</font></td>
+					<td><font face="arial" color="#000000" size=-1>Integer</font></td>
+					<td align=center><font face="arial" color="#000000" size=-1><input type=text name="AccessType" value="" size=15></font></td>
+				</tr>
+				<tr>
+					<td ALIGN=RIGHT COLSPAN=3><input type="submit" name="Cancel" value="Cancel">&nbsp;&nbsp;<input type="submit" name="AddRow" value="Add Row"></td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td valign=TOP>
+			<table cellspacing="2" bgcolor="#FFFFFF" border=0 width="100%" height="20">
+				<tr BGCOLOR="#CFE8FE">
+					<td height=20 background="images/bline1.jpg" align=LEFT>&nbsp;</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+<div align=left> <font face="Arial,helvetica" color="#000000" size=-1>Copyright (c)2009  ZOHO Corp. All Rights Reserved.</font></div>
+</form>
+</body></html>
+

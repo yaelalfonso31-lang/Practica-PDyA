@@ -1,0 +1,190 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>j_jmx_snmp_proxy</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="Author" content="cagent-support">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="985">
+  <meta name="layout-width" content="742">
+  <meta name="date" content="05 23, 2003 3:21:53 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+  <style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+  </style><!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+p.whs1 {text-align: center; font-size: 14pt; font-weight: bold; margin-left: 0px;}
+p.whs2 {text-align: center; font-size: 14pt; font-weight: bold;}
+p.whs3 {text-align: center;}
+img_whs4 {width: 331px; height: 328px;}
+p.whs5 {font-family: Arial,Helvetica;}
+table.whs6 {width: 100%; border-collapse: separate;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs1 {margin-left:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<p align="center" class="whs1">SNMP Proxy</p>
+<p align="center" class="whs2">&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">AdventNet Multi-Protocol
+agent also supports the proxy function   using the SNMP protocol, where requests
+for an OID sub-tree can be forwarded   to another SNMP agent. This is implemented
+using the com.adventnet.snmp.snmp2.agent.SnmpProxy   JavaBean.</font> </p>
+<p>&nbsp;</p>
+<p align="center" class="whs3"><img src="images/smnp_proxy.jpg" width="331px" height="328px" border="0" class="img_whs4"> </p>
+<p class="whs5">&nbsp;</p>
+<p><font style="font-family: Arial,Helvetica;" face="arial">The Proxy bean
+is useful in statically registering the   subagents with the Multi-protocol
+Master agent (i.e the&nbsp; SnmpAdaptor).It   can only be used in registering
+the subagents during the Master agent   start-up. The proxy works much the
+same as Dynamic Registration, except   that the subagent's entries cannot
+be added dynamically. If your implementation   does not require the subagents
+to be added dynamically, then SnmpProxy   can be used.</font> </p>
+<p class="whs5">The code for adding a proxy for
+ mib-2 to host="localhost" and port=161 is shown below . <br>
+&nbsp;</p>
+<p class="whs5">&nbsp; </p>
+<!--(Table)=========================================================-->
+<table border=1 bordercolor=#000000 x-use-null-cells width="100%" border="4" bordercolor="#000000" class="whs6">
+  <tbody>
+    <tr>
+      <td><font style="font-size: small; font-family: 'Courier New';"
+ size="3" face="courier new"><i style="font-style: italic;">MBeanServer  
+server =&nbsp; MBeanServerFactory.createMBeanServer();&nbsp;</i> <i><br>
+&nbsp;SnmpAdaptor snmpadaptor = new SnmpAdaptor();&nbsp;</i> <i><br>
+&nbsp;String name =&nbsp;&nbsp;&nbsp;&nbsp; server.getDefaultDomain()</i>
+ <i><br>
+&nbsp;+":type=com.adventnet.adaptors.snmp.SnmpAdaptor,protocol=snmp,</i>
+ <i><br>
+&nbsp;port=8001";&nbsp;</i> <i><br>
+&nbsp;server.registerMBean(snmpadaptor, new ObjectName(name));&nbsp;</i>
+ </font>
+      <p><font style="font-size: small; font-family: 'Courier New';"
+ size="3" face="courier new"><i style="font-style: italic;">&nbsp;// Instantiate
+ the SnmpProxy bean&nbsp;</i> <i><br>
+&nbsp;com.adventnet.snmp.snmp2.agent.SnmpProxy&nbsp;</i> <i><br>
+&nbsp;snmpProxy1 =&nbsp; new com.adventnet.snmp.snmp2.agent.SnmpProxy();&nbsp;</i>
+ </font></p>
+      <p><font style="font-size: small; font-family: 'Courier New';"
+ size="3" face="courier new"><i style="font-style: italic;">&nbsp;// setting
+ the proxy host&nbsp;</i> <i><br>
+&nbsp;snmpProxy1.setAgentHost("localhost");&nbsp;</i> </font></p>
+      <p><font style="font-size: small; font-family: 'Courier New';"
+ size="3" face="courier new"><i style="font-style: italic;">&nbsp;// setting
+ the proxy port&nbsp;</i> <i><br>
+&nbsp;snmpProxy1.setAgentPortNumber(161);&nbsp;</i> </font></p>
+      <p><font style="font-size: small; font-family: 'Courier New';"
+ size="3" face="courier new"><i style="font-style: italic;">&nbsp;// setting
+ the proxy registered OID&nbsp;</i> <i><br>
+&nbsp;snmpProxy1.setRegisteredOid(".1.3.6.1.2.1");&nbsp;</i>   </font></p>
+      <p><font style="font-size: small; font-family: 'Courier New';"
+ size="3" face="courier new"><i style="font-style: italic;">&nbsp;// Registering
+ the proxy with the SnmpAdaptor&nbsp;</i> <i><br>
+&nbsp;snmpProxy1.addRegistrationListener(snmpadaptor);</i></font></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+&nbsp;<br>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+</html>

@@ -1,0 +1,2297 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>proxy</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Author content=naren>
+<meta name=date content="05 24, 2004 9:35:26 PM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=14716>
+<meta name=layout-width content=740>
+
+
+<!--(Links)=========================================================-->
+
+ <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Style Sheet)===================================================-->
+
+<style>
+<!--
+
+A {
+	x-text-underline: off;
+	x-text-overline: off;
+	x-text-line-through: off;
+	/*begin!kadov{{*/ text-decoration: none none none; /*}}end!kadov*/ 
+}
+
+body {
+	background-color: #ffffff;
+}
+
+-->
+</style>
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: aligncenter; color: #000000;}
+p.whs2 {text-align: center;}
+img_whs3 {border-style: none; width: 500px; height: 130px;}
+col.whs4 {width: 44px;}
+col.whs5 {width: 792px;}
+td.whs6 {width: 44px;}
+img_whs7 {border-style: none; border: medium none; width: 42px; height: 42px; float: none;}
+td.whs8 {width: 792px;}
+col.whs9 {width: 851px;}
+td.whs10 {width: 851px;}
+p.whs11 {font-family: Arial, Helvetica;}
+table.whs12 {float: alignleft; border-left-style: Outset; border-left-width: 1px; border-top-style: Outset; border-top-width: 1px; border-right-style: Outset; border-right-width: 1px; border-bottom-style: Outset; border-bottom-width: 1px; border-left-color: #c0c0c0; border-right-color: #c0c0c0; border-top-color: #c0c0c0; border-bottom-color: #c0c0c0;}
+col.whs13 {width: 9.613%;}
+col.whs14 {width: 90.387%;}
+td.whs15 {width: 9.613%; border-left-width: 1px; border-left-style: Inset; border-left-color: #808080; border-top-color: #808080; border-top-style: Inset; border-top-width: 1px; border-right-width: 1px; border-right-style: Inset; border-right-color: #808080; border-bottom-color: #808080; border-bottom-style: Inset; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+td.whs16 {width: 90.387%; border-left-width: 1px; border-left-style: Inset; border-left-color: #808080; border-top-color: #808080; border-top-style: Inset; border-top-width: 1px; border-right-width: 1px; border-right-style: Inset; border-right-color: #808080; border-bottom-color: #808080; border-bottom-style: Inset; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+ul.whs17 {list-style: disc; list-style-type: disc; list-style-position: outside; list-style-image: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_traps.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_v3.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Implementing SNMP Proxy");
+addTocInfo("Implementing SNMP Proxy\nSNMP Master Agent");
+addTocInfo("Implementing SNMP Proxy\nSNMP Subagent");
+addTocInfo("Implementing SNMP Proxy\nCreating a Master Agent");
+addTocInfo("Implementing SNMP Proxy\nCreating a Subagent");
+addTocInfo("Implementing SNMP Proxy\nRegistering the Subagent to the Master Agent");
+addTocInfo("Implementing SNMP Proxy\nRegistering the Subagent to the Master Agent\nBefore Agent Startup");
+addTocInfo("Implementing SNMP Proxy\nRegistering the Subagent to the Master Agent\nDuring Runtime");
+addTocInfo("Implementing SNMP Proxy\nDifferent Types of Master Subagent Relationship");
+addTocInfo("Implementing SNMP Proxy\nKnowing the Status of the Subagent (Heart Beat Mechanism)");
+addTocInfo("Implementing SNMP Proxy\nSending Traps From Subagent");
+addTocInfo("Implementing SNMP Proxy\nSending Traps From Subagent\nFiltering Traps Received from Subagent Using Trap Filtering Table");
+addTocInfo("Implementing SNMP Proxy\nSending Traps From Subagent\nEnabling Trap Filtering Table");
+addTocInfo("Implementing SNMP Proxy\nSending Traps From Subagent\n Adding Subagent Entries to Trap Filtering Table");
+addTocInfo("Implementing SNMP Proxy\nSecurity in Proxy (Using SNMPv3)");
+addTocInfo("Implementing SNMP Proxy\n Making WebNMS Agents as Subagents to Third-Party Agents (including OS Native\nConfiguring WebNMS Agent as Subagent to Solaris Agent");
+addTocInfo("Implementing SNMP Proxy\n Making WebNMS Agents as Subagents to Third-Party Agents (including OS Native\nConfiguring WebNMS Agent as Subagent to Windows Agent Using apadll ");
+addTocInfo("Implementing SNMP Proxy\n Making WebNMS Agents as Subagents to Third-Party Agents (including OS Native\nConfiguring WebNMS Agent as Subagent to Linux Agent");
+addTocInfo("Implementing SNMP Proxy\n Making WebNMS Agents as Subagents to Third-Party Agents (including OS Native\nMIB-II Support Using Native Agent as Subagent ");
+addTocInfo("Implementing SNMP Proxy\nRunning the Example");
+addAvenueInfo("Untitled","snmp/j_snmp_traps.html","snmp/j_snmp_v3.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>13.0 Implementing SNMP Proxy </h1>
+
+<p>&nbsp;</p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p>13.1 <a href="#overview">Overview</a> </p>
+
+<p>13.2 <a href="#masteragent">SNMP Master Agent</a> </p>
+
+<p>13.3 <a href="#subagent">SNMP Subagent</a> </p>
+
+<p>13.4 <a href="#createma">Creating a Master Agent</a> </p>
+
+<p>13.5 <a href="#createsa">Creating a Subagent</a> </p>
+
+<p>13.6 <a href="#registersa">Registering the Subagent to the Master Agent</a> 
+ </p>
+
+<p>13.7 <a href="#typesofreg">Different Types of Master Subagent Relationship</a> 
+ </p>
+
+<p>13.8 <a href="#status_sa">Knowing the Status of the Subagent (Heart 
+ Beat Mechanism)</a> </p>
+
+<p>13.9 <a href="#sendtrap_sa">Sending Traps From Subagents Through the 
+ Master Agent</a>. </p>
+
+<p>13.10 <a href="#snmpproxy">Security in Proxy (Using SNMPv3)</a> </p>
+
+<p>13.11 <a href="#agentas_sanative">Making WebNMS Agents as Subagents 
+ to Third Party Agents (Including OS Native Agents)</a> </p>
+
+<p>13.12 <a href="#runeg">Running the Example</a></p>
+
+
+<!--(HR)============================================================-->
+<hr align="center" color="#000000" class="whs1">
+
+
+<p class=Sub-topic-1><a name=overview></a>13.1 Overview</p>
+
+<p>&nbsp;</p>
+
+<p>In original model of SNMP Management, it is a monolithic agent that 
+ used to carry out all the management responsibilities on a given network 
+ element (node). This solution was not flexible enough to provide an effective 
+ management of increasingly complex and distributed systems. In addition 
+ to the agents typically provided by computer manufacturers&nbsp; for hardware 
+ and operating system information, agents are also produced&nbsp; by other 
+ software vendors for SQL, Application servers, etc. </p>
+
+<p>&nbsp;</p>
+
+<p>Also in distributed systems where different components of the product 
+ will be present in different network nodes (different IP address), each 
+ component needs its own management requirement for which each component 
+ will have an SNMP agent. However, there should be a single gateway for 
+ managing the entire product (distributed components). </p>
+
+<p>&nbsp;</p>
+
+<p>This disadvantage of the original SNMP model, being unable to accommodate 
+ such complex and heterogeneous systems, is solved using Master - Subagent 
+ concept where the Master agent acts as a proxy for other SNMP agents. 
+ WebNMS Agent Toolkit&nbsp; provides generic comprehensive Master Subagent 
+ architecture for making agents Subagent to Master agent on the fly. This 
+ dynamic behavior can be accomplished by the &quot;Dynamic Registration 
+ concept in Master Subagent Architecture&quot;. </p>
+
+<p>&nbsp;</p>
+
+<p align="center" class="whs2"><img src="images/j_snmp_proxy_commn.jpg" width="500px" height="130px" border="0" class="img_whs3"> </p>
+
+<p class=Sub-topic-1><a name=masteragent></a>13.2 SNMP Master Agent</p>
+
+<p>&nbsp;</p>
+
+<p>The Master agent is an entity or process on a managed node that exchanges 
+ SNMP messages with the Management applications such as WebNMS Web NMS, 
+ HP Openview, IBM Tivoli, etc.,. It acts as a primary interface between 
+ the Network Manager and Subagents. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=subagent></a>13.3 SNMP Subagent</p>
+
+<p>&nbsp;</p>
+
+<p>Subagents are processes that access the management information and provide 
+ manageability to various applications/components within a system. These 
+ Subagents interact with the Master agent using SNMP. They&nbsp; do not 
+ interact with the Managers directly. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=createma></a>13.4 Creating Master Agent</p>
+
+<p>&nbsp;</p>
+
+<p>All the agents generated using MIB Compiler can act as both Master agent 
+ and Subagent. By default, the generated agent acts as a standalone monolithic 
+ agent. Follow the steps given below to make the standalone agent, a Master 
+ agent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Create a Project 
+ and Load a MIB (MIB that you would like to make as a Master agent). </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the menu bar of MIB Compiler UI. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Choose the Proxy 
+ Panel. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Check <span style="font-weight: bold;"><B>Generate 
+ Agent</B></span> as Proxy option. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>By default, the 
+ <span style="font-weight: bold;"><B>OID Based Proxy</B></span> option is selected. 
+ If preferred, the other options Context Based Proxy or Instance Based 
+ Proxy can be selected. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>After selecting 
+ these options, generate and compile the code. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The agent gets 
+ created as a Master agent with Proxy support. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>By default you 
+ will have a Subagent entry registered for every type of Proxy Table. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To register more 
+ Subagents, refer to the topic &quot;Registering Subagents in the Master 
+ Agent&quot;. </p></li>
+	</ul>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs4">
+	<col class="whs5">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="44px" class="whs6">
+	<p align="center" class="whs2"><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+	<td colspan="1" rowspan="1" width="792px" class="whs8">
+	<p><b style="font-weight: bold;">Note</b>: Master agent can be created 
+ with or without using a MIB. </td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To enable Proxy using API calls, add any one 
+ of the following piece of code to the Master agent's Main File before 
+ the code for populating entries for aclTable based on the registration. 
+ </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code
+		style="font-weight: bold;">//For OID Based Proxy </p>
+	<p class=Code>dyn = new DynamicRegistration(false, &quot;conf&quot;, 
+ &quot;ProxyTable.xml&quot;); </p>
+	<p class=Code>dyn.addRegistrationListener(hdlr, true); </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code
+		style="font-weight: bold;">//For Context Based Proxy </p>
+	<p class=Code>dynCom = new DynamicRegistrationWithCommunity(false, 
+ &quot;conf&quot;, &quot;ProxyTable.xml&quot;); </p>
+	<p class=Code>dynCom.addRegistrationListener(hdlr, true); </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code
+		style="font-weight: bold;">//For Instance Based Proxy </p>
+	<p class=Code>dynIns = new DynamicRegistrationWithInstance(false, &quot;conf&quot;, 
+ &quot;ProxyTable.xml&quot;); </p>
+	<p class=Code>dynIns.addRegistrationListener(hdlr, true); </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>These API call implements Proxy. Please note 
+ that the api calls will work provided the variable declaration private 
+ DynamicRegistration dyn = null; / private DynamicRegistrationwithCommunity 
+ dynCom = null; / private DynamicRegistrationwithInstance dynIns = null; 
+ are included respectively (based on the type of registration) in the Main 
+ file where all declarations are present.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=createsa></a>13.5 Creating Subagent</p>
+
+<p>&nbsp;</p>
+
+<p>All the agents generated using MIB Compiler can act as both Master agent 
+ and Subagent. By default, the generated agent can directly act as Subagent. 
+ There is no specific option to make an agent act as a Subagent. Any SNMP 
+ agent can act as a Subagent.&nbsp; The Subagent's host, port number details 
+ are to be registered in the Master agent for forwarding the requests to 
+ the exact Subagent. So, create a simple agent using a MIB (from which 
+ you prefer to access the details) and make it act as a Subagent. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=registersa></a>13.6 Registering Subagents 
+ in the Master Agent</p>
+
+<p>&nbsp;</p>
+
+<p>There are two ways to register Subagents in the Master agent. It can 
+ be done either : (1) Before Agent Startup or (2) During Run Time.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=agent_startup></a>13.6.1 Before Agent Startup</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>By registering the Subagent to the Master agent 
+ before agent startup, the Subagent information is hard coded in the Java 
+ file. To register the Subagent before agent-start up you can use either 
+ the MIB Compiler UI or Text/XML Files or API calls. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the MIB Compiler UI. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Choose the <span 
+ style="font-weight: bold;"><B>Proxy</B></span> Panel. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Check <span style="font-weight: bold;"><B>Generate 
+ Agent</B></span> as Proxy option. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>By default, the 
+ <span style="font-weight: bold;"><B>OID Based Proxy</B></span> option becomes 
+ enabled. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>proxyTable</B></span> 
+ from the Panel. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>Add</B></span> 
+ Subagent entries to the table and click OK. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using Text / XML Files / Runtime Memory 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Once the entries are added through MIB Compiler 
+ UI, the configurations are saved in a text or XML file namely ProxyTable.txt 
+ / .xml (for OID Based Proxy) under &lt;Agent Toolkit Home&gt;/snmpprojects/projectname/agent/bin/conf 
+ directory. To make use of this text file or xml file storage, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the MIB Compiler UI. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>proxyTable</B></span> 
+ from <span style="font-weight: bold;"><B>Proxy</B></span> Panel. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Choose <span style="font-weight: bold;"><B>XML 
+ File or Text File</B></span> from the Storage Type Option. By default, XML 
+ is chosen. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>These files can be edited to add Manager entries. 
+ The ProxyTable.xml given below has been edited for adding a new Subagent 
+ entry with OID &quot;.1.3.6.1.2.1.1&quot; ; Manager Port : &quot;8004&quot;. 
+ </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+ </p>
+	<p class=Code>&lt;Table&gt; </p>
+	<p class=Code>&lt;row&gt; </p>
+	<p class=Code>&lt;column name=&quot;proxyOid&quot; value=&quot;.1.3.6.1.2.1&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;proxyHost&quot; value=&quot;localhost&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;proxyPortNumber&quot; value=&quot;161&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;proxyVersion&quot; value=&quot;2&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;proxyCommunity&quot; value=&quot;public&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;proxyTimeout&quot; value=&quot;5000&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;proxyRetries&quot; value=&quot;0&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;proxyRowStatus&quot; value=&quot;1&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;/row&gt; </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code
+		style="font-weight: bold;">&lt;row&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;proxyOid&quot; 
+ value=&quot;.1.3.6.1.2.1.1&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;proxyHost&quot; 
+ value=&quot;localhost&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;proxyPortNumber&quot; 
+ value=&quot;8004&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;proxyVersion&quot; 
+ value=&quot;2&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;proxyCommunity&quot; 
+ value=&quot;public&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;proxyTimeout&quot; 
+ value=&quot;5000&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;proxyRetries&quot; 
+ value=&quot;0&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;proxyRowStatus&quot; 
+ value=&quot;1&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;/row&gt; </p>
+	<p class=Code>&lt;/Table&gt;</td></tr>
+	</table>
+	
+	<p>&nbsp;</p>
+</ul>
+
+<p class=Sub-topic2-Content>Similarly, the text/xml files get generated 
+ for Context Based Proxy and Instance Based Proxy and they can be edited 
+ for adding new Subagent entries. Please note that the agent has to be 
+ restarted for the changes to take effect. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Run-Time Memory</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Run-Time memory can be used to store the Manager 
+ information in the agent Memory . Using this option does not store the 
+ entries in text files or xml files. To use the run time memory for adding 
+ Manager entries dynamically, follow the instructions given below. </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>proxyTable</B></span> 
+ from the Proxy Panel (can be any Proxy Table you prefer). </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Runtime 
+ Memory</B></span> from the Storage Type. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Add entries using 
+ the <span style="font-weight: bold;"><B>Add</B></span> option. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>After this, follow the steps given in adding 
+ entries From the Manager i.e During Runtime (13.6.2) . Please note that 
+ once the agent is killed, the added entries are removed from the memory. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API Calls</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Add the following piece of code in the generated 
+ Main file of Master agent before the code for aclTable registration to 
+ register a Subagent entry. (OID Based Registration) </p>
+
+<p>&nbsp;</p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>dyn = new DynamicRegistration(false); </p>
+	<p class=Code>Vector subAgentEntries = new Vector();</p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>com.adventnet.utils.agent.DynamicRegistrationEntry entry0 
+ = dyn.createDynamicRegistrationEntry(&quot;.1.3.6.1.2.1&quot;,&quot;localhost&quot;,new 
+ Integer(&quot;161&quot;),new Integer(&quot;2&quot;),&quot;public&quot;,new 
+ Long(&quot;4000&quot;),new Long(&quot;0&quot;)); </p>
+	<p class=Code>subAgentEntries.addElement(entry0); </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>dyn.setTableVector(subAgentEntries); </p>
+	<p class=Code>dyn.addRegistrationListener(hdlr, true);</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>Using this api method will also include Subagents 
+ to the Master agent. For Context Based Proxy and Instance Based Proxy 
+ the following api calls can be used </p>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code
+		style="font-weight: bold;">//For Community Based Dynamic Registration 
+ </p>
+	<p class=Code
+		style="font-weight: bold;">&nbsp;</p>
+	<p class=Code>dynCom = new DynamicRegistrationWithCommunity(this, false); 
+ </p>
+	<p class=Code>Vector subAgentEntries = new Vector(); </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>com.adventnet.utils.agent.DynamicRegistrationEntry entry0 
+ = dynCom.createDynamicRegistrationEntry(&quot;.1.3.6.1.2.1&quot;,&quot;public&quot;,&quot;localhost&quot;,new 
+ Integer(&quot;161&quot;),new Integer(&quot;2&quot;),&quot;public&quot;,new 
+ Long(&quot;4000&quot;),new Long(&quot;0&quot;)); </p>
+	<p class=Code>subAgentEntries.addElement(entry0); </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>dynCom.setTableVector(subAgentEntries); </p>
+	<p class=Code>dynCom.addRegistrationListener(hdlr, true); </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code
+		style="font-weight: bold;">//For Instance Based Dynamic Registration 
+ </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>dynIns = new DynamicRegistrationWithInstance(false); 
+ </p>
+	<p class=Code>Vector subAgentEntries = new Vector(); </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>com.adventnet.utils.agent.DynamicRegistrationEntry entry0 
+ = dynIns.createDynamicRegistrationEntry(&quot;.1.3.6.1.2.1.2.2.1&quot;,&quot;.1&quot;,&quot;localhost&quot;,new 
+ Integer(&quot;161&quot;),new Integer(&quot;2&quot;),&quot;public&quot;,new 
+ Long(&quot;4000&quot;),new Long(&quot;0&quot;)); </p>
+	<p class=Code>subAgentEntries.addElement(entry0); </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>dynIns.setTableVector(subAgentEntries); </p>
+	<p class=Code>dynIns.addRegistrationListener(hdlr, true);</td></tr>
+	</table>
+</ul>
+
+<p class=Sub-topic-2><a name=runtime></a>13.6.2 During Run Time</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Subagents can also be registered in the Master 
+ agent during run time. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">From the Manager </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add Subagent entries to the Master agent's 
+ Proxy Table from the Manager, follow the steps given below: </p>
+
+<ol>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Load <span style="font-weight: bold;"><B>AGENT-SNMP-CONFIG-MIB</B></span> 
+ in the MIB Browser application. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>proxyTable</B></span> 
+ (or whichever preferred Subagent table) from the <span style="font-weight: bold;"><B>subAgentTables</B></span> 
+ module of <span style="font-weight: bold;"><B>agentConfiguration</B></span> group. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Selecting the respective 
+ table and clicking <span style="font-weight: bold;"><B>SNMP Table</B></span> 
+ icon (View SNMP Table Data)in MIB Browser open up a wizard wherein entries 
+ can be added to the corresponding proxyTable. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click Add in that 
+ SNMP Table wizard. The corresponding columns of the Table are listed. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Include the Subagent 
+ entries. The entries added from remote get updated in the <span style="font-weight: bold;"><B>text/XML</B></span> 
+ file provided the storage option is selected. &nbsp;</p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Enable &quot;Remote 
+ Configuration&quot; option by selecting <span style="font-weight: bold;"><B>Proxy 
+ Panel</B></span> of <span style="font-weight: bold;"><B>Project -&gt; Settings</B></span> 
+ menu in MIB Compiler UI or including any of the following API in the generated 
+ main method. Please note that it is possible to access the table from 
+ remote only if <span style="font-weight: bold;"><B>&quot;Remote Configuration&quot;</B></span> 
+ is enabled. </p></li>
+	</ol>
+</ol>
+
+<p class=Sub-topic2-Content>By just including the below API for a particular 
+ type of Proxy in the initSnmpExtensionNodes() method in the generated 
+ main file, remote configuration of the respective Proxy Table is possible.<span 
+ style="font-weight: bold;"><B><br>
+<br>
+For OID Based Proxy</B></span><br>
+<br>
+dyn = new DynamicRegistration(false, &quot;conf&quot;, &quot;ProxyTable.xml&quot;);<br>
+dyn.addRegistrationListener(hdlr, true);<span style="font-weight: bold;"><B><br>
+<br>
+For Context Based Proxy</B></span><br>
+<br>
+dynCom.setTableVector(subAgentEntries); <br>
+dynCom.addRegistrationListener(hdlr, true);<span style="font-weight: bold;"><B><br>
+<br>
+For Instance Based Proxy</B></span> <br>
+<br>
+dynIns.setTableVector(subAgentEntries); <br>
+dynIns.addRegistrationListener(hdlr, true);<br>
+<br>
+By making the argument as false [dynIns.addRegistrationListener(hdlr, false);], 
+ the facility of Remote configuration is disabled.</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=typesofreg></a>13.7 Different Types of Master 
+ - Subagent Relationship</p>
+
+<p>&nbsp;</p>
+
+<p>Considering the design and the complexity of the distributed systems, 
+ it is very difficult to have just normal OID-based Master - Subagent relationship. 
+ This made us evolve the Master - Subagent relationship further and made 
+ us support different types of Master - Subagent relationship such as Context-based 
+ registration and Instance-based registration. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>13.7.1 OID-based Registration</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This is the normal registration where all Subagents 
+ implement different MIBs or different groups in the MIB. The proxyTable 
+ in AGENT-SNMP-CONFIG-MIB is used for this type of registration. Following 
+ are the columns present in the proxyTable :- </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyOid - OID 
+ of the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyHost - Host 
+ of the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyPortNumber 
+ - Port Number in which the Subagent is running. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyVersion - 
+ Version of the Subagent using which the Subagent is to be contacted or 
+ queried. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyCommunity 
+ - The Community with the Subagent is to be contacted or proxied. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyTimeout - 
+ The time for which the Master agent should wait for the response from 
+ the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyRetries - 
+ Number of Retries to be made, in case the Subagent does not send a response 
+ within the time out value specified before. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyRowStatus 
+ - Row Status column facilitating addition and deletion of rows. If the 
+ status is not active then the request will not be proxied to the corresponding 
+ Subagent. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>So, &quot;Create a Master agent and a Subagent&quot;. 
+ To &quot;Register Subagents in the Master Agent&quot;, please refer to 
+ the previous topic. With the explanation provided in &quot;Registering 
+ Subagents&quot; topic, you can add Subagent entries to the Proxy Table. 
+ Thus, General Master - Subagent feature is achieved. To test the same, 
+ please have a look at Running the Example, which explains the feature 
+ with an example. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>13.7.2 Context-based Registration</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This kind of registration helps in having more 
+ than one Subagent implementing the same MIB or a subtree in a MIB. In 
+ this case, the Master agent should have a criterion to identify the Subagent 
+ to forward the request. Community of the Subagent is made as the criteria. 
+ The contextBasedProxyTable in AGENT-SNMP-CONFIG-MIB stores the details 
+ of the Subagents. Following are the columns present in the contextBasedProxyTable 
+ :- </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextOid 
+ OID of the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextName 
+ - The Community Name of the Subagent to which the request is to be proxied 
+ i.e the request from the Manager for the Subagent will be authenticated 
+ only if such a community exists in the Master agent's aclTable. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextHost 
+ - Host of the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextPortNumber 
+ - Port Number in which the Subagent is running. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextVersion 
+ - Version of the Subagent using which the Subagent is to be contacted 
+ or queried. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextCommunity 
+ - The Community with the Subagent is to be contacted or proxied i.e. the 
+ request from the Master agent will be authenticated by the Subagent only 
+ if such a community exists in the Subagent's aclTable. &nbsp;</p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextTimeout 
+ - The time for which the Master agent should wait for the response from 
+ the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextRetries 
+ - Number of Retries to be made, in case the Subagent does not send a response 
+ within the time out value specified before. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyContextRowStatus 
+ - Row Status column facilitating addition and deletion of rows. If the 
+ status is not active then the request will not be proxied to the corresponding 
+ Subagent and so there will not be any response from the Subagent. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>So, &quot;Create a Master Agent and a Subagent&quot;. 
+ To &quot;Register Subagents in the Master Agent&quot;, please refer to 
+ the previous topic. With the explanation provided in &quot;Registering 
+ Subagents&quot; topic, you can add Subagent entries to the Context-based 
+ Proxy Table. Thus, Context-based Master - Subagent feature is achieved. 
+ To test the same, please have a look at Running the Example , which explains 
+ the feature with an example.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>13.7.3 Instance-based Registration</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>This kind of registration is used when the 
+ Subagents implement different rows of a table. The Master agent identifies 
+ the Subagent based on the instance value, present in the request received 
+ from the Manager, and forwards the request to the respective Subagent. 
+ The instanceBasedProxyTable in AGENT-SNMP-CONFIG-MIB stores the details 
+ of the Subagents. Following are the columns present in the instanceBasedproxyTable 
+ :- </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyEntryOid - 
+ Entry OID of the Subagent Table. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyEntryInstance 
+ - Instance value of the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyInsHost - 
+ Host of the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyInsPortNumber 
+ - Port Number in which the Subagent is running. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyInsVersion 
+ - Version of the Subagent using which the Subagent is to be contacted 
+ or queried. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyInsCommunity 
+ - The Community with the Subagent is to be contacted or proxied. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyInsTimeout 
+ - The time for which the Master agent should wait for the response from 
+ the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyInsRetries 
+ - Number of Retries to be made, in case the Subagent does not send a response 
+ within the time out value specified before. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>proxyInsRowStatus 
+ - Row Status column facilitating addition and deletion of rows. If the 
+ status is not active then the request will not be proxied to the corresponding 
+ Subagent and so there will not be any response from the Subagent. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content>So, &quot;Create a Master Agent and a Subagent&quot;. 
+ To &quot;Register Subagents in the Master Agent&quot;, please refer to 
+ the previous topic. With the explanation provided in &quot;Registering 
+ Subagents&quot; topic, you can add Subagent entries to the Instance-based 
+ Proxy Table. Thus, Instance-based Master - Subagent feature is achieved. 
+ To test the same, please have a look at Running the Example, which explains 
+ the feature with an example.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=status_sa></a>13.8 Knowing the Status of the 
+ Subagent (Heart Beat Mechanism)</p>
+
+<p>&nbsp;</p>
+
+<p>As the name implies, Heart Beat Mechanism is helpful to determine the 
+ existence of a connection between Master - Subagent. This feature is implemented 
+ to constantly monitor the status of the Subagent and make it available 
+ to the Master agent. </p>
+
+<p>By knowing the status, the Master agent does not forward the request 
+ to Subagents, which are not alive. Instead, the Master agent throws a 
+ 'general failure' error directly to the Manager. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>13.8.1 Enabling Heart Beat Mechanism</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Heart Beat mechanism can be enabled using MIB 
+ Compiler UI options or the API calls. To enable this feature in the Master 
+ agent, </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the MIB Compiler UI while creating a Master 
+ agent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Choose the <span 
+ style="font-weight: bold;"><B>Proxy</B></span> Panel. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Check <span style="font-weight: bold;"><B>Generate 
+ Agent as Proxy</B></span> option. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>By default, the 
+ <span style="font-weight: bold;"><B>OID Based Proxy</B></span> option is enabled. 
+ Select the preferred type of Proxy. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Check <span style="font-weight: bold;"><B>Heart 
+ Beat Mechanism</B></span> option to implement the polling mechanism in Proxy. 
+ </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API calls</p>
+
+<p class="whs11">&nbsp;</p>
+
+<p class=Sub-topic2-Content>Instead of the MIB Compiler UI options, the 
+ following API calls can be used for enabling Heart Beat Mechanism. Add 
+ the following piece of code in the initSnmpExtensionNodes method of the 
+ Master agent's generated Main file after the Dynamic Registration class 
+ instantiation to enable Heart Beat with the default values. For OID-based 
+ Proxy, add the following code. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>dyn.checkSubAgentHeartBeat(true, null, null, null, this); 
+ </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>Here, 'dyn' represents the instance of Dynamic 
+ Registration. This dyn varies according to the type of registration. For 
+ Instance-based and Context-based Proxy the code has to be as follows: 
+ </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>dynIns.checkSubAgentHeartBeat(true, null, null, null, 
+ this); </p>
+	<p class=Code>dynCom.checkSubAgentHeartBeat(true, null, null, null, 
+ this); </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>The Parameters true, null, null, null, this 
+ represents the following respectively. </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>boolean toPoll 
+ - Here, 'true' enables polling and 'false' disables polling. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Long pollInterval 
+ - Specifies the required interval in Polling (by default, 5000). null 
+ takes the default value. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Integer timeOut 
+ - States the time out value of the requests (by default, 1 second). null 
+ takes the default value. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Integer retries 
+ - States the number of retries to be done (by default, one time). null 
+ takes the default value. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>SnmpAgent agent 
+ - Specifies the reference to the SnmpAgent for sending traps. Because 
+ the generated main file extends SnmpAgent, the value for the parameter 
+ SnmpAgent can be passed as &quot;this&quot;. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic2-Content>Thus the code for Heartbeat is : </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">checkSubAgentHeartBeat (boolean toPoll, 
+ Long pollInterval, Integer timeOut, Integer retries, SnmpAgent agent);</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To know how this Heart Beat functionality works 
+ refer to Running the Example section. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2>13.8.2 LinkUp and LinkDown Traps </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Subagent's status is intimated to the Master 
+ agent through Heart Beat support. As per this support, the Row Status 
+ column of the proxyTable in the Master agent is updated frequently with 
+ NOT IN SERVICE and ACTIVE status. When the Subagent status is down, the 
+ Row Status column becomes NOT_IN_SERVICE and when it is up, the row status 
+ column becomes ACTIVE. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>On becoming NOT_IN_SERVICE, a Link Down Trap 
+ can be generated and forwarded to the Managers by the Master agent. Similarly, 
+ a Link Up Trap can be generated when the status shifts to ACTIVE. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To know which Subagent is down or active, the 
+ Trap Details can be viewed. The Trap PDU contains the details of the Subagent 
+ Host and Port number and using these details Subagents can be identified 
+ by the Manager. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>These Trap details can be viewed by loading 
+ the AGENT-SNMP-CONFIG-MIB in MIB Browser application and querying the 
+ related tables. The OID of the General Based Proxy linkUp and linkDown 
+ traps in the AGENT-SNMP-CONFIG-MIB are .1.3.6.1.4.1.2162.10.3.1.4.1 and 
+ .1.3.6.1.4.1.2162.10.3.1.4.2 respectively. The Managers to whom these 
+ traps should be sent are identified using the entries in Trap Forwarding 
+ Table.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=sendtrap_sa></a>13.9 Sending Traps From Subagent 
+ Through Master Agent</p>
+
+<p>&nbsp;</p>
+
+<p>Subagents generate traps and send them through the Master agent to the 
+ Manager. Even though traps can be sent directly to the Manager from the 
+ Subagent, normally the traps are forwarded to the Master agent. The Master 
+ agent forwards them to the interested Managers. This is most applicable 
+ in the real time environment and the details of the Managers (to whom 
+ these traps should be sent) can be availed from the Trap Forwarding Table. 
+ For more information about the Trap Forwarding Table and configuring Managers 
+ in the Forwarding Table, refer to <a href="j_snmp_traps.html">Traps</a> 
+ section. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=filtering_traps></a>13.9.1 Filtering Traps 
+ Received &nbsp;from 
+ Subagent Using Trap Filtering Table</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To restrict the generation of certain traps 
+ to the manager, the Subagent specifies a condition wherein every Trap 
+ passes through that condition before it is forwarded to the Manager through 
+ the Master agent. Only if that condition is satisfied, the trap reaches 
+ the manager. Thus, filtering is done and if required by the Manager, traps 
+ are sent across or else they are dropped. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To filter and send traps through the Master 
+ agent, a Trap Filtering Table is maintained by Agent Toolkit in the Master 
+ agent. This Trap Filtering table maintains information of the Subagents 
+ registered with the Master agent (Proxy Table). The Subagent registrations 
+ in the Trap Filtering Table purely depends on your requirement. You can 
+ either include all the Subagent details present in the Master agent (proxyTable) 
+ or a particular set of Subagents from which you prefer to receive traps. 
+ This table can also be used even if Master Subagent concept is not used. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>The Trap Filtering Table contains the following 
+ columns defined in it : - </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>agentHostType 
+ (Index Column) - &nbsp;</B></span>Type 
+ of Addressing Model (IPv4/IPV6)</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>agentHost 
+ (Index Column)</B></span> - Host of the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>agentTrapPortNumber 
+ (Index Column)</B></span> - Port number from which the Subagent sends traps. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>agentCommunity</B></span> 
+ - Community of the Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted><span style="font-weight: bold;"><B>agentStatus</B></span> 
+ - Row Status column facilitating addition and deletion of rows. </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name=enabletrap></a>13.9.2 Enabling Trap Filtering 
+ Table</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>You can enable Trap Filtering Table either 
+ by using MIB Compiler UI or by using API Calls. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using MIB Compiler UI</p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the MIB Compiler UI. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select <span style="font-weight: bold;"><B>Proxy</B></span> 
+ Panel. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Check <span style="font-weight: bold;"><B>Generate 
+ Agent as Proxy</B></span> option. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>By default the 
+ <span style="font-weight: bold;"><B>OID Based Proxy</B></span> option becomes 
+ enabled. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Check <span style="font-weight: bold;"><B>Trap 
+ Filtering Table</B></span> option. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the port 
+ number for <span style="font-weight: bold;"><B>TrapReceiver Port</B></span>. 
+ This port opens a different session for receiving traps for the Master 
+ agent and forwards it to Managers. The default port mentioned here (8005). 
+ Thus support for Trap Filtering Table is enabled. </p></li>
+	</ul>
+</ul>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<div align=left><table border=1 bordercolor=#000000 x-use-null-cells class="whs12">
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table border=1 bordercolor=#000000 x-use-null-cells border='1' bordercolor='gray' bordercolorlight='gray' bordercolordark='gray'>");
+//--></script>
+<col class="whs13">
+	<col class="whs14">
+	
+	<tr>
+	<td colspan="1" rowspan="1" width="9.613%" class="whs15">
+	<p><img src="../note_nc.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs7"></td>
+	<td width="90.387%" class="whs16">
+	<p>Note: </p>
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The TrapReceiverPort 
+ can be configured without enabling the Trap Filtering Table.</p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>v1v2MangerPort 
+ implies the target port to which the traps are to be sent. In TrapForwardingTable 
+ of the master-subagent relationship, the above port in the Master Agent 
+ refers to the port where the MIB Browser listens for traps. In the case 
+ of a Sub-agent this should be the port where the Master agent listens 
+ for traps.</p></li>
+	</ul></td></tr>
+	<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+	</div></ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API calls</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Alternatively, you can add the following piece 
+ of code in the Master agent Main file toward the end of initSnmpExtensionNodes() 
+ after the SnmpTrapService instantiation, to enable Trap Filtering Table 
+ support </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>// This takes care of forwarding the traps from Sub agents 
+ received at the port 8005. They get generated by default if Proxy is enabled. 
+ IN case proxy entries are added using API calls, then this entry has to 
+ be added. </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>SnmpTrapReceiverService trapReceiverService = new SnmpTrapReceiverService(8005 
+ ); </p>
+	<p class=Code>trapReceiverService.addTrapRequestListener(trapListener); 
+ </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code>// For TrapFilteringTable. </p>
+	<p class=Code>trapTableListener = new com.adventnet.snmp.snmp2.agent.TrapTableRequestHandler 
+ (this, false); </p>
+	<p class=Code>trapTableListener.addRegistrationListener(hdlr); </p>
+	<p class=Code>trapReceiverService.setAgentTableModel(trapTableListener.getAgentTableModel()); 
+ </p>
+	<p class=Code>}</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>The following declaration has to be included 
+ in the Main file where all Variable declarations are present. The API 
+ call will work only when this declaration is included. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>private com.adventnet.snmp.snmp2.agent.TrapTableRequestHandler 
+ trapTableListener = null; </p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=addsaentreis></a>13.9.3 Adding Subagent Entries 
+ to Trap Filtering Table</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Subagent entries can be added to the Table 
+ either : (1) Before Agent Startup or (2) During Run Time. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">13.9.3.1 Before 
+ Agent Startup </b></p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add Manager Entries at Agent Startup, either 
+ use MIB Compiler UI option or Text/XML File / Runtime Memory option or 
+ API calls. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content><b style="font-weight: bold;">Using MIB Compiler 
+ UI </b></p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Project 
+ -&gt; Settings</B></span> menu from the MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>Proxy</B></span> 
+ Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Check <span style="font-weight: bold;"><B>Generate 
+ Agent as Proxy</B></span> option. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>By default, the <span 
+ style="font-weight: bold;"><B>OID Based Proxy</B></span> option is enabled. Choose 
+ whichever proxy you prefer. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Check <span style="font-weight: bold;"><B>Trap 
+ Filtering Table</B></span> option. By default, the Trap Receiver Port is 8005. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select <span style="font-weight: bold;"><B>trapFilteringTable</B></span> 
+ from the Proxy Panel and </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Click <span style="font-weight: bold;"><B>Add</B></span> 
+ to add the Subagent entries already existing in the Proxy Tables. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using Text / XML File/ Runtime Memory </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Once the entries are added through MIB Compiler 
+ UI and code is generated, the configurations are saved in a text or xml 
+ file namely TrapFilteringTable.xml/txt under &lt;Agent Toolkit Home&gt;/snmpprojects/projectname/agent/bin/conf 
+ directory. To make use of this text file or XML file storage, </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select Project -&gt; 
+ Settings menu from the MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose the Proxy 
+ Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Check Generate Agent 
+ as Proxy option. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>By default, the OID 
+ Based Proxy option is selected. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select trapFilteringTable. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose XML or Text 
+ File from the Storage Type Option. By default, XML File is chosen. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>These files can be edited to add Manager entries. 
+ The TrapReceiverTable.xml given below has been edited for adding a new 
+ Subagent entry with agent Trap Port : &quot;8004&quot; and agentCommunity 
+ : &quot;private&quot;. </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; 
+ </p>
+	<p class=Code>&lt;Table&gt; </p>
+	<p class=Code>&lt;row&gt; </p>
+	<p class=Code>&lt;column name=&quot;agentHostType&quot; value=&quot;IPv4&quot; 
+ &gt;&lt;/column&gt;</p>
+	<p class=Code>&lt;column name=&quot;agentHost&quot; value=&quot;127.0.0.1&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;agentTrapPortNumber&quot; value=&quot;161&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;agentCommunity&quot; value=&quot;public&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;column name=&quot;agentStatus&quot; value=&quot;1&quot; 
+ &gt;&lt;/column&gt; </p>
+	<p class=Code>&lt;/row&gt; </p>
+	<p class=Code>&nbsp;</p>
+	<p class=Code
+		style="font-weight: bold;">&lt;row&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;agentHostType&quot; 
+ value=&quot;IPv4&quot; &gt;&lt;/column&gt;</p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;agentHost&quot; 
+ value=&quot;127.0.0.1&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;agentTrapPortNumber&quot; 
+ value=&quot;8004&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;agentCommunity&quot; 
+ value=&quot;private&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;column name=&quot;agentStatus&quot; 
+ value=&quot;1&quot; &gt;&lt;/column&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;/row&gt; </p>
+	<p class=Code
+		style="font-weight: bold;">&lt;/Table&gt;</td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>Please note that the agent has to be restarted 
+ for the changes to take effect. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Runtime Memory </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Run-time memory can be used to store the Manager 
+ information in the agent Memory . Using this option does not store the 
+ entries in text files or XML files. To use the run-time memory for adding 
+ entries dynamically, follow the instructions given below: </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Choose Project -&gt; 
+ Settings menu from the menu bar of MIB Compiler UI. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select Trap Filtering 
+ Table from the Proxy Panel. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select Runtime Memory 
+ from Storage Type. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Add entries using 
+ the Add option. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>After this, follow the steps given in adding 
+ entries From the Manager i.e During Runtime (13.9.3.2). Please note that 
+ once the agent is killed, the entries added are removed from the memory. 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Using API Calls</p>
+
+<p class=Sub-topic2-Content>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Add the following piece of code in the generated 
+ Main file of Master agent after the code of Trap Table Listener instantiation 
+ i.e., above &quot;trapTableListener.addRegistrationListener(hdlr); </p>
+
+<ol>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>trapTableListener.createAndAddTrapFilteringEntry(new 
+ Integer(1), &quot;127.0.0.1&quot;, 161, &quot;public&quot;); </td></tr>
+	</table>
+</ol>
+
+<p class=Sub-topic2-Content>This will also add entries to the Trap Filtering 
+ Table. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">13.9.3.2 During Run Time </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">From the Manager </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To add Subagent entries to the Master agent's 
+ Trap Filtering Table from the Manager, follow the steps given below : 
+ </p>
+
+<ul>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Load AGENT-SNMP-CONFIG-MIB 
+ in the MIB Browser application. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Select trapFilteringTable 
+ from the subAgentTables module of agentConfiguration group, in the MIB. 
+ </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Selecting the respective 
+ table and clicking on SNMP Table icon in MIB Browser open up a wizard 
+ wherein entries can be added to the trapFilteringTable. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>The entries added 
+ from remote get updated in the text/xml file. </p></li>
+		
+		<li class=kadov-p-CNumbered><p class=Numbered>Please note that 
+ it is possible to access the table from remote only if &quot;Remote Configuration&quot; 
+ is enabled in the Proxy Panel of Project -&gt; Settings menu in MIB Compiler 
+ UI. </p></li>
+	</ol>
+</ul>
+
+<p class=Sub-topic2-Content>For better understanding on sending traps through 
+ Master agent please go through the example available in &lt;Agent Toolkit 
+ Home&gt;/examples/snmp/traps/trapthroughmasteragent directory. The information 
+ in readme.html will help you run the example.</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=snmpproxy></a>13.10 Security in Proxy (Using 
+ SNMPv3)</p>
+
+<p>&nbsp;</p>
+
+<p>WebNMS SNMP Agent also supports Proxy Concept in SNMPV3. Mostly, the 
+ Master and Subagents run in a private network and the Manager in a private 
+ network. So the only communication that takes place is between a Manager 
+ and the Master agent. Hence, the agents running in a private network may 
+ not require SNMP V3 as they would be well secured. </p>
+
+<p>&nbsp;</p>
+
+<p>Having this in mind, WebNMS's implementation provides only v1/v2c support 
+ to Subagents. Even if the Manager sends a request of V3 type, the Master 
+ agent being a V3 agent would convert the V3 request to a V1/V2c Request 
+ and forward the PDU to the Subagents. The V1/V2c Response would be further 
+ converted to a V3 response and sent back to the Manager. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=agentas_sanative></a>13.11 Making WebNMS Agents 
+ as Subagents to Third-Party Agents (including OS Native agents )</p>
+
+<p>&nbsp;</p>
+
+<p>Because the Master - Subagent communication uses SNMP PDU, any agent 
+ that understands SNMP can be made as Subagent to WebNMS Master agent. 
+ Even the Native agents can be made as Subagent to WebNMS Master agent. 
+ WebNMS agents can also be made as Subagents to Third-Party agents / Native 
+ agents. This helps to derive the data of the OS you prefer. The supported 
+ OS by WebNMS are Windows, linux, and Solaris. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-2><a name=sa_solaris></a>13.11.1 Configuring WebNMS 
+ Agent as Subagent to Solaris Agent</p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To make WebNMS agent as Subagent to Solaris 
+ agent, </p>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Generate an SNMP 
+ Agent using Agent Toolkit with the MIB file that you want to make as a 
+ Subagent. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Compile the class 
+ files. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To register this 
+ WebNMS agent as a Subagent to Solaris agent, go to the directory <span 
+ style="font-style: italic;"><I>&lt;Agent Toolkit Home&gt;/snmpprojects/projectName/agent/bin</I></span> 
+ from the command line and add the compiled classes in to a jar file. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>This jar has to 
+ be created for the generated classes to be present in the classpath. </p></li>
+	</ul>
+</ul>
+
+<ul>
+	
+	<!--(Table)=====================================================-->
+	<table border=1 bordercolor=#000000 x-use-null-cells>
+	<col class="whs9">
+	
+	<tr>
+	<td width="851px" class="whs10">
+	<p class=Code>jar -cvf com.jar com</td></tr>
+	</table>
+</ul>
+
+<ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Change the following 
+ entries in the files &quot;sample-agent.reg&quot; and &quot;RunSolsticeAgent.sh&quot; 
+ present under &lt;Agent Toolkit Home&gt;/subagents/solarisutils directory. 
+ </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The &quot;sample-agent-reg&quot; 
+ file contains the details of the port number for which the Subagent is 
+ running and the OID to be proxied. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>In <span style="font-weight: bold;"><B>RunSlosticeAgent.sh</B></span> 
+ file, include the jar in the CLASSPATH that was earlier created from generated 
+ classes. Also, change the corresponding class that should run for this 
+ : com.myCompany.myPackage.AGENT_SAMPLE_MIB </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Then, copy the 
+ following files from &lt;Agent Toolkit Home&gt;/subagents/solarisutils 
+ to /etc/snmp/conf directory of Solaris OS. </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>AdventNetSnmp.jar 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>AdventNetSnmpAgent.jar 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>AdventNetAgentUtilities.jar 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>AdventNetLogging.jar 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>AdventNetAgentRuntimeUtilities.jar 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>crimson.jar 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>jaxp.jar 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>xalan.jar 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>The 
+ GENERATED JAR </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>sample-agent.rsrc 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>sample-agent.reg 
+ </p></li>
+		</ul>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>RunSolsticeAgent.sh 
+ </p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to /etc/rc3.d 
+ and execute S*snmpdx as follows (Where * represents a number) . </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Use the command 
+ sh S*snmpdx stop for stopping the Solaris Master agent that is running 
+ already and sh S*snmpdx start to start the Solaris Master agent to start 
+ the WebNMS Subagent. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The Master agent 
+ starts at port 161 and the Subagent at 8001. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Now, invoke the 
+ MIB Browser application and load AGENT-SAMPLE-MIB.txt . </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Change the port 
+ in the MIB Browser settings to 161 where the Master agent is running and 
+ do a GET request to the node tftpServername .The results will be given. 
+ </p></li>
+	</ul>
+</ul>
+
+<p class=Sub-topic-2><a name=sa_windows></a>13.11.2 Configuring WebNMS 
+ Agent as Subagent to Windows Agent Using apadll </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>To make WebNMS agent as Subagent to Windows 
+ agent, </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Create an SNMP 
+ agent (Subagent) using Agent Toolkit. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to &lt;Agent 
+ Toolkit Home&gt;/subagents/NTutils from the command prompt. Execute proxyReg.exe 
+ file. The &quot;proxyReg.exe&quot; is used to register the apadll.dll 
+ into the registry. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the following 
+ details (as specified here) in the proxyreg file, which opens in the command 
+ prompt: </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the dll path 
+ : &lt;Agent Toolkit Home&gt;/dll/proxy/apadll.dll and press Enter </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Enter the conf 
+ file path: &lt;Agent Toolkit Home&gt;/dll/proxy/snmp.conf and press Enter. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Instead of entering 
+ the details on prompt messages, the dll path and conf details can be given 
+ in the command line directly. This is possible by giving a space after 
+ proxyreg and entering the dll and conf path. Thus, the proxyreg directly 
+ starts with the required dll and conf path. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The snmp.conf file 
+ in &lt;Agent Toolkit Home&gt;/dll/proxy directory contains details about 
+ the port and the registered OID. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To start the registry, 
+ use regedit in Start -&gt; Run which starts the registry of the Windows. 
+ </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Now, start the 
+ command line agent (WebNMS agent) by executing the run.bat/run.sh file 
+ in the output directory. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The agent must 
+ be started at the port specified in the snmp.conf file. By default, the 
+ port is set to 8001. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Stop the SNMP service 
+ by selecting the Settings-&gt;Control Panel-&gt;Services option in Windows 
+ NT and restart it, which will invoke the apadll.dll and will wait for 
+ the PDUs (No JVM invocation is done here). </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>To test the same, 
+ start the MibBrowser application and load the MIB with which the Subagent 
+ was created. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to MibBrowser 
+ Settings and change the SNMP Version to Snmp_Version1 and port to 161 
+ as Windows Master agent by default runs at port 8001. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Do a GET request 
+ to the OID specified in the snmp.conf file. </p></li>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>You will receive 
+ the response without any problem. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic-2>13.11.2.1 Sending Traps Through Windows Master Agent 
+ </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>Trap generation support is also provided when 
+ the WebNMS agent is made to act as Windows Subagent. To avail Trap generation 
+ support here: </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Run the <span style="font-weight: bold;"><B>proxyReg.exe</B></span> 
+ file from the directory <span style="font-style: italic;"><I>&lt;Agent Toolkit 
+ Home&gt;/subagents/NTutils.</I></span> </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>When started, it 
+ will prompt the following: </p></li>
+		
+		<ul>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Enter 
+ the dll path : Enter the absolute path of apadll.dll file bundled with 
+ this example. </p></li>
+			
+			<li class=kadov-p-CSub-level-Bullet><p class=Sub-level-Bullet>Enter 
+ the conf file path: Enter the absolute path of the snmp.conf file bundled 
+ with this example. </p></li>
+		</ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The following details 
+ should have been edited in the snmp.conf file before running the proxyReg.exe 
+ : <br>
+		<br>
+		TRAP_RECEIVER(Y/N)=N : Make this as Y (Yes) to receive traps.<br>
+		<br>
+		TRAP_RECEIVER_PORT= 8004. Change the port according to the requirement. 
+ The Master agent (Windows agent) will listen for traps in this port.</p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Setting the Properties of the SNMP Service 
+ </p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click the Start 
+ Button. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to Control Panel 
+ of the Settings Menu. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Double-click the 
+ Network icon in the Control Panel. Network Dialog will be opened. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the Services 
+ tabbed pane from the Network Dialog. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>From the Network 
+ Services, double-click the SNMP Services. SNMP Properties dialog will 
+ be opened. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select the traps 
+ tabbed pane from the SNMP Properties dialog. </p></li>
+	</ul>
+</ol>
+
+<p class=Sub-topic2-Content
+	style="font-weight: bold;">Stopping and Restarting the SNMP Service</p>
+
+<ol>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Click the Start 
+ Button. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Go to Control Panel 
+ of the Settings Menu. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Double-click the 
+ Services icon in the Control panel. Services dialog will be opened. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select SNMP from 
+ the Services. Click the Stop button. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Select SNMP from 
+ the Services. Click the Start button. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Start the Trap 
+ Browser of WebNMS Mib Browser and listen to Trap at the port 162 for public 
+ community. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Run the agent by 
+ executing the file run.bat . </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>The Startup(Cold 
+ Start Trap ) trap sent by the agent will be received in the Trap Browser 
+ at port 162. </p></li>
+	</ul>
+	
+	<ul>
+		
+		<li class=kadov-p-CBulletted><p class=Bulletted>Do an SNMP set 
+ operation on the node agentNetstat of the utilities group (Mib : AGENT-SAMPLE-MIB). 
+ The Trap sent can be seen received in the Trap Browser at port 162. </p></li>
+	</ul>
+</ol>
+
+<p class=Bulletted>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a 
+ name=linuxagent></a><span style="font-size: 12pt; font-weight: bold;"><font size=3 style="font-size:12pt;"><B>13.11.3 
+ &nbsp;Configuring 
+ WebNMS Agent as Subagent to Linux Agent</B></font></span> &nbsp;&nbsp;</p>
+
+<ul type="disc" class="whs17">
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="margin-left: 36px;">Generate 
+ an agent for AGENT-SAMPLE-MIB using Mib Compiler.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="margin-left: 36px;">Compile 
+ the agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="margin-left: 36px;">Start the 
+ WebNMS agent in port 8001.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="margin-left: 36px;">Add a proxy 
+ entry in the ucd-snmp agent in the file /etc/snmp/snmpd.conf as <span 
+ style="font-weight: bold;"><B><br>
+	<br>
+	proxy -c public -v 1 -p 8001 localhost .1.3.6.1.4.1.2162</B></span><br>
+	<br>
+	If the UCD-SNMP Version is 5.0 and above then the entry in the conf 
+ file should be added as<span style="font-weight: bold;"><B><br>
+	<br>
+	proxy -c public -v 1 127.0.0.1:8001 .1.3.6.1.4.1.2162</B></span></p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="margin-left: 36px;"><span style="font-weight: bold;"><B>&nbsp;</B></span>After 
+ adding the above entry in snmpd.conf file, restart the ucd-snmp agent.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="margin-left: 36px;">Open MibBrowser 
+ and load AGENT-SAMPLE-MIB.</p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted
+									style="margin-left: 36px;">Access the 
+ subagent information browsing through the master agent, i.e., sending 
+ the request to the master agent.</p></li>
+</ul>
+
+<p class=Bulletted
+	style="margin-left: 60px;">This proxy feature is supported by 4.2.1 
+ and higher versions of UCD-SNMP. We support Redhat Linux 7.2 that provides 
+ 4.2.1 UCD SNMP. We also support Red Hat Linux Advanced Server release 
+ 2.1AS/i686 to enable this feature. &nbsp;<span 
+ style="margin-left: 36px;"><br>
+&nbsp;</span></p>
+
+<p class=Sub-topic-2><a name=nativeas_sa></a>13.11.4 MIB-II Support Using 
+ Native Agent as Subagent </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic2-Content>All Operating Systems support MIB-II. Because 
+ our agent architecture support makes other third-party agents as Subagent 
+ to WebNMS Master agent, MIB-II support is not implemented. By making the 
+ Enterprise agent built using Agent Toolkit as Master agent and Native 
+ OS agent as Subagent, MIB-II support will be available through the Enterprise 
+ agent built using Agent Toolkit. </p>
+
+<p>&nbsp;</p>
+
+<p class=Sub-topic-1><a name=runeg></a>13.12 Running the Example</p>
+
+<p>&nbsp;</p>
+
+<p>The example present under &lt;Agent Toolkit Home&gt;/examples/snmp/proxy 
+ directory will help you test the following functionalities. </p>
+
+<ul>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="../../../examples/snmp/proxy/staticproxy/readme.html">staticproxy</a> 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="../../../examples/snmp/proxy/oidbased/readme.html">oid-based 
+ proxy</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="../../../examples/snmp/proxy/contextbased/readme.html">context-based 
+ proxy</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="../../../examples/snmp/proxy/instancebased/readme.html">instance-based 
+ proxy</a> </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="../../../examples/snmp/proxy/heartbeat/readme.html">heartbeat</a> 
+ </p></li>
+	
+	<li class=kadov-p-CBulletted><p class=Bulletted><a href="../../../examples/snmp/proxy/subagent/readme.html">subagent</a> 
+ </p></li>
+</ul>
+
+<p>Have a look at the readme.html for running the example. </p>
+
+<p>&nbsp;</p>
+
+&nbsp; 
+
+<br>&nbsp; 
+ 
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../snmp/j_snmp_traps.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../snmp/j_snmp_v3.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+
+</html>

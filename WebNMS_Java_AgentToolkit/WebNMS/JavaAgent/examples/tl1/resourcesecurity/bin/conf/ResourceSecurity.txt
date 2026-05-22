@@ -1,0 +1,2 @@
+device1,IS,priv2
+device2,IS,priv1

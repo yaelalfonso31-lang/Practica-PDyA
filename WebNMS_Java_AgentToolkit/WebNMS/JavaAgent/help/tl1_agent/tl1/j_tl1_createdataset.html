@@ -1,0 +1,495 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Create Data Set</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="2945">
+  <meta name="layout-width" content="700">
+  <meta name="date" content="05 17, 2003 12:34:41 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+table.whs2 {-x-border-x-spacing: 0px; -x-border-y-spacing: 0px;}
+col.whs3 {width: 44px;}
+col.whs4 {width: 792px;}
+p.whs5 {text-align: center;}
+img_whs6 {border: medium none ; width: 42px; height: 42px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_createtcs.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_simpleagent.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Defining Data Set File");
+addTocInfo("Defining Data Set File\nCreating a New Data Set File Using TL1 Message Builder ");
+addTocInfo("Defining Data Set File\nSelecting Command Code for Adding Data Set ");
+addTocInfo("Defining Data Set File\nAdding Staging Parameter Block");
+addTocInfo("Defining Data Set File\nAdding General Block");
+addTocInfo("Defining Data Set File\nAdding Message Payload Block");
+addTocInfo("Defining Data Set File\nSaving the File");
+addAvenueInfo("Untitled","tl1/j_tl1_createtcs.html","tl1/j_tl1_simpleagent.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>5.0 Defining Data Set File</h1>
+<p>&nbsp;</p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p class="Removing-Bullet-Number"><a href="#intro">5.1 What is a Data Set
+ File?</a></p>
+<p class="Removing-Bullet-Number"><a href="#intro">5.2 Creating a New Data
+ Set File Using TL1 Message Builder</a></p>
+<p class="Removing-Bullet-Number"><a href="#intro">5.</a><a
+ href="#comcode">3   Selecting Command Code for Adding Data</a></p>
+<p class="Removing-Bullet-Number"><a href="#intro">5.</a><a
+ href="#stage">4   Adding Staging Parameter Block</a></p>
+<p class="Removing-Bullet-Number"><a href="#intro">5.</a><a href="#gb">5
+ Adding General Block</a></p>
+<p class="Removing-Bullet-Number"><a href="#intro">5.</a><a href="#mpb">6
+ Adding Message Payload Block</a></p>
+<p class="Removing-Bullet-Number"><a href="#intro">5.</a><a href="#save">7
+ Saving the File</a></p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="intro"></a>5.1 What is a Data Set File?</p>
+<p>&nbsp;</p>
+<p>Data Set File will be useful when more than one set of values for a  
+particular Command Code are to be sent to the TL1 Agent. Data set will  
+be used in the manager side for querying the agent. The possible set of  
+values for a particular command can be defined in the Data Set file. This
+ eliminates the need to type in the values each time for querying during
+ run time.</p>
+<p>Data Set file has to be loaded in the TL1 Browser along with its TL1  
+Command Set file. When you load the Data Set file for a particular Command
+ Set file in the TL1 Browser, the values given in the Data Set will get  
+automatically filled up in the respective block of the Command Set file.
+ </p>
+<p>&nbsp;</p>
+<p>Data Set File for a particular TCS file can easily be defined using  
+the <b>Data Set Editor </b>in the <b>TL1 MessageBuilder </b>bundled with
+ the Agent Toolkit.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="createnew"></a>5.2 Creating a New Data Set
+ File Using TL1 Message Builder </p>
+<p>&nbsp;</p>
+<p>Follow the steps given below to create the new Data Set file: </p>
+<ol>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Open the TL1 Message   Builder using <span
+ style="font-weight: bold;"><B>TL1MessageBuilder.sh/ TL1MessageBuilder.bat</B></span>
+ file available in&nbsp; the&nbsp;<b>&lt;Agent Toolkit Home&gt;</b><span
+ style="font-weight: bold;"><B>/bin</B></span>   Directory. You can also open the
+TL1 Message Builder from the <span style="font-weight: bold;"><B>Launcher</B></span>
+ </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Select <span style="font-weight: bold;"><B>New</B></span>
+ option from the <span style="font-weight: bold;"><B>File Menu.</B></span> </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Select <span style="font-weight: bold;"><B>Data   Set
+Editor</B></span> from the dialog box that appears. </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Load the created <span
+ style="font-weight: bold;"><B>Command Set file</B></span> for which the Data  
+Set file is to be created. Let us load the TCS created in the previous  
+topic for explanation in this chapter. </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Enter the name of the   Data Set file and click OK.
+    </p>
+  </li>
+</ol>
+<p>Now, you will see the Parent Node (your Data Set file name) added under
+ the Data Set tree in the left frame. Only the Input Message Nodes will  
+be displayed in the Data Set Editor and not the autonomous messages.</p>
+<p>&nbsp;</p>
+<p>Now, you can start adding the data for the command codes as explained
+ in the following sections.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="comcode"></a>5.3 Selecting Command Code for
+ Adding Data Set </p>
+<p>&nbsp;</p>
+<p>Follow the steps given below to set up the command code for which the
+ data set values are to be added. </p>
+<ol>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Expand the file tree   of the data set file. </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered"><span style="font-weight: bold;"><B>Select</B></span>  
+the Modifier2 <span style="font-weight: bold;"><B>"DATA"</B></span>   in the input
+message RD-MEM-DATA </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered"><span style="font-weight: bold;"><B>Right-Click</B></span>
+ on the Modifier2 <span style="font-weight: bold;"><B>"DATA"</B></span>   and choose
+the <span style="font-weight: bold;"><B>"Add"</B></span>   option. </p>
+  </li>
+</ol>
+<p>The wizard interface&nbsp; will be enabled on the right frame where  
+you can begin adding the Data Set values for various blocks. Also the   Data
+Set values Can be added only for the nodes which has "COMMAND-CODE=YES"  
+in the TCS file. </p>
+&nbsp;  
+<p class="Sub-topic-1"><a name="stage"></a>5.4 Adding Staging Parameter Block</p>
+<p>&nbsp;</p>
+<p>For the selected Command Code, new data for the Staging Parameter Block
+ can be added or existing data can be modified. Each Staging Parameter  
+Block contains a <b>Target-Id</b>, <b>Access-Id</b>, <b>C-tag</b> and   a
+<b>User-defined</b> data as input. You can add either single entry or   multiple
+entries in the Staging Parameter Block. The next two chapters   teaches you
+how to add single and multiple entries in the Staging Parameter   Block.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-2"><a name="noindex"></a><b>5.4.1 Adding Single Entry
+-   No Index Option</b></p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">When the <b>No Index </b>option (situated above
+ the Staging Parameter Block) is enabled, only one block of data set can
+ be added for the particular Command Code in the Staging Parameter Block.
+ Follow the steps given below to add a single entry to the Staging Parameter
+ Block for the Command Code RD-MEM-DATA. The Entry will have <b>Target-Id
+ </b>as <b>"Target1"</b>, <b>Access-Id </b>as <b>"RamDevice",   </b>and <b>C-Tag
+</b>as <b>"1"</b>. </p>
+<ol>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose the <span style="font-weight: bold;"><B>No
+Index</B></span> from the <span style="font-weight: bold;"><B>Index   Block</B></span>
+on the right frame of the Data Set Editor after selecting   the Command Code
+as explained in 5.3. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the <span style="font-weight: bold;"><B>Add</B></span>
+ button from the <span style="font-weight: bold;"><B>Staging Parameter Block</B></span>.&nbsp;
+ A dialog box for adding the data for the Staging Parameter Block will  
+pop up. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the following   details in the dialog box.
+      </p>
+    </li>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted" style="font-weight: bold;"><b
+ style="font-weight: bold;">Target Id: Target1</b></p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted" style="font-weight: bold;"><b
+ style="font-weight: bold;">Acces Id: RamDevice</b></p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">CTag:   1</b></p>
+      </li>
+		
+    </ul>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click <span style="font-weight: bold;"><B>OK.</B></span>
+ </p>
+    </li>
+	
+  </ol>
+</ol>
+<p class="Sub-topic2-Content">You will find the new entry added to the Staging
+ Parameter Block. If you try to add another block to the Staging Parameter
+ Block by clicking the Add button, an error message "Second block   is not
+allowed" will be displayed. </p>
+<ol>
+	 	
+  <ol>
+		 		<!--(Table)=================================================-->		
+    <table border=1 bordercolor=#000000 x-use-null-cells cellspacing="0" class="whs2">
+		<col class="whs3">		<col class="whs4">		 		<tbody>
+        <tr>
+		<td colspan="1" rowspan="1" width="44">		
+          <p align="center" class="whs5"><img src="../images/note.jpg" x-maintain-ratio="TRUE" width="42px" height="42px" border="0" class="img_whs6"></p>
+          </td>
+		<td colspan="1" rowspan="1" width="792">		
+          <p><b style="font-weight: bold;">Note</b>: <b>Target Identifier
+ (TID):</b> An input message associated with the management of a particular
+ object may be directly addressed to an NE or it may be routed to or through
+ one or more intermediate NEs. The Target Identification code ( TID ) parameter
+ block provides the capability within the TL1 message format to perform  
+network routing tasks.</p>
+          </td>
+        </tr>
+		
+      </tbody>
+    </table>
+	
+  </ol>
+</ol>
+<p class="Sub-topic-2"><a name="index"></a><b>5.4.2 Adding Multiple Entries
+ - Using Index Option</b></p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">In situations when you need more than one Staging
+ Parameter Block for a single command code, you can use the Index option.
+ This facilitates having more than one Staging Parameter Block for the  
+same command code. Multiple blocks created for a single command code will
+ be added to the table under the staging parameter. The index can be any
+ one of the staging parameters, e.g., <b>Access-Id</b>, <b>Target-Id</b>,
+ <b>C-Tag,</b> or you can set your own ID for the node. </p>
+<p>&nbsp;</p>
+<p class="Sub-topic2-Content">Follow the steps given below to add multiple
+ entries to the Staging Parameter Block for the Command Code RD-MEM-DATA</p>
+<ul>
+	 	
+  <ol>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Choose the <span style="font-weight: bold;"><B>C-Tag</B></span>
+as the Index option from the Index   Block on the right frame of the Data
+Set Editor after selecting the Command   Code as explained in 5.3. </p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click the <span style="font-weight: bold;"><B>Add</B></span>
+ button from the Staging Parameter Block. A dialog box for adding the data
+ for the Staging Parameter Block will pop up.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the following   details in the dialog box.
+      </p>
+    </li>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">Target-Id:   Target1</b></p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">Acces-Id:   ROMDevice</b></p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">CTag:   1</b></p>
+      </li>
+		
+    </ul>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click OK. You will   find the new entry added to
+the Staging Parameter Block.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Now add the second   entry to the Staging Parameter
+Block by clicking the Add button again.</p>
+    </li>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Enter the following   second block details in the
+pop up dialog&nbsp; box.</p>
+    </li>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">Target-Id:   Target2</b></p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">Acces-Id:   RAMDevice</b></p>
+      </li>
+		
+    </ul>
+		 		
+    <ul>
+			 			<li class="kadov-p-CBulletted">
+        <p class="Bulletted"><b style="font-weight: bold;">CTag:   2</b></p>
+      </li>
+		
+    </ul>
+		 		<li style="" class="kadov-p-CNumbered">
+      <p class="Numbered">Click <b>OK </b></p>
+    </li>
+	
+  </ol>
+</ul>
+<p class="Sub-topic2-Content">You will find the second entry added to the
+ Staging Parameter Block. Any number of entries can be added to the Staging
+ Parameter Block following the steps given above</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="gb"></a>5.5 Adding General Block</p>
+<p>&nbsp;</p>
+<p>The General Block affect the way in which the input command is to be  
+executed in the NE. </p>
+<p>&nbsp;</p>
+<p>Parameters <b>OrderNo</b>, <b>Date, </b>and <b>Time </b>enable Delayed
+ Activation function. The date and time, when the input command is to be
+ executed, is mentioned in the parameters <b>Date</b> and <b>Time</b> respectively.
+ The Order Number will uniquely identify the particular input command&nbsp;
+ for which the activation is delayed.</p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;">IDR Indicator</b> (Indirect Data Retrieval
+ Indicator)&nbsp; is a functional capability by which information can be
+ retrieved from more than one linked administrative view by a single RTRV
+ command. </p>
+<p>&nbsp;</p>
+<p><b style="font-weight: bold;">C-Flag </b>(Contingency flag), If set  
+to <b>False</b>, partial completion of the records in a multiunit input  
+message gets completed with a report sent to the OS listing the operations
+ that were not successfully completed. If set to <b>True, </b>partial completion
+ of the records in a multi unit input message will not be completed. </p>
+<p>&nbsp;</p>
+<p>For this example, let us add the following details in the General Block.
+ </p>
+<ol>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Order   No</b>: 2 </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">IDR   Indicator</b>:
+1 </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">C-Flag</b>:   True
+    </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Date</b>:   02-08-04(yy-mm-dd)
+    </p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">Time</b>:   06-50-40(hh-mm-ss)</p>
+  </li>
+</ol>
+<p class="Sub-topic-1"><a name="mpb"></a>5.6 Adding Message Payload Block</p>
+<p>&nbsp;</p>
+<p>Follow the steps given below to add data for the parameters in the Message
+ Payload Block. </p>
+<ol>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Select the block in the   Message Payload Block for
+which Data Set is to be added.</p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Click the <span style="font-weight: bold;"><B>"Modify"</B></span>
+ button.</p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Enter the value for each   parameter of that particular
+block in dialog box that appears. Enter the   following details. <span
+ style="font-weight: bold;"><B><br>
+	StartAddr: 102345 <br>
+	EndAddr&nbsp; :&nbsp; 102800</B></span></p>
+  </li>
+	 	<li style="" class="kadov-p-CNumbered">
+    <p class="Numbered">Click <span style="font-weight: bold;"><B>OK.</B></span></p>
+  </li>
+</ol>
+<p>Values for the parameters in the Message Payload block has been successfully
+ added now. &nbsp;You
+ can also modify the values of already existing Message Payload Block parameters.</p>
+<p>&nbsp;</p>
+<p class="Sub-topic-1"><a name="save"></a>5.7 Saving the File </p>
+<p>&nbsp;</p>
+<p>After adding the values for the parameters of the command codes in the
+ data set file, save the file using the <b>File&gt;&gt;Save </b>option  
+in the <b>Menu Bar </b>or press <b>CTRL+S</b>. The new data set file created
+ can be used in the TL1 Browser while querying the Agent.</p>
+<p>&nbsp;</p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_createtcs.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_simpleagent.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+</html>

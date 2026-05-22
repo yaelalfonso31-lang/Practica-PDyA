@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: VacmSecurityToGroupTable.xml,v 1.2 2009/08/26 04:29:07 babji Exp $ -->
+<Table>
+    <row>
+        <column name="vacmSecurityModel"  value="1" ></column>
+        <column name="vacmSecurityName"  value="noAuthUser" ></column>
+        <column name="vacmGroupName"  value="noAuthGrp" ></column>
+        <column name="vacmGroupStorageType"  value="3" ></column>
+        <column name="vacmGroupStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmSecurityModel"  value="3" ></column>
+        <column name="vacmSecurityName"  value="privUser" ></column>
+        <column name="vacmGroupName"  value="privGrp" ></column>
+        <column name="vacmGroupStorageType"  value="3" ></column>
+        <column name="vacmGroupStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmSecurityModel"  value="3" ></column>
+        <column name="vacmSecurityName"  value="noAuthUser" ></column>
+        <column name="vacmGroupName"  value="noAuthGrp" ></column>
+        <column name="vacmGroupStorageType"  value="3" ></column>
+        <column name="vacmGroupStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmSecurityModel"  value="2" ></column>
+        <column name="vacmSecurityName"  value="noAuthUser" ></column>
+        <column name="vacmGroupName"  value="noAuthGrp" ></column>
+        <column name="vacmGroupStorageType"  value="3" ></column>
+        <column name="vacmGroupStatus"  value="1" ></column>
+    </row>
+    <row>
+        <column name="vacmSecurityModel"  value="3" ></column>
+        <column name="vacmSecurityName"  value="authUser" ></column>
+        <column name="vacmGroupName"  value="authGrp" ></column>
+        <column name="vacmGroupStorageType"  value="3" ></column>
+        <column name="vacmGroupStatus"  value="1" ></column>
+    </row>
+</Table>

@@ -1,0 +1,295 @@
+<!DOCTYPE doctype PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<!--(==============================================================)--><!--(Document created with RoboEditor. )============================--><!--(==============================================================)-->
+  <title>Testing the TL1 Agent</title>
+<!--(Meta)==========================================================-->
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=iso-8859-1">
+  <meta name="generator"
+ content="RoboHELP by eHelp Corporation - www.ehelp.com">
+  <meta name="generator-major-version" content="0.1">
+  <meta name="generator-minor-version" content="1">
+  <meta name="filetype" content="kadov">
+  <meta name="filetype-version" content="1">
+  <meta name="page-count" content="1">
+  <meta name="layout-height" content="3371">
+  <meta name="layout-width" content="729">
+  <meta name="date" content="06 4, 2003 6:01:31 PM">
+<!--(Links)=========================================================-->
+  <link rel='stylesheet' href='../adventnet1_ns.css'>
+<script type="text/javascript" language="JavaScript" title="WebHelpSplitCss">
+<!--
+if (navigator.appName !="Netscape")
+{   document.write("<link rel='stylesheet' href='../adventnet1.css'>");}
+//-->
+</script>
+<!--(Body)==========================================================-->
+<style type="text/css">
+<!--
+hr.whs1 {color: rgb(0,0,0);}
+p.whs2 {text-align: center;}
+img_whs3 {border-style: none; width: 486px; height: 350px;}
+img_whs4 {border-style: none; width: 490px; height: 347px; float: none;}
+img_whs5 {border-style: none; width: 297px; height: 398px; float: none;}
+img_whs6 {border-style: none; width: 295px; height: 404px; float: none;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript" title="WebHelpInlineScript">
+<!--
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="../whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js"></script>
+</head>
+<body>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_simpleagent.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_instrument.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.addTocInfo)
+	{
+	addTocInfo("Testing the TL1 Agent");
+addAvenueInfo("Untitled","tl1/j_tl1_simpleagent.html","tl1/j_tl1_instrument.html");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("../index.html");
+
+		autoSync(1);
+		sendSyncInfo();
+		sendAveInfoOut();
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+<h1>7.0 Testing the TL1 Agent</h1>
+<p>&nbsp; </p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p class="Removing-Bullet-Number"><a href="#testing%20the%20TL1%20Agent">7.1
+Testing   a TL1 Agent Using TL1 Browser</a> </p>
+<p class="Removing-Bullet-Number"><a
+ href="#Configuring%20TL1%20Browser%20Settings">7.2   Configuring TL1 Browser
+Settings</a> </p>
+<p class="Removing-Bullet-Number"><a href="#Debugging">7.3.Debugging and
+ Decoding in TL1 Browser</a></p>
+<!--(HR)============================================================-->
+<hr align="left" color="#000000" class="whs1">
+<p>&nbsp; </p>
+<p class="Sub-topic-1"><a name="testing the TL1 Agent"></a>7.1 Testing a
+ TL1 Agent Using TL1 Browser</p>
+<p>&nbsp; </p>
+<p>Follow the steps given below to test the TL1 Agent created in the previous
+ chapter. It is assumed that a Standalone TL1 Agent created using tl1sample.tcs
+ is running on port 9099. </p>
+<ol>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Start the TL1 Browser   Application using the <span
+ style="font-weight: bold;"><B>TL1Browser.bat   or TL1Browser.sh</B></span> file
+from the&nbsp;<b>&lt;Agent Toolkit Home&gt;</b><span
+ style="font-weight: bold;"><B>/bin</B></span>   directory. It can also be started
+from the launcher.</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Load the <span style="font-weight: bold;"><B>tl1sample.tcs</B></span>
+ and tl1security.tcs files using the File&gt;&gt;Load option in the menu
+ bar. Also load the tl1sample.dat file.</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Choose Operations&gt;&gt;Connect   option in the
+    <span style="font-weight: bold;"><B>MenuBar.</B></span>&nbsp;</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Enter the Host Name and   Port Number where the agent
+is running in the dialog box that appears.   Default values are "localhost"
+and "9099" respectively.</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Click OK. Now you will   be connected to the Agent.</p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Authenticate into the   TL1 Agent by sending the
+Input command <span style="font-weight: bold;"><B>"ACT-USER::root:1::public;"</B></span>
+ by choosing Operations&gt;&gt;Send in the menu bar or using the shortcut
+ key CTRL+N. Here root is the default Administrator and public is the default
+ password.&nbsp;<br>
+	<br>
+	The Agent will respond by sending the following Autonomous Message.   This
+can be viewed in the Autonomous Message Block. This means that you   have
+successfully authenticated into the TL1 Agent.&nbsp;<br>
+	<br>
+	Autonomous Message Received From :localhost<br>
+	&lt;CR&gt;<br>
+	&lt;LF&gt;&lt;LF&gt;&nbsp;&nbsp; rajeshm 2002-04-11 12:22:25&lt;CR&gt;<br>
+	&lt;LF&gt; ** 1 REPT EVT SESSION&lt;CR&gt;<br>
+	&lt;LF&gt;&nbsp;&nbsp; "rajeshm:NO"&lt;CR&gt;<br>
+	&lt;LF&gt;&nbsp;&nbsp; /*NOTICE:This is a private computer system.   &lt;LF&gt;&nbsp;
+Unauthorized access or use<br>
+	may lead to prosecution*/&lt;CR&gt;<br>
+	&lt;LF&gt;;<br>
+	<br>
+	Please note that a Response Message will also be sent for the ACT-USER  
+command. You can view the Response Message in the Response Message Block
+ of the TL1 Browser </p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Now expand the TCS tree   of tl1sample.tcs.&nbsp;
+    </p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Choose the command code   RD-MEM </p>
+  </li>
+	 	<li class="kadov-p-CNumbered">
+    <p class="Numbered">Send the input message   RD-MEM:::1::; by choosing
+Operations&gt;&gt;Send option in the menu bar&nbsp;   or using the shortcut
+key CTRL+N.&nbsp; <br>
+	<br>
+	The Agent will send the following response message.&nbsp; <br>
+	Response Message Received From :localhost<br>
+	&lt;CR&gt;<br>
+	&lt;LF&gt;&lt;LF&gt;&nbsp;rajeshm 2002-04-11 12:40:55&lt;CR&gt;<br>
+	&lt;LF&gt;M&nbsp; 3 COMPLD&lt;CR&gt;<br>
+	&lt;LF&gt;&nbsp;&nbsp; "0,1"&lt;CR&gt;<br>
+	&lt;LF&gt;; <br>
+	<br>
+	This means that your simple TL1 Agent works!</p>
+  </li>
+</ol>
+<p class="Sub-topic-1"><a name="Configuring TL1 Browser Settings"></a>7.2
+ Configuring TL1 Browser Settings </p>
+<p>&nbsp; </p>
+<p>From the menu bar select <b>Edit &gt;&gt; Settings. </b>Here you will
+ find different functions that can be enabled or disabled in the TL1 Browser
+ Application.</p>
+<p>&nbsp; </p>
+<p>The configuration settings for TL1Browser can classified into two parts
+ based on their functionality.</p>
+<ol>
+	 	<li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered"><b style="font-weight: bold;">General   Options.</b></p>
+  </li>
+	 	<li style="font-weight: bold;" class="kadov-p-CNumbered">
+    <p class="Numbered"><span style="font-weight: bold;"><B>Parser   Options.</B></span></p>
+  </li>
+</ol>
+<p><b style="font-weight: bold;">General Options</b></p>
+<p>&nbsp; </p>
+<p align="center" class="whs2"><img src="images/tl1browser_generalsettings.jpg" width="486px" height="350px" border="0" class="img_whs3"> </p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Enable Keep Alive </b>: TL1 Browser provides
+ the facility to check for the health status of the TL1 device by sending
+ TL1 messages at regular time intervals to the device. You have the option
+ to change the input message to be sent and the time interval between subsequent
+ messages. The time interval is calculated in seconds. </p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Enable Log </b>: This is an option from
+ the TL1 Browser to create log files (session log and bin files) that can
+ be used for debugging purposes. The bin file can be opened in the debug
+ window of the TL1 Browser to check for the messages exchanged between  
+the TL1 Browser and the TL1 agent. </p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Connection Listener</b>: If this is enabled,
+ you will be notified as soon as the connection with the TL1 Agent breaks
+ after opening a session with it from the TL1 Browser. </p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Timeout and Retries : </b>Here you can  
+set the timeout time for receiving the response for an input message.   If
+the&nbsp; response for an input message is not received before the   timeout
+value, an error is displayed. Number of retries can also be specified   here.
+</p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Parser Options</b> </p>
+<p>&nbsp; </p>
+<p align="center" class="whs2"><img src="images/tl1browser_parseropts.jpg" width="490px" height="347px" border="0" class="img_whs4"> </p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Appending CR/LF </b>: TL1 Browser has  
+the option of appending CR/LF in the output message received.</p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Text Block Parsing </b>: If this flag  
+is enabled the browser will parse the text block in the TL1 message. If  
+the flag is disabled, the browser will parse all fields in the response  
+message other than the text block. The text block will be printed as a  
+raw data. </p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Message Parsing </b>: If this flag is  
+enabled, the browser will parse the whole TL1 message. If disabled, the  
+browser does not parse the TL1 message and prints the raw data received  
+from the agent. </p>
+<p>&nbsp; </p>
+<p><b style="font-weight: bold;">Accumulate Partial Messages </b>: If this
+ flag is enabled, partial messages received from the device will be accumulated
+ and complete TL1 message will be printed on the arrival of last TL1 message
+ (terminated by semicolon) with the same C-Tag. By disabling this flag,  
+we can receive partial messages (terminated by &gt;) in the TL1 Browser.
+ </p>
+<p>&nbsp; </p>
+<p class="Sub-topic-1"><a name="Debugging"></a>7.3 Debugging&nbsp; and Decoding
+ in TL1 Browser</p>
+<p>&nbsp;</p>
+<p>Debug window can be used to check the messages exchanged between the  
+TL1 Browser and agent. To check for messages exchanged, you&nbsp; have  
+to open the debug window before sending messages in order to view the   messages
+in binary format. There is an option of saving the messages in   a file.
+The user also has the facility to decode the messages. Clear button   is
+provided to clear the results. </p>
+<p align="center" class="whs2"><img src="images/tl1browser_debugwindow.jpg" width="297px" height="398px" border="0" class="img_whs5"> </p>
+<p>&nbsp; </p>
+<p><a name="Decoding"></a>To decode the binary messages, one has to copy
+ the message and paste it in the text area of the decoder window. Clicking
+ the decode button will print the TL1 message in the text area. There is
+ a option of saving the results in a file. </p>
+<p>&nbsp; </p>
+<p align="center" class="whs2"><img src="images/tl1browser_decodewindow.jpg" width="295px" height="404px" border="0" class="img_whs6"> </p>
+<p>&nbsp;</p>
+<br>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+<table BORDER=0 WIDTH="100%" class=navigator>
+<tr>
+<td ALIGN=RIGHT class=navigator>
+<a href="http://www.webnms.com" target=_blank><img SRC="../nav_home.jpg" border=0 ></a>
+<a href="../tl1/j_tl1_simpleagent.html"><img SRC="../nav_prev.jpg" border=0></a>
+<a href="../tl1/j_tl1_instrument.html"><img SRC="../nav_next.jpg" border=0></a>
+</td></tr></table>
+<br><hr width=100% size=1> <font color="#666666" face="arial,helvetica" size=-1>  Copyright &#169; 2009, <a href="http://www.zohocorp.com" target=_blank>ZOHO Corp.</a> All Rights Reserved.</font> </body>
+</html>
